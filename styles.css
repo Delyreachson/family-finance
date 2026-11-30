@@ -9357,11 +9357,11 @@ dialog.savings-contribution-modal textarea:focus{
 }
 
 
-/* Desktop-only: move the floating page scroll controls to the far right edge
-   so they no longer sit over the data area. Mobile positioning is unchanged. */
+/* Desktop-only: move the floating page scroll controls closer to the right edge.
+   Mobile positioning is unchanged. */
 @media (min-width: 761px) {
   .page-scroll-controls {
-    right: 18px !important;
+    right: 6px !important;
   }
 }
 
