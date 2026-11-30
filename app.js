@@ -1274,6 +1274,8 @@ async function loadSavingsGoals(){
     savingsGoalsData=goalsResult.data||[];
     savingsGoalContributionsData=contributionsResult.data||[];
     renderSavingsGoals();
+    renderChart('financeChart');
+    renderChart('dashboardFinanceChart');
     savingsGoalsLastLoadedAt=Date.now();
     loaded=true;
    }catch(error){
