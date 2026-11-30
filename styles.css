@@ -9284,10 +9284,8 @@ dialog.savings-contribution-modal textarea:focus{
 }
 
 
-/* Desktop viewport layout: one consistent baseline shared with the fixed sidebar.
-   The shell begins 14px below the viewport top and has no extra bottom inset,
-   so the active content surface ends exactly at the sidebar's 100vh bottom.
-   This rule is desktop-only; mobile sizing and navigation are untouched. */
+/* Desktop viewport baseline: make the content column share the sidebar's
+   exact bottom edge. The 14px top inset is retained; mobile is untouched. */
 @media (min-width: 761px) {
   html,
   body {
@@ -9296,26 +9294,30 @@ dialog.savings-contribution-modal textarea:focus{
 
   body:has(#appPanel:not(.hidden)) .shell {
     min-height: 100vh;
+    padding-top: 14px !important;
     padding-bottom: 0 !important;
   }
 
   #appPanel {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    height: calc(100vh - 14px);
     min-height: calc(100vh - 14px);
   }
 
   #appPanel > .app-view:not(.hidden) {
+    box-sizing: border-box;
     display: flex;
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     flex-direction: column;
     align-items: stretch;
-    min-height: calc(100vh - 14px);
+    min-height: 0;
     overflow-anchor: none;
   }
 
   #appPanel > .app-view:not(.hidden) > :last-child:not(.message) {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     min-height: 0;
   }
 
@@ -9337,7 +9339,7 @@ dialog.savings-contribution-modal textarea:focus{
 
   #appPanel > #backupView:not(.hidden) {
     display: flex;
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     flex-direction: column;
     min-height: 0;
   }
