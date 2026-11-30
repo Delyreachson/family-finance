@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="icons/family-finance.svg">
   <title>Family Finance</title>
   <script>document.documentElement.classList.add("auth-initializing");</script>
-  <link rel="stylesheet" href="styles.css?v=desktop-bottom-panel-alignment-20261130-v1">
+  <link rel="stylesheet" href="styles.css?v=desktop-view-layout-scroll-20261130-v2">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -384,9 +384,21 @@
     }
     closeMoreMenu();
     closeDesktopDropdowns();
-    // Reset the document scroll after switching views so different content heights
-    // cannot leave the navigation header at different viewport positions.
-    window.scrollTo({top:0,behavior:'auto'});
+    // On desktop, wait until the selected view has completed its first layout pass
+    // before resetting scroll. This prevents scroll anchoring from restoring the
+    // previous view's vertical position after the hidden sections are reflowed.
+    const resetDesktopViewScroll=()=>{
+      if(!window.matchMedia('(min-width: 761px)').matches)return;
+      const reset=()=>{
+        document.documentElement.scrollTop=0;
+        document.body.scrollTop=0;
+        window.scrollTo({top:0,left:0,behavior:'auto'});
+      };
+      reset();
+      window.requestAnimationFrame(()=>window.requestAnimationFrame(reset));
+    };
+    if(window.matchMedia('(min-width: 761px)').matches)resetDesktopViewScroll();
+    else window.scrollTo({top:0,behavior:'auto'});
   };
 
   // Delegate navigation clicks from each menu so taps on nested icons/text
