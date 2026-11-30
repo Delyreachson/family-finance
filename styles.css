@@ -9381,3 +9381,78 @@ dialog.savings-contribution-modal textarea:focus{
     color: #b91c1c !important;
   }
 }
+
+/* Contain Summary TOP EXPENSE CATEGORIES without changing Top Income or Dashboard. */
+#summaryView .summary-top-expense-panel:not(.top-income-panel) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-list,
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-total,
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-row {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-total {
+  grid-template-columns: minmax(0, 1fr);
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  min-width: 0;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metric span,
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metric strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metric strong {
+  text-align: right;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-row {
+  grid-template-columns: 26px minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-row > strong {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  #summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  #summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-row > strong {
+    grid-column: 2;
+    text-align: left;
+    font-size: 13px;
+  }
+  #summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #summaryView .summary-top-expense-panel:not(.top-income-panel) .top-category-metric strong {
+    text-align: right;
+  }
+}
