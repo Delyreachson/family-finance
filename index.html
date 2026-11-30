@@ -345,7 +345,7 @@
     [[moreMenu,moreToggle],[desktopMoreMenu,desktopMoreToggle]].forEach(([menu,toggle])=>{
       if(!menu||!toggle)return;
       menu.classList.add('hidden');
-      menu.hidden=true;
+      if(menu===moreMenu)menu.hidden=true;
       toggle.setAttribute('aria-expanded','false');
     });
   };
@@ -401,7 +401,7 @@
       const willOpen=menu.classList.contains('hidden');
       closeMoreMenu();
       menu.classList.toggle('hidden',!willOpen);
-      menu.hidden=!willOpen;
+      if(menu===moreMenu)menu.hidden=!willOpen;
       toggle.setAttribute('aria-expanded',String(willOpen));
       if(willOpen&&menu===moreMenu)syncMobileThemeButton();
     });
