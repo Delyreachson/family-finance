@@ -9249,63 +9249,10 @@ dialog.savings-contribution-modal textarea:focus{
 }
 
 
-/* Desktop: keep the Export and Backup panels on the standard 8px vertical rhythm. */
-@media (min-width: 761px) {
-  #appPanel > #backupView {
-    margin-top: var(--ff-layout-gap) !important;
-  }
-}
-
-
-/* Restore green text across every desktop sidebar menu item. */
-@media (min-width: 761px) {
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label {
-    color: #168e7a !important;
-  }
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
-    color: #168e7a !important;
-  }
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:hover,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:hover,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:focus-visible {
-    color: #117461 !important;
-  }
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:hover .sidebar-link-label,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible .sidebar-link-label,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:hover .sidebar-link-label,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:focus-visible .sidebar-link-label {
-    color: #117461 !important;
-  }
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn,
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label,
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
-  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
-    color: #70c9a8 !important;
-  }
-}
-
-
-/* Desktop: align the last content panel with the bottom edge of the fixed sidebar.
-   The sidebar reaches the viewport bottom; remove only the shell's extra bottom
-   padding so every page finishes at the same visual baseline. Mobile is untouched. */
-@media (min-width: 761px) {
-  body:has(#appPanel:not(.hidden)) .shell {
-    padding-bottom: 0 !important;
-  }
-}
-
-
-/* Desktop viewport fit: let the active view occupy the space down to the
-   fixed sidebar's bottom edge. The final visible content surface fills only
-   the remaining free space on short pages; long pages keep natural height.
-   Scoped to desktop so the mobile layout and bottom navigation are untouched. */
+/* Desktop viewport layout: one consistent baseline shared with the fixed sidebar.
+   The shell begins 14px below the viewport top and has no extra bottom inset,
+   so the active content surface ends exactly at the sidebar's 100vh bottom.
+   This rule is desktop-only; mobile sizing and navigation are untouched. */
 @media (min-width: 761px) {
   html,
   body {
@@ -9327,48 +9274,9 @@ dialog.savings-contribution-modal textarea:focus{
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
-    min-height: calc(100vh - 14px);
-  }
-
-  #appPanel > .app-view:not(.hidden) > :last-child:not(.hidden) {
-    flex-grow: 1;
-  }
-
-  /* Export & Backup intentionally displays two adjacent views together.
-     Treat them as one continuous page and let only the final Backup view
-     absorb any remaining viewport space. */
-  #appPanel > #exportView:not(.hidden) {
-    flex: 0 0 auto;
-    min-height: 0;
-  }
-
-  #appPanel > #backupView:not(.hidden) {
-    flex: 1 0 auto;
-    min-height: 0;
-  }
-}
-
-
-/* Desktop viewport contract:
-   - content area ends on the same baseline as the inset sidebar
-   - short views stretch their final content surface to that baseline
-   - disable scroll anchoring so view switches cannot restore an old offset */
-@media (min-width: 761px) {
-  body:has(#appPanel:not(.hidden)) .shell {
-    padding-bottom: 14px !important;
-    min-height: 100vh;
-  }
-
-  #appPanel,
-  #appPanel > .app-view:not(.hidden) {
-    min-height: calc(100vh - 28px);
-    overflow-anchor: none;
-  }
-
-  #appPanel > .app-view:not(.hidden) {
-    display: flex;
-    flex-direction: column;
     align-items: stretch;
+    min-height: calc(100vh - 14px);
+    overflow-anchor: none;
   }
 
   #appPanel > .app-view:not(.hidden) > :last-child:not(.message) {
@@ -9381,9 +9289,20 @@ dialog.savings-contribution-modal textarea:focus{
     align-items: stretch;
   }
 
-  #appPanel,
-  #appPanel > .app-view:not(.hidden),
-  #appPanel > .app-view:not(.hidden) > :last-child:not(.message) {
-    overflow-anchor: none;
+  /* Export & Backup is one continuous two-section view. */
+  #appPanel > #exportView:not(.hidden) {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  #appPanel > #backupView:not(.hidden) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #appPanel > #backupView:not(.hidden) > :last-child:not(.message) {
+    flex-grow: 1;
   }
 }
