@@ -296,6 +296,7 @@ function addCategory(){
 }
 function openCategoryModal(title,content){
  const modal=ensureTransactionModal();
+ modal.dataset.fixedTop='';
  modal.querySelector('#transactionModalTitle').textContent=title;
  modal.querySelector('#transactionModalBody').innerHTML=content;
  if(!modal.open)modal.showModal();
@@ -844,19 +845,22 @@ function syncTransactionModalViewport(){
  const viewportWidth=viewport?viewport.width:window.innerWidth;
  const viewportHeight=viewport?viewport.height:window.innerHeight;
  const width=Math.min(560,Math.max(240,viewportWidth-16));
- const height=Math.max(180,viewportHeight-16);
- const centerOnMobile=transactionModal.dataset.mobileCenter==='true';
+ transactionModal.style.position='fixed';
  transactionModal.style.width=width+'px';
- transactionModal.style.maxHeight=height+'px';
  transactionModal.style.left=(viewportLeft+(viewportWidth-width)/2)+'px';
+ transactionModal.style.right='auto';
+ transactionModal.style.bottom='auto';
  transactionModal.style.margin='0';
- // Center Edit/Delete dialogs within the currently visible screen area,
- // including when the mobile keyboard changes the visual viewport.
+ // Center once per opening. Keyboard viewport changes keep the dialog in
+ // place and only reduce its available height so the body can scroll.
  const modalHeight=transactionModal.getBoundingClientRect().height;
- const top=centerOnMobile
-  ? viewportTop+Math.max(8,(viewportHeight-modalHeight)/2)
-  : viewportTop+8;
+ let top=Number.parseFloat(transactionModal.dataset.fixedTop);
+ if(!Number.isFinite(top)){
+  top=viewportTop+Math.max(8,(viewportHeight-modalHeight)/2);
+  transactionModal.dataset.fixedTop=String(top);
+ }
  transactionModal.style.top=top+'px';
+ transactionModal.style.maxHeight=Math.max(180,viewportTop+viewportHeight-top-8)+'px';
 }
 if(window.visualViewport){
  window.visualViewport.addEventListener('resize',syncTransactionModalViewport,{passive:true});
@@ -864,15 +868,30 @@ if(window.visualViewport){
 }
 window.addEventListener('resize',syncTransactionModalViewport,{passive:true});
 function openTransactionModal(title){
- const modal=ensureTransactionModal();$('transactionModalTitle').textContent=title;
+ const modal=ensureTransactionModal();modal.dataset.fixedTop='';$('transactionModalTitle').textContent=title;
  modal.dataset.mobileCenter=title==='កែប្រែប្រតិបត្តិការ'?'true':'false';
  modal.querySelector('#transactionModalBody').appendChild($('transactionForm'));
  if(!modal.open)modal.showModal();
  syncTransactionModalViewport();
 }
 function closeTransactionModal(){if(transactionModal?.open)transactionModal.close()}
+function showSimpleConfirmation(title,message,detail=''){
+ const modal=ensureTransactionModal();
+ modal.dataset.fixedTop='';
+ modal.querySelector('#transactionModalTitle').textContent=title;
+ modal.querySelector('#transactionModalBody').innerHTML='<div class="delete-confirm-content"><p>'+escapeHtml(message)+'</p>'+(detail?'<p class="muted">'+escapeHtml(detail)+'</p>':'')+'<div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-modal-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-modal-confirm>បញ្ជាក់</button></div></div>';
+ return new Promise(resolve=>{
+  const onClose=()=>{modal.removeEventListener('close',onClose);resolve(false)};
+  modal.addEventListener('close',onClose,{once:true});
+  modal.querySelector('[data-modal-cancel]').addEventListener('click',()=>modal.close(),{once:true});
+  modal.querySelector('[data-modal-confirm]').addEventListener('click',()=>{modal.removeEventListener('close',onClose);modal.close();resolve(true)},{once:true});
+  if(!modal.open)modal.showModal();
+  syncTransactionModalViewport();
+ });
+}
 function showDeleteConfirmation(item){
  const modal=ensureTransactionModal();
+ modal.dataset.fixedTop='';
  modal.dataset.mobileCenter='true';
  modal.querySelector('#transactionModalBody').innerHTML='<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការនេះមែនទេ?</p><p class="muted">'+escapeHtml(item.category||'')+' · '+escapeHtml(item.transaction_date||'')+' · '+money(item.amount)+'</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-modal-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-modal-delete>បញ្ជាក់លុប</button></div></div>';
  modal.querySelector('#transactionModalTitle').textContent='បញ្ជាក់ការលុប';
@@ -1541,7 +1560,9 @@ $('savingsGoalsList').addEventListener('click',async event=>{
  const remove=event.target.closest('[data-savings-delete]');
  if(remove){
   const goal=savingsGoalsData.find(item=>item.id===remove.dataset.savingsDelete);
-  if(!goal||!confirm('តើអ្នកប្រាកដថាចង់លុបគោលដៅ “'+goal.title+'” និងប្រវត្តិសន្សំរបស់វាមែនទេ?'))return;
+  if(!goal)return;
+  const confirmed=await showSimpleConfirmation('បញ្ជាក់ការលុបគោលដៅសន្សំ','តើអ្នកប្រាកដថាចង់លុបគោលដៅនេះ និងប្រវត្តិសន្សំរបស់វាមែនទេ?',goal.title);
+  if(!confirmed)return;
   try{const {error}=await db.from('savings_goals').delete().eq('id',goal.id);if(error)throw error;showToast('បានលុបគោលដៅសន្សំដោយជោគជ័យ។');await loadSavingsGoals()}
   catch(error){showToast('មិនអាចលុបគោលដៅបានទេ៖ '+error.message,true)}
  }
