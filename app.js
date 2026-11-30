@@ -229,15 +229,20 @@ async function showApp(){
 }
 function showLogin(){appVisible=false;if(categoryChannel&&db){db.removeChannel(categoryChannel);categoryChannel=null}document.body.classList.remove('app-authenticated');$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('refreshBtn').classList.add('hidden');$('themeToggle').classList.add('hidden');$('changePasswordBtn').classList.add('hidden')}
 
-let categoriesLoadPromise=null;
+let categoriesLoadPromise=null,categoriesRealtimeRefreshPending=false;
 async function loadCategories(){
  if(!db)return false;
- // Share an in-flight read when startup, refresh, mutations, and Realtime overlap.
+ // Share an in-flight read while keeping Realtime changes from being missed.
  if(categoriesLoadPromise)return categoriesLoadPromise;
  categoriesLoadPromise=(async()=>{
-  const {data,error}=await db.from('categories').select('id,transaction_type,name').order('name',{ascending:true});
-  if(error){setMessage('categoryMessage','មិនអាចផ្ទុកប្រភេទបាន៖ '+error.message,true);return false}
-  allCategories=data||[];renderCategoryOptions();renderCategoryRows();return true;
+  let loaded=false;
+  do{
+   categoriesRealtimeRefreshPending=false;
+   const {data,error}=await db.from('categories').select('id,transaction_type,name').order('name',{ascending:true});
+   if(error){setMessage('categoryMessage','មិនអាចផ្ទុកប្រភេទបាន៖ '+error.message,true);return false}
+   allCategories=data||[];renderCategoryOptions();renderCategoryRows();loaded=true;
+  }while(categoriesRealtimeRefreshPending);
+  return loaded;
  })();
  try{return await categoriesLoadPromise}
  finally{categoriesLoadPromise=null}
@@ -336,7 +341,7 @@ async function handleCategoryAction(e){
 }
 function subscribeCategories(){
  if(!db||categoryChannel)return;
- categoryChannel=db.channel('family-finance-categories').on('postgres_changes',{event:'*',schema:'public',table:'categories'},()=>loadCategories()).subscribe();
+ categoryChannel=db.channel('family-finance-categories').on('postgres_changes',{event:'*',schema:'public',table:'categories'},()=>{if(categoriesLoadPromise)categoriesRealtimeRefreshPending=true;else loadCategories()}).subscribe();
 }
 
 async function loadTransactions(){
