@@ -90,9 +90,9 @@ function showToast(message,error=false){
  toastTimer=setTimeout(()=>toast.classList.remove('visible'),3600);
 }
 const today = new Date(); $('date').value = localDate(today);
-// Keep transaction history unfiltered until the user chooses a date in the calendar.
-$('dateFromFilter').value = '';
-$('dateToFilter').value = '';
+// Default the transaction date range to today so mobile date inputs never appear blank.
+$('dateFromFilter').value = localDate(today);
+$('dateToFilter').value = localDate(today);
 populateMonthOptions(localDate(today).slice(0,7));
 $('yearFilter').innerHTML = `<option value="${today.getFullYear()}">${today.getFullYear()}</option>`;
  $('yearFilter').value = String(today.getFullYear());
