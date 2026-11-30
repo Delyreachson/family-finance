@@ -9297,7 +9297,9 @@ dialog.savings-contribution-modal textarea:focus{
     height: 100vh;
     min-height: 100vh;
     padding-top: 14px !important;
-    padding-bottom: 14px !important;
+    /* The fixed desktop sidebar reaches the viewport bottom (inset: 0).
+       Let the content column reach that same bottom edge; keep its 14px top inset. */
+    padding-bottom: 0 !important;
   }
 
   #appPanel {
