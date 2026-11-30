@@ -7,6 +7,8 @@ const $ = (id) => document.getElementById(id);
 
 let db = null, charts = {financeChart:null,dashboardFinanceChart:null}, allTransactions = [], allCategories = [], categoryChannel = null, editingTransactionId = null;
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
+// Coalesce overlapping reads and avoid refetching unchanged savings data on every page visit.
+let savingsGoalsLoadPromise=null, savingsGoalsLastLoadedAt=0;
 let savingsContributionPage = 1;
 const SAVINGS_CONTRIBUTIONS_PER_PAGE = 10;
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
@@ -1195,24 +1197,29 @@ function savingsDateLabel(value){
 }
 async function loadSavingsGoals(){
  if(!db)return false;
- try{
-  const [goalsResult,contributionsResult]=await Promise.all([
-   db.from('savings_goals').select('id,title,target_amount,saved_amount,currency,target_date,created_at').order('created_at',{ascending:false}),
-   db.from('savings_goal_contributions').select('id,goal_id,amount,currency,source_type,source_transaction_id,expense_transaction_id,contribution_date,note,created_at').order('contribution_date',{ascending:false}).order('created_at',{ascending:false})
-  ]);
-  if(goalsResult.error)throw goalsResult.error;
-  if(contributionsResult.error)throw contributionsResult.error;
-  savingsGoalsData=goalsResult.data||[];
-  savingsGoalContributionsData=contributionsResult.data||[];
-  renderSavingsGoals();
-
-  return true;
- }catch(error){
-  console.error('Family Finance savings goals load failed:',error);
-  $('savingsGoalsList').innerHTML='<p class="muted">មិនអាចផ្ទុកគោលដៅសន្សំបានទេ។ សូមពិនិត្យ Migration និងសិទ្ធិ Supabase។</p>';
-  showToast('មានបញ្ហាក្នុងការផ្ទុកប្រតិបត្តិការសន្សំ៖ '+error.message,true);
-  return false;
- }
+ if(savingsGoalsLoadPromise)return savingsGoalsLoadPromise;
+ savingsGoalsLoadPromise=(async()=>{
+  try{
+   const [goalsResult,contributionsResult]=await Promise.all([
+    db.from('savings_goals').select('id,title,target_amount,saved_amount,currency,target_date,created_at').order('created_at',{ascending:false}),
+    db.from('savings_goal_contributions').select('id,goal_id,amount,currency,source_type,source_transaction_id,expense_transaction_id,contribution_date,note,created_at').order('contribution_date',{ascending:false}).order('created_at',{ascending:false})
+   ]);
+   if(goalsResult.error)throw goalsResult.error;
+   if(contributionsResult.error)throw contributionsResult.error;
+   savingsGoalsData=goalsResult.data||[];
+   savingsGoalContributionsData=contributionsResult.data||[];
+   renderSavingsGoals();
+   savingsGoalsLastLoadedAt=Date.now();
+   return true;
+  }catch(error){
+   console.error('Family Finance savings goals load failed:',error);
+   $('savingsGoalsList').innerHTML='<p class="muted">មិនអាចផ្ទុកគោលដៅសន្សំបានទេ។ សូមពិនិត្យ Migration និងសិទ្ធិ Supabase។</p>';
+   showToast('មានបញ្ហាក្នុងការផ្ទុកប្រតិបត្តិការសន្សំ៖ '+error.message,true);
+   return false;
+  }
+ })();
+ try{return await savingsGoalsLoadPromise}
+ finally{savingsGoalsLoadPromise=null}
 }
 function renderSavingsGoals(){
  const completed=savingsGoalsData.filter(goal=>Number(goal.saved_amount)>=Number(goal.target_amount)&&Number(goal.target_amount)>0).length;
@@ -1570,4 +1577,4 @@ bindSavingsPeriodReport('dashboardSavings',{month:'dashboardSavingsReportMonthFi
 });
 $('closeSavingsContributionBtn').addEventListener('click',()=>$('savingsContributionModal').close());
 $('savingsContributionModal').addEventListener('click',event=>{if(event.target===$('savingsContributionModal'))$('savingsContributionModal').close()});
-window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='savingsGoalsView')void loadSavingsGoals()});
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='savingsGoalsView'&&Date.now()-savingsGoalsLastLoadedAt>30000)void loadSavingsGoals()});
