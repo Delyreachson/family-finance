@@ -9290,3 +9290,13 @@ dialog.savings-contribution-modal textarea:focus{
     color: #70c9a8 !important;
   }
 }
+
+
+/* Desktop: align the last content panel with the bottom edge of the fixed sidebar.
+   The sidebar reaches the viewport bottom; remove only the shell's extra bottom
+   padding so every page finishes at the same visual baseline. Mobile is untouched. */
+@media (min-width: 761px) {
+  body:has(#appPanel:not(.hidden)) .shell {
+    padding-bottom: 0 !important;
+  }
+}
