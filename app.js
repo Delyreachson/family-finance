@@ -629,7 +629,7 @@ function renderDashboard(){
  // Keep both expense panels populated from the same filtered transaction set,
  // even when only one of the views is currently visible.
  renderTopExpenseCategory(rows,'dashboardTopExpenseCategories','expense');
-  renderTopExpenseCategory(rows,'summaryTopExpenseCategories','expense');
+ renderTopExpenseCategory(rows,'summaryTopExpenseCategories','expense');
  const activeView=document.querySelector('.app-view:not(.hidden)')?.id||'dashboardView';
  if(activeView==='dashboardView'){
   renderDailyActivity();
