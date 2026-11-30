@@ -9300,3 +9300,37 @@ dialog.savings-contribution-modal textarea:focus{
     padding-bottom: 0 !important;
   }
 }
+
+
+/* Desktop viewport fit: let the active view occupy the space down to the
+   fixed sidebar's bottom edge. The final visible content surface fills only
+   the remaining free space on short pages; long pages keep natural height.
+   Scoped to desktop so the mobile layout and bottom navigation are untouched. */
+@media (min-width: 761px) {
+  html,
+  body {
+    overflow-anchor: none;
+  }
+
+  body:has(#appPanel:not(.hidden)) .shell {
+    min-height: 100vh;
+    padding-bottom: 0 !important;
+  }
+
+  #appPanel {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 14px);
+  }
+
+  #appPanel > .app-view:not(.hidden) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-height: calc(100vh - 14px);
+  }
+
+  #appPanel > .app-view:not(.hidden) > :last-child:not(.hidden) {
+    flex-grow: 1;
+  }
+}
