@@ -9249,6 +9249,41 @@ dialog.savings-contribution-modal textarea:focus{
 }
 
 
+/* Restore green text across every desktop sidebar menu item. */
+@media (min-width: 761px) {
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label {
+    color: #168e7a !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
+    color: #168e7a !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:hover,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:hover,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:focus-visible {
+    color: #117461 !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:hover .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:hover .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:focus-visible .sidebar-link-label {
+    color: #117461 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
+    color: #70c9a8 !important;
+  }
+}
+
+
 /* Desktop viewport layout: one consistent baseline shared with the fixed sidebar.
    The shell begins 14px below the viewport top and has no extra bottom inset,
    so the active content surface ends exactly at the sidebar's 100vh bottom.
