@@ -9289,6 +9289,11 @@ dialog.savings-contribution-modal textarea:focus{
     align-items: stretch;
   }
 
+  /* Keep the requested standard 8px separation between Export and Backup. */
+  #appPanel > #backupView {
+    margin-top: var(--ff-layout-gap, 8px) !important;
+  }
+
   /* Export & Backup is one continuous two-section view. */
   #appPanel > #exportView:not(.hidden) {
     flex: 0 0 auto;
