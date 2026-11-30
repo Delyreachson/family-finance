@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=summary-top-expense-contained-20261130-v1">
+  <link rel="stylesheet" href="styles.css?v=summary-dashboard-panel-copy-20261130-v2">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -153,10 +153,7 @@
         <section id="summaryFinanceChartPanel" class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">FINANCIAL OVERVIEW</div><h3>ក្រាហ្វប្រៀបធៀបចំណូល ចំណាយ សមតុល្យ និងប្រាក់សន្សំ</h3></div><label class="chart-mode-label"><select id="chartMode" aria-label="ជ្រើសរើសរយៈពេល"><option value="monthly">តាមខែ</option><option value="yearly">តាមឆ្នាំ</option></select></label></div><p class="muted chart-hint">ប្រើឆ្នាំដែលបានជ្រើសរើសក្នុង Dashboard ដើម្បីមើលទិន្នន័យហិរញ្ញវត្ថុទាំង ៤ ប្រភេទ។</p><div class="chart-wrap"><canvas id="financeChart" aria-label="ក្រាហ្វប្រៀបធៀបចំណូល ចំណាយ សមតុល្យ និងប្រាក់សន្សំតាមខែ និងឆ្នាំ"></canvas></div></section>
 
         <section class="panel top-expense-panel top-income-panel summary-top-expense-panel"><div class="panel-head"><div><div class="eyebrow">TOP INCOME CATEGORIES</div><h3>ប្រភេទចំណូលច្រើនជាងគេក្នុងខែ</h3></div></div><div id="summaryTopIncomeCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
-        <section class="panel top-expense-panel summary-top-expense-panel">
-          <div class="panel-head"><div><div class="eyebrow">TOP EXPENSE CATEGORIES</div><h3>ប្រភេទចំណាយច្រើនជាងគេក្នុងខែ</h3></div></div>
-          <div id="summaryTopExpenseCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div>
-        </section>
+        <section class="panel top-expense-panel"><div class="panel-head"><div><div class="eyebrow">TOP EXPENSE CATEGORIES</div><h3>ប្រភេទចំណាយច្រើនជាងគេក្នុងខែ</h3></div></div><div id="summaryTopExpenseCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
       </section>
       <section id="transactionsView" class="app-view hidden">
       <div class="content-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3>បញ្ចូលប្រតិបត្តិការ</h3></div></div>
