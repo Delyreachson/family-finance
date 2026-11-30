@@ -673,17 +673,51 @@ function renderChart(canvasId='financeChart'){
  const mode=$(canvasId==='dashboardFinanceChart'?'dashboardChartMode':'chartMode').value;
  const selectedYear=$('yearFilter').value||String(new Date().getFullYear());
  const grouped={};
+ const ensurePeriod=key=>{
+  if(!grouped[key])grouped[key]={income:0,expense:0,savings:0};
+  return grouped[key];
+ };
  if(mode==='monthly'){
-  for(let m=1;m<=12;m++){const key=selectedYear+'-'+String(m).padStart(2,'0');grouped[key]={income:0,expense:0}}
-  allTransactions.filter(x=>(x.transaction_date||'').startsWith(selectedYear)).forEach(x=>{const key=(x.transaction_date||'').slice(0,7);if(grouped[key])grouped[key][x.transaction_type==='income'?'income':'expense']+=(Number(x.amount)||0)});
+  for(let m=1;m<=12;m++)ensurePeriod(selectedYear+'-'+String(m).padStart(2,'0'));
+  allTransactions.forEach(item=>{
+   const date=item.transaction_date||'';
+   if(!date.startsWith(selectedYear))return;
+   const period=grouped[date.slice(0,7)];
+   if(!period)return;
+   period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0);
+  });
+  savingsGoalContributionsData.forEach(item=>{
+   const date=item.contribution_date||'';
+   if(!date.startsWith(selectedYear)||(item.currency||'KHR').toUpperCase()!=='KHR')return;
+   const period=grouped[date.slice(0,7)];
+   if(period)period.savings+=(Number(item.amount)||0);
+  });
  }else{
-  allTransactions.forEach(x=>{const year=(x.transaction_date||'').slice(0,4);if(!/^\d{4}$/.test(year))return;if(!grouped[year])grouped[year]={income:0,expense:0};grouped[year][x.transaction_type==='income'?'income':'expense']+=(Number(x.amount)||0)});
+  allTransactions.forEach(item=>{
+   const year=(item.transaction_date||'').slice(0,4);
+   if(!/^\d{4}$/.test(year))return;
+   const period=ensurePeriod(year);
+   period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0);
+  });
+  savingsGoalContributionsData.forEach(item=>{
+   const year=(item.contribution_date||'').slice(0,4);
+   if(!/^\d{4}$/.test(year)||(item.currency||'KHR').toUpperCase()!=='KHR')return;
+   ensurePeriod(year).savings+=(Number(item.amount)||0);
+  });
  }
  const keys=Object.keys(grouped).sort();
  const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
- const labels=keys.map(k=>mode==='monthly'?months[Number(k.slice(5,7))-1]:k);
- const income=keys.map(k=>grouped[k].income),expense=keys.map(k=>grouped[k].expense);
- const data={labels,datasets:[{label:'ចំណូល',data:income,backgroundColor:'#159574',borderRadius:6},{label:'ចំណាយ',data:expense,backgroundColor:'#e47768',borderRadius:6}]};
+ const labels=keys.map(key=>mode==='monthly'?months[Number(key.slice(5,7))-1]:key);
+ const income=keys.map(key=>grouped[key].income);
+ const expense=keys.map(key=>grouped[key].expense);
+ const balance=keys.map(key=>grouped[key].income-grouped[key].expense);
+ const savings=keys.map(key=>grouped[key].savings);
+ const data={labels,datasets:[
+  {label:'ចំណូល',data:income,backgroundColor:'#159574',borderRadius:6},
+  {label:'ចំណាយ',data:expense,backgroundColor:'#e47768',borderRadius:6},
+  {label:'សមតុល្យ',data:balance,backgroundColor:'#4387d8',borderRadius:6},
+  {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
+ ]};
  if(charts[canvasId]){
   charts[canvasId].data=data;
   charts[canvasId].update('none');
@@ -1240,6 +1274,8 @@ async function loadSavingsGoals(){
     savingsGoalsData=goalsResult.data||[];
     savingsGoalContributionsData=contributionsResult.data||[];
     renderSavingsGoals();
+    renderChart('financeChart');
+    renderChart('dashboardFinanceChart');
     savingsGoalsLastLoadedAt=Date.now();
     loaded=true;
    }catch(error){
