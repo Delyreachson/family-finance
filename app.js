@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 let db = null, charts = {financeChart:null,dashboardFinanceChart:null}, allTransactions = [], allCategories = [], categoryChannel = null, editingTransactionId = null;
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
 // Coalesce overlapping reads and avoid refetching unchanged savings data on every page visit.
-let savingsGoalsLoadPromise=null, savingsGoalsLastLoadedAt=0;
+let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLastLoadedAt=0;
 let savingsContributionPage = 1;
 const SAVINGS_CONTRIBUTIONS_PER_PAGE = 10;
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
@@ -1221,26 +1221,34 @@ function savingsDateLabel(value){
 }
 async function loadSavingsGoals(){
  if(!db)return false;
- if(savingsGoalsLoadPromise)return savingsGoalsLoadPromise;
+ // If a fresh load is requested while a read is in flight (for example after a
+ // savings mutation), queue one follow-up read so the UI cannot keep stale data.
+ if(savingsGoalsLoadPromise){savingsGoalsReloadPending=true;return savingsGoalsLoadPromise}
  savingsGoalsLoadPromise=(async()=>{
-  try{
-   const [goalsResult,contributionsResult]=await Promise.all([
-    db.from('savings_goals').select('id,title,target_amount,saved_amount,currency,target_date,created_at').order('created_at',{ascending:false}),
-    db.from('savings_goal_contributions').select('id,goal_id,amount,currency,source_type,source_transaction_id,expense_transaction_id,contribution_date,note,created_at').order('contribution_date',{ascending:false}).order('created_at',{ascending:false})
-   ]);
-   if(goalsResult.error)throw goalsResult.error;
-   if(contributionsResult.error)throw contributionsResult.error;
-   savingsGoalsData=goalsResult.data||[];
-   savingsGoalContributionsData=contributionsResult.data||[];
-   renderSavingsGoals();
-   savingsGoalsLastLoadedAt=Date.now();
-   return true;
-  }catch(error){
-   console.error('Family Finance savings goals load failed:',error);
-   $('savingsGoalsList').innerHTML='<p class="muted">មិនអាចផ្ទុកគោលដៅសន្សំបានទេ។ សូមពិនិត្យ Migration និងសិទ្ធិ Supabase។</p>';
-   showToast('មានបញ្ហាក្នុងការផ្ទុកប្រតិបត្តិការសន្សំ៖ '+error.message,true);
-   return false;
-  }
+  let loaded=false;
+  do{
+   savingsGoalsReloadPending=false;
+   try{
+    const [goalsResult,contributionsResult]=await Promise.all([
+     db.from('savings_goals').select('id,title,target_amount,saved_amount,currency,target_date,created_at').order('created_at',{ascending:false}),
+     db.from('savings_goal_contributions').select('id,goal_id,amount,currency,source_type,source_transaction_id,expense_transaction_id,contribution_date,note,created_at').order('contribution_date',{ascending:false}).order('created_at',{ascending:false})
+    ]);
+    if(goalsResult.error)throw goalsResult.error;
+    if(contributionsResult.error)throw contributionsResult.error;
+    savingsGoalsData=goalsResult.data||[];
+    savingsGoalContributionsData=contributionsResult.data||[];
+    renderSavingsGoals();
+    savingsGoalsLastLoadedAt=Date.now();
+    loaded=true;
+   }catch(error){
+    console.error('Family Finance savings goals load failed:',error);
+    $('savingsGoalsList').innerHTML='<p class="muted">មិនអាចផ្ទុកគោលដៅសន្សំបានទេ។ សូមពិនិត្យការភ្ជាប់ និងសិទ្ធិ Supabase។</p>';
+    showToast('មានបញ្ហាក្នុងការផ្ទុកប្រតិបត្តិការសន្សំ៖ '+error.message,true);
+    loaded=false;
+    break;
+   }
+  }while(savingsGoalsReloadPending);
+  return loaded;
  })();
  try{return await savingsGoalsLoadPromise}
  finally{savingsGoalsLoadPromise=null}
