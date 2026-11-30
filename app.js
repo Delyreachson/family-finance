@@ -1493,92 +1493,46 @@ function availableIncomeForSavings(transactionId){
  const allocated=savingsGoalContributionsData.filter(item=>item.source_transaction_id===transactionId).reduce((sum,item)=>sum+(Number(item.amount)||0),0);
  return Math.max(0,(Number(transaction.amount)||0)-allocated);
 }
-function syncSavingsContributionModalViewport(){
- const modal=$('savingsContributionModal');
- if(!modal?.open||window.innerWidth>760)return;
- const viewport=window.visualViewport;
- const viewportTop=viewport?viewport.offsetTop:0;
- const viewportLeft=viewport?viewport.offsetLeft:0;
- const viewportWidth=viewport?viewport.width:window.innerWidth;
- const viewportHeight=viewport?viewport.height:window.innerHeight;
- const width=Math.min(560,Math.max(240,viewportWidth-16));
- modal.style.position='fixed';
- modal.style.width=width+'px';
- modal.style.left=(viewportLeft+(viewportWidth-width)/2)+'px';
- modal.style.right='auto';
- modal.style.bottom='auto';
- modal.style.margin='0';
- // Match the standard transaction popup: center once when opened, then
- // preserve its position while the keyboard changes the visual viewport.
- const modalHeight=modal.getBoundingClientRect().height;
- let top=Number.parseFloat(modal.dataset.fixedTop);
- if(!Number.isFinite(top)){
-  top=viewportTop+Math.max(8,(viewportHeight-modalHeight)/2);
-  modal.dataset.fixedTop=String(top);
- }
- modal.style.top=top+'px';
- modal.style.maxHeight=Math.max(180,viewportTop+viewportHeight-top-8)+'px';
-}
-if(window.visualViewport){
- window.visualViewport.addEventListener('resize',syncSavingsContributionModalViewport,{passive:true});
- window.visualViewport.addEventListener('scroll',syncSavingsContributionModalViewport,{passive:true});
-}
-window.addEventListener('resize',syncSavingsContributionModalViewport,{passive:true});
 function openSavingsContributionDialog(goalId,copyValues=null){
  const goal=savingsGoalsData.find(item=>item.id===goalId);if(!goal)return;
- const modal=$('savingsContributionModal');
- modal.dataset.fixedTop='';
+ const modal=ensureTransactionModal();modal.dataset.fixedTop='';
  const incomeTransactions=allTransactions.filter(item=>item.transaction_type==='income'&&item.currency===goal.currency&&availableIncomeForSavings(item.id)>0);
  const incomeOptions=incomeTransactions.map(item=>'<option value="'+escapeHtml(item.id)+'">'+escapeHtml(item.transaction_date)+' · '+escapeHtml(item.category)+' · នៅសល់ '+savingsMoney(availableIncomeForSavings(item.id),goal.currency)+'</option>').join('');
- $('savingsContributionTitle').textContent='ចម្លងការដាក់ប្រាក់សន្សំ៖ '+goal.title;
- $('savingsContributionBody').innerHTML=
-  '<form id="savingsContributionForm" class="savings-contribution-form">'+
-   '<p class="muted">គោលដៅ៖ <strong>'+escapeHtml(goal.title)+'</strong> · នៅសល់ '+savingsMoney(Math.max(0,Number(goal.target_amount)-Number(goal.saved_amount)),goal.currency)+'</p>'+
-   '<label>របៀបបញ្ចូលប្រាក់<select id="savingsContributionSource"><option value="manual">បញ្ចូលប្រាក់ដោយដៃ</option><option value="income">យកពីប្រតិបត្តិការ INCOME</option></select></label>'+
-   '<div id="savingsIncomeFields" class="hidden"><label>ជ្រើសរើសប្រតិបត្តិការ INCOME<select id="savingsIncomeTransaction"><option value="">ជ្រើសរើសប្រតិបត្តិការ</option>'+incomeOptions+'</select></label><p id="savingsIncomeAvailable" class="muted">សូមជ្រើសរើសប្រតិបត្តិការ INCOME។</p></div>'+
-   '<label>ចំនួនទឹកប្រាក់ ('+(goal.currency==='USD'?'USD':'KHR')+')<input id="savingsContributionAmount" type="number" min="0.01" step="0.01" required placeholder="បញ្ចូលចំនួនទឹកប្រាក់"'+(copyValues?' value="'+escapeHtml(copyValues.amount)+'"':'')+'></label>'+
-   '<label>កាលបរិច្ឆេទ<input id="savingsContributionDate" type="date" value="'+escapeHtml(copyValues?.date||localDate(new Date()))+'" required></label>'+
-   '<label>កំណត់ចំណាំ (មិនចាំបាច់)<input id="savingsContributionNote" type="text" maxlength="200" placeholder="ព័ត៌មានបន្ថែម"'+(copyValues?' value="'+escapeHtml(copyValues.note)+'"':'')+'></label>'+
-   '<div class="savings-goal-form-actions"><button type="button" class="btn btn-light" id="cancelSavingsContribution">បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកប្រាក់សន្សំ</button></div>'+
-   '<p id="savingsContributionMessage" class="message" role="status" aria-live="polite"></p>'+
+ modal.querySelector('#transactionModalTitle').textContent=copyValues?'ចម្លងការដាក់ប្រាក់សន្សំ៖ '+goal.title:'បន្ថែមប្រាក់សន្សំ៖ '+goal.title;
+ modal.querySelector('#transactionModalBody').innerHTML=
+  '<form id="savingsContributionForm" class="form-grid">'+
+   '<p class="muted full">គោលដៅ៖ <strong>'+escapeHtml(goal.title)+'</strong> · នៅសល់ '+savingsMoney(Math.max(0,Number(goal.target_amount)-Number(goal.saved_amount)),goal.currency)+'</p>'+
+   '<label class="full">របៀបបញ្ចូលប្រាក់<select id="savingsContributionSource"><option value="manual">បញ្ចូលប្រាក់ដោយដៃ</option><option value="income">យកពីប្រតិបត្តិការ INCOME</option></select></label>'+
+   '<div id="savingsIncomeFields" class="full hidden"><label>ជ្រើសរើសប្រតិបត្តិការ INCOME<select id="savingsIncomeTransaction"><option value="">ជ្រើសរើសប្រតិបត្តិការ</option>'+incomeOptions+'</select></label><p id="savingsIncomeAvailable" class="muted">សូមជ្រើសរើសប្រតិបត្តិការ INCOME។</p></div>'+
+   '<label class="full">ចំនួនទឹកប្រាក់ ('+(goal.currency==='USD'?'USD':'KHR')+')<input id="savingsContributionAmount" type="number" min="0.01" step="0.01" required placeholder="បញ្ចូលចំនួនទឹកប្រាក់"'+(copyValues?' value="'+escapeHtml(copyValues.amount)+'"':'')+'></label>'+
+   '<label class="full">កាលបរិច្ឆេទ<input id="savingsContributionDate" type="date" value="'+escapeHtml(copyValues?.date||localDate(new Date()))+'" required></label>'+
+   '<label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="savingsContributionNote" type="text" maxlength="200" placeholder="ព័ត៌មានបន្ថែម"'+(copyValues?' value="'+escapeHtml(copyValues.note)+'"':'')+'></label>'+
+   '<div class="full delete-confirm-actions"><button type="button" class="btn btn-light" id="cancelSavingsContribution">បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកប្រាក់សន្សំ</button></div>'+
+   '<p id="savingsContributionMessage" class="message full" role="status" aria-live="polite"></p>'+
   '</form>';
- const form=$('savingsContributionForm'), source=$('savingsContributionSource'), incomeFields=$('savingsIncomeFields');
- const incomeSelect=$('savingsIncomeTransaction'), amountInput=$('savingsContributionAmount'), availableLabel=$('savingsIncomeAvailable');
+ const form=modal.querySelector('#savingsContributionForm'),source=form.querySelector('#savingsContributionSource'),incomeFields=form.querySelector('#savingsIncomeFields'),incomeSelect=form.querySelector('#savingsIncomeTransaction'),amountInput=form.querySelector('#savingsContributionAmount'),availableLabel=form.querySelector('#savingsIncomeAvailable');
  const syncSource=()=>{
   const fromIncome=source.value==='income';incomeFields.classList.toggle('hidden',!fromIncome);incomeSelect.required=fromIncome;amountInput.max='';
-  if(fromIncome){
-   const available=availableIncomeForSavings(incomeSelect.value);amountInput.max=String(available);
-   availableLabel.textContent=incomeSelect.value?'អាចបែងចែកបានអតិបរមា៖ '+savingsMoney(available,goal.currency):'សូមជ្រើសរើសប្រតិបត្តិការ INCOME។';
-  }
+  if(fromIncome){const available=availableIncomeForSavings(incomeSelect.value);amountInput.max=String(available);availableLabel.textContent=incomeSelect.value?'អាចបែងចែកបានអតិបរមា៖ '+savingsMoney(available,goal.currency):'សូមជ្រើសរើសប្រតិបត្តិការ INCOME។'}
  };
  source.addEventListener('change',syncSource);incomeSelect.addEventListener('change',syncSource);
- $('cancelSavingsContribution').addEventListener('click',()=>modal.close());
+ form.querySelector('#cancelSavingsContribution').addEventListener('click',()=>modal.close());
  form.addEventListener('submit',async event=>{
   event.preventDefault();
   const amount=Number(amountInput.value),sourceType=source.value;
   if(!Number.isFinite(amount)||amount<=0){setMessage('savingsContributionMessage','សូមបញ្ចូលចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
   const transactionId=sourceType==='income'?incomeSelect.value:null;
-  if(sourceType==='income'){
-   if(!transactionId){setMessage('savingsContributionMessage','សូមជ្រើសរើសប្រតិបត្តិការ INCOME។',true);return}
-   const available=availableIncomeForSavings(transactionId);
-   if(amount>available){setMessage('savingsContributionMessage','ចំនួនប្រាក់លើសពីប្រាក់ចំណូលដែលនៅសល់សម្រាប់បែងចែក ('+savingsMoney(available,goal.currency)+')។',true);return}
-  }
+  if(sourceType==='income'){if(!transactionId){setMessage('savingsContributionMessage','សូមជ្រើសរើសប្រតិបត្តិការ INCOME។',true);return}const available=availableIncomeForSavings(transactionId);if(amount>available){setMessage('savingsContributionMessage','ចំនួនប្រាក់លើសពីប្រាក់ចំណូលដែលនៅសល់សម្រាប់បែងចែក ('+savingsMoney(available,goal.currency)+')។',true);return}}
   const remaining=Math.max(0,Number(goal.target_amount)-Number(goal.saved_amount));
   if(amount>remaining){setMessage('savingsContributionMessage','ចំនួនប្រាក់លើសពីចំនួនដែលនៅសល់ដើម្បីសម្រេចគោលដៅ ('+savingsMoney(remaining,goal.currency)+')។',true);return}
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
   try{
-   const {error}=await db.rpc('add_savings_goal_contribution',{
-    p_goal_id:goal.id,p_amount:amount,p_source_type:sourceType,
-    p_contribution_date:$('savingsContributionDate').value,
-    p_source_transaction_id:transactionId,p_note:$('savingsContributionNote').value.trim()||null
-   });
+   const {error}=await db.rpc('add_savings_goal_contribution',{p_goal_id:goal.id,p_amount:amount,p_source_type:sourceType,p_contribution_date:form.querySelector('#savingsContributionDate').value,p_source_transaction_id:transactionId,p_note:form.querySelector('#savingsContributionNote').value.trim()||null});
    if(error)throw error;
    modal.close();showToast('បានសន្សំប្រាក់ និងកត់ត្រាជាចំណាយដោយជោគជ័យ។');savingsContributionPage=1;await Promise.all([loadTransactions(),loadSavingsGoals()]);
-  }catch(error){setMessage('savingsContributionMessage','មិនអាចរក្សាទុកប្រាក់សន្សំបានទេ៖ '+error.message,true)}
-  finally{submit.disabled=false}
+  }catch(error){setMessage('savingsContributionMessage','មិនអាចរក្សាទុកប្រាក់សន្សំបានទេ៖ '+error.message,true)}finally{submit.disabled=false}
  });
- syncSource();if(!modal.open)modal.showModal();
- syncSavingsContributionModalViewport();
+ syncSource();if(!modal.open)modal.showModal();syncTransactionModalViewport();
 }
 if(!$('savingsGoalTitle').value)$('savingsGoalTitle').value='សន្សំសម្រាប់គ្រួសារ';
 if(!$('savingsGoalDate').value)$('savingsGoalDate').value=localDate(new Date());
@@ -1591,103 +1545,46 @@ $('savingsGoalsList').addEventListener('click',async event=>{
  const edit=event.target.closest('[data-savings-edit]');
  if(edit){const goal=savingsGoalsData.find(item=>item.id===edit.dataset.savingsEdit);if(goal)openSavingsGoalForm(goal);return}
  const remove=event.target.closest('[data-savings-delete]');
- if(remove){
-  const goal=savingsGoalsData.find(item=>item.id===remove.dataset.savingsDelete);
-  if(!goal)return;
-  const confirmed=await showSimpleConfirmation('បញ្ជាក់ការលុបគោលដៅសន្សំ','តើអ្នកប្រាកដថាចង់លុបគោលដៅនេះ និងប្រវត្តិសន្សំរបស់វាមែនទេ?',goal.title);
-  if(!confirmed)return;
-  try{const {error}=await db.from('savings_goals').delete().eq('id',goal.id);if(error)throw error;showToast('បានលុបគោលដៅសន្សំដោយជោគជ័យ។');await loadSavingsGoals()}
-  catch(error){showToast('មិនអាចលុបគោលដៅបានទេ៖ '+error.message,true)}
+ if(remove){const goal=savingsGoalsData.find(item=>item.id===remove.dataset.savingsDelete);if(!goal)return;
+  const confirmed=await showSimpleConfirmation('បញ្ជាក់ការលុបគោលដៅសន្សំ','តើអ្នកប្រាកដថាចង់លុបគោលដៅនេះ និងប្រវត្តិសន្សំរបស់វាមែនទេ?',goal.title);if(!confirmed)return;
+  try{const {error}=await db.from('savings_goals').delete().eq('id',goal.id);if(error)throw error;showToast('បានលុបគោលដៅសន្សំដោយជោគជ័យ។');await loadSavingsGoals()}catch(error){showToast('មិនអាចលុបគោលដៅបានទេ៖ '+error.message,true)}
  }
 });
-$('savingsContributionRows').addEventListener('click',async event=>{
-  const copy=event.target.closest('[data-savings-copy]');
- const edit=event.target.closest('[data-savings-edit-contribution]');
- const remove=event.target.closest('[data-savings-delete-contribution]');
- const contributionId=copy?.dataset.savingsCopy||edit?.dataset.savingsEditContribution||remove?.dataset.savingsDeleteContribution;
- if(!contributionId)return;
- const contribution=savingsGoalContributionsData.find(item=>item.id===contributionId);
- if(!contribution)return;
- if(copy){
-  openSavingsContributionDialog(contribution.goal_id,{amount:contribution.amount,date:contribution.contribution_date,note:contribution.note||''});
-  return;
- }
- if(edit){
-  openSavingsContributionEditDialog(contribution);
-  return;
- }
- if(remove){
-  openSavingsContributionDeleteDialog(contribution,remove);
- }
+$('savingsContributionRows').addEventListener('click',event=>{
+ const copy=event.target.closest('[data-savings-copy]'),edit=event.target.closest('[data-savings-edit-contribution]'),remove=event.target.closest('[data-savings-delete-contribution]');
+ const contributionId=copy?.dataset.savingsCopy||edit?.dataset.savingsEditContribution||remove?.dataset.savingsDeleteContribution;if(!contributionId)return;
+ const contribution=savingsGoalContributionsData.find(item=>item.id===contributionId);if(!contribution)return;
+ if(copy){openSavingsContributionDialog(contribution.goal_id,{amount:contribution.amount,date:contribution.contribution_date,note:contribution.note||''});return}
+ if(edit){openSavingsContributionEditDialog(contribution);return}
+ if(remove)openSavingsContributionDeleteDialog(contribution,remove);
 });
 function openSavingsContributionDeleteDialog(contribution,triggerButton){
- const modal=$('savingsContributionModal');
- modal.dataset.fixedTop='';
- $('savingsContributionTitle').textContent='បញ្ជាក់ការលុបប្រតិបត្តិការសន្សំ';
- $('savingsContributionBody').innerHTML=
-  '<div class="savings-delete-confirm-content">'+
-   '<div class="savings-delete-confirm-icon" aria-hidden="true">!</div>'+
-   '<p>តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការសន្សំនេះមែនទេ?</p>'+
-   '<p class="muted">ចំនួនសន្សំ និងចំណាយ SAVINGS ដែលភ្ជាប់នឹងត្រូវកែតម្រូវផងដែរ។</p>'+
-   '<div class="savings-goal-form-actions">'+
-    '<button type="button" class="btn btn-light" id="cancelDeleteSavingsContribution">បោះបង់</button>'+
-    '<button type="button" class="btn btn-danger" id="confirmDeleteSavingsContribution">បញ្ជាក់លុប</button>'+
-   '</div>'+
-   '<p id="deleteSavingsContributionMessage" class="message" role="status" aria-live="polite"></p>'+
-  '</div>';
- $('cancelDeleteSavingsContribution').addEventListener('click',()=>modal.close());
- $('confirmDeleteSavingsContribution').addEventListener('click',async event=>{
-  const button=event.currentTarget;
-  button.disabled=true;triggerButton.disabled=true;button.textContent='កំពុងលុប...';
-  try{
-   const {error}=await db.rpc('delete_savings_goal_contribution',{p_contribution_id:contribution.id});
-   if(error)throw error;
-   modal.close();showToast('បានលុបប្រតិបត្តិការសន្សំដោយជោគជ័យ។');
-   await Promise.all([loadTransactions(),loadSavingsGoals()]);
-  }catch(error){
-   setMessage('deleteSavingsContributionMessage','មិនអាចលុបប្រតិបត្តិការសន្សំបានទេ៖ '+error.message,true);
-   button.disabled=false;triggerButton.disabled=false;button.textContent='បញ្ជាក់លុប';
-  }
+ const modal=ensureTransactionModal();modal.dataset.fixedTop='';
+ modal.querySelector('#transactionModalTitle').textContent='បញ្ជាក់ការលុបប្រតិបត្តិការសន្សំ';
+ modal.querySelector('#transactionModalBody').innerHTML='<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការសន្សំនេះមែនទេ?</p><p class="muted">ចំនួនសន្សំ និងចំណាយ SAVINGS ដែលភ្ជាប់នឹងត្រូវកែតម្រូវផងដែរ។</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" id="cancelDeleteSavingsContribution">បោះបង់</button><button type="button" class="btn btn-danger" id="confirmDeleteSavingsContribution">បញ្ជាក់លុប</button></div><p id="deleteSavingsContributionMessage" class="message" role="status" aria-live="polite"></p></div>';
+ modal.querySelector('#cancelDeleteSavingsContribution').addEventListener('click',()=>modal.close());
+ modal.querySelector('#confirmDeleteSavingsContribution').addEventListener('click',async event=>{
+  const button=event.currentTarget;button.disabled=true;triggerButton.disabled=true;button.textContent='កំពុងលុប...';
+  try{const {error}=await db.rpc('delete_savings_goal_contribution',{p_contribution_id:contribution.id});if(error)throw error;modal.close();showToast('បានលុបប្រតិបត្តិការសន្សំដោយជោគជ័យ។');await Promise.all([loadTransactions(),loadSavingsGoals()])}
+  catch(error){setMessage('deleteSavingsContributionMessage','មិនអាចលុបប្រតិបត្តិការសន្សំបានទេ៖ '+error.message,true);button.disabled=false;triggerButton.disabled=false;button.textContent='បញ្ជាក់លុប'}
  });
- if(!modal.open)modal.showModal();
- syncSavingsContributionModalViewport();
+ if(!modal.open)modal.showModal();syncTransactionModalViewport();
 }
 function openSavingsContributionEditDialog(contribution){
- const goal=savingsGoalsData.find(item=>item.id===contribution.goal_id);
- if(!goal)return;
- const modal=$('savingsContributionModal');
- modal.dataset.fixedTop='';
- $('savingsContributionTitle').textContent='កែប្រតិបត្តិការសន្សំ';
- $('savingsContributionBody').innerHTML=
-  '<form id="savingsContributionEditForm" class="savings-contribution-form">'+
-   '<p class="muted">ឈ្មោះការសន្សំ៖ <strong>'+escapeHtml(goal.title)+'</strong></p>'+
-   '<label>ចំនួនទឹកប្រាក់ ('+(goal.currency==='USD'?'USD':'KHR')+')<input id="editSavingsContributionAmount" type="number" min="0.01" step="0.01" required value="'+escapeHtml(contribution.amount)+'"></label>'+
-   '<label>កាលបរិច្ឆេទ<input id="editSavingsContributionDate" type="date" required value="'+escapeHtml(contribution.contribution_date||localDate(new Date()))+'"></label>'+
-   '<label>កំណត់ចំណាំ (មិនចាំបាច់)<input id="editSavingsContributionNote" type="text" maxlength="200" value="'+escapeHtml(contribution.note||'')+'"></label>'+
-   '<div class="savings-goal-form-actions"><button type="button" class="btn btn-light" id="cancelEditSavingsContribution">បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div>'+
-   '<p id="editSavingsContributionMessage" class="message" role="status" aria-live="polite"></p>'+
-  '</form>';
- const form=$('savingsContributionEditForm');
- $('cancelEditSavingsContribution').addEventListener('click',()=>modal.close());
+ const goal=savingsGoalsData.find(item=>item.id===contribution.goal_id);if(!goal)return;
+ const modal=ensureTransactionModal();modal.dataset.fixedTop='';
+ modal.querySelector('#transactionModalTitle').textContent='កែប្រតិបត្តិការសន្សំ';
+ modal.querySelector('#transactionModalBody').innerHTML='<form id="savingsContributionEditForm" class="form-grid"><p class="muted full">ឈ្មោះការសន្សំ៖ <strong>'+escapeHtml(goal.title)+'</strong></p><label class="full">ចំនួនទឹកប្រាក់ ('+(goal.currency==='USD'?'USD':'KHR')+')<input id="editSavingsContributionAmount" type="number" min="0.01" step="0.01" required value="'+escapeHtml(contribution.amount)+'"></label><label class="full">កាលបរិច្ឆេទ<input id="editSavingsContributionDate" type="date" required value="'+escapeHtml(contribution.contribution_date||localDate(new Date()))+'"></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="editSavingsContributionNote" type="text" maxlength="200" value="'+escapeHtml(contribution.note||'')+'"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" id="cancelEditSavingsContribution">បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div><p id="editSavingsContributionMessage" class="message full" role="status" aria-live="polite"></p></form>';
+ const form=modal.querySelector('#savingsContributionEditForm');
+ form.querySelector('#cancelEditSavingsContribution').addEventListener('click',()=>modal.close());
  form.addEventListener('submit',async event=>{
-  event.preventDefault();
-  const amount=Number($('editSavingsContributionAmount').value);
+  event.preventDefault();const amount=Number(form.querySelector('#editSavingsContributionAmount').value);
   if(!Number.isFinite(amount)||amount<=0){setMessage('editSavingsContributionMessage','សូមបញ្ចូលចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
-  try{
-   const {error}=await db.rpc('update_savings_goal_contribution',{
-    p_contribution_id:contribution.id,p_amount:amount,
-    p_contribution_date:$('editSavingsContributionDate').value,
-    p_note:$('editSavingsContributionNote').value.trim()||null
-   });
-   if(error)throw error;
-   modal.close();showToast('បានកែប្រែប្រតិបត្តិការសន្សំដោយជោគជ័យ។');
-   await Promise.all([loadTransactions(),loadSavingsGoals()]);
-  }catch(error){setMessage('editSavingsContributionMessage','មិនអាចកែប្រែបានទេ៖ '+error.message,true)}
-  finally{submit.disabled=false}
+  try{const {error}=await db.rpc('update_savings_goal_contribution',{p_contribution_id:contribution.id,p_amount:amount,p_contribution_date:form.querySelector('#editSavingsContributionDate').value,p_note:form.querySelector('#editSavingsContributionNote').value.trim()||null});if(error)throw error;modal.close();showToast('បានកែប្រែប្រតិបត្តិការសន្សំដោយជោគជ័យ។');await Promise.all([loadTransactions(),loadSavingsGoals()])}
+  catch(error){setMessage('editSavingsContributionMessage','មិនអាចកែប្រែបានទេ៖ '+error.message,true)}finally{submit.disabled=false}
  });
- if(!modal.open)modal.showModal();
- syncSavingsContributionModalViewport();
+ if(!modal.open)modal.showModal();syncTransactionModalViewport();
 }
 function bindSavingsPeriodReport(instance,ids){
  $(ids.month).addEventListener('change',()=>{savingsPeriodReportPages[instance]=1;renderSavingsPeriodReport(instance)});
@@ -1705,6 +1602,5 @@ bindSavingsPeriodReport('dashboardSavings',{month:'dashboardSavingsReportMonthFi
  savingsContributionPage=Number(button.dataset.savingsPage)||1;
  renderSavingsContributionHistory();
 });
-$('closeSavingsContributionBtn').addEventListener('click',()=>$('savingsContributionModal').close());
-$('savingsContributionModal').addEventListener('click',event=>{if(event.target===$('savingsContributionModal'))$('savingsContributionModal').close()});
+
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='savingsGoalsView'&&Date.now()-savingsGoalsLastLoadedAt>30000)void loadSavingsGoals()});
