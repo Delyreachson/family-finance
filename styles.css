@@ -9302,8 +9302,8 @@ dialog.savings-contribution-modal textarea:focus{
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 14px);
-    min-height: calc(100vh - 14px);
+    height: calc(100vh - 28px);
+    min-height: calc(100vh - 28px);
   }
 
   #appPanel > .app-view:not(.hidden) {
