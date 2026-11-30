@@ -1493,9 +1493,37 @@ function availableIncomeForSavings(transactionId){
  const allocated=savingsGoalContributionsData.filter(item=>item.source_transaction_id===transactionId).reduce((sum,item)=>sum+(Number(item.amount)||0),0);
  return Math.max(0,(Number(transaction.amount)||0)-allocated);
 }
+function syncSavingsContributionModalViewport(){
+ const modal=$('savingsContributionModal');
+ if(!modal?.open)return;
+ const viewport=window.visualViewport;
+ const viewportTop=viewport?.offsetTop||0;
+ const viewportLeft=viewport?.offsetLeft||0;
+ const viewportHeight=viewport?.height||window.innerHeight;
+ const viewportWidth=viewport?.width||window.innerWidth;
+ modal.style.position='fixed';
+ modal.style.left=(viewportLeft+(viewportWidth-modal.getBoundingClientRect().width)/2)+'px';
+ modal.style.right='auto';
+ modal.style.bottom='auto';
+ modal.style.margin='0';
+ const modalHeight=modal.getBoundingClientRect().height;
+ let top=Number.parseFloat(modal.dataset.fixedTop);
+ if(!Number.isFinite(top)){
+  top=viewportTop+Math.max(8,(viewportHeight-modalHeight)/2);
+  modal.dataset.fixedTop=String(top);
+ }
+ modal.style.top=top+'px';
+ modal.style.maxHeight=Math.max(180,viewportTop+viewportHeight-top-8)+'px';
+}
+if(window.visualViewport){
+ window.visualViewport.addEventListener('resize',syncSavingsContributionModalViewport,{passive:true});
+ window.visualViewport.addEventListener('scroll',syncSavingsContributionModalViewport,{passive:true});
+}
+window.addEventListener('resize',syncSavingsContributionModalViewport,{passive:true});
 function openSavingsContributionDialog(goalId,copyValues=null){
  const goal=savingsGoalsData.find(item=>item.id===goalId);if(!goal)return;
  const modal=$('savingsContributionModal');
+ modal.dataset.fixedTop='';
  const incomeTransactions=allTransactions.filter(item=>item.transaction_type==='income'&&item.currency===goal.currency&&availableIncomeForSavings(item.id)>0);
  const incomeOptions=incomeTransactions.map(item=>'<option value="'+escapeHtml(item.id)+'">'+escapeHtml(item.transaction_date)+' · '+escapeHtml(item.category)+' · នៅសល់ '+savingsMoney(availableIncomeForSavings(item.id),goal.currency)+'</option>').join('');
  $('savingsContributionTitle').textContent='ចម្លងការដាក់ប្រាក់សន្សំ៖ '+goal.title;
@@ -1546,6 +1574,7 @@ function openSavingsContributionDialog(goalId,copyValues=null){
   finally{submit.disabled=false}
  });
  syncSource();if(!modal.open)modal.showModal();
+ syncSavingsContributionModalViewport();
 }
 if(!$('savingsGoalTitle').value)$('savingsGoalTitle').value='សន្សំសម្រាប់គ្រួសារ';
 if(!$('savingsGoalDate').value)$('savingsGoalDate').value=localDate(new Date());
@@ -1589,6 +1618,7 @@ $('savingsContributionRows').addEventListener('click',async event=>{
 });
 function openSavingsContributionDeleteDialog(contribution,triggerButton){
  const modal=$('savingsContributionModal');
+ modal.dataset.fixedTop='';
  $('savingsContributionTitle').textContent='បញ្ជាក់ការលុបប្រតិបត្តិការសន្សំ';
  $('savingsContributionBody').innerHTML=
   '<div class="savings-delete-confirm-content">'+
@@ -1616,11 +1646,13 @@ function openSavingsContributionDeleteDialog(contribution,triggerButton){
   }
  });
  if(!modal.open)modal.showModal();
+ syncSavingsContributionModalViewport();
 }
 function openSavingsContributionEditDialog(contribution){
  const goal=savingsGoalsData.find(item=>item.id===contribution.goal_id);
  if(!goal)return;
  const modal=$('savingsContributionModal');
+ modal.dataset.fixedTop='';
  $('savingsContributionTitle').textContent='កែប្រតិបត្តិការសន្សំ';
  $('savingsContributionBody').innerHTML=
   '<form id="savingsContributionEditForm" class="savings-contribution-form">'+
@@ -1651,6 +1683,7 @@ function openSavingsContributionEditDialog(contribution){
   finally{submit.disabled=false}
  });
  if(!modal.open)modal.showModal();
+ syncSavingsContributionModalViewport();
 }
 function bindSavingsPeriodReport(instance,ids){
  $(ids.month).addEventListener('change',()=>{savingsPeriodReportPages[instance]=1;renderSavingsPeriodReport(instance)});
