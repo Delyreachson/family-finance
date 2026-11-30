@@ -762,8 +762,8 @@ function renderRows(rows){
  const query=$('transactionSearch').value.trim().toLowerCase();
  const type=$('transactionTypeFilter').value;
  const category=$('transactionCategoryFilter').value;
- const from=$('dateFromFilter').value;
- const to=$('dateToFilter').value;
+ const from=transactionDateFilterActive?$('dateFromFilter').value:'';
+ const to=transactionDateFilterActive?$('dateToFilter').value:'';
  const filtered=rows.filter(x=>{
   const searchable=[x.category,x.description,x.amount,x.transaction_type].join(' ').toLowerCase();
   return (!query||searchable.includes(query))&&(!type||x.transaction_type===type)&&(!category||x.category===category)&&(!from||x.transaction_date>=from)&&(!to||x.transaction_date<=to);
