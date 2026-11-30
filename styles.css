@@ -9306,6 +9306,9 @@ dialog.savings-contribution-modal textarea:focus{
     flex-direction: column;
     height: 100%;
     min-height: 0;
+    /* Override the legacy desktop More-menu bottom padding (24px).
+       The fixed sidebar already ends 14px above the viewport bottom. */
+    padding-bottom: 0 !important;
   }
 
   #appPanel > .app-view:not(.hidden) {
