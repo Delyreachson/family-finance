@@ -13,7 +13,7 @@
   <title>Family Finance</title>
   <script>document.documentElement.classList.add("auth-initializing");</script>
   <link rel="stylesheet" href="styles.css?v=desktop-panels-top-aligned-20261128-v1">
-  <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261128-v7">
+  <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -341,13 +341,19 @@
     button.setAttribute('aria-label',dark?'ប្ដូរទៅ Light Mode':'ប្ដូរទៅ Dark Mode');
     button.setAttribute('aria-pressed',String(dark));
   };
+  const setMoreMenuState=(menu,toggle,open)=>{
+    if(!menu||!toggle)return;
+    menu.classList.toggle('hidden',!open);
+    if(menu===moreMenu){
+      menu.hidden=!open;
+      if(open)menu.style.removeProperty('display');
+      else menu.style.setProperty('display','none','important');
+    }
+    toggle.setAttribute('aria-expanded',String(open));
+  };
   const closeMoreMenu=()=>{
-    [[moreMenu,moreToggle],[desktopMoreMenu,desktopMoreToggle]].forEach(([menu,toggle])=>{
-      if(!menu||!toggle)return;
-      menu.classList.add('hidden');
-      if(menu===moreMenu)menu.hidden=true;
-      toggle.setAttribute('aria-expanded','false');
-    });
+    setMoreMenuState(moreMenu,moreToggle,false);
+    setMoreMenuState(desktopMoreMenu,desktopMoreToggle,false);
   };
   const scrollTop=document.getElementById('scrollToTop');
   const scrollBottom=document.getElementById('scrollToBottom');
@@ -393,6 +399,9 @@
     const targetView=document.getElementById(viewId);
     if(!targetView||!targetView.classList.contains('app-view'))return;
     event.preventDefault();
+    // Close the mobile More menu before changing the active page. The inline
+    // display lock also protects the installed PWA from stale stylesheet rules.
+    if(container===moreMenu)closeMoreMenu();
     showView(viewId);
   },true));
   [[moreToggle,moreMenu],[desktopMoreToggle,desktopMoreMenu]].forEach(([toggle,menu])=>{
@@ -400,9 +409,7 @@
     toggle.addEventListener('click',()=>{
       const willOpen=menu.classList.contains('hidden');
       closeMoreMenu();
-      menu.classList.toggle('hidden',!willOpen);
-      if(menu===moreMenu)menu.hidden=!willOpen;
-      toggle.setAttribute('aria-expanded',String(willOpen));
+      setMoreMenuState(menu,toggle,willOpen);
       if(willOpen&&menu===moreMenu)syncMobileThemeButton();
     });
   });
