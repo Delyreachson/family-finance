@@ -399,12 +399,36 @@ function savingsReportRowsForExcel(items){
 ];
 }
 
-function exportAnnualExcel(){
+let xlsxLoadingPromise=null;
+function loadXlsxLibrary(){
+ if(window.XLSX)return Promise.resolve(window.XLSX);
+ if(!xlsxLoadingPromise){
+  xlsxLoadingPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+   script.async=true;
+   script.onload=()=>{
+    if(window.XLSX)resolve(window.XLSX);
+    else{ xlsxLoadingPromise=null; reject(new Error('Excel Library មិនអាចដំណើរការបានទេ។')); }
+   };
+   script.onerror=()=>{
+    xlsxLoadingPromise=null;
+    reject(new Error('មិនអាចភ្ជាប់ទៅ Excel Library បានទេ។ សូមពិនិត្យ Internet ហើយសាកល្បងម្ដងទៀត។'));
+   };
+   document.head.appendChild(script);
+  });
+ }
+ return xlsxLoadingPromise;
+}
+
+async function exportAnnualExcel(){
  const year=$('yearFilter').value||String(new Date().getFullYear());
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(year));
  const savingsRows=getSavingsReportRows(year);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងឆ្នាំ '+year+' សម្រាប់ Export ទេ។',true);return}
- if(!window.XLSX){setMessage('exportMessage','មិនអាចផ្ទុកមុខងារ Excel បានទេ។ សូម Refresh ទំព័រ ហើយសាកល្បងម្ដងទៀត។',true);return}
+ let XLSX;
+ try{XLSX=await loadXlsxLibrary()}
+ catch(error){setMessage('exportMessage',error.message,true);return}
  const sum=(items,type)=>items.filter(x=>x.transaction_type===type).reduce((n,x)=>n+(Number(x.amount)||0),0);
  const income=sum(rows,'income'),expense=sum(rows,'expense');
  const monthly=[['ខែ','ចំណូលសរុប','ចំណាយសរុប','សមតុល្យ','ចំនួនប្រតិបត្តិការ']];
@@ -422,13 +446,15 @@ function exportAnnualExcel(){
  setMessage('exportMessage','បានបង្កើតរបាយការណ៍ Excel ប្រចាំឆ្នាំ '+year+' ដោយជោគជ័យ។');
 }
 
-function exportMonthlyExcel(){
+async function exportMonthlyExcel(){
  const month=$('monthFilter').value;
  if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
- if(!window.XLSX){setMessage('exportMessage','មិនអាចផ្ទុកមុខងារ Excel បានទេ។ សូម Refresh ទំព័រ ហើយសាកល្បងម្ដងទៀត។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
  const savingsRows=getSavingsReportRows(month);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងខែនេះសម្រាប់ Export ទេ។',true);return}
+ let XLSX;
+ try{XLSX=await loadXlsxLibrary()}
+ catch(error){setMessage('exportMessage',error.message,true);return}
  const income=rows.filter(x=>x.transaction_type==='income').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
  const expense=rows.filter(x=>x.transaction_type==='expense').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
  const summaryData=[
