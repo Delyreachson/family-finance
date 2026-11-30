@@ -357,6 +357,7 @@
   };
   const scrollTop=document.getElementById('scrollToTop');
   const scrollBottom=document.getElementById('scrollToBottom');
+  let viewNavigationSequence=0;
   const showView=(viewId)=>{
     const selected=document.getElementById(viewId);
     if(!selected)return;
@@ -384,21 +385,34 @@
     }
     closeMoreMenu();
     closeDesktopDropdowns();
-    // On desktop, wait until the selected view has completed its first layout pass
-    // before resetting scroll. This prevents scroll anchoring from restoring the
-    // previous view's vertical position after the hidden sections are reflowed.
-    const resetDesktopViewScroll=()=>{
-      if(!window.matchMedia('(min-width: 761px)').matches)return;
+    // Reset every possible document/ancestor scroll root after the selected view
+    // has reflowed. A sequence token prevents an older navigation frame from
+    // overriding a newer menu selection.
+    const navigationSequence=++viewNavigationSequence;
+    const resetSelectedViewScroll=()=>{
       const reset=()=>{
+        if(navigationSequence!==viewNavigationSequence)return;
+        const root=document.scrollingElement||document.documentElement;
+        root.scrollTop=0;
         document.documentElement.scrollTop=0;
         document.body.scrollTop=0;
-        window.scrollTo({top:0,left:0,behavior:'auto'});
+        selected.scrollTop=0;
+        for(let ancestor=selected.parentElement;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
+          const overflowY=window.getComputedStyle(ancestor).overflowY;
+          if(overflowY==='auto'||overflowY==='scroll'||overflowY==='overlay')ancestor.scrollTop=0;
+        }
       };
       reset();
-      window.requestAnimationFrame(()=>window.requestAnimationFrame(reset));
+      window.requestAnimationFrame(()=>{
+        selected.getBoundingClientRect();
+        reset();
+        window.requestAnimationFrame(()=>{
+          selected.getBoundingClientRect();
+          reset();
+        });
+      });
     };
-    if(window.matchMedia('(min-width: 761px)').matches)resetDesktopViewScroll();
-    else window.scrollTo({top:0,behavior:'auto'});
+    resetSelectedViewScroll();
   };
 
   // Delegate navigation clicks from each menu so taps on nested icons/text
