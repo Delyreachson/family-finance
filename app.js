@@ -14,6 +14,8 @@ const SAVINGS_CONTRIBUTIONS_PER_PAGE = 10;
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
 const SAVINGS_PERIOD_REPORT_PER_PAGE = 10;
 let transactionPage = 1;
+// Date inputs show today's date initially, but do not filter until the user selects a date.
+let transactionDateFilterActive = false;
 let dailyTransactionPage = 1;
 let calendarMonth = localDate(new Date()).slice(0,7);
 let selectedActivityDate = localDate(new Date());
@@ -727,7 +729,7 @@ function renderTransactionCalendar(){
  $('calendarMonthLabel').textContent=monthNames[month-1]+' '+year;
  const daily={};
  monthRows.forEach(x=>{const day=Number((x.transaction_date||'').slice(8,10));if(!day)return;if(!daily[day])daily[day]={income:0,expense:0,count:0};daily[day][x.transaction_type==='income'?'income':'expense']+=(Number(x.amount)||0);daily[day].count++});
- const selected=$('dateFromFilter').value&&$('dateFromFilter').value===$('dateToFilter').value?$('dateFromFilter').value:'';
+ const selected=transactionDateFilterActive&&$('dateFromFilter').value&&$('dateFromFilter').value===$('dateToFilter').value?$('dateFromFilter').value:'';
  const cells=[];
  for(let i=0;i<offset;i++)cells.push('<span class="calendar-empty" aria-hidden="true"></span>');
  for(let day=1;day<=daysInMonth;day++){
@@ -749,19 +751,19 @@ function changeCalendarMonth(delta){
 $('calendarPrev').addEventListener('click',()=>changeCalendarMonth(-1));
 $('calendarNext').addEventListener('click',()=>changeCalendarMonth(1));
 $('calendarClearFilter').addEventListener('click',()=>{
- $('dateFromFilter').value='';$('dateToFilter').value='';transactionPage=1;renderDashboard();
+ $('dateFromFilter').value='';$('dateToFilter').value='';transactionDateFilterActive=false;transactionPage=1;renderDashboard();
 });
 $('transactionCalendarGrid').addEventListener('click',event=>{
  const day=event.target.closest('[data-calendar-date]');if(!day)return;
  const date=day.dataset.calendarDate;
- $('dateFromFilter').value=date;$('dateToFilter').value=date;transactionPage=1;renderDashboard();
+ $('dateFromFilter').value=date;$('dateToFilter').value=date;transactionDateFilterActive=true;transactionPage=1;renderDashboard();
 });
 function renderRows(rows){
  const query=$('transactionSearch').value.trim().toLowerCase();
  const type=$('transactionTypeFilter').value;
  const category=$('transactionCategoryFilter').value;
- const from=$('dateFromFilter').value;
- const to=$('dateToFilter').value;
+ const from=transactionDateFilterActive?$('dateFromFilter').value:'';
+ const to=transactionDateFilterActive?$('dateToFilter').value:'';
  const filtered=rows.filter(x=>{
   const searchable=[x.category,x.description,x.amount,x.transaction_type].join(' ').toLowerCase();
   return (!query||searchable.includes(query))&&(!type||x.transaction_type===type)&&(!category||x.category===category)&&(!from||x.transaction_date>=from)&&(!to||x.transaction_date<=to);
@@ -904,7 +906,7 @@ window.addEventListener('pageshow',()=>{
  transactionPage=1;
  if(appVisible)renderDashboard();
 });
-['transactionSearch','transactionTypeFilter','transactionCategoryFilter','dateFromFilter','dateToFilter'].forEach(id=>$(id).addEventListener(id==='transactionSearch'?'input':'change',()=>{if(id==='transactionTypeFilter')renderCategoryOptions();transactionPage=1;renderDashboard()}));
+['transactionSearch','transactionTypeFilter','transactionCategoryFilter','dateFromFilter','dateToFilter'].forEach(id=>$(id).addEventListener(id==='transactionSearch'?'input':'change',()=>{if(id==='transactionTypeFilter')renderCategoryOptions();if(id==='dateFromFilter'||id==='dateToFilter')transactionDateFilterActive=Boolean($('dateFromFilter').value||$('dateToFilter').value);transactionPage=1;renderDashboard()}));
 $('transactionPagination').addEventListener('click',e=>{const button=e.target.closest('[data-page]');if(!button||button.disabled)return;transactionPage=Number(button.dataset.page)||1;renderDashboard()});
 $('transactionRows').addEventListener('click',async e=>{const duplicate=e.target.closest('[data-duplicate]');if(duplicate){startDuplicateTransaction(duplicate.dataset.duplicate);return}const edit=e.target.closest('[data-edit]');if(edit){startEditTransaction(edit.dataset.edit);return}const b=e.target.closest('[data-delete]');if(!b)return;const item=allTransactions.find(x=>x.id===b.dataset.delete);if(!item)return;if(!await showDeleteConfirmation(item))return;try{const {error}=await db.from('transactions').delete().eq('id',item.id);if(error){showToast('មិនអាចលុបប្រតិបត្តិការបានទេ៖ '+error.message,true);return}showToast('បានលុបប្រតិបត្តិការដោយជោគជ័យ។');await loadTransactions()}catch(error){showToast('មានបញ្ហាក្នុងការលុបប្រតិបត្តិការ។',true)}});
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
