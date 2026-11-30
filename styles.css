@@ -9378,3 +9378,57 @@ dialog.savings-contribution-modal textarea:focus{
     color: #b91c1c !important;
   }
 }
+
+
+/* Keep Summary top-category content fully contained within its panel. */
+#summaryView .summary-top-expense-panel{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#summaryView .summary-top-expense-panel .top-category-list,
+#summaryView .summary-top-expense-panel .top-category-row,
+#summaryView .summary-top-expense-panel .top-category-total{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#summaryView .summary-top-expense-panel .top-category-row{
+  grid-template-columns:26px minmax(0,1fr) minmax(0,auto);
+}
+#summaryView .summary-top-expense-panel .top-category-name,
+#summaryView .summary-top-expense-panel .top-category-row strong{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#summaryView .summary-top-expense-panel .top-category-row strong{
+  white-space:normal;
+}
+#summaryView .summary-top-expense-panel .top-category-total{
+  grid-template-columns:minmax(0,1fr);
+}
+#summaryView .summary-top-expense-panel .top-category-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 14px;
+  min-width:0;
+}
+#summaryView .summary-top-expense-panel .top-category-metric{
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+#summaryView .summary-top-expense-panel .top-category-metric strong{
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+@media(max-width:520px){
+  #summaryView .summary-top-expense-panel .top-category-metrics{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
