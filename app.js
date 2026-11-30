@@ -344,30 +344,42 @@ function subscribeCategories(){
  categoryChannel=db.channel('family-finance-categories').on('postgres_changes',{event:'*',schema:'public',table:'categories'},()=>{if(categoriesLoadPromise)categoriesRealtimeRefreshPending=true;else loadCategories()}).subscribe();
 }
 
+let transactionsLoadPromise=null,transactionsReloadPending=false;
 async function loadTransactions(){
  if(!db)return false;
- const pageSize=500, rows=[];
- try{
-  for(let offset=0;;offset+=pageSize){
-   const {data,error}=await db.from('transactions')
-    .select('id,transaction_type,amount,currency,category,description,transaction_date,created_at')
-    .order('created_at',{ascending:false,nullsFirst:false})
-    .order('transaction_date',{ascending:false})
-    .range(offset,offset+pageSize-1);
-   if(error)throw error;
-   rows.push(...(data||[]));
-   if(!data||data.length<pageSize)break;
-  }
-  allTransactions=rows;
-  populateMonthOptions();
-  populateYearOptions();
-  renderDashboard();
-  return true;
- }catch(error){
-  $('transactionRows').innerHTML='<tr><td colspan="5" class="empty">'+escapeHtml(error.message)+'</td></tr>';
-  console.error('Family Finance transactions load failed:',error);
-  return false;
- }
+ // Coalesce overlapping loads, but repeat once if another caller requests fresh data mid-load.
+ if(transactionsLoadPromise){transactionsReloadPending=true;return transactionsLoadPromise}
+ transactionsLoadPromise=(async()=>{
+  let loaded=false;
+  do{
+   transactionsReloadPending=false;
+   const pageSize=500,rows=[];
+   try{
+    for(let offset=0;;offset+=pageSize){
+     const {data,error}=await db.from('transactions')
+      .select('id,transaction_type,amount,currency,category,description,transaction_date,created_at')
+      .order('created_at',{ascending:false,nullsFirst:false})
+      .order('transaction_date',{ascending:false})
+      .range(offset,offset+pageSize-1);
+     if(error)throw error;
+     rows.push(...(data||[]));
+     if(!data||data.length<pageSize)break;
+    }
+    allTransactions=rows;
+    populateMonthOptions();
+    populateYearOptions();
+    renderDashboard();
+    loaded=true;
+   }catch(error){
+    $('transactionRows').innerHTML='<tr><td colspan="5" class="empty">'+escapeHtml(error.message)+'</td></tr>';
+    console.error('Family Finance transactions load failed:',error);
+    loaded=false;
+   }
+  }while(transactionsReloadPending);
+  return loaded;
+ })();
+ try{return await transactionsLoadPromise}
+ finally{transactionsLoadPromise=null}
 }
 
 function populateMonthOptions(preferredValue){
