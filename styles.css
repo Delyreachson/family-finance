@@ -9293,17 +9293,19 @@ dialog.savings-contribution-modal textarea:focus{
   }
 
   body:has(#appPanel:not(.hidden)) .shell {
+    box-sizing: border-box;
+    height: 100vh;
     min-height: 100vh;
     padding-top: 14px !important;
-    padding-bottom: 0 !important;
+    padding-bottom: 14px !important;
   }
 
   #appPanel {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 28px);
-    min-height: calc(100vh - 28px);
+    height: 100%;
+    min-height: 0;
   }
 
   #appPanel > .app-view:not(.hidden) {
