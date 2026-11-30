@@ -626,12 +626,15 @@ function renderDashboard(){
    else if(item.transaction_type==='expense')yearExpense+=amount;
   }
  }
+ // Keep both expense panels populated from the same filtered transaction set,
+ // even when only one of the views is currently visible.
+ renderTopExpenseCategory(rows,'dashboardTopExpenseCategories','expense');
+ renderTopExpenseCategory(rows,'summaryTopExpenseCategories','expense');
  const activeView=document.querySelector('.app-view:not(.hidden)')?.id||'dashboardView';
  if(activeView==='dashboardView'){
   renderDailyActivity();
   $('monthIncome').textContent=money(income);$('monthExpense').textContent=money(expense);$('monthBalance').textContent=money(income-expense);
   $('recordCount').textContent=rows.length+' ប្រតិបត្តិការ';
-  renderTopExpenseCategory(rows,'dashboardTopExpenseCategories','expense');
   renderTopExpenseCategory(rows,'dashboardTopIncomeCategories','income');
   renderChart('dashboardFinanceChart');
  }else if(activeView==='summaryView'){
