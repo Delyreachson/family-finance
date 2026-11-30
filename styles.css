@@ -9333,4 +9333,17 @@ dialog.savings-contribution-modal textarea:focus{
   #appPanel > .app-view:not(.hidden) > :last-child:not(.hidden) {
     flex-grow: 1;
   }
+
+  /* Export & Backup intentionally displays two adjacent views together.
+     Treat them as one continuous page and let only the final Backup view
+     absorb any remaining viewport space. */
+  #appPanel > #exportView:not(.hidden) {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  #appPanel > #backupView:not(.hidden) {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
 }
