@@ -1495,17 +1495,21 @@ function availableIncomeForSavings(transactionId){
 }
 function syncSavingsContributionModalViewport(){
  const modal=$('savingsContributionModal');
- if(!modal?.open)return;
+ if(!modal?.open||window.innerWidth>760)return;
  const viewport=window.visualViewport;
- const viewportTop=viewport?.offsetTop||0;
- const viewportLeft=viewport?.offsetLeft||0;
- const viewportHeight=viewport?.height||window.innerHeight;
- const viewportWidth=viewport?.width||window.innerWidth;
+ const viewportTop=viewport?viewport.offsetTop:0;
+ const viewportLeft=viewport?viewport.offsetLeft:0;
+ const viewportWidth=viewport?viewport.width:window.innerWidth;
+ const viewportHeight=viewport?viewport.height:window.innerHeight;
+ const width=Math.min(560,Math.max(240,viewportWidth-16));
  modal.style.position='fixed';
- modal.style.left=(viewportLeft+(viewportWidth-modal.getBoundingClientRect().width)/2)+'px';
+ modal.style.width=width+'px';
+ modal.style.left=(viewportLeft+(viewportWidth-width)/2)+'px';
  modal.style.right='auto';
  modal.style.bottom='auto';
  modal.style.margin='0';
+ // Match the standard transaction popup: center once when opened, then
+ // preserve its position while the keyboard changes the visual viewport.
  const modalHeight=modal.getBoundingClientRect().height;
  let top=Number.parseFloat(modal.dataset.fixedTop);
  if(!Number.isFinite(top)){
