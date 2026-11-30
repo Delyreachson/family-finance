@@ -229,11 +229,18 @@ async function showApp(){
 }
 function showLogin(){appVisible=false;if(categoryChannel&&db){db.removeChannel(categoryChannel);categoryChannel=null}document.body.classList.remove('app-authenticated');$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('refreshBtn').classList.add('hidden');$('themeToggle').classList.add('hidden');$('changePasswordBtn').classList.add('hidden')}
 
+let categoriesLoadPromise=null;
 async function loadCategories(){
  if(!db)return false;
- const {data,error}=await db.from('categories').select('id,transaction_type,name').order('name',{ascending:true});
- if(error){setMessage('categoryMessage','មិនអាចផ្ទុកប្រភេទបាន៖ '+error.message,true);return false}
- allCategories=data||[];renderCategoryOptions();renderCategoryRows();return true;
+ // Share an in-flight read when startup, refresh, mutations, and Realtime overlap.
+ if(categoriesLoadPromise)return categoriesLoadPromise;
+ categoriesLoadPromise=(async()=>{
+  const {data,error}=await db.from('categories').select('id,transaction_type,name').order('name',{ascending:true});
+  if(error){setMessage('categoryMessage','មិនអាចផ្ទុកប្រភេទបាន៖ '+error.message,true);return false}
+  allCategories=data||[];renderCategoryOptions();renderCategoryRows();return true;
+ })();
+ try{return await categoriesLoadPromise}
+ finally{categoriesLoadPromise=null}
 }
 function renderCategoryOptions(){
  const type=$('type').value;const current=$('category').value;
