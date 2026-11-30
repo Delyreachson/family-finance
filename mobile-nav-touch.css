@@ -211,6 +211,10 @@
 /* Utility actions live inside the existing mobile More menu.
    Keep the desktop footer controls and all existing navigation items unchanged. */
 @media (max-width: 760px) {
+  .mobile-more-menu[hidden] {
+    display: none !important;
+  }
+
   .mobile-more-menu {
     max-height: calc(100dvh - 150px);
     overflow-y: auto;
