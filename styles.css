@@ -9378,3 +9378,34 @@ dialog.savings-contribution-modal textarea:focus{
     color: #b91c1c !important;
   }
 }
+
+
+/* Match Summary TOP EXPENSE CATEGORIES to the Dashboard presentation.
+   Scope every rule to this one panel; leave TOP INCOME and other views untouched. */
+#summaryView .summary-top-expense-panel .top-category-row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+#summaryView .summary-top-expense-panel .top-category-rank {
+  border-radius: 7px;
+  background: #e8eff5;
+  color: #36536d;
+}
+:root[data-theme="dark"] #summaryView .summary-top-expense-panel .top-category-rank {
+  background: #263b52;
+  color: #d2dfed;
+}
+@media (max-width: 760px) {
+  #summaryView .summary-top-expense-panel .top-category-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  #summaryView .summary-top-expense-panel .top-category-row strong {
+    grid-column: 2;
+    text-align: left;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
