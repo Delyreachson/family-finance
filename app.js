@@ -19,9 +19,19 @@ const TRANSACTIONS_PER_PAGE = 10;
 const DAILY_TRANSACTIONS_PER_PAGE = 10;
 // Theme preference is stored locally on this device; it does not affect family data.
 const THEME_STORAGE_KEY = 'family-finance-theme';
+function syncBrowserChromeTheme(theme){
+ const dark = theme === 'dark';
+ const color = dark ? '#0c1422' : '#f3f6fb';
+ const themeMeta = document.querySelector('meta[name="theme-color"]');
+ const statusBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+ if(themeMeta)themeMeta.setAttribute('content',color);
+ if(statusBarMeta)statusBarMeta.setAttribute('content',dark?'black':'default');
+ document.documentElement.style.backgroundColor = color;
+}
 function applyTheme(theme){
  const selected = theme === 'dark' ? 'dark' : 'light';
  document.documentElement.dataset.theme = selected;
+ syncBrowserChromeTheme(selected);
  const button = $('themeToggle');
  if(button){
   const dark = selected === 'dark';
