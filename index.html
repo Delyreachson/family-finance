@@ -11,8 +11,13 @@
   <link rel="icon" href="icons/family-finance.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/family-finance.svg">
   <title>Family Finance</title>
-  <script>document.documentElement.classList.add("auth-initializing");</script>
-  <link rel="stylesheet" href="styles.css?v=desktop-view-layout-scroll-20261130-v2">
+  <script>
+  document.documentElement.classList.add("auth-initializing");
+  // Do not let browser scroll restoration or an old hash reopen a non-home view.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
+</script>
+  <link rel="stylesheet" href="styles.css?v=family-finance-layout-nav-refresh-20261130-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -385,31 +390,22 @@
     }
     closeMoreMenu();
     closeDesktopDropdowns();
-    // Reset every possible document/ancestor scroll root after the selected view
-    // has reflowed. A sequence token prevents an older navigation frame from
-    // overriding a newer menu selection.
+    // Reset the page viewport only. Do not clear unrelated nested scroll areas
+    // or the mobile navigation; the selected view is the new page's top anchor.
     const navigationSequence=++viewNavigationSequence;
     const resetSelectedViewScroll=()=>{
       const reset=()=>{
         if(navigationSequence!==viewNavigationSequence)return;
+        window.scrollTo(0,0);
         const root=document.scrollingElement||document.documentElement;
         root.scrollTop=0;
         document.documentElement.scrollTop=0;
         document.body.scrollTop=0;
-        selected.scrollTop=0;
-        for(let ancestor=selected.parentElement;ancestor&&ancestor!==document.body;ancestor=ancestor.parentElement){
-          const overflowY=window.getComputedStyle(ancestor).overflowY;
-          if(overflowY==='auto'||overflowY==='scroll'||overflowY==='overlay')ancestor.scrollTop=0;
-        }
       };
       reset();
       window.requestAnimationFrame(()=>{
         selected.getBoundingClientRect();
         reset();
-        window.requestAnimationFrame(()=>{
-          selected.getBoundingClientRect();
-          reset();
-        });
       });
     };
     resetSelectedViewScroll();
@@ -541,6 +537,8 @@
   window.addEventListener('wheel',cancelScrollAnimation,{passive:true});
   window.addEventListener('scroll',updateScrollControls,{passive:true});
   window.addEventListener('resize',updateScrollControls);
+  // Every fresh page load starts at Dashboard; menu navigation after load remains unchanged.
+  showView('dashboardView');
   updateScrollControls();
 })();
 </script>
