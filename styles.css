@@ -9381,3 +9381,136 @@ dialog.savings-contribution-modal textarea:focus{
     color: #b91c1c !important;
   }
 }
+
+
+/* Summary financial cards: use the same report grid and panel treatment as Dashboard. */
+#summaryView .summary-reports {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+#summaryView .summary-reports > .panel {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border-main);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+#summaryView .summary-reports .panel-head {
+  align-items: flex-start;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--table-line);
+}
+#summaryView .summary-reports .eyebrow {
+  color: var(--corp-blue);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+#summaryView .summary-reports .panel h3 {
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.5;
+}
+#summaryView .summary-reports .chart-mode-label {
+  min-width: 112px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+#summaryView .summary-reports .chart-mode-label select {
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+#summaryView .summary-reports .chart-hint {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+#summaryView .summary-reports .chart-wrap {
+  height: 310px;
+  margin-top: 12px;
+}
+#summaryView .summary-reports > .top-expense-panel:not(.top-income-panel) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 761px) {
+  #summaryView .summary-reports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #summaryView .summary-reports > .chart-panel,
+  #summaryView .summary-reports > .top-income-panel {
+    grid-column: auto;
+  }
+  #summaryView .summary-reports > .top-expense-panel:not(.top-income-panel) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  #summaryView .summary-reports {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #summaryView .summary-reports > .panel,
+  #summaryView .summary-reports > .chart-panel {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 17px;
+  }
+  #summaryView .summary-reports .panel-head {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #summaryView .summary-reports .panel h3 {
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  #summaryView .summary-reports .eyebrow {
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    overflow-wrap: anywhere;
+  }
+  #summaryView .summary-reports .chart-panel .panel-head {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  #summaryView .summary-reports .chart-mode-label {
+    width: 100%;
+    min-width: 0;
+  }
+  #summaryView .summary-reports .chart-wrap {
+    height: 250px;
+    min-width: 0;
+  }
+  #summaryView .summary-reports .top-category-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  #summaryView .summary-reports .top-category-row strong {
+    grid-column: 2;
+    text-align: left;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  #summaryView .summary-reports > .panel,
+  #summaryView .summary-reports > .chart-panel {
+    padding: 15px;
+  }
+  #summaryView .summary-reports .chart-wrap {
+    height: 230px;
+  }
+}
