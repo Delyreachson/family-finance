@@ -9514,3 +9514,14 @@ dialog.savings-contribution-modal textarea:focus{
     height: 230px;
   }
 }
+
+
+/* Keep every in-app dialog centered; transaction dialogs use a locked
+   mobile top position so the on-screen keyboard cannot make them jump. */
+@media(max-width:760px){
+  dialog.transaction-modal[open]{
+    position:fixed;
+    inset:auto;
+    margin:0;
+  }
+}
