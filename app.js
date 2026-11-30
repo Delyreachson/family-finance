@@ -507,7 +507,6 @@ function exportMonthlyPdf(){
  });
  const topExpenseRows=Object.values(expenseGroups).sort((a,b)=>b.total-a.total||a.category.localeCompare(b.category));
  const topExpenseTotal=topExpenseRows.reduce((sum,x)=>sum+x.total,0);
- const topExpenseCount=topExpenseRows.reduce((sum,x)=>sum+x.count,0);
  const buildDetailRows=(items,emptyLabel,totalLabel,total)=>(
   (items.length?items.map((x,index)=>'<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(x.transaction_date||'')+'</td><td>'+escapeHtml(x.category||'')+'</td><td>'+escapeHtml(x.description||'—')+'</td><td class="number">'+money(x.amount)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">'+emptyLabel+'</td></tr>')+
   '<tr class="pdf-total-row"><td colspan="4">'+totalLabel+'</td><td class="number">'+money(total)+'</td></tr>'
