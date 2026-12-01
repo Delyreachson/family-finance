@@ -1340,6 +1340,7 @@ function renderSavingsGoals(){
  renderSavingsContributionHistory();
 }
 function renderSavingsContributionHistory(){
+  renderSavingsPeriodReport('savings');
   renderSavingsPeriodReport('dashboardSavings');
  const khrContributions=savingsGoalContributionsData.filter(item=>(item.currency||'KHR').toUpperCase()==='KHR');
  const totalSavedKHR=khrContributions.reduce((sum,item)=>sum+(Number(item.amount)||0),0);
@@ -1593,6 +1594,7 @@ function bindSavingsPeriodReport(instance,ids){
   savingsPeriodReportPages[instance]=Number(button.dataset.savingsReportPage)||1;renderSavingsPeriodReport(instance);
  });
 }
+bindSavingsPeriodReport('savings',{month:'savingsReportMonthFilter',year:'savingsReportYearFilter',pagination:'savingsPeriodReportPagination'});
 bindSavingsPeriodReport('dashboardSavings',{month:'dashboardSavingsReportMonthFilter',year:'dashboardSavingsReportYearFilter',pagination:'dashboardSavingsPeriodReportPagination'});
  $('savingsContributionPagination').addEventListener('click',event=>{
  const button=event.target.closest('[data-savings-page]');
