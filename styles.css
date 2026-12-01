@@ -7549,11 +7549,6 @@ dialog.savings-contribution-modal textarea:focus{
 #dashboardView .dashboard-savings-report-panel .savings-history-summary {
   margin-top: 6px;
 }
-@media (max-width: 760px) {
-  #dashboardView > .dashboard-savings-report-panel > .savings-report-head {
-    padding-bottom: 6px;
-  }
-  #dashboardView .dashboard-savings-report-panel .savings-history-summary {
 
 /* Savings Goals period report: exact Dashboard layout rules, scoped to this view. */
 /* Dashboard copy of the standalone savings period report. */
