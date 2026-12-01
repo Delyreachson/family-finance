@@ -9767,7 +9767,7 @@ dialog.savings-contribution-modal textarea:focus{
     overflow-anchor: none;
   }
 
-  #appPanel > .app-view:not(.hidden) > :last-child:not(.message) {
+  #appPanel > .app-view:not(.hidden) > :last-child:not(.message):not(.dashboard-savings-report-panel) {
     flex: 1 1 auto;
     min-height: 0;
   }
