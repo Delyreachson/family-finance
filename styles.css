@@ -9998,3 +9998,56 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   box-sizing: border-box;
   width: 100%;
 }
+
+
+/* Savings Period Report: enforce one visible outer panel around all report content. */
+#savingsGoalsView > section.dashboard-savings-report-panel {
+  display: block !important;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 22px !important;
+  overflow: visible !important;
+  border: 1px solid var(--border-main) !important;
+  border-radius: var(--ff-panel-radius, 18px) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+#savingsGoalsView > section.dashboard-savings-report-panel > .savings-report-head,
+#savingsGoalsView > section.dashboard-savings-report-panel > .savings-history-summary,
+#savingsGoalsView > section.dashboard-savings-report-panel > .savings-table-wrap,
+#savingsGoalsView > section.dashboard-savings-report-panel > .transaction-pagination {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+#savingsGoalsView > section.dashboard-savings-report-panel > .savings-history-summary {
+  margin: 12px 0 16px;
+}
+#savingsGoalsView > section.dashboard-savings-report-panel > .savings-table-wrap {
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+  background: var(--surface);
+}
+@media (max-width: 760px) {
+  #savingsGoalsView > section.dashboard-savings-report-panel {
+    padding: 16px !important;
+    border-radius: var(--ff-panel-radius, 16px) !important;
+  }
+  #savingsGoalsView > section.dashboard-savings-report-panel > .savings-history-summary {
+    margin: 10px 0 14px;
+  }
+  #savingsGoalsView > section.dashboard-savings-report-panel > .savings-table-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+    border: 1px solid var(--border-main);
+    background: var(--surface);
+  }
+}
