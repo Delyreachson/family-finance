@@ -9528,3 +9528,201 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 body:has(#loginPanel:not(.hidden)) .login-mark{overflow:hidden;padding:0;background:transparent;box-shadow:none;border-radius:15px}
 body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 .desktop-elegant-sidebar .desktop-sidebar-logo{display:block;object-fit:contain;padding:0;border:0;border-radius:11px;background:transparent;box-shadow:none}
+
+
+/* Savings Goals: keep the complete Savings Period Report content inside one
+   consistently sized panel. This scoped layout override fixes the detached
+   header appearance without changing report data or filtering behavior. */
+#savingsGoalsView .savings-report-panel {
+  display: block !important;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  margin: 18px 0 0 !important;
+  padding: 22px !important;
+  overflow: visible;
+  border: 1px solid #d8c9f3 !important;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#f4efff 0%,#fbf9ff 58%,#f1f5ff 100%) !important;
+  box-shadow: 0 12px 30px rgba(105,75,160,.09);
+}
+#savingsGoalsView .savings-report-panel > .savings-report-head {
+  display: flex !important;
+  position: static !important;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 18px !important;
+  padding: 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid #e5dcf3;
+  background: transparent;
+}
+#savingsGoalsView .savings-report-panel > .savings-report-head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#savingsGoalsView .savings-report-panel .savings-report-head h3 {
+  margin: 5px 0 0;
+  color: #62439a;
+  font-size: 18px;
+  line-height: 1.5;
+}
+#savingsGoalsView .savings-report-panel .savings-report-subtitle {
+  margin: 4px 0 0;
+  color: #796b96;
+  font-size: 12px;
+}
+#savingsGoalsView .savings-report-panel .savings-report-filters {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  width: auto;
+  margin: 0;
+}
+#savingsGoalsView .savings-report-panel .savings-report-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 130px;
+  color: #716482;
+  font-size: 12px;
+  font-weight: 700;
+}
+#savingsGoalsView .savings-report-panel .savings-report-filters select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 30px 8px 11px;
+  border: 1px solid #d8c9f3;
+  border-radius: 10px;
+  background: #fff;
+  color: #382d4d;
+  font: inherit;
+  font-size: 13px;
+}
+#savingsGoalsView .savings-report-panel > .savings-history-summary {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin: 0 0 18px !important;
+}
+#savingsGoalsView .savings-report-panel .savings-history-stat {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 15px 17px;
+  border: 1px solid #e3d9f5;
+  border-radius: 13px;
+  background: #fff;
+}
+#savingsGoalsView .savings-report-panel .savings-history-stat strong {
+  color: #62439a;
+}
+#savingsGoalsView .savings-report-panel > .savings-table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid #e9e3f1;
+  border-radius: 12px;
+  background: #fff;
+}
+#savingsGoalsView .savings-report-panel .savings-report-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#savingsGoalsView .savings-report-panel .savings-report-table thead th {
+  background: #e9e0fa;
+  color: #59417f;
+}
+#savingsGoalsView .savings-report-panel .savings-report-table tbody tr:nth-child(even) {
+  background: rgba(232,222,249,.34);
+}
+#savingsGoalsView .savings-report-panel > .transaction-pagination {
+  margin-top: 16px;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel {
+  border-color: #574477 !important;
+  background: linear-gradient(135deg,#28213a 0%,#211f36 58%,#202b43 100%) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel > .savings-report-head {
+  border-bottom-color: #403650;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-report-head h3,
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-history-stat strong {
+  color: #d6c0ff;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-report-subtitle,
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-history-stat span {
+  color: #b6a6d0;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-report-filters label {
+  color: #c6b9d9;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-report-filters select,
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-history-stat,
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-table-wrap {
+  background: #302944;
+  border-color: #574477;
+  color: #eee7f8;
+}
+:root[data-theme="dark"] #savingsGoalsView .savings-report-panel .savings-report-table thead th {
+  background: #3b3152;
+  color: #e2d4ff;
+}
+@media (max-width: 760px) {
+  #savingsGoalsView .savings-report-panel {
+    padding: 17px 14px !important;
+    border-radius: 15px;
+  }
+  #savingsGoalsView .savings-report-panel > .savings-report-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 14px !important;
+    padding-bottom: 14px;
+  }
+  #savingsGoalsView .savings-report-panel .savings-report-filters {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+    width: 100%;
+  }
+  #savingsGoalsView .savings-report-panel .savings-report-filters label {
+    min-width: 0;
+    font-size: 11px;
+  }
+  #savingsGoalsView .savings-report-panel .savings-report-filters select {
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  #savingsGoalsView .savings-report-panel > .savings-history-summary {
+    gap: 9px;
+    margin-bottom: 14px !important;
+  }
+  #savingsGoalsView .savings-report-panel .savings-history-stat {
+    padding: 12px 10px;
+  }
+  #savingsGoalsView .savings-report-panel .savings-history-stat span {
+    font-size: 10px;
+  }
+  #savingsGoalsView .savings-report-panel .savings-history-stat strong {
+    font-size: 16px;
+  }
+  #savingsGoalsView .savings-report-panel > .savings-table-wrap {
+    overflow-x: auto;
+  }
+  #savingsGoalsView .savings-report-panel .savings-report-table {
+    min-width: 640px;
+  }
+}
