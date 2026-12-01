@@ -10051,11 +10051,3 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     background: var(--surface);
   }
 }
-
-
-/* Remove the duplicate Savings Period Report from the desktop Savings Goals view. */
-@media (min-width: 761px) {
-  #savingsGoalsView > .savings-report-panel {
-    display: none !important;
-  }
-}
