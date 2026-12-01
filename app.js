@@ -688,7 +688,6 @@ function renderTopExpenseCategory(rows,targetId='summaryTopExpenseCategories',ty
   const totalCount=sorted.reduce((sum,[,item])=>sum+item.count,0);
   const label=type==='income'?'ចំណូល':'ចំណាយ';
   const periodLabel=mode==='yearly'?'ក្នុងឆ្នាំ '+(period||''):'ក្នុងខែ '+(period||'');
-  const emptyPeriod=mode==='yearly'?'ឆ្នាំនេះ':'ខែនេះ';
   const totalSummary='<div class="top-category-total'+(type==='income'?' top-category-total--income':'')+'"><div class="top-category-metrics"><div class="top-category-metric"><span>សរុប'+label+periodLabel+'</span><strong>'+money(categoryTotal)+'</strong></div><div class="top-category-metric"><span>ចំនួនប្រតិបត្តិការសរុប</span><strong>'+totalCount+' ប្រតិបត្តិការ</strong></div></div></div>';
   $(targetId).innerHTML=sorted.length?totalSummary+sorted.map(([name,item],i)=>{
    const percent=categoryTotal>0?(item.total/categoryTotal)*100:0;
