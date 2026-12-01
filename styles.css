@@ -9517,3 +9517,9 @@ dialog.savings-contribution-modal textarea:focus{
     margin:0;
   }
 }
+
+
+/* Family Finance four-member app logo */
+body:has(#loginPanel:not(.hidden)) .login-mark{overflow:hidden;padding:0;background:transparent;box-shadow:none;border-radius:15px}
+body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.desktop-elegant-sidebar .desktop-sidebar-logo{display:block;object-fit:cover;padding:0;border:0;border-radius:11px;background:transparent;box-shadow:none}
