@@ -9978,3 +9978,23 @@ body:has(#loginPanel:not(.hidden)) .login-mark{overflow:hidden;padding:0;backgro
 body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 .desktop-elegant-sidebar .desktop-sidebar-logo{display:block;object-fit:contain;padding:0;border:0;border-radius:11px;background:transparent;box-shadow:none}
 
+
+
+/* Keep the complete Savings Period Report content inside its own panel.
+   Scoped only to the Savings Goals view; report data and behavior are unchanged. */
+#savingsGoalsView > .dashboard-savings-report-panel {
+  display: flow-root;
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#savingsGoalsView > .dashboard-savings-report-panel > .savings-report-head,
+#savingsGoalsView > .dashboard-savings-report-panel > .savings-history-summary,
+#savingsGoalsView > .dashboard-savings-report-panel > .savings-table-wrap,
+#savingsGoalsView > .dashboard-savings-report-panel > .transaction-pagination {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+}
