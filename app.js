@@ -668,6 +668,8 @@ function renderTopCategoryPanel(targetId){
  const panel=target?.closest('.top-expense-panel[data-category-type]');
  if(!target||!panel)return;
  const mode=panel.querySelector('.top-category-mode')?.value||'monthly';
+ panel.querySelector('.top-category-month-control')?.classList.toggle('hidden',mode==='yearly');
+ panel.querySelector('.top-category-year-control')?.classList.toggle('hidden',mode!=='yearly');
  const period=mode==='yearly'?panel.querySelector('.top-category-year')?.value:panel.querySelector('.top-category-month')?.value;
  const rows=allTransactions.filter(item=>(item.transaction_date||'').startsWith(period||''));
  renderTopExpenseCategory(rows,targetId,panel.dataset.categoryType,mode,period);
