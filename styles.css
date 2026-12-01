@@ -10069,3 +10069,22 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
  .top-category-controls{display:grid;grid-template-columns:1fr;gap:8px}
  .top-category-controls label{min-width:0;width:100%}
 }
+
+
+/* Desktop: stack Financial Overview above Top Income Categories on Dashboard and Summary.
+   Mobile layout is intentionally unchanged. */
+@media (min-width: 761px) {
+  #dashboardView .dashboard-reports,
+  #summaryView .summary-reports {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #dashboardView .dashboard-reports > .chart-panel,
+  #dashboardView .dashboard-reports > .top-income-panel,
+  #summaryView .summary-reports > .chart-panel,
+  #summaryView .summary-reports > .top-income-panel {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0;
+  }
+}
