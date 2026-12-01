@@ -596,6 +596,25 @@ function exportMonthlyPdf(){
  report.classList.add('hidden');
  document.title=oldTitle;
 }
+function syncTopCategoryFilters(){
+ const monthOptions=$('monthFilter').innerHTML;
+ const yearOptions=$('yearFilter').innerHTML;
+ document.querySelectorAll('.top-expense-panel[data-category-type]').forEach(panel=>{
+  const monthSelect=panel.querySelector('.top-category-month');
+  const yearSelect=panel.querySelector('.top-category-year');
+  const modeSelect=panel.querySelector('.top-category-mode');
+  if(!monthSelect||!yearSelect||!modeSelect)return;
+  const previousMonth=monthSelect.value;
+  const previousYear=yearSelect.value;
+  monthSelect.innerHTML=monthOptions;
+  yearSelect.innerHTML=yearOptions;
+  monthSelect.value=previousMonth&&[...monthSelect.options].some(option=>option.value===previousMonth)?previousMonth:$('monthFilter').value;
+  yearSelect.value=previousYear&&[...yearSelect.options].some(option=>option.value===previousYear)?previousYear:$('yearFilter').value;
+  const yearly=modeSelect.value==='yearly';
+  panel.querySelector('.top-category-month-control')?.classList.toggle('hidden',yearly);
+  panel.querySelector('.top-category-year-control')?.classList.toggle('hidden',!yearly);
+ });
+}
 function renderDashboard(){
  const month=$('monthFilter').value;
  const year=$('yearFilter').value||String(new Date().getFullYear());
@@ -616,22 +635,20 @@ function renderDashboard(){
    else if(item.transaction_type==='expense')yearExpense+=amount;
   }
  }
- // Keep both expense panels populated from the same filtered transaction set,
- // even when only one of the views is currently visible.
- renderTopExpenseCategory(rows,'dashboardTopExpenseCategories','expense');
- renderTopExpenseCategory(rows,'summaryTopExpenseCategories','expense');
+ syncTopCategoryFilters();
+ renderTopCategoryPanel('dashboardTopIncomeCategories');
+ renderTopCategoryPanel('dashboardTopExpenseCategories');
+ renderTopCategoryPanel('summaryTopIncomeCategories');
+ renderTopCategoryPanel('summaryTopExpenseCategories');
  const activeView=document.querySelector('.app-view:not(.hidden)')?.id||'dashboardView';
  if(activeView==='dashboardView'){
   renderDailyActivity();
   $('monthIncome').textContent=money(income);$('monthExpense').textContent=money(expense);$('monthBalance').textContent=money(income-expense);
   $('recordCount').textContent=rows.length+' ប្រតិបត្តិការ';
-  renderTopExpenseCategory(rows,'dashboardTopIncomeCategories','income');
   renderChart('dashboardFinanceChart');
  }else if(activeView==='summaryView'){
   $('yearIncome').textContent=money(yearIncome);$('yearExpense').textContent=money(yearExpense);$('yearBalance').textContent=money(yearIncome-yearExpense);
   $('yearRecordCount').textContent=yearRows.length+' ប្រតិបត្តិការ';
-
-  renderTopExpenseCategory(rows,'summaryTopIncomeCategories','income');
   renderChart('financeChart');
  }else if(activeView==='transactionsView'){
   renderTransactionCalendar();
@@ -639,8 +656,25 @@ function renderDashboard(){
  }
 }
 window.addEventListener('family-finance:viewchange',()=>renderDashboard());
-
-function renderTopExpenseCategory(rows,targetId='summaryTopExpenseCategories',type='expense'){
+document.addEventListener('change',event=>{
+ const panel=event.target.closest('.top-expense-panel[data-category-type]');
+ if(panel&&event.target.matches('.top-category-filter')){
+  const list=panel.querySelector('.top-category-list');
+  if(list)renderTopCategoryPanel(list.id);
+ }
+});
+function renderTopCategoryPanel(targetId){
+ const target=$(targetId);
+ const panel=target?.closest('.top-expense-panel[data-category-type]');
+ if(!target||!panel)return;
+ const mode=panel.querySelector('.top-category-mode')?.value||'monthly';
+ panel.querySelector('.top-category-month-control')?.classList.toggle('hidden',mode==='yearly');
+ panel.querySelector('.top-category-year-control')?.classList.toggle('hidden',mode!=='yearly');
+ const period=mode==='yearly'?panel.querySelector('.top-category-year')?.value:panel.querySelector('.top-category-month')?.value;
+ const rows=allTransactions.filter(item=>(item.transaction_date||'').startsWith(period||''));
+ renderTopExpenseCategory(rows,targetId,panel.dataset.categoryType,mode,period);
+}
+function renderTopExpenseCategory(rows,targetId='summaryTopExpenseCategories',type='expense',mode='monthly',period=''){
   const grouped={};
   const categoryColors=['#e45757','#3478d4','#159574','#e5a52f','#8b5cf6','#e56b9f','#0f9db5','#8b9a35','#d97736','#64748b'];
   rows.filter(x=>x.transaction_type===type).forEach(x=>{
@@ -653,12 +687,13 @@ function renderTopExpenseCategory(rows,targetId='summaryTopExpenseCategories',ty
   const categoryTotal=sorted.reduce((sum,[,item])=>sum+item.total,0);
   const totalCount=sorted.reduce((sum,[,item])=>sum+item.count,0);
   const label=type==='income'?'ចំណូល':'ចំណាយ';
-  const totalSummary='<div class="top-category-total'+(type==='income'?' top-category-total--income':'')+'"><div class="top-category-metrics"><div class="top-category-metric"><span>សរុប'+label+'ទាំងអស់ក្នុងខែ</span><strong>'+money(categoryTotal)+'</strong></div><div class="top-category-metric"><span>ចំនួនប្រតិបត្តិការសរុប</span><strong>'+totalCount+' ប្រតិបត្តិការ</strong></div></div></div>';
+  const periodLabel=mode==='yearly'?'ក្នុងឆ្នាំ '+(period||''):'ក្នុងខែ '+(period||'');
+  const totalSummary='<div class="top-category-total'+(type==='income'?' top-category-total--income':'')+'"><div class="top-category-metrics"><div class="top-category-metric"><span>សរុប'+label+periodLabel+'</span><strong>'+money(categoryTotal)+'</strong></div><div class="top-category-metric"><span>ចំនួនប្រតិបត្តិការសរុប</span><strong>'+totalCount+' ប្រតិបត្តិការ</strong></div></div></div>';
   $(targetId).innerHTML=sorted.length?totalSummary+sorted.map(([name,item],i)=>{
    const percent=categoryTotal>0?(item.total/categoryTotal)*100:0;
    const color=type==='income'?'#16A34A':categoryColors[i%categoryColors.length];
    return '<div class="top-category-row" style="--category-color:'+color+'"><span class="top-category-rank">'+(i+1)+'</span><span class="top-category-name">'+escapeHtml(name)+'<small class="top-category-meta">'+item.count+' ប្រតិបត្តិការ · '+percent.toFixed(1)+'%</small><span class="top-category-bar"><span style="width:'+percent.toFixed(2)+'%"></span></span></span><strong>'+money(item.total)+'</strong></div>';
-  }).join(''):'<p class="muted">មិនទាន់មានទិន្នន័យ'+label+'ក្នុងខែនេះទេ។</p>';
+  }).join(''):'<p class="muted">មិនទាន់មានទិន្នន័យ'+label+periodLabel+'ទេ។</p>';
 }
 function renderChart(canvasId='financeChart'){
  if(!window.Chart||!$(canvasId))return;
