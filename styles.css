@@ -10644,3 +10644,17 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     background: transparent !important;
   }
 }
+
+
+/* Daily savings calendar inside SAVINGS TRANSACTIONS. */
+.savings-transaction-calendar{margin:0 0 16px}
+.savings-transaction-calendar .calendar-day.has-savings{border-color:rgba(21,149,116,.42);background:rgba(21,149,116,.07)}
+.savings-transaction-calendar .calendar-day.has-savings .calendar-day-count{color:var(--corp-green);font-weight:700}
+.savings-transaction-calendar .calendar-day.selected{border-color:var(--corp-green);background:rgba(21,149,116,.14)}
+.savings-transaction-calendar .calendar-day-count{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+.savings-transaction-calendar .calendar-day{min-height:72px}
+@media(max-width:520px){
+ .savings-transaction-calendar .calendar-day{min-height:58px;padding:4px}
+ .savings-transaction-calendar .calendar-day.selected{padding:3px}
+ .savings-transaction-calendar .calendar-day-count{font-size:8px}
+}
