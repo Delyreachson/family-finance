@@ -10,6 +10,8 @@ let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoal
 // Coalesce overlapping reads and avoid refetching unchanged savings data on every page visit.
 let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLastLoadedAt=0;
 let savingsContributionPage = 1;
+let savingsCalendarMonth = localDate(new Date()).slice(0,7);
+let selectedSavingsDate = null;
 const SAVINGS_CONTRIBUTIONS_PER_PAGE = 10;
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
 const SAVINGS_PERIOD_REPORT_PER_PAGE = 10;
@@ -1363,9 +1365,47 @@ function renderSavingsGoals(){
  $('savingsGoalsList').innerHTML='<table class="savings-goals-table"><thead><tr><th>ល.រ</th><th>ឈ្មោះគោលដៅ</th><th>ចំនួនគោលដៅ</th><th>សន្សំបាន</th><th>នៅសល់</th><th>កាលបរិច្ឆេទ</th><th>ស្ថានភាព</th><th>សកម្មភាព</th></tr></thead><tbody>'+rows+'</tbody></table>';
  renderSavingsContributionHistory();
 }
+function renderSavingsCalendar(entries){
+ const grid=$('savingsContributionCalendarGrid');
+ if(!grid)return;
+ const [year,month]=savingsCalendarMonth.split('-').map(Number);
+ const firstDay=new Date(year,month-1,1);
+ const daysInMonth=new Date(year,month,0).getDate();
+ const mondayOffset=(firstDay.getDay()+6)%7;
+ const monthLabel=new Intl.DateTimeFormat('km-KH',{month:'long',year:'numeric'}).format(firstDay);
+ $('savingsCalendarMonthLabel').textContent=monthLabel;
+ const totalsByDate=new Map();
+ entries.forEach(item=>{
+  if(!item.date)return;
+  const current=totalsByDate.get(item.date)||{amount:0,count:0};
+  current.amount+=item.amount;current.count+=1;totalsByDate.set(item.date,current);
+ });
+ let cells='';
+ for(let i=0;i<mondayOffset;i++)cells+='<span class="calendar-empty" aria-hidden="true"></span>';
+ for(let day=1;day<=daysInMonth;day++){
+  const date=savingsCalendarMonth+'-'+String(day).padStart(2,'0');
+  const total=totalsByDate.get(date);
+  const amount=total?savingsMoney(total.amount,'KHR'):'';
+  const selected=selectedSavingsDate===date;
+  cells+='<button type="button" class="calendar-day savings-calendar-day'+(selected?' selected':'')+(total?' has-savings':'')+'" data-savings-calendar-date="'+date+'" aria-pressed="'+String(selected)+'" aria-label="'+date+(total?' សន្សំបាន '+amount:' មិនមានការសន្សំ')+'">'+
+   '<span class="calendar-day-number">'+day+'</span>'+
+   (total?'<span class="calendar-day-count">សន្សំ '+escapeHtml(amount)+'</span>':'<span class="calendar-day-count">&nbsp;</span>')+
+  '</button>';
+ }
+ grid.innerHTML=cells;
+ const selectedTotal=selectedSavingsDate?totalsByDate.get(selectedSavingsDate):null;
+ const selection=$('savingsCalendarSelectionMessage');
+ if(selectedSavingsDate){
+  selection.textContent='ថ្ងៃ '+savingsDateLabel(selectedSavingsDate)+' · សន្សំសរុប '+savingsMoney(selectedTotal?.amount||0,'KHR')+' · '+(selectedTotal?.count||0)+' ប្រតិបត្តិការ';
+  $('savingsCalendarClearFilter').classList.remove('hidden');
+ }else{
+  selection.textContent='ចុចលើថ្ងៃណាមួយ ដើម្បីមើលចំនួនប្រាក់សន្សំ និងប្រតិបត្តិការនៅថ្ងៃនោះ។';
+  $('savingsCalendarClearFilter').classList.add('hidden');
+ }
+}
 function renderSavingsContributionHistory(){
-  renderSavingsPeriodReport('savings');
-  renderSavingsPeriodReport('dashboardSavings');
+ renderSavingsPeriodReport('savings');
+ renderSavingsPeriodReport('dashboardSavings');
  const khrContributions=savingsGoalContributionsData.filter(item=>(item.currency||'KHR').toUpperCase()==='KHR');
  const totalSavedKHR=khrContributions.reduce((sum,item)=>sum+(Number(item.amount)||0),0);
  $('savingsTotalKHR').textContent=savingsMoney(totalSavedKHR,'KHR');
@@ -1376,12 +1416,14 @@ function renderSavingsContributionHistory(){
   title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',
   amount:Number(item.amount)||0,note:item.note||'—'
  })).sort((a,b)=>(Date.parse(b.sortDate||'')||0)-(Date.parse(a.sortDate||'')||0));
- $('savingsContributionCount').textContent=String(entries.length);
- const total=entries.length;
+ renderSavingsCalendar(entries);
+ const visibleEntries=selectedSavingsDate?entries.filter(item=>item.date===selectedSavingsDate):entries;
+ const total=visibleEntries.length;
+ $('savingsContributionCount').textContent=String(total);
  const pageCount=Math.ceil(total/SAVINGS_CONTRIBUTIONS_PER_PAGE);
  savingsContributionPage=Math.max(1,Math.min(savingsContributionPage,Math.max(1,pageCount)));
  const startIndex=(savingsContributionPage-1)*SAVINGS_CONTRIBUTIONS_PER_PAGE;
- const rows=entries.slice(startIndex,startIndex+SAVINGS_CONTRIBUTIONS_PER_PAGE);
+ const rows=visibleEntries.slice(startIndex,startIndex+SAVINGS_CONTRIBUTIONS_PER_PAGE);
  $('savingsContributionRows').innerHTML=rows.length?rows.map((item,index)=>{
   const actions=
    '<button type="button" class="btn btn-danger savings-action-delete" data-savings-delete-contribution="'+escapeHtml(item.id)+'" aria-label="លុបប្រតិបត្តិការសន្សំ">លុប</button>'+
@@ -1396,7 +1438,7 @@ function renderSavingsContributionHistory(){
    '<td data-label="កំណត់ចំណាំ">'+escapeHtml(item.note)+'</td>'+
    '<td data-label="សកម្មភាព" class="savings-contribution-actions">'+actions+'</td>'+
   '</tr>';
- }).join(''):'<tr><td colspan="7" class="empty">មិនទាន់មានប្រតិបត្តិការដាក់ប្រាក់សន្សំទេ។ សូមបញ្ចូលព័ត៌មានក្នុង NEW SAVINGS PLAN ខាងលើ។</td></tr>';
+ }).join():'<tr><td colspan="7" class="empty">'+(selectedSavingsDate?'មិនមានប្រតិបត្តិការសន្សំនៅថ្ងៃនេះទេ។':'មិនទាន់មានប្រតិបត្តិការដាក់ប្រាក់សន្សំទេ។ សូមបញ្ចូលព័ត៌មានក្នុង NEW SAVINGS PLAN ខាងលើ។')+'</td></tr>';
  if(!total){$('savingsContributionPagination').innerHTML='';return}
  const firstPage=Math.max(1,savingsContributionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
@@ -1620,7 +1662,28 @@ function bindSavingsPeriodReport(instance,ids){
 }
 bindSavingsPeriodReport('savings',{month:'savingsReportMonthFilter',year:'savingsReportYearFilter',pagination:'savingsPeriodReportPagination'});
 bindSavingsPeriodReport('dashboardSavings',{month:'dashboardSavingsReportMonthFilter',year:'dashboardSavingsReportYearFilter',pagination:'dashboardSavingsPeriodReportPagination'});
- $('savingsContributionPagination').addEventListener('click',event=>{
+ $('savingsCalendarPrev').addEventListener('click',()=>{
+ const [year,month]=savingsCalendarMonth.split('-').map(Number);
+ const previous=new Date(year,month-2,1);
+ savingsCalendarMonth=localDate(previous).slice(0,7);
+ selectedSavingsDate=null;savingsContributionPage=1;renderSavingsContributionHistory();
+});
+$('savingsCalendarNext').addEventListener('click',()=>{
+ const [year,month]=savingsCalendarMonth.split('-').map(Number);
+ const next=new Date(year,month,1);
+ savingsCalendarMonth=localDate(next).slice(0,7);
+ selectedSavingsDate=null;savingsContributionPage=1;renderSavingsContributionHistory();
+});
+$('savingsCalendarClearFilter').addEventListener('click',()=>{
+ selectedSavingsDate=null;savingsContributionPage=1;renderSavingsContributionHistory();
+});
+$('savingsContributionCalendarGrid').addEventListener('click',event=>{
+ const day=event.target.closest('[data-savings-calendar-date]');if(!day)return;
+ selectedSavingsDate=day.dataset.savingsCalendarDate;
+ savingsCalendarMonth=selectedSavingsDate.slice(0,7);
+ savingsContributionPage=1;renderSavingsContributionHistory();
+});
+$('savingsContributionPagination').addEventListener('click',event=>{
  const button=event.target.closest('[data-savings-page]');
  if(!button||button.disabled)return;
  savingsContributionPage=Number(button.dataset.savingsPage)||1;
