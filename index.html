@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=mobile-readable-typography-20261202-v1">
+  <link rel="stylesheet" href="styles.css?v=modern-finance-menu-icons-20261202-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -65,30 +65,30 @@
           <span class="desktop-sidebar-brand-copy"><strong>Family Finance</strong><span>FAMILY WORKSPACE</span></span>
         </div>
         <nav class="modern-tab-nav sidebar-nav desktop-elegant-nav" aria-label="ការរុករកផ្នែកកម្មវិធី">
-          <a href="#dashboardView" aria-current="page"><span class="sidebar-link-icon" aria-hidden="true">⌂</span><span class="sidebar-link-label">ទំព័រដើម</span></a>
-          <a href="#transactionsView"><span class="sidebar-link-icon" aria-hidden="true">▣</span><span class="sidebar-link-label">ប្រតិបត្តិការ</span></a>
-          <a href="#savingsGoalsView"><span class="sidebar-link-icon" aria-hidden="true">◎</span><span class="sidebar-link-label">គោលដៅសន្សំ</span></a>
-          <a href="#summaryView"><span class="sidebar-link-icon" aria-hidden="true">◉</span><span class="sidebar-link-label">សង្ខេបសរុប</span></a>
-          <a href="#categoriesView"><span class="sidebar-link-icon" aria-hidden="true">▦</span><span class="sidebar-link-label">ប្រភេទចំណូល/ចំណាយ</span></a>
-          <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true">⇩</span><span class="sidebar-link-label">Export &amp; Backup</span></a>
-          <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true">🌙</span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
-          <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true">🔒</span><span class="sidebar-link-label">ប្តូរ Password</span></button>
-          <button id="logoutBtn" class="sidebar-action-btn sidebar-logout-btn hidden" type="button" aria-label="ចាកចេញ" title="ចាកចេញ"><span class="sidebar-link-icon" aria-hidden="true">⇥</span><span class="sidebar-link-label">ចាកចេញ</span></button>
+          <a href="#dashboardView" aria-current="page"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span class="sidebar-link-label">ទំព័រដើម</span></a>
+          <a href="#transactionsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h13l-3-3"></path><path d="m20 7-3 3"></path><path d="M17 17H4l3 3"></path><path d="m4 17 3-3"></path></svg></span><span class="sidebar-link-label">ប្រតិបត្តិការ</span></a>
+          <a href="#savingsGoalsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 8.5A7.5 7.5 0 0 0 6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2.2a7.5 7.5 0 0 0 13.3-5"></path><path d="M7 7 5 4"></path><circle cx="16" cy="11" r="1"></circle><path d="M20 5v4h-4"></path></svg></span><span class="sidebar-link-label">គោលដៅសន្សំ</span></a>
+          <a href="#summaryView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span class="sidebar-link-label">សង្ខេបសរុប</span></a>
+          <a href="#categoriesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span class="sidebar-link-label">ប្រភេទចំណូល/ចំណាយ</span></a>
+          <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span><span class="sidebar-link-label">Export &amp; Backup</span></a>
+          <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
+          <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span class="sidebar-link-label">ប្តូរ Password</span></button>
+          <button id="logoutBtn" class="sidebar-action-btn sidebar-logout-btn hidden" type="button" aria-label="ចាកចេញ" title="ចាកចេញ"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span class="sidebar-link-label">ចាកចេញ</span></button>
         </nav>
       </aside>
       <nav class="mobile-bottom-nav" aria-label="ការរុករកផ្នែកសំខាន់ៗ">
-        <a href="#dashboardView" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"></path></svg></span><span>ទំព័រដើម</span></a>
-        <a href="#transactionsView"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v18l-2-1.5L12 21l-4-1.5L6 21z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span><span>ប្រតិបត្តិការ</span></a>
-        <a href="#savingsGoalsView"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 9.5h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z"></path><path d="M2.5 11V7a2 2 0 0 1 2-2H17M16 14h5"></path><circle cx="16" cy="14" r=".8"></circle></svg></span><span>គោលដៅសន្សំ</span></a>
-        <a href="#summaryView"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v9h9"></path><path d="M19.5 16A9 9 0 1 1 8 3.6"></path></svg></span><span>សង្ខេបសរុប</span></a>
-        <button id="mobileMoreToggle" type="button" aria-expanded="false" aria-controls="mobileMoreMenu" aria-label="បង្ហាញ Menu បន្ថែម"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></span><span>ការកំណត់</span></button>
+        <a href="#dashboardView" aria-current="page"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span>ទំព័រដើម</span></a>
+        <a href="#transactionsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h13l-3-3"></path><path d="m20 7-3 3"></path><path d="M17 17H4l3 3"></path><path d="m4 17 3-3"></path></svg></span><span>ប្រតិបត្តិការ</span></a>
+        <a href="#savingsGoalsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 8.5A7.5 7.5 0 0 0 6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2.2a7.5 7.5 0 0 0 13.3-5"></path><path d="M7 7 5 4"></path><circle cx="16" cy="11" r="1"></circle><path d="M20 5v4h-4"></path></svg></span><span>គោលដៅសន្សំ</span></a>
+        <a href="#summaryView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span>សង្ខេបសរុប</span></a>
+        <button id="mobileMoreToggle" type="button" aria-expanded="false" aria-controls="mobileMoreMenu" aria-label="បង្ហាញ Menu បន្ថែម"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle></svg></span><span>ការកំណត់</span></button>
       </nav>
       <nav id="mobileMoreMenu" class="mobile-more-menu hidden" aria-label="Menu បន្ថែម">
-        <a href="#categoriesView"><span aria-hidden="true">▦</span> ប្រភេទចំណូល/ចំណាយ</a>
-        <a href="#exportView"><span aria-hidden="true">⇩</span> Export &amp; Backup</a>
-        <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true">🌙</span><span class="mobile-utility-label">Dark Mode</span></button>
-        <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true">🔒</span><span>ប្តូរ Password</span></button>
-        <button id="mobileLogoutBtn" type="button" aria-label="ចាកចេញ"><span class="mobile-utility-icon" aria-hidden="true">⇥</span><span>ចាកចេញ</span></button>
+        <a href="#categoriesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span> ប្រភេទចំណូល/ចំណាយ</a>
+        <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
+        <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="mobile-utility-label">Dark Mode</span></button>
+        <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
+        <button id="mobileLogoutBtn" type="button" aria-label="ចាកចេញ"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span>ចាកចេញ</span></button>
       </nav>
       <section id="dashboardView" class="app-view">
       
@@ -343,7 +343,7 @@
     const dark=document.documentElement.dataset.theme==='dark';
     const icon=button.querySelector('.mobile-utility-icon');
     const label=button.querySelector('.mobile-utility-label');
-    if(icon)icon.textContent=dark?'☀️':'🌙';
+    if(icon)icon.innerHTML=dark?'<svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>':'<svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>';
     if(label)label.textContent=dark?'Light Mode':'Dark Mode';
     button.setAttribute('aria-label',dark?'ប្ដូរទៅ Light Mode':'ប្ដូរទៅ Dark Mode');
     button.setAttribute('aria-pressed',String(dark));
