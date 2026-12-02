@@ -12,18 +12,16 @@ let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLas
 let savingsContributionPage = 1;
 let savingsCalendarMonth = localDate(new Date()).slice(0,7);
 let selectedSavingsDate = null;
-function getSavingsContributionsPerPage(){return window.matchMedia('(max-width: 760px)').matches?5:10;}
-let lastSavingsContributionsPerPage=getSavingsContributionsPerPage();
+function getResponsivePaginationPageSize(){return window.matchMedia('(max-width: 760px)').matches?5:10;}
+let lastResponsivePaginationPageSize=getResponsivePaginationPageSize();
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
-const SAVINGS_PERIOD_REPORT_PER_PAGE = 10;
 let transactionPage = 1;
 // Date inputs show today's date initially, but do not filter until the user selects a date.
 let transactionDateFilterActive = false;
 let dailyTransactionPage = 1;
 let calendarMonth = localDate(new Date()).slice(0,7);
 let selectedActivityDate = localDate(new Date());
-const TRANSACTIONS_PER_PAGE = 10;
-const DAILY_TRANSACTIONS_PER_PAGE = 10;
+
 // Theme preference is stored locally on this device; it does not affect family data.
 const THEME_STORAGE_KEY = 'family-finance-theme';
 function syncBrowserChromeTheme(theme){
@@ -767,16 +765,17 @@ function renderDailyActivity(){
  grid.innerHTML=cells.join('');$('dailyCalendarSelectionMessage').textContent=selectedActivityDate?'កំពុងបង្ហាញប្រតិបត្តិការថ្ងៃ '+selectedActivityDate:'ជ្រើសរើសថ្ងៃណាមួយ ដើម្បីមើលប្រតិបត្តិការតាមថ្ងៃ';
  const filtered=selectedActivityDate?allTransactions.filter(x=>(x.transaction_date||'')===selectedActivityDate):allTransactions,inc=filtered.filter(x=>x.transaction_type==='income').reduce((s,x)=>s+(Number(x.amount)||0),0),exp=filtered.filter(x=>x.transaction_type==='expense').reduce((s,x)=>s+(Number(x.amount)||0),0);
  $('dailyTransactionSummary').innerHTML='<article class="search-total income"><span>ចំណូលសរុប</span><strong>'+money(inc)+'</strong></article><article class="search-total expense"><span>ចំណាយសរុប</span><strong>'+money(exp)+'</strong></article><article class="search-total balance"><span>សមតុល្យសុទ្ធ</span><strong>'+money(inc-exp)+'</strong></article><article class="search-total count"><span>ចំនួនប្រតិបត្តិការ</span><strong>'+filtered.length+' ប្រតិបត្តិការ</strong></article>';
- const pageCount=Math.ceil(filtered.length/DAILY_TRANSACTIONS_PER_PAGE);
+ const perPage=getResponsivePaginationPageSize();
+ const pageCount=Math.ceil(filtered.length/perPage);
  dailyTransactionPage=Math.max(1,Math.min(dailyTransactionPage,Math.max(1,pageCount)));
- const startIndex=(dailyTransactionPage-1)*DAILY_TRANSACTIONS_PER_PAGE;
- const rows=filtered.slice(startIndex,startIndex+DAILY_TRANSACTIONS_PER_PAGE);
+ const startIndex=(dailyTransactionPage-1)*perPage;
+ const rows=filtered.slice(startIndex,startIndex+perPage);
  $('dailyTransactionRows').innerHTML=rows.length?rows.map((x,n)=>'<tr><td class="transaction-number">'+(startIndex+n+1)+'</td><td>'+escapeHtml(x.transaction_date||'')+'</td><td><strong>'+escapeHtml(x.category)+'</strong><br><span class="muted">'+escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))+'</span></td><td class="'+(x.transaction_type==='income'?'amount-in':'amount-out')+'">'+(x.transaction_type==='income'?'+':'−')+money(x.amount)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">'+(selectedActivityDate?'មិនមានប្រតិបត្តិការនៅថ្ងៃ '+escapeHtml(selectedActivityDate)+' ទេ។':'មិនទាន់មានប្រតិបត្តិការទេ។')+'</td></tr>';
  const firstPage=Math.max(1,dailyTransactionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
  const pageButtons=[];
  for(let page=firstPage;page<=lastPage;page++)pageButtons.push('<button type="button" class="pagination-page'+(page===dailyTransactionPage?' active':'')+'" data-daily-page="'+page+'" aria-label="ទំព័រ '+page+'" aria-current="'+(page===dailyTransactionPage?'page':'false')+'">'+page+'</button>');
- $('dailyTransactionPagination').innerHTML=filtered.length?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+DAILY_TRANSACTIONS_PER_PAGE,filtered.length)+' ក្នុង '+filtered.length+' កំណត់ត្រា</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-daily-page="'+(dailyTransactionPage-1)+'" '+(dailyTransactionPage===1?'disabled':'')+'>មុន</button>'+pageButtons.join('')+'<button type="button" class="pagination-nav" data-daily-page="'+(dailyTransactionPage+1)+'" '+(dailyTransactionPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
+ $('dailyTransactionPagination').innerHTML=filtered.length?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,filtered.length)+' ក្នុង '+filtered.length+' កំណត់ត្រា</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-daily-page="'+(dailyTransactionPage-1)+'" '+(dailyTransactionPage===1?'disabled':'')+'>មុន</button>'+pageButtons.join('')+'<button type="button" class="pagination-nav" data-daily-page="'+(dailyTransactionPage+1)+'" '+(dailyTransactionPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
 }
 $('dailyCalendarPrev').addEventListener('click',()=>{const [y,m]=calendarMonth.split('-').map(Number),d=new Date(y,m-2,1);calendarMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');renderDailyActivity()});
 $('dailyCalendarNext').addEventListener('click',()=>{const [y,m]=calendarMonth.split('-').map(Number),d=new Date(y,m,1);calendarMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');renderDailyActivity()});
@@ -836,21 +835,22 @@ function renderRows(rows){
  const expenseTotal=filtered.filter(x=>x.transaction_type==='expense').reduce((s,x)=>s+(Number(x.amount)||0),0);
  const netTotal=incomeTotal-expenseTotal;
  $('transactionSummary').innerHTML='<article class="search-total income"><span>ចំណូលសរុប</span><strong>'+money(incomeTotal)+'</strong></article><article class="search-total expense"><span>ចំណាយសរុប</span><strong>'+money(expenseTotal)+'</strong></article><article class="search-total balance"><span>សមតុល្យសុទ្ធ</span><strong>'+money(netTotal)+'</strong></article><article class="search-total count"><span>ចំនួនប្រតិបត្តិការ</span><strong>'+filtered.length+' ប្រតិបត្តិការ</strong></article>';
- const pageCount=Math.ceil(filtered.length/TRANSACTIONS_PER_PAGE);
+ const perPage=getResponsivePaginationPageSize();
+ const pageCount=Math.ceil(filtered.length/perPage);
  transactionPage=Math.max(1,Math.min(transactionPage,Math.max(1,pageCount)));
  if(!filtered.length){
   $('transactionRows').innerHTML='<tr><td colspan="5" class="empty">រកមិនឃើញប្រតិបត្តិការដែលត្រូវនឹងលក្ខខណ្ឌស្វែងរកទេ</td></tr>';
   $('transactionPagination').innerHTML='';
   return;
  }
- const startIndex=(transactionPage-1)*TRANSACTIONS_PER_PAGE;
- const pageRows=filtered.slice(startIndex,startIndex+TRANSACTIONS_PER_PAGE);
+ const startIndex=(transactionPage-1)*perPage;
+ const pageRows=filtered.slice(startIndex,startIndex+perPage);
  $('transactionRows').innerHTML=pageRows.map((x,index)=>`<tr><td class="transaction-number">${startIndex+index+1}</td><td>${escapeHtml(x.transaction_date||'')}</td><td><strong>${escapeHtml(x.category)}</strong><br><span class="muted">${escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))}</span></td><td class="${x.transaction_type==='income'?'amount-in':'amount-out'}">${x.transaction_type==='income'?'+':'−'}${money(x.amount)}</td><td><div class="transaction-row-actions"><button class="edit" data-edit="${x.id}" aria-label="កែប្រែប្រតិបត្តិការ" title="កែប្រែ">✎ កែ</button><button class="duplicate" data-duplicate="${x.id}" aria-label="ចម្លងប្រតិបត្តិការ" title="ចម្លងប្រតិបត្តិការ">⧉ ចម្លង</button><button class="delete" data-delete="${x.id}" aria-label="លុបប្រតិបត្តិការ" title="លុប"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button></div></td></tr>`).join('');
  const pageButtons=[];
  const firstPage=Math.max(1,transactionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
  for(let page=firstPage;page<=lastPage;page++)pageButtons.push('<button type="button" class="pagination-page'+(page===transactionPage?' active':'')+'" data-page="'+page+'" aria-label="ទំព័រ '+page+'" aria-current="'+(page===transactionPage?'page':'false')+'">'+page+'</button>');
- $('transactionPagination').innerHTML='<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+TRANSACTIONS_PER_PAGE,filtered.length)+' ក្នុង '+filtered.length+' ប្រតិបត្តិការ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-page="'+(transactionPage-1)+'" '+(transactionPage===1?'disabled':'')+'>មុន</button>'+pageButtons.join('')+'<button type="button" class="pagination-nav" data-page="'+(transactionPage+1)+'" '+(transactionPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>';
+ $('transactionPagination').innerHTML='<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,filtered.length)+' ក្នុង '+filtered.length+' ប្រតិបត្តិការ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-page="'+(transactionPage-1)+'" '+(transactionPage===1?'disabled':'')+'>មុន</button>'+pageButtons.join('')+'<button type="button" class="pagination-nav" data-page="'+(transactionPage+1)+'" '+(transactionPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>';
 }
 let transactionModal=null,transactionFormHome=null,transactionFormNext=null;
 function ensureTransactionModal(){
@@ -1421,7 +1421,7 @@ function renderSavingsContributionHistory(){
  const visibleEntries=selectedSavingsDate?entries.filter(item=>item.date===selectedSavingsDate):entries;
  const total=visibleEntries.length;
  $('savingsContributionCount').textContent=String(total);
- const perPage=getSavingsContributionsPerPage();
+ const perPage=getResponsivePaginationPageSize();
  const pageCount=Math.ceil(total/perPage);
  savingsContributionPage=Math.max(1,Math.min(savingsContributionPage,Math.max(1,pageCount)));
  const startIndex=(savingsContributionPage-1)*perPage;
@@ -1470,10 +1470,11 @@ function renderSavingsPeriodReport(instance='savings'){
   .filter(item=>(selectedMonth==='all'||item.date.slice(5,7)===selectedMonth)&&(year==='all'||item.date.slice(0,4)===year))
   .sort((a,b)=>(Date.parse(b.sortDate||'')||0)-(Date.parse(a.sortDate||'')||0));
  $(ids.total).textContent=savingsMoney(entries.reduce((sum,item)=>sum+item.amount,0),'KHR');$(ids.count).textContent=String(entries.length);
- const pageCount=Math.ceil(entries.length/SAVINGS_PERIOD_REPORT_PER_PAGE);
+ const perPage=getResponsivePaginationPageSize();
+ const pageCount=Math.ceil(entries.length/perPage);
  savingsPeriodReportPages[instance]=Math.max(1,Math.min(savingsPeriodReportPages[instance],Math.max(1,pageCount)));
- const currentPage=savingsPeriodReportPages[instance],startIndex=(currentPage-1)*SAVINGS_PERIOD_REPORT_PER_PAGE;
- const pageEntries=entries.slice(startIndex,startIndex+SAVINGS_PERIOD_REPORT_PER_PAGE);
+ const currentPage=savingsPeriodReportPages[instance],startIndex=(currentPage-1)*perPage;
+ const pageEntries=entries.slice(startIndex,startIndex+perPage);
  rowsElement.innerHTML=pageEntries.length?pageEntries.map((item,index)=>'<tr class="savings-contribution-entry">'+
   '<td data-label="ល.រ" class="transaction-number">'+(startIndex+index+1)+'</td>'+
   '<td data-label="ប្រភេទ"><span class="savings-entry-type is-contribution">ដាក់ប្រាក់សន្សំ</span></td>'+
@@ -1484,7 +1485,7 @@ function renderSavingsPeriodReport(instance='savings'){
  const pagination=$(ids.pagination);if(!pagination)return;if(!entries.length){pagination.innerHTML='';return}
  const firstPage=Math.max(1,currentPage-2),lastPage=Math.min(pageCount,firstPage+4),pageButtons=[];
  for(let page=firstPage;page<=lastPage;page++)pageButtons.push('<button type="button" class="pagination-page'+(page===currentPage?' active':'')+'" data-savings-report-page="'+page+'" aria-label="ទំព័រ '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>');
- pagination.innerHTML='<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+SAVINGS_PERIOD_REPORT_PER_PAGE,entries.length)+' ក្នុង '+entries.length+' កំណត់ត្រា</span>'+
+ pagination.innerHTML='<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,entries.length)+' ក្នុង '+entries.length+' កំណត់ត្រា</span>'+
   '<div class="pagination-controls"><button type="button" class="pagination-nav" data-savings-report-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+'>មុន</button>'+pageButtons.join('')+
   '<button type="button" class="pagination-nav" data-savings-report-page="'+(currentPage+1)+'" '+(currentPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>';
 }
@@ -1692,5 +1693,5 @@ $('savingsContributionPagination').addEventListener('click',event=>{
  renderSavingsContributionHistory();
 });
 
-window.addEventListener('resize',()=>{const nextSize=getSavingsContributionsPerPage();if(nextSize!==lastSavingsContributionsPerPage){lastSavingsContributionsPerPage=nextSize;savingsContributionPage=1;renderSavingsContributionHistory()}});
+window.addEventListener('resize',()=>{const nextSize=getResponsivePaginationPageSize();if(nextSize!==lastResponsivePaginationPageSize){lastResponsivePaginationPageSize=nextSize;transactionPage=1;dailyTransactionPage=1;savingsContributionPage=1;savingsPeriodReportPages={savings:1,dashboardSavings:1};renderDashboard();renderSavingsContributionHistory()}});
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='savingsGoalsView'&&Date.now()-savingsGoalsLastLoadedAt>30000)void loadSavingsGoals()});
