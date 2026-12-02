@@ -10855,3 +10855,69 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   align-items: center;
   justify-content: center;
 }
+
+
+/* Family Finance standard text-color system.
+   Neutral text is shared across desktop/mobile; semantic colors are reserved
+   for income/savings and expense/error states. Layout and surfaces are unchanged. */
+:root {
+  --text-main: #202b3c;
+  --text-muted: #64748b;
+  --text-success: #16834a;
+  --text-danger: #dc3545;
+}
+:root[data-theme="dark"] {
+  --text-main: #e8eef8;
+  --text-muted: #a6b4c8;
+  --text-success: #58c98b;
+  --text-danger: #ff858d;
+}
+
+/* Standard neutral text across application content and form controls. */
+#appPanel .app-view {
+  color: var(--text-main);
+}
+#appPanel .app-view h1,
+#appPanel .app-view h2,
+#appPanel .app-view h3,
+#appPanel .app-view h4,
+#appPanel .app-view h5,
+#appPanel .app-view h6,
+#appPanel .app-view p,
+#appPanel .app-view td,
+#appPanel .app-view input,
+#appPanel .app-view select,
+#appPanel .app-view textarea {
+  color: var(--text-main);
+}
+#appPanel .app-view label,
+#appPanel .app-view small,
+#appPanel .app-view .muted,
+#appPanel .app-view .eyebrow,
+#appPanel .app-view th,
+#appPanel .app-view .empty,
+#appPanel .app-view .pagination-info,
+#appPanel .app-view .form-hint,
+#appPanel .app-view .field-hint,
+#appPanel .app-view .savings-report-subtitle,
+#appPanel .app-view td::before {
+  color: var(--text-muted);
+}
+
+/* Semantic colors: green for incoming/saved money, red for outgoing money/errors. */
+#appPanel .app-view .amount-in,
+#appPanel .app-view .income strong,
+#appPanel .app-view .savings-amount,
+#appPanel .app-view .savings-history-stat-khr strong,
+#appPanel .app-view .message:not(.error) {
+  color: var(--text-success) !important;
+}
+#appPanel .app-view .amount-out,
+#appPanel .app-view .expense strong,
+#appPanel .app-view .message.error,
+#appPanel .app-view .text-danger,
+#appPanel .app-view .error-text {
+  color: var(--text-danger) !important;
+}
+
+/* Preserve the established green navigation color and red Logout treatment. */
