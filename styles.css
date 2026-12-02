@@ -10495,7 +10495,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   #appPanel .app-view table:not(.pdf-table) thead th {
     padding:10px !important;
     color:var(--text-muted) !important;
-    background:var(--surface-soft) !important;
+    background:transparent !important;
     border-bottom:1px solid var(--border-main) !important;
     font-size:12px !important;
     font-weight:700 !important;
