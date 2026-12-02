@@ -10088,3 +10088,60 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     min-width: 0;
   }
 }
+
+
+/* Savings Goals: keep the complete Savings Period Report panel and fit its
+   six-column table within the desktop content width. Mobile rules are untouched. */
+@media (min-width: 761px) {
+  #savingsGoalsView > section.dashboard-savings-report-panel {
+    flex: 0 0 auto !important;
+    align-self: stretch;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #savingsGoalsView > section.dashboard-savings-report-panel > .savings-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  #savingsGoalsView .savings-report-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  #savingsGoalsView .savings-report-table thead th,
+  #savingsGoalsView .savings-report-table tbody td {
+    box-sizing: border-box;
+    padding: 10px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
+  }
+
+  #savingsGoalsView .savings-report-table thead th:nth-child(1),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(1) { width: 5%; text-align: center; }
+  #savingsGoalsView .savings-report-table thead th:nth-child(2),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(2) { width: 13%; }
+  #savingsGoalsView .savings-report-table thead th:nth-child(3),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(3) { width: 15%; }
+  #savingsGoalsView .savings-report-table thead th:nth-child(4),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(4) { width: 20%; }
+  #savingsGoalsView .savings-report-table thead th:nth-child(5),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(5) { width: 18%; }
+  #savingsGoalsView .savings-report-table thead th:nth-child(6),
+  #savingsGoalsView .savings-report-table tbody td:nth-child(6) { width: 29%; }
+
+  #savingsGoalsView .savings-report-table tbody td.savings-amount {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
