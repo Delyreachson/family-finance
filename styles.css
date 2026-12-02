@@ -10821,6 +10821,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 
 /* Modern Finance menu icon system: consistent line icons across desktop and mobile navigation. */
 .sidebar-link-icon .finance-menu-svg,
+.theme-icon .finance-menu-svg,
 .mobile-bottom-nav .finance-menu-svg,
 .mobile-more-menu .finance-menu-svg,
 .mobile-utility-icon .finance-menu-svg {
