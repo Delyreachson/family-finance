@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=dashboard-savings-report-plain-rows-20261202-v1">
+  <link rel="stylesheet" href="styles.css?v=savings-daily-calendar-20261202-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -256,6 +256,16 @@
             <article class="savings-history-stat savings-history-stat-khr"><span>ចំនួនសន្សំសរុប (KHR)</span><strong id="savingsTotalKHR">0 ៛</strong></article>
             <article class="savings-history-stat savings-history-stat-count"><span>កំណត់ត្រាសរុប</span><strong id="savingsContributionCount">0</strong></article>
           </div>
+          <section class="transaction-calendar savings-transaction-calendar" aria-labelledby="savingsContributionCalendarTitle">
+            <div class="calendar-heading">
+              <div><div class="eyebrow">SAVINGS CALENDAR</div><h4 id="savingsContributionCalendarTitle">ប្រតិទិនប្រាក់សន្សំប្រចាំថ្ងៃ</h4></div>
+              <div class="calendar-controls"><button id="savingsCalendarPrev" type="button" aria-label="ខែមុន">‹</button><strong id="savingsCalendarMonthLabel" aria-live="polite"></strong><button id="savingsCalendarNext" type="button" aria-label="ខែបន្ទាប់">›</button></div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>ចន្ទ</span><span>អង្គារ</span><span>ពុធ</span><span>ព្រហ</span><span>សុក្រ</span><span>សៅរ៍</span><span>អាទិត្យ</span></div>
+            <div id="savingsContributionCalendarGrid" class="calendar-grid" aria-label="ប្រតិទិនប្រាក់សន្សំ"></div>
+            <div class="calendar-legend"><span><i class="calendar-income-dot"></i> មានការសន្សំ</span><button id="savingsCalendarClearFilter" class="hidden" type="button">មើលប្រតិបត្តិការទាំងអស់</button></div>
+            <p id="savingsCalendarSelectionMessage" class="muted calendar-selection" aria-live="polite">ចុចលើថ្ងៃណាមួយ ដើម្បីមើលចំនួនប្រាក់សន្សំ និងប្រតិបត្តិការនៅថ្ងៃនោះ។</p>
+          </section>
           <div class="table-wrap savings-table-wrap">
             <table class="savings-transactions-table">
               <thead><tr><th class="transaction-number">ល.រ</th><th>ប្រភេទ</th><th>កាលបរិច្ឆេទ</th><th>ឈ្មោះការសន្សំ</th><th>ចំនួនទឹកប្រាក់ (KHR)</th><th>កំណត់ចំណាំ</th><th>សកម្មភាព</th></tr></thead>
