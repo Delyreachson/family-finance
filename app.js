@@ -1438,7 +1438,7 @@ function renderSavingsContributionHistory(){
    '<td data-label="កំណត់ចំណាំ">'+escapeHtml(item.note)+'</td>'+
    '<td data-label="សកម្មភាព" class="savings-contribution-actions">'+actions+'</td>'+
   '</tr>';
- }).join():'<tr><td colspan="7" class="empty">'+(selectedSavingsDate?'មិនមានប្រតិបត្តិការសន្សំនៅថ្ងៃនេះទេ។':'មិនទាន់មានប្រតិបត្តិការដាក់ប្រាក់សន្សំទេ។ សូមបញ្ចូលព័ត៌មានក្នុង NEW SAVINGS PLAN ខាងលើ។')+'</td></tr>';
+ }).join(''):'<tr><td colspan="7" class="empty">'+(selectedSavingsDate?'មិនមានប្រតិបត្តិការសន្សំនៅថ្ងៃនេះទេ។':'មិនទាន់មានប្រតិបត្តិការដាក់ប្រាក់សន្សំទេ។ សូមបញ្ចូលព័ត៌មានក្នុង NEW SAVINGS PLAN ខាងលើ។')+'</td></tr>';
  if(!total){$('savingsContributionPagination').innerHTML='';return}
  const firstPage=Math.max(1,savingsContributionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
