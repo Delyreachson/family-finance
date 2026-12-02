@@ -12,7 +12,8 @@ let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLas
 let savingsContributionPage = 1;
 let savingsCalendarMonth = localDate(new Date()).slice(0,7);
 let selectedSavingsDate = null;
-const SAVINGS_CONTRIBUTIONS_PER_PAGE = 10;
+function getSavingsContributionsPerPage(){return window.matchMedia('(max-width: 760px)').matches?5:10;}
+let lastSavingsContributionsPerPage=getSavingsContributionsPerPage();
 let savingsPeriodReportPages = {savings:1,dashboardSavings:1};
 const SAVINGS_PERIOD_REPORT_PER_PAGE = 10;
 let transactionPage = 1;
@@ -1420,10 +1421,11 @@ function renderSavingsContributionHistory(){
  const visibleEntries=selectedSavingsDate?entries.filter(item=>item.date===selectedSavingsDate):entries;
  const total=visibleEntries.length;
  $('savingsContributionCount').textContent=String(total);
- const pageCount=Math.ceil(total/SAVINGS_CONTRIBUTIONS_PER_PAGE);
+ const perPage=getSavingsContributionsPerPage();
+ const pageCount=Math.ceil(total/perPage);
  savingsContributionPage=Math.max(1,Math.min(savingsContributionPage,Math.max(1,pageCount)));
- const startIndex=(savingsContributionPage-1)*SAVINGS_CONTRIBUTIONS_PER_PAGE;
- const rows=visibleEntries.slice(startIndex,startIndex+SAVINGS_CONTRIBUTIONS_PER_PAGE);
+ const startIndex=(savingsContributionPage-1)*perPage;
+ const rows=visibleEntries.slice(startIndex,startIndex+perPage);
  $('savingsContributionRows').innerHTML=rows.length?rows.map((item,index)=>{
   const actions=
    '<button type="button" class="btn btn-danger savings-action-delete" data-savings-delete-contribution="'+escapeHtml(item.id)+'" aria-label="លុបប្រតិបត្តិការសន្សំ">លុប</button>'+
@@ -1447,7 +1449,7 @@ function renderSavingsContributionHistory(){
   pageButtons.push('<button type="button" class="pagination-page'+(page===savingsContributionPage?' active':'')+'" data-savings-page="'+page+'" aria-label="ទំព័រ '+page+'" aria-current="'+(page===savingsContributionPage?'page':'false')+'">'+page+'</button>');
  }
  $('savingsContributionPagination').innerHTML=
-  '<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+SAVINGS_CONTRIBUTIONS_PER_PAGE,total)+' ក្នុង '+total+' កំណត់ត្រា</span>'+
+  '<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,total)+' ក្នុង '+total+' កំណត់ត្រា</span>'+
   '<div class="pagination-controls"><button type="button" class="pagination-nav" data-savings-page="'+(savingsContributionPage-1)+'" '+(savingsContributionPage===1?'disabled':'')+'>មុន</button>'+
   pageButtons.join('')+
   '<button type="button" class="pagination-nav" data-savings-page="'+(savingsContributionPage+1)+'" '+(savingsContributionPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>';
@@ -1690,4 +1692,5 @@ $('savingsContributionPagination').addEventListener('click',event=>{
  renderSavingsContributionHistory();
 });
 
+window.addEventListener('resize',()=>{const nextSize=getSavingsContributionsPerPage();if(nextSize!==lastSavingsContributionsPerPage){lastSavingsContributionsPerPage=nextSize;savingsContributionPage=1;renderSavingsContributionHistory()}});
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='savingsGoalsView'&&Date.now()-savingsGoalsLastLoadedAt>30000)void loadSavingsGoals()});
