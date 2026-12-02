@@ -10145,3 +10145,94 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     font-variant-numeric: tabular-nums;
   }
 }
+
+
+/* Mobile Savings Period Report: match TOTAL EXPENSE TODAY transaction rows.
+   Keep each record as one clean vertical card with labels left and values right. */
+@media (max-width: 760px) {
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: auto;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table thead {
+    display: none;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 13px;
+    border: 1px solid var(--border-main);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 9px 1px;
+    border-bottom: 1px solid var(--border-main);
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td::before {
+    flex: 0 0 42%;
+    max-width: 42%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td.savings-amount {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td.empty {
+    display: block;
+    padding: 18px 8px;
+    border: 0;
+    text-align: center;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td.empty::before {
+    content: none;
+  }
+
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody tr:has(td.empty) {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  #savingsGoalsView .dashboard-savings-report-panel .savings-report-table tbody td::before {
+    flex-basis: 40%;
+    max-width: 40%;
+  }
+}
