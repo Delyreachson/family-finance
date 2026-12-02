@@ -1433,7 +1433,7 @@ function renderSavingsContributionHistory(){
  renderSavingsCalendar(entries);
  const visibleEntries=selectedSavingsDate?entries.filter(item=>item.date===selectedSavingsDate):entries;
  const total=visibleEntries.length;
- $('savingsContributionCount').textContent=String(total);
+ $('savingsContributionCount').textContent=String(total).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+' ប្រតិបត្តិការ';
  const perPage=getResponsivePaginationPageSize();
  const pageCount=Math.ceil(total/perPage);
  savingsContributionPage=Math.max(1,Math.min(savingsContributionPage,Math.max(1,pageCount)));
@@ -1482,7 +1482,7 @@ function renderSavingsPeriodReport(instance='savings'){
  const entries=savingsGoalContributionsData.filter(item=>(item.currency||'KHR').toUpperCase()==='KHR').map(item=>({id:item.id,date:item.contribution_date||'',sortDate:item.created_at||item.contribution_date,title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',amount:Number(item.amount)||0,note:item.note||'—'}))
   .filter(item=>(selectedMonth==='all'||item.date.slice(5,7)===selectedMonth)&&(year==='all'||item.date.slice(0,4)===year))
   .sort((a,b)=>(Date.parse(b.sortDate||'')||0)-(Date.parse(a.sortDate||'')||0));
- $(ids.total).textContent=savingsMoney(entries.reduce((sum,item)=>sum+item.amount,0),'KHR');$(ids.count).textContent=String(entries.length);
+ $(ids.total).textContent=savingsMoney(entries.reduce((sum,item)=>sum+item.amount,0),'KHR');$(ids.count).textContent=String(entries.length).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+' ប្រតិបត្តិការ';
  const perPage=getResponsivePaginationPageSize();
  const pageCount=Math.ceil(entries.length/perPage);
  savingsPeriodReportPages[instance]=Math.max(1,Math.min(savingsPeriodReportPages[instance],Math.max(1,pageCount)));
