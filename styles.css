@@ -10921,3 +10921,69 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 }
 
 /* Preserve the established green navigation color and red Logout treatment. */
+
+
+/* Desktop Dark Mode: unify the sidebar with the dark content panels.
+   Keep the green navigation identity while using the same slate surfaces. */
+@media (min-width: 761px) {
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar {
+    background: #172337 !important;
+    border: 1px solid #2b3b52 !important;
+    border-right-color: #2b3b52 !important;
+    box-shadow: 8px 0 26px rgba(0, 0, 0, .22) !important;
+    color: #e8eef8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-brand {
+    border-bottom-color: #2b3b52 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-brand-copy strong {
+    color: #e8eef8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-brand-copy span,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-section-label {
+    color: #a6b4c8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #70c9a8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
+    color: #70c9a8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:hover,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:hover,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn:focus-visible {
+    background: #22334b !important;
+    border-color: #344a64 !important;
+    color: #8de0bb !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] {
+    background: #263a52 !important;
+    border: 1px solid #3b536d !important;
+    border-left: 3px solid #58c98b !important;
+    color: #8de0bb !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] .sidebar-link-icon {
+    color: #8de0bb !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer {
+    border-top-color: #2b3b52 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer .sidebar-action-btn {
+    color: #70c9a8 !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer .sidebar-theme-btn {
+    color: #f5d58b !important;
+  }
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer .sidebar-logout-btn,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer .sidebar-logout-btn .sidebar-link-label {
+    color: #ff858d !important;
+  }
+}
