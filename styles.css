@@ -11003,3 +11003,11 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     text-shadow: none !important;
   }
 }
+
+
+/* Savings Goals: make KHR amounts green in both requested savings tables.
+   Applies to desktop and mobile, in light and dark themes. */
+#appPanel #savingsGoalsView .savings-transactions-table tbody td.savings-amount {
+  color: var(--text-success, #16834a) !important;
+  font-weight: 700 !important;
+}
