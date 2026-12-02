@@ -10987,3 +10987,19 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     color: #ff858d !important;
   }
 }
+
+
+/* Desktop Dark Mode: remove residual label strips inside sidebar navigation.
+   Keep the selected-item highlight on the link itself, not behind its text. */
+@media (min-width: 761px) {
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+  :root[data-theme="dark"] #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+  }
+}
