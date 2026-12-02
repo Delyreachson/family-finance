@@ -878,8 +878,8 @@ function syncTransactionModalViewport(){
  transactionModal.style.right='auto';
  transactionModal.style.bottom='auto';
  transactionModal.style.margin='0';
- // Center once per opening. Keyboard viewport changes keep the dialog in
- // place and only reduce its available height so the body can scroll.
+ // Lock a fresh center position for each opening. Later keyboard/viewport
+ // events may shrink the dialog but must never move its top position.
  const modalHeight=transactionModal.getBoundingClientRect().height;
  let top=Number.parseFloat(transactionModal.dataset.fixedTop);
  if(!Number.isFinite(top)){
@@ -895,11 +895,23 @@ if(window.visualViewport){
 }
 window.addEventListener('resize',syncTransactionModalViewport,{passive:true});
 function openTransactionModal(title){
- const modal=ensureTransactionModal();modal.dataset.fixedTop='';$('transactionModalTitle').textContent=title;
+ const modal=ensureTransactionModal();
+ // Discard every inline measurement from the previous opening so repeated
+ // Edit/Copy actions always start from a clean, centered layout.
+ modal.dataset.fixedTop='';
+ modal.style.top='';
+ modal.style.left='';
+ modal.style.right='';
+ modal.style.bottom='';
+ modal.style.width='';
+ modal.style.maxHeight='';
+ modal.style.margin='';
+ $('transactionModalTitle').textContent=title;
  modal.dataset.mobileCenter=title==='កែប្រែប្រតិបត្តិការ'?'true':'false';
  modal.querySelector('#transactionModalBody').appendChild($('transactionForm'));
  if(!modal.open)modal.showModal();
- syncTransactionModalViewport();
+ // Wait for the dialog and moved form to finish layout before measuring it.
+ requestAnimationFrame(()=>requestAnimationFrame(syncTransactionModalViewport));
 }
 function closeTransactionModal(){if(transactionModal?.open)transactionModal.close()}
 function showSimpleConfirmation(title,message,detail=''){
