@@ -11011,3 +11011,32 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   color: var(--text-success, #16834a) !important;
   font-weight: 700 !important;
 }
+
+
+/* Unified pagination colors across every page and screen size.
+   Light Mode matches the established Savings Transactions pagination.
+   Dark Mode uses a distinct green active state with readable slate controls. */
+.pagination-controls button,
+.savings-transaction-pagination button {
+  color: #172b46;
+  background: #fff;
+  border-color: #dce5ef;
+}
+.pagination-controls button.active,
+.savings-transaction-pagination button.active {
+  color: #fff !important;
+  background: #176b9f !important;
+  border-color: #3288bd !important;
+}
+:root[data-theme="dark"] .pagination-controls button,
+:root[data-theme="dark"] .savings-transaction-pagination button {
+  color: #e3edf9;
+  background: #263b53;
+  border-color: #42556e;
+}
+:root[data-theme="dark"] .pagination-controls button.active,
+:root[data-theme="dark"] .savings-transaction-pagination button.active {
+  color: #fff !important;
+  background: #22a66a !important;
+  border-color: #22a66a !important;
+}
