@@ -10658,3 +10658,90 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
  .savings-transaction-calendar .calendar-day.selected{padding:3px}
  .savings-transaction-calendar .calendar-day-count{font-size:8px}
 }
+
+
+/* Desktop typography pass: improve readability without changing mobile styling. */
+@media (min-width: 761px) {
+  /* Main content and supporting copy */
+  #appPanel > .app-view p:not(.eyebrow),
+  #appPanel > .app-view .summary-note,
+  #appPanel > .app-view .report-note,
+  #appPanel > .app-view .empty-state,
+  #appPanel > .app-view .pagination-info,
+  #appPanel > .app-view .savings-report-subtitle {
+    font-size: 14px !important;
+    line-height: 1.55;
+  }
+
+  #appPanel > .app-view small,
+  #appPanel > .app-view label,
+  #appPanel > .app-view .eyebrow,
+  #appPanel > .app-view .form-hint,
+  #appPanel > .app-view .field-hint {
+    font-size: 13px !important;
+    line-height: 1.45;
+  }
+
+  #appPanel > .app-view input,
+  #appPanel > .app-view select,
+  #appPanel > .app-view textarea {
+    font-size: 14px !important;
+  }
+
+  /* Dashboard and Summary statistic labels */
+  #appPanel > .app-view .stat span,
+  #appPanel > .app-view .annual-stats .stat span,
+  #appPanel > .app-view .top-category-metric span,
+  #appPanel > .app-view .savings-history-stat span,
+  #appPanel > .app-view .savings-goal-amounts span,
+  #appPanel > .app-view .savings-goal-progress-label span,
+  #appPanel > .app-view .savings-goal-remaining span,
+  #appPanel > .app-view .savings-goal-status,
+  #appPanel > .app-view .savings-goal-date,
+  #appPanel > .app-view .savings-history-row,
+  #appPanel > .app-view .savings-no-history,
+  #appPanel > .app-view .savings-report-filters label,
+  #appPanel > .app-view .top-category-controls label {
+    font-size: 13px !important;
+    line-height: 1.5;
+  }
+
+  /* Tables share one readable desktop standard. */
+  #appPanel > .app-view table:not(.pdf-table) {
+    font-size: 14px !important;
+  }
+  #appPanel > .app-view table:not(.pdf-table) thead th {
+    font-size: 13px !important;
+  }
+  #appPanel > .app-view table:not(.pdf-table) tbody td {
+    font-size: 14px !important;
+  }
+
+  /* Pagination, calendar totals, and compact action labels */
+  #appPanel > .app-view .pagination-info,
+  #appPanel > .app-view .savings-transaction-pagination .pagination-info,
+  #appPanel > .app-view .calendar-weekdays span,
+  #appPanel > .app-view .calendar-legend,
+  #appPanel > .app-view .calendar-selection,
+  #appPanel > .app-view .savings-transaction-calendar .calendar-day-count {
+    font-size: 12px !important;
+  }
+  #appPanel > .app-view .pagination-controls button,
+  #appPanel > .app-view .savings-transaction-pagination button,
+  #appPanel > .app-view .btn {
+    font-size: 13px !important;
+  }
+
+  /* Sidebar and top-bar supporting text */
+  #appPanel > .desktop-elegant-sidebar .desktop-sidebar-brand-copy span,
+  #appPanel > .desktop-elegant-sidebar .desktop-sidebar-section-label {
+    font-size: 11px !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-sidebar-footer .sidebar-action-btn,
+  #appPanel > .desktop-compact-header .desktop-compact-action {
+    font-size: 13px !important;
+  }
+  #appPanel > .desktop-compact-header .desktop-compact-brand-copy small {
+    font-size: 11px !important;
+  }
+}
