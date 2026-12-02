@@ -10745,3 +10745,75 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     font-size: 11px !important;
   }
 }
+
+/* Mobile typography pass: improve readability while preserving existing layout,
+   panel dimensions, spacing, controls, and desktop typography. */
+@media (max-width: 760px) {
+  #appPanel > .app-view p:not(.eyebrow),
+  #appPanel > .app-view .summary-note,
+  #appPanel > .app-view .report-note,
+  #appPanel > .app-view .empty-state,
+  #appPanel > .app-view .pagination-info,
+  #appPanel > .app-view .savings-report-subtitle {
+    font-size: 13px !important;
+    line-height: 1.55;
+  }
+
+  #appPanel > .app-view label,
+  #appPanel > .app-view small,
+  #appPanel > .app-view .muted,
+  #appPanel > .app-view .form-hint,
+  #appPanel > .app-view .field-hint,
+  #appPanel > .app-view .eyebrow {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  #appPanel > .app-view .stat span,
+  #appPanel > .app-view .search-total span,
+  #appPanel > .app-view .top-category-metric span,
+  #appPanel > .app-view .savings-history-stat span,
+  #appPanel > .app-view .savings-goal-amounts span,
+  #appPanel > .app-view .savings-goal-progress-label span,
+  #appPanel > .app-view .savings-goal-remaining span,
+  #appPanel > .app-view .savings-goal-status,
+  #appPanel > .app-view .savings-goal-date,
+  #appPanel > .app-view .savings-history-row,
+  #appPanel > .app-view .savings-no-history,
+  #appPanel > .app-view .savings-report-filters label,
+  #appPanel > .app-view .top-category-controls label {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  #appPanel > .app-view table:not(.pdf-table) {
+    font-size: 13px !important;
+  }
+  #appPanel > .app-view table:not(.pdf-table) thead th {
+    font-size: 12px !important;
+  }
+  #appPanel > .app-view table:not(.pdf-table) tbody td {
+    font-size: 13px !important;
+    line-height: 1.5;
+  }
+
+  #appPanel > .app-view .pagination-info,
+  #appPanel > .app-view .pagination-controls button,
+  #appPanel > .app-view .savings-transaction-pagination button,
+  #appPanel > .app-view .calendar-weekdays span,
+  #appPanel > .app-view .calendar-legend,
+  #appPanel > .app-view .calendar-selection {
+    font-size: 12px !important;
+  }
+
+  #appPanel > .app-view .savings-transaction-calendar .calendar-day-count {
+    font-size: 11px !important;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 380px) {
+  #appPanel > .app-view .savings-transaction-calendar .calendar-day-count {
+    font-size: 10px !important;
+  }
+}
