@@ -751,7 +751,8 @@ function renderChart(canvasId='financeChart'){
   charts[canvasId].update('none');
   return;
  }
- charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
+ const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
+ charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,font:chartFont,plugins:{legend:{position:'bottom',labels:{font:chartFont}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
 }
 function renderDailyActivity(){
  const grid=$('dailyTransactionCalendarGrid');if(!grid)return;
