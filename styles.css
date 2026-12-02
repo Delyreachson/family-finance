@@ -10817,3 +10817,41 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     font-size: 10px !important;
   }
 }
+
+
+/* Modern Finance menu icon system: consistent line icons across desktop and mobile navigation. */
+.sidebar-link-icon .finance-menu-svg,
+.theme-icon .finance-menu-svg,
+.mobile-bottom-nav .finance-menu-svg,
+.mobile-more-menu .finance-menu-svg,
+.mobile-utility-icon .finance-menu-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-more-menu > a > span,
+.mobile-more-menu .mobile-utility-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+}
+.mobile-bottom-nav a > span:first-child,
+.mobile-bottom-nav button > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

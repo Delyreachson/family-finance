@@ -43,7 +43,7 @@ function applyTheme(theme){
   button.setAttribute('aria-pressed',String(dark));
   button.setAttribute('aria-label',dark?'ប្ដូរទៅ Light Mode':'ប្ដូរទៅ Dark Mode');
   button.title = dark ? 'ប្ដូរទៅ Light Mode' : 'ប្ដូរទៅ Dark Mode';
-  button.innerHTML = '<span class="theme-icon" aria-hidden="true">'+(dark?'☀️':'🌙')+'</span><span class="theme-label">'+(dark?'Light Mode':'Dark Mode')+'</span>';
+  button.innerHTML = '<span class="theme-icon" aria-hidden="true">'+(dark?'<svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>':'<svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>')+'</span><span class="theme-label">'+(dark?'Light Mode':'Dark Mode')+'</span>';
  }
  Object.values(charts).forEach(chart=>{
   if(!chart)return;
