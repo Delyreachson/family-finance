@@ -10631,3 +10631,16 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     background: transparent !important;
   }
 }
+
+
+/* Dashboard Savings Period Report: remove alternating row highlights just like the Savings Goals report. */
+@media (min-width: 761px) {
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr,
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr:nth-child(even),
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr:nth-child(odd),
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr td,
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr:nth-child(even) td,
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody tr:nth-child(odd) td {
+    background: transparent !important;
+  }
+}
