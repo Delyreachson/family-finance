@@ -11532,7 +11532,7 @@ html.auth-initializing body::after {
   #dashboardView .month-tools-section {
     /* Heading and selector group each take half; each selector is one quarter. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
+    column-gap: 16px;
   }
   #dashboardView .month-tools-section > .month-tools {
     display: grid !important;
