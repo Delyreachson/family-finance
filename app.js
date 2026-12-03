@@ -209,7 +209,7 @@ $('changePasswordBtn').addEventListener('click',()=>{
 });
 
 $('logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();showLogin()});
-$('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard()});$('yearFilter').addEventListener('change',renderDashboard);
+$('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard();syncReportPeriodStepButtons()});$('yearFilter').addEventListener('change',()=>{renderDashboard();syncReportPeriodStepButtons()});
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',renderDashboard);$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
 $('transactionForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;setMessage('formMessage','កំពុងរក្សាទុក...');const payload={transaction_type:$('type').value,amount:Number($('amount').value),currency:'KHR',category:$('category').value.trim(),description:$('description').value.trim()||null,transaction_date:$('date').value};const wasEditing=Boolean(editingTransactionId);try{const query=editingTransactionId?db.from('transactions').update(payload).eq('id',editingTransactionId):db.from('transactions').insert(payload);const {error}=await query;if(error){setMessage('formMessage','មិនអាចរក្សាទុកបានទេ៖ '+error.message,true);showToast('មិនអាចរក្សាទុកប្រតិបត្តិការបានទេ។',true);return}resetTransactionForm();closeTransactionModal();const successMessage=wasEditing?'បានកែប្រែប្រតិបត្តិការដោយជោគជ័យ។':'បានរក្សាទុកប្រតិបត្តិការដោយជោគជ័យ។';setMessage('formMessage',successMessage);showToast(successMessage);await loadTransactions()}catch(error){setMessage('formMessage','មានបញ្ហា៖ '+error.message,true);showToast('មានបញ្ហាក្នុងការរក្សាទុកទិន្នន័យ។',true)}});
 $('cancelEditBtn').addEventListener('click',()=>{resetTransactionForm();closeTransactionModal()});
@@ -416,6 +416,7 @@ function populateMonthOptions(preferredValue){
  $('monthFilter').innerHTML=months.join('');
  $('monthFilter').value=selected;
  if(!$('monthFilter').value)$('monthFilter').value=currentMonth;
+ syncReportPeriodStepButtons();
 }
 
 function stepReportPeriod(controlId,direction){
@@ -438,6 +439,13 @@ function stepReportPeriod(controlId,direction){
   }
  }
 }
+function syncReportPeriodStepButtons(){
+ document.querySelectorAll('.report-period-step[data-period-target="yearFilter"]').forEach(button=>{
+  const select=$('yearFilter');
+  const target=String(Number(select?.value)+Number(button.dataset.periodStep));
+  button.disabled=!select||![...select.options].some(option=>option.value===target);
+ });
+}
 function populateYearOptions(){
  const currentYear=String(new Date().getFullYear());
  const selected=$('yearFilter').value||currentYear;
@@ -451,6 +459,7 @@ function populateYearOptions(){
   annualYearSelect.innerHTML=options;
   annualYearSelect.value=years.has(annualSelected)?annualSelected:currentYear;
  }
+ syncReportPeriodStepButtons();
 }
 
 
