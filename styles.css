@@ -11307,3 +11307,18 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     padding-bottom: 0 !important;
   }
 }
+
+
+/* Initial startup: use the app's normal theme background while Supabase restores the session.
+   Scoped to the brief auth-initializing state; the designed login background remains unchanged. */
+html.auth-initializing {
+  background-color: var(--page-bg) !important;
+}
+html.auth-initializing body:has(#loginPanel:not(.hidden)) {
+  background-color: var(--page-bg) !important;
+  background-image: radial-gradient(circle at 90% 0%, var(--page-glow) 0, transparent 30%), var(--page-bg) !important;
+  background-attachment: scroll !important;
+}
+html.auth-initializing body::after {
+  background: radial-gradient(circle at 90% 0%, var(--page-glow) 0, transparent 30%), var(--page-bg) !important;
+}
