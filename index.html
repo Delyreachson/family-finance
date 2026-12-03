@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=report-period-inline-20261203-v1">
+  <link rel="stylesheet" href="styles.css?v=restore-report-period-panel-20261203-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -93,7 +93,7 @@
       <section id="dashboardView" class="app-view">
       
       
-      <div class="month-tools-section" aria-label="ជ្រើសរើសរយៈពេលរបាយការណ៍">
+      <div class="month-tools-section" aria-labelledby="monthToolsTitle"><div class="month-tools-heading"><div class="eyebrow">REPORT PERIOD</div><h3 id="monthToolsTitle">ជ្រើសរើសរយៈពេលរបាយការណ៍</h3><p class="muted">កំណត់ខែ និងឆ្នាំ ដើម្បីមើលសង្ខេបចំណូល ចំណាយ និងទឹកប្រាក់នៅសល់</p></div>
       <div class="month-tools"><label><span class="month-tool-label">របាយការណ៍សម្រាប់ខែ</span><span class="month-select-wrap"><select id="monthFilter" aria-label="របាយការណ៍សម្រាប់ខែ"></select><span class="month-select-chevron" aria-hidden="true"></span></span></label><label><span class="month-tool-label">របាយការណ៍សម្រាប់ឆ្នាំ</span><select id="yearFilter" aria-label="របាយការណ៍សម្រាប់ឆ្នាំ"></select></label></div>
       <div class="stats monthly-stats"><article class="stat income"><span>ចំណូលក្នុងខែ</span><strong id="monthIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយក្នុងខែ</span><strong id="monthExpense">0 ៛</strong></article><article class="stat balance"><span>ទឹកប្រាក់នៅសល់ក្នុងខែ</span><strong id="monthBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំខែ</span><strong id="monthRecordCount">0 ប្រតិបត្តិការ</strong></article></div></div>
       <section id="dailyTransactionsPanel" class="panel daily-activity-panel" aria-labelledby="dailyDailyActivityTitle">
