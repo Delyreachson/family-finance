@@ -1,8 +1,8 @@
-const CACHE_NAME = "family-finance-pwa-v56";
+const CACHE_NAME = "family-finance-pwa-v57";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=dashboard-export-backup-layout-20261203-v1",
+  "./styles.css?v=dashboard-export-backup-single-panel-20261203-v1",
   "./mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8",
   "./app.js?v=savings-calendar-operation-count-20261203-v1",
   "./manifest.webmanifest",
