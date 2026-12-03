@@ -11120,7 +11120,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     height: auto !important;
     min-height: 100vh;
     margin: 0;
-    padding: 14px 30px 14px 14px !important;
+    padding: 14px 14px 14px 14px !important;
   }
 
   #appPanel:not(.hidden) {
