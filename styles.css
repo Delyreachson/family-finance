@@ -11326,7 +11326,7 @@ html.auth-initializing body::after {
 
 /* Category Settings: separate income and expense tables with theme-aware surfaces.
    Keep existing action data attributes so edit/delete behavior remains unchanged. */
-#categoryManager .category-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+#categoryManager .category-rows{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
 #categoryManager .category-table-section{min-width:0;overflow:hidden;border:1px solid var(--border-main);border-radius:12px;background:var(--surface)}
 #categoryManager .category-table-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--border-main);background:var(--surface-soft)}
 #categoryManager .category-table-income .category-table-heading strong{color:var(--text-success,#16834a)}
