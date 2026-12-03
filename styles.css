@@ -11100,3 +11100,11 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   line-height:1.3;
  }
 }
+
+
+/* Desktop Light Mode: use the same green left-edge indicator for the selected sidebar item. */
+@media (min-width: 761px) {
+  :root:not([data-theme="dark"]) #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] {
+    border-left: 3px solid #58c98b !important;
+  }
+}
