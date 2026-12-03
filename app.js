@@ -421,7 +421,7 @@ function populateYearOptions(){
  const currentYear=String(new Date().getFullYear());
  const selected=$('yearFilter').value||currentYear;
  const annualSelected=$('annualYearFilter')?.value||currentYear;
- const years=new Set([currentYear,...allTransactions.map(x=>(x.transaction_date||'').slice(0,4)).filter(y=>/^\\d{4}$/.test(y))]);
+ const years=new Set([currentYear,...allTransactions.map(x=>(x.transaction_date||'').slice(0,4)).filter(y=>y.length===4&&Number.isInteger(Number(y)))]);
  const options=[...years].sort((a,b)=>Number(b)-Number(a)).map(year=>'<option value="'+year+'">'+year+'</option>').join('');
  $('yearFilter').innerHTML=options;
  $('yearFilter').value=years.has(selected)?selected:currentYear;
