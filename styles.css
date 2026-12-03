@@ -11529,12 +11529,14 @@ html.auth-initializing body::after {
    existing responsive stacked layout. */
 @media (min-width: 761px) {
   #dashboardView .month-tools-section {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    /* Reserve one stat-card width for the month selector and two for the year selector. */
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.6fr);
     column-gap: 20px;
   }
   #dashboardView .month-tools-section > .month-tools {
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    /* Match the four-card summary grid: month = one card, year = two cards. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important;
     grid-auto-flow: column;
     align-items: stretch;
     gap: 10px;
