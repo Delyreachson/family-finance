@@ -11481,3 +11481,38 @@ html.auth-initializing body::after {
     column-gap: 12px !important;
   }
 }
+
+/* Desktop Report Period: place the title block and month/year selectors on one row.
+   Keep the monthly summary cards on the next full-width row; mobile remains unchanged. */
+@media (min-width: 761px) {
+  #dashboardView .month-tools-section {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.6fr);
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 16px;
+  }
+  #dashboardView .month-tools-section > .month-tools-heading {
+    grid-column: 1;
+    min-width: 0;
+    margin: 0;
+    align-self: center;
+  }
+  #dashboardView .month-tools-section > .month-tools {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+  }
+  #dashboardView .month-tools-section > .month-tools > label {
+    min-width: 0;
+  }
+  #dashboardView .month-tools-section > .monthly-stats {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 0;
+  }
+}
