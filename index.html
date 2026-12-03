@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=desktop-sticky-sidebar-bottom-align-20261203-v1">
+  <link rel="stylesheet" href="styles.css?v=dashboard-export-backup-layout-20261203-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -182,6 +182,7 @@
       <section id="categoriesView" class="app-view hidden">
       <section id="categoryManager" class="category-manager"><div class="panel-head"><div><div class="eyebrow">CATEGORY SETTINGS</div><h3>បញ្ជីប្រភេទចំណូល និងចំណាយ</h3></div><button id="addCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div><div id="categoryRows" class="category-rows"><span class="muted">កំពុងផ្ទុក...</span></div><p id="categoryMessage" class="message" role="status"></p></section>
       </section>
+      <div class="desktop-export-backup-stack">
       <section id="exportView" class="app-view hidden">
       <section id="exportPanel" class="panel data-tools-panel" aria-labelledby="dataToolsTitle">
         <div class="panel-head"><div><div class="eyebrow">DATA MANAGEMENT</div><h3 id="dataToolsTitle">Export របាយការណ៍</h3></div></div>
@@ -224,6 +225,8 @@
         <button id="restoreNowBtn" class="btn btn-primary hidden" type="button" disabled>ស្ដារទិន្នន័យ (Restore)</button>
       </section>
       </section>
+
+      </div>
 
       <section id="savingsGoalsView" class="app-view hidden">
         <section class="panel savings-goals-overview">

@@ -11161,4 +11161,31 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     min-width: 0;
     flex: 0 0 auto;
   }
+
+  /* Keep the Dashboard content column at least as tall as the desktop sidebar. */
+  #appPanel > #dashboardView {
+    box-sizing: border-box;
+    min-height: calc(100vh - 28px);
+  }
+
+  /* Export and Backup are shown together; keep them in one right-column stack
+     so they cannot occupy the same grid cell or overlap. */
+  #appPanel > .desktop-export-backup-stack {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #appPanel > .desktop-export-backup-stack > .app-view:not(.hidden) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    margin: 0 !important;
+  }
 }
