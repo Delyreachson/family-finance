@@ -2,9 +2,9 @@ const CACHE_NAME = "family-finance-pwa-v75";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=annual-transaction-count-card-20261203-v1",
+  "./styles.css?v=annual-overview-year-selector-20261203-v1",
   "./mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8",
-  "./app.js?v=dashboard-monthly-transaction-count-20261203-v1",
+  "./app.js?v=annual-overview-year-selector-20261203-v1",
   "./manifest.webmanifest",
   "./icons/family-finance.svg"
 ];
