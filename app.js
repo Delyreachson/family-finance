@@ -1407,21 +1407,22 @@ function renderSavingsCalendar(entries){
  for(let day=1;day<=daysInMonth;day++){
   const date=savingsCalendarMonth+'-'+String(day).padStart(2,'0');
   const total=totalsByDate.get(date);
-  const amount=total?savingsMoney(total.amount,'KHR'):'';
+  const operationCount=total?String(total.count).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+' ប្រតិបត្តិការ':'';
   const selected=selectedSavingsDate===date;
-  cells+='<button type="button" class="calendar-day savings-calendar-day'+(selected?' selected':'')+(total?' has-savings':'')+'" data-savings-calendar-date="'+date+'" aria-pressed="'+String(selected)+'" aria-label="'+date+(total?' សន្សំបាន '+amount:' មិនមានការសន្សំ')+'">'+
+  cells+='<button type="button" class="calendar-day savings-calendar-day'+(selected?' selected':'')+(total?' has-savings':'')+'" data-savings-calendar-date="'+date+'" aria-pressed="'+String(selected)+'" aria-label="'+date+(total?' '+operationCount:' មិនមានប្រតិបត្តិការ')+'">'+
    '<span class="calendar-day-number">'+day+'</span>'+
-   (total?'<span class="calendar-day-count">សន្សំ '+escapeHtml(amount)+'</span>':'<span class="calendar-day-count">&nbsp;</span>')+
+   (total?'<span class="calendar-day-count">'+escapeHtml(operationCount)+'</span>':'<span class="calendar-day-count">&nbsp;</span>')+
   '</button>';
  }
  grid.innerHTML=cells;
  const selectedTotal=selectedSavingsDate?totalsByDate.get(selectedSavingsDate):null;
  const selection=$('savingsCalendarSelectionMessage');
  if(selectedSavingsDate){
-  selection.textContent='ថ្ងៃ '+savingsDateLabel(selectedSavingsDate)+' · សន្សំសរុប '+savingsMoney(selectedTotal?.amount||0,'KHR')+' · '+(selectedTotal?.count||0)+' ប្រតិបត្តិការ';
+  const selectedCount=String(selectedTotal?.count||0).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)]);
+  selection.textContent='ថ្ងៃ '+savingsDateLabel(selectedSavingsDate)+' · '+selectedCount+' ប្រតិបត្តិការ';
   $('savingsCalendarClearFilter').classList.remove('hidden');
  }else{
-  selection.textContent='ចុចលើថ្ងៃណាមួយ ដើម្បីមើលចំនួនប្រាក់សន្សំ និងប្រតិបត្តិការនៅថ្ងៃនោះ។';
+  selection.textContent='ចុចលើថ្ងៃណាមួយ ដើម្បីមើលចំនួនប្រតិបត្តិការនៅថ្ងៃនោះ។';
   $('savingsCalendarClearFilter').classList.add('hidden');
  }
 }
