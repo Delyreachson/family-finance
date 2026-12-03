@@ -914,7 +914,10 @@ function openTransactionModal(title){
  modal.style.margin='';
  $('transactionModalTitle').textContent=title;
  modal.dataset.mobileCenter=title==='កែប្រែប្រតិបត្តិការ'?'true':'false';
- modal.querySelector('#transactionModalBody').appendChild($('transactionForm'));
+ const modalBody=modal.querySelector('#transactionModalBody');
+ // Replace any previously open popup content before showing the transaction form.
+ modalBody.innerHTML='';
+ modalBody.appendChild($('transactionForm'));
  if(!modal.open)modal.showModal();
  // Wait for the dialog and moved form to finish layout before measuring it.
  requestAnimationFrame(()=>requestAnimationFrame(syncTransactionModalViewport));
