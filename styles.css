@@ -11404,3 +11404,18 @@ html.auth-initializing body::after {
     margin: 0;
   }
 }
+
+
+/* Final mobile Report Period spacing: keep the selector-to-summary gap exactly 8px.
+   The selector cards retain their existing 8px internal gap; desktop is untouched. */
+@media (max-width: 760px) {
+  #dashboardView .month-tools-section .month-tools {
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+  }
+  #dashboardView .month-tools-section > .monthly-stats {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+  }
+}
