@@ -11580,3 +11580,107 @@ html.auth-initializing body::after {
     border-radius: 0 !important;
   }
 }
+
+
+/* Segmented controls for the dashboard Report Period month and year selectors. */
+#dashboardView .report-period-segmented{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 40px;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  overflow:hidden;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#dashboardView .report-period-step{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:40px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--surface-muted);
+  color:var(--text-main);
+  font:inherit;
+  font-size:22px;
+  font-weight:600;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease;
+}
+#dashboardView .report-period-step:hover:not(:disabled){
+  background:#dcefe7;
+  color:#16834f;
+}
+#dashboardView .report-period-step:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+#dashboardView .report-period-value{
+  display:block;
+  position:relative;
+  min-width:0;
+}
+#dashboardView .report-period-value::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-right:1.5px solid var(--text-muted);
+  border-bottom:1.5px solid var(--text-muted);
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+#dashboardView .report-period-value select{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  height:100%;
+  padding:8px 30px 8px 10px;
+  border:0;
+  border-radius:0;
+  outline-offset:-2px;
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  color:var(--text-main);
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+  text-align-last:center;
+  cursor:pointer;
+  box-shadow:none;
+}
+#dashboardView .report-period-value select:focus{
+  border:0;
+  box-shadow:inset 0 0 0 2px #219b88;
+}
+:root[data-theme="dark"] #dashboardView .report-period-step:hover:not(:disabled){
+  background:#214b36;
+  color:#8be0b4;
+}
+@media(max-width:760px){
+  #dashboardView .month-tools-section .month-tools > label{
+    width:100%;
+    max-width:none;
+  }
+  #dashboardView .report-period-segmented{
+    min-height:48px;
+  }
+  #dashboardView .report-period-step{
+    min-height:46px;
+  }
+  #dashboardView .report-period-value select{
+    min-height:46px;
+    font-size:13px;
+  }
+}
