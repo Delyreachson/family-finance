@@ -173,7 +173,8 @@ $('passwordRecoveryForm').addEventListener('submit',async e=>{
 
 $('changePasswordBtn').addEventListener('click',()=>{
  if(!db){showToast('មិនអាចភ្ជាប់ Supabase បានទេ។',true);return}
- const modal=openCategoryModal('ប្តូរ Password','<form id="changePasswordForm" class="form-grid"><label class="full">Password បច្ចុប្បន្ន<input id="currentPasswordInput" type="password" autocomplete="current-password" required placeholder="បញ្ចូល Password បច្ចុប្បន្ន"></label><label class="full">Password ថ្មី<input id="nextPasswordInput" type="password" autocomplete="new-password" minlength="8" required placeholder="យ៉ាងតិច 8 តួអក្សរ"></label><label class="full">បញ្ជាក់ Password ថ្មី<input id="confirmPasswordInput" type="password" autocomplete="new-password" minlength="8" required placeholder="បញ្ចូល Password ថ្មីម្តងទៀត"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-password-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុក Password ថ្មី</button></div><p id="changePasswordMessage" class="message full" role="status" aria-live="polite"></p></form>');
+ const isMobilePasswordDialog=window.matchMedia('(max-width: 760px)').matches;
+  const modal=openCategoryModal('ប្តូរ Password','<form id="changePasswordForm" class="form-grid"><label class="full">Password បច្ចុប្បន្ន<input id="currentPasswordInput" type="password" autocomplete="current-password" required placeholder="បញ្ចូល Password បច្ចុប្បន្ន"></label><label class="full">Password ថ្មី<input id="nextPasswordInput" type="password" autocomplete="new-password" minlength="8" required placeholder="យ៉ាងតិច 8 តួអក្សរ"></label><label class="full">បញ្ជាក់ Password ថ្មី<input id="confirmPasswordInput" type="password" autocomplete="new-password" minlength="8" required placeholder="បញ្ចូល Password ថ្មីម្តងទៀត"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-password-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុក Password ថ្មី</button></div><p id="changePasswordMessage" class="message full" role="status" aria-live="polite"></p></form>',{focusDialog:isMobilePasswordDialog});
  const body=modal.querySelector('#transactionModalBody');
  const form=body.querySelector('#changePasswordForm');
  body.querySelector('[data-password-cancel]').addEventListener('click',()=>modal.close());
@@ -201,7 +202,7 @@ $('changePasswordBtn').addEventListener('click',()=>{
    submit.disabled=false;submit.textContent='រក្សាទុក Password ថ្មី';
   }
  });
- $('currentPasswordInput').focus({preventScroll:true});
+ if(!isMobilePasswordDialog)$('currentPasswordInput').focus({preventScroll:true});
 });
 
 $('logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();showLogin()});
@@ -284,12 +285,15 @@ function addCategory(){
  if(!modal.open)modal.showModal();
  syncTransactionModalViewport();
 }
-function openCategoryModal(title,content){
+function openCategoryModal(title,content,options={}){
  const modal=ensureTransactionModal();
  modal.dataset.fixedTop='';
  modal.querySelector('#transactionModalTitle').textContent=title;
  modal.querySelector('#transactionModalBody').innerHTML=content;
+ // On mobile, focus the dialog itself so opening it does not focus a password field or raise the keyboard.
+ if(options.focusDialog){modal.setAttribute('tabindex','-1');modal.setAttribute('autofocus','');}
  if(!modal.open)modal.showModal();
+ if(options.focusDialog)modal.removeAttribute('autofocus');
  syncTransactionModalViewport();
  return modal;
 }
