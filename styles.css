@@ -11618,7 +11618,9 @@ html.auth-initializing body::after {
   color:#16834f;
 }
 #dashboardView .report-period-step:disabled{
-  opacity:.35;
+  opacity:1;
+  color:var(--text-muted);
+  background:var(--surface-muted);
   cursor:not-allowed;
 }
 #dashboardView .report-period-value{
