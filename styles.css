@@ -11049,7 +11049,26 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 }
 
 
-/* Tighten only the bottom spacing in the mobile Change Password dialog. */
+/* Fine-tune only the mobile Change Password dialog spacing and button alignment. */
 @media(max-width:760px){
- .transaction-modal-body:has(#changePasswordForm){padding-bottom:8px;}
+ .transaction-modal-body:has(#changePasswordForm){padding-bottom:4px;}
+ #changePasswordForm .delete-confirm-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+ }
+ #changePasswordForm .delete-confirm-actions .btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:36px;
+  padding:7px 6px;
+  box-sizing:border-box;
+  text-align:center;
+  line-height:1.3;
+ }
 }
