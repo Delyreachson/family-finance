@@ -11524,13 +11524,13 @@ html.auth-initializing body::after {
 
 
 
-/* Desktop Report Period: match each selector to one monthly summary card.
-   Month matches the balance card; year matches the transaction-count card.
+/* Desktop Report Period: match each selector to one of the four summary cards,
+   using the Annual Overview year selector/card width as the reference.
    Mobile keeps its existing responsive stacked layout. */
 @media (min-width: 761px) {
   #dashboardView .month-tools-section {
-    /* Heading and the two one-card selectors use a 1:2 width split. */
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    /* Heading and selector group each take half; each selector is one quarter. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 20px;
   }
   #dashboardView .month-tools-section > .month-tools {
