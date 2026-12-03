@@ -11189,3 +11189,111 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     margin: 0 !important;
   }
 }
+
+
+/* Desktop: exact shared bottom edge for Dashboard and the single Export & Backup panel.
+   Keep the mobile layout as two separate panels. */
+@media (min-width: 761px) {
+  #appPanel:not(.hidden) {
+    align-items: stretch !important;
+    grid-template-rows: minmax(calc(100vh - 28px), auto) !important;
+  }
+
+  #appPanel > #dashboardView:not(.hidden) {
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    height: calc(100vh - 28px) !important;
+    min-height: calc(100vh - 28px) !important;
+  }
+
+  #appPanel > #exportBackupView:not(.hidden) {
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: calc(100vh - 28px) !important;
+    min-height: calc(100vh - 28px) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #exportBackupView > #exportBackupPanel {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 14px;
+    min-height: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #exportBackupPanel > .export-backup-section {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  #exportBackupPanel > #exportView {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-main);
+  }
+
+  #exportBackupPanel > #backupView {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  #exportBackupPanel #exportPanel,
+  #exportBackupPanel #backupPanel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The outer shared surface is desktop-only; retain the familiar two mobile panels. */
+  #exportBackupView > #exportBackupPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #exportBackupPanel > .export-backup-section {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--ff-panel-padding, 22px) !important;
+    border: 1px solid var(--border-main);
+    border-radius: var(--ff-panel-radius, 18px);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  #exportBackupPanel #exportPanel,
+  #exportBackupPanel #backupPanel {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
