@@ -11551,3 +11551,32 @@ html.auth-initializing body::after {
     box-sizing: border-box;
   }
 }
+
+
+/* Remove only the individual Month and Year selector card surfaces.
+   Keep the outer REPORT PERIOD panel, selector controls, labels, and responsive layout. */
+#dashboardView .month-tools > label {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+#dashboardView .month-tools > label::before,
+#dashboardView .month-tools > label::after {
+  display: none !important;
+  content: none !important;
+}
+#dashboardView .month-tools > label:hover {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  #dashboardView .month-tools > label {
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+}
