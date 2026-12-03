@@ -11524,19 +11524,19 @@ html.auth-initializing body::after {
 
 
 
-/* Desktop Report Period: keep month and year selectors side by side.
-   The selector group must never wrap into a second row; mobile keeps its
-   existing responsive stacked layout. */
+/* Desktop Report Period: match each selector to one monthly summary card.
+   Month matches the balance card; year matches the transaction-count card.
+   Mobile keeps its existing responsive stacked layout. */
 @media (min-width: 761px) {
   #dashboardView .month-tools-section {
-    /* Reserve one stat-card width for the month selector and two for the year selector. */
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    /* Heading and the two one-card selectors use a 1:2 width split. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     column-gap: 20px;
   }
   #dashboardView .month-tools-section > .month-tools {
     display: grid !important;
-    /* Match the four-card summary grid: month = one card, year = two cards. */
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important;
+    /* Both selectors match one monthly summary card each. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-flow: column;
     align-items: stretch;
     gap: 10px;
