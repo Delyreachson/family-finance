@@ -11047,3 +11047,9 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
   background: #22a66a !important;
   border-color: #22a66a !important;
 }
+
+
+/* Tighten only the bottom spacing in the mobile Change Password dialog. */
+@media(max-width:760px){
+ .transaction-modal-body:has(#changePasswordForm){padding-bottom:8px;}
+}
