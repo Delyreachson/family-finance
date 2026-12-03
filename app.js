@@ -777,7 +777,7 @@ function renderChart(canvasId='financeChart'){
  const data={labels,datasets:[
   {label:'ចំណូល',data:income,backgroundColor:'#159574',borderRadius:6},
   {label:'ចំណាយ',data:expense,backgroundColor:'#e47768',borderRadius:6},
-  {label:'សមតុល្យ',data:balance,backgroundColor:'#4387d8',borderRadius:6},
+  {label:'ទឹកប្រាក់នៅសល់',data:balance,backgroundColor:'#4387d8',borderRadius:6},
   {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
  ]};
  if(charts[canvasId]){
