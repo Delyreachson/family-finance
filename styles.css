@@ -11530,7 +11530,7 @@ html.auth-initializing body::after {
 @media (min-width: 761px) {
   #dashboardView .month-tools-section {
     /* Reserve one stat-card width for the month selector and two for the year selector. */
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.6fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     column-gap: 20px;
   }
   #dashboardView .month-tools-section > .month-tools {
