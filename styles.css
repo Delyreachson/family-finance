@@ -11365,3 +11365,11 @@ html.auth-initializing body::after {
 :root[data-theme="dark"] #categoryManager .category-table-actions .category-edit-btn:hover{background:#3474ae;color:#fff}
 :root[data-theme="dark"] #categoryManager .category-table-actions .category-delete-btn{background:#71343a;color:#ffd9d6;border-color:#99515a}
 :root[data-theme="dark"] #categoryManager .category-table-actions .category-delete-btn:hover{background:#91434a;color:#fff0ee}
+
+
+/* Category Settings pagination: each table owns its own page controls. */
+#categoryManager .category-table-pagination{margin:0;padding:10px 12px;border-top:1px solid var(--border-main);}
+#categoryManager .category-table-pagination .pagination-info{font-size:12px;}
+#categoryManager .category-table-pagination .pagination-controls{gap:5px;}
+#categoryManager .category-table-pagination .pagination-controls button{min-width:32px;min-height:32px;padding:0 8px;font-size:12px;}
+@media(max-width:560px){#categoryManager .category-table-pagination{gap:8px;padding:10px;}}

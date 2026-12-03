@@ -7,6 +7,9 @@ const $ = (id) => document.getElementById(id);
 
 let db = null, charts = {financeChart:null,dashboardFinanceChart:null}, allTransactions = [], allCategories = [], categoryChannel = null, editingTransactionId = null;
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
+// Independent pagination for the income and expense Category Settings tables.
+let categoryTablePages={income:1,expense:1};
+const CATEGORY_TABLE_PAGE_SIZE=10;
 // Coalesce overlapping reads and avoid refetching unchanged savings data on every page visit.
 let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLastLoadedAt=0;
 let savingsContributionPage = 1;
@@ -260,8 +263,14 @@ function renderCategoryRows(){
   $('categoryRows').innerHTML=['income','expense'].map(type=>{
     const title=type==='income'?'ប្រភេទចំណូល':'ប្រភេទចំណាយ';
     const items=rows.filter(c=>c.transaction_type===type);
-    const body=items.length?items.map((c,index)=>'<tr><td class="category-table-number">'+(index+1)+'</td><td class="category-table-name">'+escapeHtml(c.name)+'</td><td class="category-table-actions"><div class="category-actions"><button class="category-edit-btn" type="button" data-edit-category="'+c.id+'" aria-label="កែឈ្មោះ '+escapeHtml(c.name)+'" title="កែឈ្មោះប្រភេទ">កែ</button><button class="category-delete-btn" type="button" data-delete-category="'+c.id+'" aria-label="លុប '+escapeHtml(c.name)+'" title="លុបប្រភេទ">លុប</button></div></td></tr>').join(''):'<tr><td colspan="3" class="empty">មិនទាន់មានប្រភេទទេ</td></tr>';
-    return '<section class="category-table-section category-table-'+type+'"><div class="category-table-heading"><strong>'+title+'</strong><span class="category-table-count">'+items.length+' ប្រភេទ</span></div><div class="table-wrap category-table-wrap"><table class="category-settings-table"><thead><tr><th class="category-table-number">ល.រ</th><th>ឈ្មោះប្រភេទ</th><th class="category-table-actions">សកម្មភាព</th></tr></thead><tbody>'+body+'</tbody></table></div></section>';
+    const pageCount=Math.max(1,Math.ceil(items.length/CATEGORY_TABLE_PAGE_SIZE));
+    categoryTablePages[type]=Math.min(Math.max(1,categoryTablePages[type]||1),pageCount);
+    const page=categoryTablePages[type];
+    const startIndex=(page-1)*CATEGORY_TABLE_PAGE_SIZE;
+    const visibleItems=items.slice(startIndex,startIndex+CATEGORY_TABLE_PAGE_SIZE);
+    const body=visibleItems.length?visibleItems.map((c,index)=>'<tr><td class="category-table-number">'+(startIndex+index+1)+'</td><td class="category-table-name">'+escapeHtml(c.name)+'</td><td class="category-table-actions"><div class="category-actions"><button class="category-edit-btn" type="button" data-edit-category="'+c.id+'" aria-label="កែឈ្មោះ '+escapeHtml(c.name)+'" title="កែឈ្មោះប្រភេទ">កែ</button><button class="category-delete-btn" type="button" data-delete-category="'+c.id+'" aria-label="លុប '+escapeHtml(c.name)+'" title="លុបប្រភេទ">លុប</button></div></td></tr>').join(''):'<tr><td colspan="3" class="empty">មិនទាន់មានប្រភេទទេ</td></tr>';
+    const pagination=items.length>CATEGORY_TABLE_PAGE_SIZE?'<div class="transaction-pagination category-table-pagination" aria-label="ទំព័រ '+title+'"><span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+CATEGORY_TABLE_PAGE_SIZE,items.length)+' នៃ '+items.length+' ប្រភេទ</span><div class="pagination-controls"><button type="button" data-category-page-type="'+type+'" data-category-page="'+(page-1)+'" '+(page===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button>'+Array.from({length:pageCount},(_,index)=>{const number=index+1;return '<button type="button" data-category-page-type="'+type+'" data-category-page="'+number+'" class="'+(number===page?'active':'')+'" '+(number===page?'aria-current="page"':'')+'>'+number+'</button>'}).join('')+'<button type="button" data-category-page-type="'+type+'" data-category-page="'+(page+1)+'" '+(page===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button></div></div>':'';
+    return '<section class="category-table-section category-table-'+type+'"><div class="category-table-heading"><strong>'+title+'</strong><span class="category-table-count">'+items.length+' ប្រភេទ</span></div><div class="table-wrap category-table-wrap"><table class="category-settings-table"><thead><tr><th class="category-table-number">ល.រ</th><th>ឈ្មោះប្រភេទ</th><th class="category-table-actions">សកម្មភាព</th></tr></thead><tbody>'+body+'</tbody></table></div>'+pagination+'</section>';
   }).join('');
 }
 function addCategory(){
@@ -298,6 +307,16 @@ function openCategoryModal(title,content,options={}){
  return modal;
 }
 async function handleCategoryAction(e){
+ const pageButton=e.target.closest('[data-category-page-type][data-category-page]');
+ if(pageButton){
+  const type=pageButton.dataset.categoryPageType;
+  const page=Number(pageButton.dataset.categoryPage);
+  if((type==='income'||type==='expense')&&Number.isInteger(page)&&page>=1&&page!==categoryTablePages[type]){
+   categoryTablePages[type]=page;
+   renderCategoryRows();
+  }
+  return;
+ }
  const edit=e.target.closest('[data-edit-category]');
  const del=e.target.closest('[data-delete-category]');
  if(edit){
