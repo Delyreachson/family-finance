@@ -11428,3 +11428,20 @@ html.auth-initializing body::after {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+
+/* Subtle green accent for the monthly transaction-count card only. */
+#dashboardView .monthly-stats .stat.count{
+  border-left:3px solid var(--corp-green);
+  background:#f1f8f4;
+}
+#dashboardView .monthly-stats .stat.count strong{
+  color:var(--corp-green);
+}
+:root[data-theme="dark"] #dashboardView .monthly-stats .stat.count{
+  background:#1b342f;
+  border-left-color:#54c6a3;
+}
+:root[data-theme="dark"] #dashboardView .monthly-stats .stat.count strong{
+  color:#70d9b7;
+}
