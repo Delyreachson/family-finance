@@ -11297,3 +11297,14 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     box-shadow: none !important;
   }
 }
+
+/* Desktop Dashboard: match the Savings Goals page's full-height sidebar behavior.
+   Let the sidebar stretch with the Dashboard content so both panel bottoms meet
+   when the user reaches the bottom of the page. Mobile remains untouched. */
+@media (min-width: 761px) {
+  #appPanel:has(> #dashboardView:not(.hidden)) > .desktop-elegant-sidebar {
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: calc(100vh - 28px) !important;
+  }
+}
