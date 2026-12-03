@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=dashboard-export-backup-layout-20261203-v1">
+  <link rel="stylesheet" href="styles.css?v=dashboard-export-backup-single-panel-20261203-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -182,9 +182,10 @@
       <section id="categoriesView" class="app-view hidden">
       <section id="categoryManager" class="category-manager"><div class="panel-head"><div><div class="eyebrow">CATEGORY SETTINGS</div><h3>បញ្ជីប្រភេទចំណូល និងចំណាយ</h3></div><button id="addCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div><div id="categoryRows" class="category-rows"><span class="muted">កំពុងផ្ទុក...</span></div><p id="categoryMessage" class="message" role="status"></p></section>
       </section>
-      <div class="desktop-export-backup-stack">
-      <section id="exportView" class="app-view hidden">
-      <section id="exportPanel" class="panel data-tools-panel" aria-labelledby="dataToolsTitle">
+      <section id="exportBackupView" class="app-view hidden">
+      <section id="exportBackupPanel" class="panel export-backup-shared-panel">
+      <section id="exportView" class="export-backup-section">
+      <section id="exportPanel" class="data-tools-panel" aria-labelledby="dataToolsTitle">
         <div class="panel-head"><div><div class="eyebrow">DATA MANAGEMENT</div><h3 id="dataToolsTitle">Export របាយការណ៍</h3></div></div>
         <p class="muted data-tools-intro">Export របាយការណ៍ប្រចាំខែជា Excel/PDF ឬរបាយការណ៍ប្រចាំឆ្នាំជា Excel។</p>
         <div class="data-tools-actions">
@@ -195,8 +196,8 @@
         <p id="exportMessage" class="message export-message" role="status"></p>
       </section>
       </section>
-      <section id="backupView" class="app-view hidden">
-      <section id="backupPanel" class="panel backup-panel" aria-labelledby="backupTitle">
+      <section id="backupView" class="export-backup-section">
+      <section id="backupPanel" class="backup-panel" aria-labelledby="backupTitle">
         <div class="panel-head"><div><div class="eyebrow">DATA SAFETY</div><h3 id="backupTitle">Backup &amp; Restore Data</h3></div><span class="backup-shield" aria-hidden="true">↗</span></div>
         <p class="muted backup-intro">រក្សាទុកទិន្នន័យគ្រួសារ ឬជ្រើសរើសឯកសារ Backup ដើម្បីស្ដារទិន្នន័យ។</p>
         <div class="backup-security-fields">
@@ -225,8 +226,8 @@
         <button id="restoreNowBtn" class="btn btn-primary hidden" type="button" disabled>ស្ដារទិន្នន័យ (Restore)</button>
       </section>
       </section>
-
-      </div>
+      </section>
+      </section>
 
       <section id="savingsGoalsView" class="app-view hidden">
         <section class="panel savings-goals-overview">
@@ -372,7 +373,7 @@
     const selected=document.getElementById(viewId);
     if(!selected)return;
     const combinedDataViews=['exportView','backupView'].includes(viewId);
-    const combinedViewIds=['exportView','backupView'];
+    const combinedViewIds=['exportBackupView'];
     views.forEach(view=>view.classList.toggle('hidden',combinedDataViews?!combinedViewIds.includes(view.id):view!==selected));
     window.dispatchEvent(new CustomEvent('family-finance:viewchange',{detail:viewId}));
     window.dispatchEvent(new Event('resize'));
