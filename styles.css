@@ -11196,13 +11196,13 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 @media (min-width: 761px) {
   #appPanel:not(.hidden) {
     align-items: stretch !important;
-    grid-template-rows: minmax(calc(100vh - 28px), auto) !important;
+    grid-template-rows: auto !important;
   }
 
   #appPanel > #dashboardView:not(.hidden) {
     align-self: stretch !important;
     box-sizing: border-box !important;
-    height: calc(100vh - 28px) !important;
+    height: auto !important;
     min-height: calc(100vh - 28px) !important;
   }
 
@@ -11211,7 +11211,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     box-sizing: border-box !important;
     display: flex !important;
     flex-direction: column !important;
-    height: calc(100vh - 28px) !important;
+    height: auto !important;
     min-height: calc(100vh - 28px) !important;
     min-width: 0 !important;
     margin: 0 !important;

@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=dashboard-export-backup-single-panel-20261203-v1">
+  <link rel="stylesheet" href="styles.css?v=dashboard-sticky-export-nav-fix-20261203-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -426,7 +426,7 @@
     if(!link||!container.contains(link))return;
     const viewId=link.getAttribute('href').slice(1);
     const targetView=document.getElementById(viewId);
-    if(!targetView||!targetView.classList.contains('app-view'))return;
+    if(!targetView||(!targetView.classList.contains('app-view')&&!targetView.classList.contains('export-backup-section')))return;
     event.preventDefault();
     // Close the mobile More menu before changing the active page. The inline
     // display lock also protects the installed PWA from stale stylesheet rules.
