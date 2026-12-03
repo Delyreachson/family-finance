@@ -302,7 +302,8 @@ async function handleCategoryAction(e){
  const del=e.target.closest('[data-delete-category]');
  if(edit){
   const item=allCategories.find(c=>c.id===edit.dataset.editCategory);if(!item)return;
-  const modal=openCategoryModal('កែឈ្មោះប្រភេទ','<form id="categoryEditForm" class="form-grid"><label class="full">ប្រភេទ<input type="text" value="'+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'" disabled></label><label class="full">ឈ្មោះប្រភេទ<input id="editCategoryName" type="text" maxlength="80" required value="'+escapeHtml(item.name)+'"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div><p class="message full" id="categoryEditMessage" role="status"></p></form>');
+  const isMobileCategoryEdit=window.matchMedia('(max-width: 760px)').matches;
+  const modal=openCategoryModal('កែឈ្មោះប្រភេទ','<form id="categoryEditForm" class="form-grid"><label class="full">ប្រភេទ<input type="text" value="'+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'" disabled></label><label class="full">ឈ្មោះប្រភេទ<input id="editCategoryName" type="text" maxlength="80" required value="'+escapeHtml(item.name)+'"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div><p class="message full" id="categoryEditMessage" role="status"></p></form>',{focusDialog:isMobileCategoryEdit});
   const body=modal.querySelector('#transactionModalBody');
   body.querySelector('[data-category-cancel]').addEventListener('click',()=>modal.close());
   body.querySelector('#categoryEditForm').addEventListener('submit',async ev=>{
@@ -314,7 +315,7 @@ async function handleCategoryAction(e){
    if(error){setMessage('categoryEditMessage',error.code==='23505'?'ឈ្មោះប្រភេទនេះមានរួចហើយ។':error.message,true);submit.disabled=false;submit.textContent='រក្សាទុកការកែប្រែ';return}
    modal.close();setMessage('categoryMessage','បានកែឈ្មោះប្រភេទដោយជោគជ័យ។');await loadCategories();
   });
-  body.querySelector('#editCategoryName').focus({preventScroll:true});
+  if(!isMobileCategoryEdit)body.querySelector('#editCategoryName').focus({preventScroll:true});
  }
  if(del){
   const item=allCategories.find(c=>c.id===del.dataset.deleteCategory);if(!item)return;
