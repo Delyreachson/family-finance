@@ -11297,3 +11297,13 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     box-shadow: none !important;
   }
 }
+
+
+/* Desktop Dashboard: match the other app views by removing its extra bottom inset.
+   This keeps the Dashboard content row's bottom edge aligned with the sticky sidebar,
+   without stretching or changing the sidebar's sticky sizing. Mobile is unchanged. */
+@media (min-width: 761px) {
+  #appPanel > #dashboardView:not(.hidden) {
+    padding-bottom: 0 !important;
+  }
+}
