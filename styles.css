@@ -5261,6 +5261,13 @@ body:has(#loginPanel:not(.hidden)) #passwordRecoveryForm button.btn.btn-primary.
 #changePasswordForm .message{line-height:1.55}
 @media(max-width:520px){#changePasswordForm .delete-confirm-actions{grid-template-columns:1fr 1fr}}
 
+/* Keep mobile password fields at 16px to prevent iOS Safari focus auto-zoom.
+   Reduce only the two action buttons in this dialog for a balanced layout. */
+@media(max-width:760px){
+ #changePasswordForm input{font-size:16px!important;}
+ #changePasswordForm .delete-confirm-actions .btn{font-size:13px;padding:8px 10px;min-height:38px;line-height:1.35;}
+}
+
 
 /* Refined header navigation: stronger contrast, clean unified colors, and clear active tab. */
 .modern-tab-nav a{
