@@ -256,13 +256,13 @@ function renderCategoryOptions(){
  }
 }
 function renderCategoryRows(){
- const rows=allCategories;
- if(!rows.length){$('categoryRows').innerHTML='<span class="muted">មិនទាន់មានប្រភេទទេ។ សូមចុច បន្ថែមប្រភេទ។</span>';return}
- $('categoryRows').innerHTML=['income','expense'].map(type=>{
- const title=type==='income'?'ចំណូល':'ចំណាយ';
- const items=rows.filter(c=>c.transaction_type===type);
- return '<div class="category-group"><strong>'+title+'</strong><div class="category-chips">'+(items.length?items.map(c=>'<div class="category-chip"><span class="category-name">'+escapeHtml(c.name)+'</span><div class="category-actions"><button class="category-edit-btn" type="button" data-edit-category="'+c.id+'" aria-label="កែឈ្មោះ '+escapeHtml(c.name)+'" title="កែឈ្មោះប្រភេទ">កែ</button><button class="category-delete-btn" type="button" data-delete-category="'+c.id+'" aria-label="លុប '+escapeHtml(c.name)+'" title="លុបប្រភេទ">លុប</button></div></div>').join(''):'<span class="muted">មិនទាន់មាន</span>')+'</div></div>';
- }).join('');
+  const rows=allCategories;
+  $('categoryRows').innerHTML=['income','expense'].map(type=>{
+    const title=type==='income'?'ប្រភេទចំណូល':'ប្រភេទចំណាយ';
+    const items=rows.filter(c=>c.transaction_type===type);
+    const body=items.length?items.map((c,index)=>'<tr><td class="category-table-number">'+(index+1)+'</td><td class="category-table-name">'+escapeHtml(c.name)+'</td><td class="category-table-actions"><div class="category-actions"><button class="category-edit-btn" type="button" data-edit-category="'+c.id+'" aria-label="កែឈ្មោះ '+escapeHtml(c.name)+'" title="កែឈ្មោះប្រភេទ">កែ</button><button class="category-delete-btn" type="button" data-delete-category="'+c.id+'" aria-label="លុប '+escapeHtml(c.name)+'" title="លុបប្រភេទ">លុប</button></div></td></tr>').join(''):'<tr><td colspan="3" class="empty">មិនទាន់មានប្រភេទទេ</td></tr>';
+    return '<section class="category-table-section category-table-'+type+'"><div class="category-table-heading"><strong>'+title+'</strong><span class="category-table-count">'+items.length+' ប្រភេទ</span></div><div class="table-wrap category-table-wrap"><table class="category-settings-table"><thead><tr><th class="category-table-number">ល.រ</th><th>ឈ្មោះប្រភេទ</th><th class="category-table-actions">សកម្មភាព</th></tr></thead><tbody>'+body+'</tbody></table></div></section>';
+  }).join('');
 }
 function addCategory(){
  const modal=ensureTransactionModal();
