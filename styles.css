@@ -11162,9 +11162,10 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     flex: 0 0 auto;
   }
 
-  /* Dashboard: add a small top inset so its visible content aligns with the sidebar panel. */
+  /* Keep the Dashboard content column at least as tall as the desktop sidebar. */
   #appPanel > #dashboardView {
-    padding-top: 14px !important;
+    box-sizing: border-box;
+    min-height: calc(100vh - 28px);
   }
 
   /* Export and Backup are shown together; keep them in one right-column stack
