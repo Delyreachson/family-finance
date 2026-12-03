@@ -11351,3 +11351,17 @@ html.auth-initializing body::after {
  #categoryManager .category-settings-table th,#categoryManager .category-settings-table td{padding:9px 7px}
  #categoryManager .category-settings-table .category-table-actions{width:116px}
 }
+
+#categoryManager .category-table-actions .category-edit-btn,
+#categoryManager .category-table-actions .category-delete-btn{
+ display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 9px;
+ border:1px solid transparent;border-radius:8px;font:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;
+}
+#categoryManager .category-table-actions .category-edit-btn{background:#d5e9ff;color:#1459a6;border-color:#9bcaff}
+#categoryManager .category-table-actions .category-edit-btn:hover{background:#b9dcff;color:#0d4385}
+#categoryManager .category-table-actions .category-delete-btn{background:#ffe0dd;color:#b42318;border-color:#ffb8b1}
+#categoryManager .category-table-actions .category-delete-btn:hover{background:#ffc7c1;color:#941b13}
+:root[data-theme="dark"] #categoryManager .category-table-actions .category-edit-btn{background:#28598a;color:#e2f1ff;border-color:#477db0}
+:root[data-theme="dark"] #categoryManager .category-table-actions .category-edit-btn:hover{background:#3474ae;color:#fff}
+:root[data-theme="dark"] #categoryManager .category-table-actions .category-delete-btn{background:#71343a;color:#ffd9d6;border-color:#99515a}
+:root[data-theme="dark"] #categoryManager .category-table-actions .category-delete-btn:hover{background:#91434a;color:#fff0ee}
