@@ -11582,6 +11582,100 @@ html.auth-initializing body::after {
 }
 
 
+/* Annual Overview year selector mirrors the dashboard Report Period segmented year control. */
+#summaryView .annual-year-segmented{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 40px;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  overflow:hidden;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#summaryView .annual-year-segmented .report-period-step{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:40px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--surface-muted);
+  color:var(--text-main);
+  font:inherit;
+  font-size:22px;
+  font-weight:600;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease;
+}
+#summaryView .annual-year-segmented .report-period-step:hover:not(:disabled){
+  background:#dcefe7;
+  color:#16834f;
+}
+#summaryView .annual-year-segmented .report-period-step:disabled{
+  opacity:1;
+  color:var(--text-muted);
+  background:var(--surface-muted);
+  cursor:not-allowed;
+}
+#summaryView .annual-year-segmented .report-period-value{
+  display:block;
+  position:relative;
+  min-width:0;
+}
+#summaryView .annual-year-segmented .report-period-value::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-right:1.5px solid var(--text-muted);
+  border-bottom:1.5px solid var(--text-muted);
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+#summaryView .annual-year-segmented .report-period-value select{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  height:100%;
+  padding:8px 30px 8px 10px;
+  border:0;
+  border-radius:0;
+  outline-offset:-2px;
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  color:var(--text-main);
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+  text-align-last:center;
+  cursor:pointer;
+  box-shadow:none;
+}
+#summaryView .annual-year-segmented .report-period-value select:focus{
+  border:0;
+  box-shadow:inset 0 0 0 2px #219b88;
+}
+:root[data-theme="dark"] #summaryView .annual-year-segmented .report-period-step:hover:not(:disabled){
+  background:#214b36;
+  color:#8be0b4;
+}
+@media(max-width:560px){
+  #summaryView .annual-year-segmented{min-height:48px;}
+  #summaryView .annual-year-segmented .report-period-step{min-height:46px;}
+  #summaryView .annual-year-segmented .report-period-value select{min-height:46px;font-size:13px;}
+}
+
 /* Segmented controls for the dashboard Report Period month and year selectors. */
 #dashboardView .report-period-segmented{
   display:grid;
