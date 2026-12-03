@@ -11419,3 +11419,12 @@ html.auth-initializing body::after {
     gap: 8px !important;
   }
 }
+
+
+/* Report Period: display four matching monthly summary cards on desktop.
+   Mobile retains the existing single-column stack, placing the count card last. */
+@media (min-width: 761px) {
+  #dashboardView .month-tools-section > .monthly-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

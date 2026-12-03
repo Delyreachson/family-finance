@@ -669,7 +669,7 @@ function renderDashboard(){
  if(activeView==='dashboardView'){
   renderDailyActivity();
   $('monthIncome').textContent=money(income);$('monthExpense').textContent=money(expense);$('monthBalance').textContent=money(income-expense);
-  $('recordCount').textContent=rows.length+' ប្រតិបត្តិការ';
+  $('monthRecordCount').textContent=rows.length+' ប្រតិបត្តិការ';
   renderChart('dashboardFinanceChart');
  }else if(activeView==='summaryView'){
   $('yearIncome').textContent=money(yearIncome);$('yearExpense').textContent=money(yearExpense);$('yearBalance').textContent=money(yearIncome-yearExpense);
