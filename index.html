@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=mobile-report-period-gap-8px-20261203-v1">
+  <link rel="stylesheet" href="styles.css?v=dashboard-monthly-transaction-count-20261203-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -94,8 +94,8 @@
       
       
       <div class="month-tools-section" aria-labelledby="monthToolsTitle"><div class="month-tools-heading"><div class="eyebrow">REPORT PERIOD</div><h3 id="monthToolsTitle">ជ្រើសរើសរយៈពេលរបាយការណ៍</h3><p class="muted">កំណត់ខែ និងឆ្នាំ ដើម្បីមើលសង្ខេបចំណូល ចំណាយ និងសមតុល្យ</p></div>
-      <div class="month-tools"><label><span class="month-tool-label">របាយការណ៍សម្រាប់ខែ</span><span class="month-select-wrap"><select id="monthFilter" aria-label="របាយការណ៍សម្រាប់ខែ"></select><span class="month-select-chevron" aria-hidden="true"></span></span></label><label><span class="month-tool-label">របាយការណ៍សម្រាប់ឆ្នាំ</span><select id="yearFilter" aria-label="របាយការណ៍សម្រាប់ឆ្នាំ"></select></label><div class="month-actions"><span id="recordCount" class="muted">0 ប្រតិបត្តិការ</span></div></div>
-      <div class="stats monthly-stats"><article class="stat income"><span>ចំណូលក្នុងខែ</span><strong id="monthIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយក្នុងខែ</span><strong id="monthExpense">0 ៛</strong></article><article class="stat balance"><span>សមតុល្យក្នុងខែ</span><strong id="monthBalance">0 ៛</strong></article></div></div>
+      <div class="month-tools"><label><span class="month-tool-label">របាយការណ៍សម្រាប់ខែ</span><span class="month-select-wrap"><select id="monthFilter" aria-label="របាយការណ៍សម្រាប់ខែ"></select><span class="month-select-chevron" aria-hidden="true"></span></span></label><label><span class="month-tool-label">របាយការណ៍សម្រាប់ឆ្នាំ</span><select id="yearFilter" aria-label="របាយការណ៍សម្រាប់ឆ្នាំ"></select></label></div>
+      <div class="stats monthly-stats"><article class="stat income"><span>ចំណូលក្នុងខែ</span><strong id="monthIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយក្នុងខែ</span><strong id="monthExpense">0 ៛</strong></article><article class="stat balance"><span>សមតុល្យក្នុងខែ</span><strong id="monthBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំខែ</span><strong id="monthRecordCount">0 ប្រតិបត្តិការ</strong></article></div></div>
       <section id="dailyTransactionsPanel" class="panel daily-activity-panel" aria-labelledby="dailyDailyActivityTitle">
           <div class="panel-head"><div><div class="eyebrow">TOTAL EXPENSE TODAY</div><h3 id="dailyDailyActivityTitle">ប្រតិបត្តិការចំណាយប្រចាំថ្ងៃ</h3></div></div>
           <section class="transaction-calendar" aria-labelledby="dailyTransactionCalendarTitle">
@@ -308,7 +308,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=savings-calendar-operation-count-20261203-v1"></script>
+  </main><script defer src="app.js?v=dashboard-monthly-transaction-count-20261203-v1"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
