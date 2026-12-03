@@ -652,6 +652,7 @@ function syncTopCategoryFilters(){
 function renderDashboard(){
  const month=$('monthFilter').value;
  const year=$('yearFilter').value||String(new Date().getFullYear());
+ const annualYear=$('annualYearFilter')?.value||year;
  const rows=month?[]:allTransactions;
  const yearRows=[];
  let income=0,expense=0,yearIncome=0,yearExpense=0;
