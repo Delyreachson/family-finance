@@ -11108,3 +11108,57 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
     border-left: 3px solid #58c98b !important;
   }
 }
+
+/* Desktop: keep the sidebar and active data panel in one shared layout row.
+   The sticky sidebar is constrained by the full content row, so its bottom edge
+   meets the data panel's bottom edge when the document is scrolled to the end. */
+@media (min-width: 761px) {
+  body:has(#appPanel:not(.hidden)) .shell {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: auto !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 14px 30px 14px 14px !important;
+  }
+
+  #appPanel:not(.hidden) {
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    column-gap: 8px;
+    width: 100%;
+    height: auto !important;
+    min-height: calc(100vh - 28px);
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #appPanel > .desktop-elegant-sidebar {
+    position: sticky !important;
+    inset: auto !important;
+    top: 14px !important;
+    left: auto !important;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 250px !important;
+    height: calc(100vh - 28px) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+
+  #appPanel > .app-view:not(.hidden) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    width: 100%;
+    height: auto !important;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+}
