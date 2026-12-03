@@ -11517,3 +11517,37 @@ html.auth-initializing body::after {
   }
 }
 
+
+
+/* Desktop Report Period: keep month and year selectors side by side.
+   The selector group must never wrap into a second row; mobile keeps its
+   existing responsive stacked layout. */
+@media (min-width: 761px) {
+  #dashboardView .month-tools-section {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    column-gap: 20px;
+  }
+  #dashboardView .month-tools-section > .month-tools {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: column;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+  }
+  #dashboardView .month-tools-section > .month-tools > label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+  #dashboardView .month-tools-section > .month-tools > label > #monthFilter,
+  #dashboardView .month-tools-section > .month-tools > label > #yearFilter {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
