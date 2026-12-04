@@ -11985,3 +11985,28 @@ html.data-loading .app-loading-screen{display:flex}
   border-color: var(--border-main);
   box-shadow: 0 0 0 2px var(--border-main);
 }
+
+/* System Modification History: follow the existing panel and table visual system. */
+.system-history-panel{width:100%;min-width:0}
+.system-history-heading{align-items:flex-start;justify-content:flex-start}
+.system-history-heading h3{margin-top:5px}
+.system-history-message{margin-top:16px}
+.system-history-table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.system-history-table{width:100%;min-width:650px;table-layout:fixed}
+.system-history-table th,.system-history-table td{vertical-align:middle}
+.system-history-table .system-history-number{width:58px;text-align:center}
+.system-history-table .system-history-pr{width:105px}
+.system-history-table .system-history-detail{width:auto}
+.system-history-table .system-history-date{width:150px}
+.system-history-table .system-history-title{white-space:normal;overflow-wrap:anywhere}
+.system-history-pr-link{color:#168b79;font-weight:750;text-decoration:none}
+.system-history-pr-link:hover{text-decoration:underline}
+.system-history-pagination{margin-top:16px}
+.system-history-retry{margin-left:8px}
+:root[data-theme="dark"] .system-history-pr-link{color:#65c7aa}
+:root[data-theme="dark"] .system-history-table td{border-bottom-color:var(--border-main)}
+@media(max-width:760px){
+ .system-history-panel{padding:18px}
+ .system-history-table{min-width:650px}
+ .system-history-pagination{align-items:center}
+}
