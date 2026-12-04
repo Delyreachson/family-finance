@@ -746,10 +746,10 @@ function renderDashboard(){
 }
 window.addEventListener('family-finance:viewchange',()=>renderDashboard());
 
-// Fetch only the 50 newest PRs and reuse the result for 12 hours to keep this view lightweight.
-const SYSTEM_HISTORY_API='https://api.github.com/repos/Delyreachson/family-finance/pulls?state=all&sort=created&direction=desc&per_page=50';
+// Fetch all PR history in pages of 100 and reuse the result for 12 hours to keep this view lightweight.
+const SYSTEM_HISTORY_API='https://api.github.com/repos/Delyreachson/family-finance/pulls?state=all&sort=created&direction=desc&per_page=100';
 const SYSTEM_HISTORY_PAGE_SIZE=10;
-const SYSTEM_HISTORY_CACHE_KEY='family-finance-system-history-v2';
+const SYSTEM_HISTORY_CACHE_KEY='family-finance-system-history-v3';
 const SYSTEM_HISTORY_CACHE_TTL=12*60*60*1000;
 let systemHistoryItems=[];
 let systemHistoryPage=1;
@@ -816,16 +816,25 @@ async function loadSystemHistory(force=false){
  }
  systemHistoryLoading=(async()=>{
   try{
-   const response=await fetch(SYSTEM_HISTORY_API,{headers:{Accept:'application/vnd.github+json'}});
-   if(!response.ok)throw new Error(response.status===403?'GitHub API កំណត់ចំនួនការស្នើសុំបណ្តោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។':'មិនអាចទាញយកប្រវត្តិ PR ពី GitHub បានទេ (HTTP '+response.status+').');
-   const payload=await response.json();
+   // Fetch every page (100 PRs per request) so older history is not silently omitted.
+   const allPullRequests=[];
+   let apiPage=1;
+   while(true){
+    const response=await fetch(SYSTEM_HISTORY_API+'&page='+apiPage,{headers:{Accept:'application/vnd.github+json'}});
+    if(!response.ok)throw new Error(response.status===403?'GitHub API កំណត់ចំនួនការស្នើសុំបណ្តោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។':'មិនអាចទាញយកប្រវត្តិ PR ពី GitHub បានទេ (HTTP '+response.status+').');
+    const pageItems=await response.json();
+    if(!Array.isArray(pageItems))throw new Error('ទិន្នន័យប្រវត្តិ PR ពី GitHub មិនត្រឹមត្រូវទេ។');
+    allPullRequests.push(...pageItems);
+    if(pageItems.length<100)break;
+    apiPage++;
+   }
    // Keep only the fields rendered by the history table.
-   systemHistoryItems=payload.map(item=>({number:item.number,title:item.title,created_at:item.created_at,html_url:item.html_url}))
+   systemHistoryItems=allPullRequests.map(item=>({number:item.number,title:item.title,created_at:item.created_at,html_url:item.html_url}))
     .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)||a.number-b.number);
    saveSystemHistoryCache(systemHistoryItems);
    systemHistoryLoaded=true;
    systemHistoryPage=1;
-   message.textContent='ប្រវត្តិ PR ចុងក្រោយ '+systemHistoryItems.length+' កំណត់ត្រា';
+   message.textContent='ប្រវត្តិ PR ទាំងអស់ '+systemHistoryItems.length+' កំណត់ត្រា';
    message.classList.remove('error');
    renderSystemHistory();
   }catch(error){
