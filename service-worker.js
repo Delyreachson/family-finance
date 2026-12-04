@@ -1,4 +1,4 @@
-const CACHE_NAME = "family-finance-pwa-v96";
+const CACHE_NAME = "family-finance-pwa-v97";
 const APP_SHELL = [
   "./",
   "./index.html",
