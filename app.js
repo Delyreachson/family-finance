@@ -745,6 +745,86 @@ function renderDashboard(){
  }
 }
 window.addEventListener('family-finance:viewchange',()=>renderDashboard());
+
+const SYSTEM_HISTORY_API='https://api.github.com/repos/Delyreachson/family-finance/pulls?state=all&sort=created&direction=asc&per_page=100';
+const SYSTEM_HISTORY_PAGE_SIZE=10;
+let systemHistoryItems=[];
+let systemHistoryPage=1;
+let systemHistoryLoaded=false;
+let systemHistoryLoading=null;
+function formatSystemHistoryDate(value){
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return '—';
+ return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Phnom_Penh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
+}
+function renderSystemHistory(){
+ const rows=$('systemHistoryRows');
+ const pagination=$('systemHistoryPagination');
+ const wrap=$('systemHistoryTableWrap');
+ if(!rows||!pagination||!wrap)return;
+ const total=systemHistoryItems.length;
+ const pageCount=Math.max(1,Math.ceil(total/SYSTEM_HISTORY_PAGE_SIZE));
+ systemHistoryPage=Math.min(Math.max(1,systemHistoryPage),pageCount);
+ const start=(systemHistoryPage-1)*SYSTEM_HISTORY_PAGE_SIZE;
+ const visible=systemHistoryItems.slice(start,start+SYSTEM_HISTORY_PAGE_SIZE);
+ rows.innerHTML=visible.map((item,index)=>'<tr><td class="system-history-number">'+(start+index+1)+'</td><td><a class="system-history-pr-link" href="'+escapeHtml(item.html_url||('https://github.com/Delyreachson/family-finance/pull/'+item.number))+'" target="_blank" rel="noopener noreferrer">PR #'+item.number+'</a></td><td class="system-history-title">'+escapeHtml(item.title||'—')+'</td><td class="system-history-date">'+formatSystemHistoryDate(item.created_at)+'</td></tr>').join('');
+ wrap.classList.remove('hidden');
+ if(total<=SYSTEM_HISTORY_PAGE_SIZE){pagination.innerHTML='';return}
+ const buttons=[];
+ buttons.push('<button type="button" data-system-history-page="'+(systemHistoryPage-1)+'" '+(systemHistoryPage===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button>');
+ const first=Math.max(1,systemHistoryPage-2),last=Math.min(pageCount,systemHistoryPage+2);
+ if(first>1)buttons.push('<button type="button" data-system-history-page="1">1</button>'+(first>2?'<span class="pagination-ellipsis">…</span>':''));
+ for(let page=first;page<=last;page++)buttons.push('<button type="button" data-system-history-page="'+page+'" class="'+(page===systemHistoryPage?'active':'')+'" '+(page===systemHistoryPage?'aria-current="page"':'')+'>'+page+'</button>');
+ if(last<pageCount)buttons.push((last<pageCount-1?'<span class="pagination-ellipsis">…</span>':'')+'<button type="button" data-system-history-page="'+pageCount+'">'+pageCount+'</button>');
+ buttons.push('<button type="button" data-system-history-page="'+(systemHistoryPage+1)+'" '+(systemHistoryPage===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button>');
+ pagination.innerHTML='<span class="pagination-info">បង្ហាញ '+(start+1)+'–'+Math.min(start+SYSTEM_HISTORY_PAGE_SIZE,total)+' នៃ '+total+' PR</span><div class="pagination-controls">'+buttons.join('')+'</div>';
+}
+async function loadSystemHistory(force=false){
+ const message=$('systemHistoryMessage');
+ if(!message)return;
+ if(systemHistoryLoading)return systemHistoryLoading;
+ if(systemHistoryLoaded&&!force){renderSystemHistory();return}
+ message.textContent='កំពុងផ្ទុកប្រវត្តិ PR...';
+ message.classList.remove('error');
+ $('systemHistoryTableWrap')?.classList.add('hidden');
+ $('systemHistoryPagination').innerHTML='';
+ systemHistoryLoading=(async()=>{
+  try{
+   const firstResponse=await fetch(SYSTEM_HISTORY_API+'&page=1',{headers:{Accept:'application/vnd.github+json'}});
+   if(!firstResponse.ok)throw new Error(firstResponse.status===403?'GitHub API កំណត់ចំនួនការស្នើសុំបណ្តោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។':'មិនអាចទាញយកប្រវត្តិ PR ពី GitHub បានទេ (HTTP '+firstResponse.status+').');
+   const firstPage=await firstResponse.json();
+   const linkHeader=firstResponse.headers.get('Link')||'';
+   const lastMatch=linkHeader.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
+   const pageCount=lastMatch?Number(lastMatch[1]):(firstPage.length===100?2:1);
+   const remaining=await Promise.all(Array.from({length:Math.max(0,pageCount-1)},(_,index)=>fetch(SYSTEM_HISTORY_API+'&page='+(index+2),{headers:{Accept:'application/vnd.github+json'}})));
+   const rest=await Promise.all(remaining.map(async response=>{
+    if(!response.ok)throw new Error('មិនអាចទាញយកទំព័រប្រវត្តិ PR ទាំងអស់បានទេ។ សូមព្យាយាមម្ដងទៀត។');
+    return response.json();
+   }));
+   systemHistoryItems=[...firstPage,...rest.flat()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)||a.number-b.number);
+   systemHistoryLoaded=true;
+   systemHistoryPage=1;
+   message.textContent='ប្រវត្តិ PR សរុប '+systemHistoryItems.length+' កំណត់ត្រា';
+   renderSystemHistory();
+  }catch(error){
+   message.textContent=error.message||'មានបញ្ហាក្នុងការផ្ទុកប្រវត្តិ PR។';
+   message.classList.add('error');
+   const retry=document.createElement('button');
+   retry.type='button';retry.className='btn btn-light system-history-retry';retry.textContent='ព្យាយាមម្ដងទៀត';
+   retry.addEventListener('click',()=>loadSystemHistory(true));
+   message.append(' ',retry);
+  }
+ })();
+ try{return await systemHistoryLoading}finally{systemHistoryLoading=null}
+}
+$('systemHistoryPagination')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-system-history-page]');
+ if(!button||button.disabled)return;
+ systemHistoryPage=Number(button.dataset.systemHistoryPage)||1;
+ renderSystemHistory();
+});
+
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemHistoryView')loadSystemHistory()});
 document.addEventListener('change',event=>{
  const panel=event.target.closest('.top-expense-panel[data-category-type]');
  if(panel&&event.target.matches('.top-category-filter')){
