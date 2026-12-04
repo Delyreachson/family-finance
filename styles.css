@@ -11906,3 +11906,24 @@ html.data-loading .app-loading-screen{display:flex}
     gap: 10px;
   }
 }
+
+
+/* Mobile Transactions: make the action wrapper itself a flex row so the three
+   controls receive real spacing, matching the clear separation in Savings Goals. */
+@media (max-width: 760px) {
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(5) .transaction-row-actions {
+    display: flex !important;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(5) .transaction-row-actions button {
+    margin: 0 !important;
+  }
+}
