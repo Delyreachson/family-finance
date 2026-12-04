@@ -219,12 +219,17 @@ let appLoadingPromise=null,appVisible=false;
 async function showApp(){
  if(appVisible)return;
  if(appLoadingPromise)return appLoadingPromise;
+ document.documentElement.classList.add('data-loading');
  appLoadingPromise=(async()=>{
   $('loginPanel').classList.add('hidden');document.body.classList.add('app-authenticated');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('themeToggle').classList.remove('hidden');$('changePasswordBtn').classList.remove('hidden');
   await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
   subscribeCategories();appVisible=true;
  })();
- try{return await appLoadingPromise}finally{appLoadingPromise=null}
+ try{return await appLoadingPromise}
+ finally{
+  appLoadingPromise=null;
+  document.documentElement.classList.remove('data-loading');
+ }
 }
 function showLogin(){appVisible=false;if(categoryChannel&&db){db.removeChannel(categoryChannel);categoryChannel=null}document.body.classList.remove('app-authenticated');$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('themeToggle').classList.add('hidden');$('changePasswordBtn').classList.add('hidden')}
 
@@ -1107,9 +1112,14 @@ if(db){
   }
   if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='SIGNED_OUT'){
    setTimeout(()=>{
-    document.documentElement.classList.remove('auth-initializing');
-    if(session){void showApp().catch(error=>{console.error('Family Finance startup failed:',error);showToast('មិនអាចផ្ទុកទិន្នន័យបានទេ។ សូមពិនិត្យការតភ្ជាប់។',true)})}
-    else if(event==='INITIAL_SESSION'||event==='SIGNED_OUT'){showLogin();restoreLoginForm()}
+    if(session){
+     const startup=showApp();
+     document.documentElement.classList.remove('auth-initializing');
+     void startup.catch(error=>{console.error('Family Finance startup failed:',error);showToast('មិនអាចផ្ទុកទិន្នន័យបានទេ។ សូមពិនិត្យការតភ្ជាប់។',true)});
+    }else{
+     document.documentElement.classList.remove('auth-initializing');
+     if(event==='INITIAL_SESSION'||event==='SIGNED_OUT'){showLogin();restoreLoginForm()}
+    }
    },0);
   }
  });
