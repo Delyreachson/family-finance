@@ -865,6 +865,61 @@ $('systemHistoryPagination')?.addEventListener('click',event=>{
  });
 });
 
+
+const CORE_FUNCTIONS_DATA=[
+ {name:'មុខងារដើម៖ Login / Logout, Dashboard, ប្រតិបត្តិការចំណូល-ចំណាយ និងសង្ខេបទូទៅ',mergedAt:null,pr:null},
+ {name:'ការគ្រប់គ្រងប្រភេទចំណូល និងចំណាយ · បន្ថែម/ប្តូរឈ្មោះ/លុប និង Sync ជាមួយ Supabase',mergedAt:'2026-11-10T09:16:30Z',pr:1},
+ {name:'កែប្រែប្រតិបត្តិការ (Edit Transactions)',mergedAt:'2026-11-11T02:01:42Z',pr:2},
+ {name:'ស្វែងរក និងត្រងប្រវត្តិប្រតិបត្តិការ តាមប្រភេទ/ប្រភេទរង/កាលបរិច្ឆេទ',mergedAt:'2026-11-11T02:08:17Z',pr:3},
+ {name:'សរុបចំណូល ចំណាយ សមតុល្យ និងចំនួនប្រតិបត្តិការ តាមលទ្ធផលស្វែងរក',mergedAt:'2026-11-11T02:20:16Z',pr:4},
+ {name:'នាំចេញរបាយការណ៍ប្រចាំខែជា Excel',mergedAt:'2026-11-11T02:40:10Z',pr:7},
+ {name:'នាំចេញរបាយការណ៍ប្រចាំខែជា PDF',mergedAt:'2026-11-11T02:47:34Z',pr:8},
+ {name:'Backup និង Restore ទិន្នន័យគ្រួសារ',mergedAt:'2026-11-11T02:54:21Z',pr:9},
+ {name:'Dark Mode និងការបង្ហាញសមស្របលើទូរស័ព្ទ',mergedAt:'2026-11-11T03:38:05Z',pr:16},
+ {name:'Annual Overview · របាយការណ៍ប្រចាំឆ្នាំ និងក្រាហ្វប្រៀបធៀបចំណូល/ចំណាយ',mergedAt:'2026-11-11T04:14:48Z',pr:21},
+ {name:'Pagination សម្រាប់តារាង Recent Activity',mergedAt:'2026-11-11T07:49:26Z',pr:48},
+ {name:'Menu Sidebar ដែលអាចបត់បែនតាមទំហំអេក្រង់',mergedAt:'2026-11-12T01:48:36Z',pr:53},
+ {name:'ចម្លងប្រតិបត្តិការ (Duplicate Transaction)',mergedAt:'2026-11-12T08:41:45Z',pr:103},
+ {name:'ប្រតិទិនសម្រាប់ប្រវត្តិប្រតិបត្តិការ',mergedAt:'2026-11-12T09:02:15Z',pr:105},
+ {name:'Popup សម្រាប់សកម្មភាពប្រតិបត្តិការ',mergedAt:'2026-11-12T09:35:31Z',pr:109},
+ {name:'Top Expense Categories · ប្រភេទចំណាយច្រើនជាងគេ',mergedAt:'2026-11-13T03:29:03Z',pr:120},
+ {name:'Top Income Categories · ប្រភេទចំណូលច្រើនជាងគេ',mergedAt:'2026-11-13T04:00:14Z',pr:127},
+ {name:'តារាងចំណាយប្រចាំថ្ងៃនៅលើ Dashboard',mergedAt:'2026-11-13T08:49:13Z',pr:147},
+ {name:'Password Recovery និងការរៀបចំផ្ទាំង Login',mergedAt:'2026-11-14T03:20:08Z',pr:207},
+ {name:'ប្តូរ Password គណនីគ្រួសារ',mergedAt:'2026-11-14T03:57:17Z',pr:216},
+ {name:'TOTAL EXPENSE TODAY · សង្ខេប និងប្រវត្តិចំណាយប្រចាំថ្ងៃ',mergedAt:'2026-11-14T06:22:27Z',pr:233},
+ {name:'Savings Goals · គោលដៅសន្សំ',mergedAt:'2026-11-16T04:14:14Z',pr:259},
+ {name:'Savings Transactions · តារាងប្រតិបត្តិការសន្សំ',mergedAt:'2026-11-16T05:27:18Z',pr:262},
+ {name:'កែប្រែ/លុប/ចម្លងប្រតិបត្តិការសន្សំ',mergedAt:'2026-11-16T06:24:49Z',pr:267},
+ {name:'កត់ត្រាការដាក់ប្រាក់សន្សំដោយផ្ទាល់ជាប្រតិបត្តិការសន្សំ',mergedAt:'2026-11-16T06:56:28Z',pr:269},
+ {name:'បញ្ចូលទិន្នន័យសន្សំក្នុងរបាយការណ៍ Excel និង PDF',mergedAt:'2026-11-16T08:01:35Z',pr:275},
+ {name:'Mobile Bottom Navigation និង Menu បន្ថែមលើទូរស័ព្ទ',mergedAt:'2026-11-16T08:31:53Z',pr:276},
+ {name:'Backup មានការការពារដោយ Password និងការអ៊ិនគ្រីប',mergedAt:'2026-11-19T02:06:05Z',pr:312},
+ {name:'Savings Period Report · របាយការណ៍សន្សំប្រចាំខែ និងឆ្នាំ',mergedAt:'2026-11-19T07:55:52Z',pr:322},
+ {name:'Savings Period Report នៅលើ Dashboard',mergedAt:'2026-11-20T08:37:18Z',pr:329},
+ {name:'ប្រតិទិនប្រចាំថ្ងៃសម្រាប់ Savings Transactions',mergedAt:'2026-12-02T06:49:25Z',pr:494},
+ {name:'System Modification History · ប្រវត្តិ PR និងការកែប្រែប្រព័ន្ធ',mergedAt:'2026-12-04T05:58:00Z',pr:575},
+ {name:'System Functions · តារាងមុខងារស្នូលរបស់ប្រព័ន្ធ',mergedAt:'2026-12-04T08:29:14Z',pr:582}
+];
+function formatCoreFunctionDate(value){
+ if(!value)return 'មុខងារដើម · មិនមាន PR ដំបូង';
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return '—';
+ return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Phnom_Penh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
+}
+function renderCoreFunctions(){
+ const rows=$('coreFunctionsRows');
+ if(!rows)return;
+ rows.innerHTML=CORE_FUNCTIONS_DATA.map((item,index)=>{
+  const name=item.pr
+   ?'<a class="system-function-pr-link" href="https://github.com/Delyreachson/family-finance/pull/'+item.pr+'" target="_blank" rel="noopener noreferrer" title="មើល PR ដំបូង #'+item.pr+'">'+escapeHtml(item.name)+'</a>'
+   :escapeHtml(item.name);
+  return '<tr><td class="system-functions-number">'+(index+1)+'</td><td class="system-functions-name">'+name+'</td><td class="system-functions-date"'+(item.pr?' title="PR ដំបូង #'+item.pr+' បាន Merge"':'')+'>'+formatCoreFunctionDate(item.mergedAt)+'</td></tr>';
+ }).join('');
+}
+renderCoreFunctions();
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemFunctionsView')renderCoreFunctions()});
+
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemHistoryView')loadSystemHistory(true)});
 document.addEventListener('change',event=>{
  const panel=event.target.closest('.top-expense-panel[data-category-type]');
