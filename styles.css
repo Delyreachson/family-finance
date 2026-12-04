@@ -11898,3 +11898,11 @@ html.data-loading .app-loading-screen{display:flex}
     touch-action: manipulation;
   }
 }
+
+
+/* Give transaction row actions comfortable separation on touch screens only. */
+@media (max-width: 760px) {
+  #transactionsPanel .table-wrap td:nth-child(5) .transaction-row-actions {
+    gap: 10px;
+  }
+}
