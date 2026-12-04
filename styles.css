@@ -9819,13 +9819,19 @@ dialog.savings-contribution-modal textarea:focus{
 /* Keep the desktop Logout label red while the other sidebar items stay green. */
 @media (min-width: 761px) {
   #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn .sidebar-link-label {
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn .sidebar-link-icon,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn .finance-menu-svg {
     color: #dc2626 !important;
   }
   #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:hover,
   #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:focus-visible,
   #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:hover .sidebar-link-label,
-  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:focus-visible .sidebar-link-label {
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:focus-visible .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:hover .sidebar-link-icon,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:focus-visible .sidebar-link-icon,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:hover .finance-menu-svg,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > #logoutBtn:focus-visible .finance-menu-svg {
     color: #b91c1c !important;
   }
 }
