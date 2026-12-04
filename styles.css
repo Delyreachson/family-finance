@@ -11797,3 +11797,9 @@ html.auth-initializing body::after {
 #summaryView > .annual-panel > .annual-stats {
   margin-bottom: 8px !important;
 }
+
+
+/* Annual Overview: reduce only the external bottom gap from 18px to the 8px spacing standard. */
+#summaryView > .annual-panel {
+  margin-bottom: 8px !important;
+}
