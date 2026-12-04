@@ -12159,3 +12159,23 @@ html.data-loading .app-loading-screen{display:flex}
     padding: 0 6px;
   }
 }
+
+
+/* Desktop only: center the System Modification History pagination row.
+   Keep its single-row height so the compact 10-row table still fits, and
+   leave the floating Top/Down controls unobstructed. */
+@media (min-width: 761px) {
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-info {
+    text-align: center;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls {
+    justify-content: center;
+  }
+}
