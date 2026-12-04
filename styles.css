@@ -12010,3 +12010,21 @@ html.data-loading .app-loading-screen{display:flex}
  .system-history-table{min-width:650px}
  .system-history-pagination{align-items:center}
 }
+
+
+/* Desktop only: match the System Modification History panel height to the left menu panel.
+   Keep the table layout and all mobile styles unchanged for the next refinement step. */
+@media (min-width: 761px) {
+  #appPanel > #systemHistoryView:not(.hidden) {
+    box-sizing: border-box;
+    align-self: stretch;
+    height: calc(100vh - 28px) !important;
+    min-height: 0 !important;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) > .system-history-panel {
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 0;
+  }
+}
