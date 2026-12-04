@@ -11969,3 +11969,19 @@ html.data-loading .app-loading-screen{display:flex}
     background-color: var(--surface-soft);
   }
 }
+
+
+/* Dark Mode: use one neutral theme surface for both Report Period selectors.
+   Keep the month/year controls identical on desktop and mobile; Light Mode is unchanged. */
+:root[data-theme="dark"] #dashboardView .month-tools #monthFilter,
+:root[data-theme="dark"] #dashboardView .month-tools #yearFilter {
+  color: var(--text-main);
+  border-color: var(--border-main);
+  background: var(--surface);
+  box-shadow: none;
+}
+:root[data-theme="dark"] #dashboardView .month-tools #monthFilter:focus,
+:root[data-theme="dark"] #dashboardView .month-tools #yearFilter:focus {
+  border-color: var(--border-main);
+  box-shadow: 0 0 0 2px var(--border-main);
+}
