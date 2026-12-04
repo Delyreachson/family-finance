@@ -1538,9 +1538,9 @@ function renderSavingsContributionHistory(){
  const rows=visibleEntries.slice(startIndex,startIndex+perPage);
  $('savingsContributionRows').innerHTML=rows.length?rows.map((item,index)=>{
   const actions=
-   '<button type="button" class="btn btn-danger savings-action-delete" data-savings-delete-contribution="'+escapeHtml(item.id)+'" aria-label="លុបប្រតិបត្តិការសន្សំ">លុប</button>'+
-   '<button type="button" class="btn btn-light savings-action-edit" data-savings-edit-contribution="'+escapeHtml(item.id)+'" aria-label="កែប្រតិបត្តិការសន្សំ">កែ</button>'+
-   '<button type="button" class="btn btn-light savings-action-copy" data-savings-copy="'+escapeHtml(item.id)+'" aria-label="ចម្លងប្រតិបត្តិការសន្សំ">ចម្លង</button>';
+   '<button type="button" class="btn btn-light savings-action-edit" data-savings-edit-contribution="'+escapeHtml(item.id)+'" aria-label="កែប្រតិបត្តិការសន្សំ" title="កែប្រែ">✎ កែ</button>'+
+   '<button type="button" class="btn btn-light savings-action-copy" data-savings-copy="'+escapeHtml(item.id)+'" aria-label="ចម្លងប្រតិបត្តិការសន្សំ" title="ចម្លងប្រតិបត្តិការ">⧉ ចម្លង</button>'+
+   '<button type="button" class="btn btn-danger savings-action-delete" data-savings-delete-contribution="'+escapeHtml(item.id)+'" aria-label="លុបប្រតិបត្តិការសន្សំ" title="លុប"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button>';
   return '<tr class="savings-contribution-entry">'+
    '<td data-label="ល.រ" class="transaction-number">'+(startIndex+index+1)+'</td>'+
    '<td data-label="ប្រភេទ"><span class="savings-entry-type is-contribution">ដាក់ប្រាក់សន្សំ</span></td>'+
