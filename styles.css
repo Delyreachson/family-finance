@@ -12079,3 +12079,83 @@ html.data-loading .app-loading-screen{display:flex}
     padding: 0 8px;
   }
 }
+
+
+/* Desktop only: fit all 10 System Modification History rows and pagination
+   inside the right panel without an inner scrollbar. Preserve panel height. */
+@media (min-width: 761px) {
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-heading h3 {
+    margin-top: 2px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-heading .muted {
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-message {
+    margin-top: 6px;
+    margin-bottom: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    line-height: 1.2;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table-wrap {
+    flex: 0 0 auto;
+    min-height: 0;
+    margin-top: 6px;
+    overflow: visible;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table th,
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table td {
+    padding: 3px 6px;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table .system-history-number {
+    width: 42px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table .system-history-pr {
+    width: 82px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table .system-history-date {
+    width: 132px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-table .system-history-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination {
+    margin-top: 6px;
+    gap: 6px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-info {
+    font-size: 11px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls {
+    gap: 3px;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls button {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0 6px;
+  }
+}
