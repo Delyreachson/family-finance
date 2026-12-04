@@ -11890,3 +11890,11 @@ html.data-loading .app-loading-screen{display:flex}
 #appPanel .transaction-calendar .calendar-grid .calendar-day.selected .calendar-day-count{
   color:#fff;
 }
+
+
+/* Prevent accidental double-tap page zoom when selecting calendar dates on touch devices. */
+@media (hover: none) and (pointer: coarse) {
+  .calendar-day {
+    touch-action: manipulation;
+  }
+}
