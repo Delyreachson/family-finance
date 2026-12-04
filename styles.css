@@ -11952,3 +11952,20 @@ html.data-loading .app-loading-screen{display:flex}
     justify-content: center !important;
   }
 }
+
+/* Mobile Categories table: explicitly use theme surfaces for every table layer.
+   This prevents white default cell backgrounds from showing through in Dark Mode. */
+@media (max-width: 760px) {
+  :root[data-theme="dark"] #categoryManager .category-settings-table,
+  :root[data-theme="dark"] #categoryManager .category-settings-table tbody,
+  :root[data-theme="dark"] #categoryManager .category-settings-table tbody tr,
+  :root[data-theme="dark"] #categoryManager .category-settings-table tbody td {
+    background-color: var(--surface);
+  }
+
+  :root[data-theme="dark"] #categoryManager .category-settings-table thead,
+  :root[data-theme="dark"] #categoryManager .category-settings-table thead tr,
+  :root[data-theme="dark"] #categoryManager .category-settings-table thead th {
+    background-color: var(--surface-soft);
+  }
+}
