@@ -9,7 +9,7 @@ let db = null, charts = {financeChart:null,dashboardFinanceChart:null}, allTrans
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
 // Independent pagination for the income and expense Category Settings tables.
 let categoryTablePages={income:1,expense:1};
-const CATEGORY_TABLE_PAGE_SIZE=10;
+const CATEGORY_TABLE_PAGE_SIZE=5;
 // Coalesce overlapping reads and avoid refetching unchanged savings data on every page visit.
 let savingsGoalsLoadPromise=null,savingsGoalsReloadPending=false,savingsGoalsLastLoadedAt=0;
 let savingsContributionPage = 1;
