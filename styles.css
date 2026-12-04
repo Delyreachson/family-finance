@@ -11927,3 +11927,19 @@ html.data-loading .app-loading-screen{display:flex}
     margin: 0 !important;
   }
 }
+
+
+/* Mobile Savings Transactions: center the pagination summary and controls. */
+@media (max-width: 760px) {
+  #savingsGoalsView #savingsContributionPagination {
+    align-items: center !important;
+  }
+  #savingsGoalsView #savingsContributionPagination .pagination-info {
+    width: 100%;
+    text-align: center;
+  }
+  #savingsGoalsView #savingsContributionPagination .pagination-controls {
+    width: 100%;
+    justify-content: center !important;
+  }
+}
