@@ -865,7 +865,7 @@ $('systemHistoryPagination')?.addEventListener('click',event=>{
  });
 });
 
-window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemHistoryView')loadSystemHistory()});
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemHistoryView')loadSystemHistory(true)});
 document.addEventListener('change',event=>{
  const panel=event.target.closest('.top-expense-panel[data-category-type]');
  if(panel&&event.target.matches('.top-category-filter')){
