@@ -746,12 +746,21 @@ function renderDashboard(){
 }
 window.addEventListener('family-finance:viewchange',()=>renderDashboard());
 
-const SYSTEM_HISTORY_API='https://api.github.com/repos/Delyreachson/family-finance/pulls?state=all&sort=created&direction=asc&per_page=100';
+// Fetch only the 50 newest PRs and reuse the result for 12 hours to keep this view lightweight.
+const SYSTEM_HISTORY_API='https://api.github.com/repos/Delyreachson/family-finance/pulls?state=all&sort=created&direction=desc&per_page=50';
 const SYSTEM_HISTORY_PAGE_SIZE=10;
+const SYSTEM_HISTORY_CACHE_KEY='family-finance-system-history-v2';
+const SYSTEM_HISTORY_CACHE_TTL=12*60*60*1000;
 let systemHistoryItems=[];
 let systemHistoryPage=1;
 let systemHistoryLoaded=false;
 let systemHistoryLoading=null;
+function readSystemHistoryCache(){
+ try{const cached=JSON.parse(localStorage.getItem(SYSTEM_HISTORY_CACHE_KEY)||'null');if(!cached||!Array.isArray(cached.items)||!Number.isFinite(cached.savedAt))return null;return cached}catch(error){return null}
+}
+function saveSystemHistoryCache(items){
+ try{localStorage.setItem(SYSTEM_HISTORY_CACHE_KEY,JSON.stringify({savedAt:Date.now(),items}))}catch(error){}
+}
 function formatSystemHistoryDate(value){
  const date=new Date(value);
  if(Number.isNaN(date.getTime()))return '—';
@@ -784,35 +793,55 @@ async function loadSystemHistory(force=false){
  if(!message)return;
  if(systemHistoryLoading)return systemHistoryLoading;
  if(systemHistoryLoaded&&!force){renderSystemHistory();return}
- message.textContent='កំពុងផ្ទុកប្រវត្តិ PR...';
- message.classList.remove('error');
- $('systemHistoryTableWrap')?.classList.add('hidden');
- $('systemHistoryPagination').innerHTML='';
+ const cached=readSystemHistoryCache();
+ const cacheIsFresh=cached&&Date.now()-cached.savedAt<SYSTEM_HISTORY_CACHE_TTL;
+ if(!force&&cacheIsFresh){
+  systemHistoryItems=cached.items;
+  systemHistoryLoaded=true;
+  systemHistoryPage=1;
+  message.textContent='ប្រវត្តិ PR '+systemHistoryItems.length+' កំណត់ត្រា · បានផ្ទុកពី Cache';
+  message.classList.remove('error');
+  renderSystemHistory();
+  return;
+ }
+ if(!force&&cached?.items?.length){
+  systemHistoryItems=cached.items;
+  renderSystemHistory();
+  message.textContent='កំពុងធ្វើបច្ចុប្បន្នភាពប្រវត្តិ PR...';
+ }else{
+  message.textContent='កំពុងផ្ទុកប្រវត្តិ PR...';
+  message.classList.remove('error');
+  $('systemHistoryTableWrap')?.classList.add('hidden');
+  $('systemHistoryPagination').innerHTML='';
+ }
  systemHistoryLoading=(async()=>{
   try{
-   const firstResponse=await fetch(SYSTEM_HISTORY_API+'&page=1',{headers:{Accept:'application/vnd.github+json'}});
-   if(!firstResponse.ok)throw new Error(firstResponse.status===403?'GitHub API កំណត់ចំនួនការស្នើសុំបណ្តោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។':'មិនអាចទាញយកប្រវត្តិ PR ពី GitHub បានទេ (HTTP '+firstResponse.status+').');
-   const firstPage=await firstResponse.json();
-   const linkHeader=firstResponse.headers.get('Link')||'';
-   const lastMatch=linkHeader.match(/[?&]page=(\d+)[^>]*>; rel="last"/);
-   const pageCount=lastMatch?Number(lastMatch[1]):(firstPage.length===100?2:1);
-   const remaining=await Promise.all(Array.from({length:Math.max(0,pageCount-1)},(_,index)=>fetch(SYSTEM_HISTORY_API+'&page='+(index+2),{headers:{Accept:'application/vnd.github+json'}})));
-   const rest=await Promise.all(remaining.map(async response=>{
-    if(!response.ok)throw new Error('មិនអាចទាញយកទំព័រប្រវត្តិ PR ទាំងអស់បានទេ។ សូមព្យាយាមម្ដងទៀត។');
-    return response.json();
-   }));
-   systemHistoryItems=[...firstPage,...rest.flat()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)||a.number-b.number);
+   const response=await fetch(SYSTEM_HISTORY_API,{headers:{Accept:'application/vnd.github+json'}});
+   if(!response.ok)throw new Error(response.status===403?'GitHub API កំណត់ចំនួនការស្នើសុំបណ្តោះអាសន្ន។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។':'មិនអាចទាញយកប្រវត្តិ PR ពី GitHub បានទេ (HTTP '+response.status+').');
+   const payload=await response.json();
+   // Keep only the fields rendered by the history table.
+   systemHistoryItems=payload.map(item=>({number:item.number,title:item.title,created_at:item.created_at,html_url:item.html_url}))
+    .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)||a.number-b.number);
+   saveSystemHistoryCache(systemHistoryItems);
    systemHistoryLoaded=true;
    systemHistoryPage=1;
-   message.textContent='ប្រវត្តិ PR សរុប '+systemHistoryItems.length+' កំណត់ត្រា';
+   message.textContent='ប្រវត្តិ PR ចុងក្រោយ '+systemHistoryItems.length+' កំណត់ត្រា';
+   message.classList.remove('error');
    renderSystemHistory();
   }catch(error){
-   message.textContent=error.message||'មានបញ្ហាក្នុងការផ្ទុកប្រវត្តិ PR។';
-   message.classList.add('error');
-   const retry=document.createElement('button');
-   retry.type='button';retry.className='btn btn-light system-history-retry';retry.textContent='ព្យាយាមម្ដងទៀត';
-   retry.addEventListener('click',()=>loadSystemHistory(true));
-   message.append(' ',retry);
+   if(systemHistoryItems.length){
+    systemHistoryLoaded=true;
+    message.textContent='មិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ · កំពុងបង្ហាញ Cache ចាស់';
+    message.classList.add('error');
+    renderSystemHistory();
+   }else{
+    message.textContent=error.message||'មានបញ្ហាក្នុងការផ្ទុកប្រវត្តិ PR។';
+    message.classList.add('error');
+    const retry=document.createElement('button');
+    retry.type='button';retry.className='btn btn-light system-history-retry';retry.textContent='ព្យាយាមម្ដងទៀត';
+    retry.addEventListener('click',()=>loadSystemHistory(true));
+    message.append(' ',retry);
+   }
   }
  })();
  try{return await systemHistoryLoading}finally{systemHistoryLoading=null}
