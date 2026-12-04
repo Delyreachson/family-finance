@@ -861,7 +861,7 @@ $('systemHistoryPagination')?.addEventListener('click',event=>{
  systemHistoryPage=Number(button.dataset.systemHistoryPage)||1;
  renderSystemHistory();
  requestAnimationFrame(()=>{
-  document.querySelector('#systemHistoryView .system-history-heading')?.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelector('#systemHistoryView .system-history-panel')?.scrollIntoView({behavior:'smooth',block:'start'});
  });
 });
 
