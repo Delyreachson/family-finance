@@ -11803,3 +11803,62 @@ html.auth-initializing body::after {
 #summaryView > .annual-panel {
   margin-bottom: 8px !important;
 }
+
+
+/* Apple-minimal startup loading screen: shown only while restoring auth or loading family data. */
+.app-loading-screen{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:24px;
+  background:#fff;
+  color:#172b46;
+  text-align:center;
+}
+html.auth-initializing .app-loading-screen,
+html.data-loading .app-loading-screen{display:flex}
+.app-loading-logo{
+  display:block;
+  width:54px;
+  height:54px;
+  margin-bottom:2px;
+  border-radius:14px;
+  object-fit:contain;
+}
+.app-loading-brand{
+  color:#176b50;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-.35px;
+  line-height:1.3;
+}
+.app-loading-spinner{
+  width:32px;
+  height:32px;
+  margin-top:8px;
+  border:3px solid #e7f1eb;
+  border-top-color:#168e7a;
+  border-right-color:#168e7a;
+  border-radius:50%;
+  animation:app-loading-spin .8s linear infinite;
+}
+.app-loading-message{
+  color:#176b50;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+}
+.app-loading-hint{
+  color:#8a98a6;
+  font-size:12px;
+  line-height:1.5;
+}
+@keyframes app-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .app-loading-spinner{animation-duration:2.4s}
+}
