@@ -860,6 +860,9 @@ $('systemHistoryPagination')?.addEventListener('click',event=>{
  if(!button||button.disabled)return;
  systemHistoryPage=Number(button.dataset.systemHistoryPage)||1;
  renderSystemHistory();
+ requestAnimationFrame(()=>{
+  $('systemHistoryTableWrap')?.scrollIntoView({behavior:'smooth',block:'start'});
+ });
 });
 
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemHistoryView')loadSystemHistory()});
