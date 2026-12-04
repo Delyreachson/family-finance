@@ -11868,3 +11868,25 @@ html.data-loading .app-loading-screen{display:flex}
 @media(prefers-reduced-motion:reduce){
   .app-loading-spinner{animation-duration:2.4s}
 }
+
+/* Shared calendar color standard for the three app calendars:
+   Dashboard / Total Expense Today, Transactions / Recent Activity,
+   and Savings Goals / Savings Transactions. */
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(1){color:#28658f}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(2){color:#16865b}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(3){color:#8a5ab5}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(4){color:#b36b24}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(5){color:#247e91}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(6){color:#a34f83}
+#appPanel .transaction-calendar .calendar-weekdays span:nth-child(7){color:#dc3545}
+#appPanel .transaction-calendar .calendar-controls strong{color:#159574}
+#appPanel .transaction-calendar .calendar-grid .calendar-day .calendar-day-number{color:#28658f}
+#appPanel .transaction-calendar .calendar-grid > :nth-child(7n) .calendar-day-number{color:#dc3545}
+#appPanel .transaction-calendar .calendar-grid .calendar-day.selected{
+  border-color:#159574;
+  background:#159574;
+}
+#appPanel .transaction-calendar .calendar-grid .calendar-day.selected .calendar-day-number,
+#appPanel .transaction-calendar .calendar-grid .calendar-day.selected .calendar-day-count{
+  color:#fff;
+}
