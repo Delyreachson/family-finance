@@ -17,12 +17,19 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=report-period-selector-widths-20261203-v6">
+  <link rel="stylesheet" href="styles.css?v=apple-minimal-loader-20261204-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
 <body>
+  <section id="appLoadingScreen" class="app-loading-screen" role="status" aria-live="polite" aria-label="កំពុងផ្ទុកទិន្នន័យ">
+    <img class="app-loading-logo" src="icons/family-finance-original.jpg" alt="">
+    <div class="app-loading-brand">Family Finance</div>
+    <div class="app-loading-spinner" aria-hidden="true"></div>
+    <div class="app-loading-message">កំពុងផ្ទុកទិន្នន័យ...</div>
+    <div class="app-loading-hint">សូមរង់ចាំបន្តិច</div>
+  </section>
   <main class="shell">
     <section id="setupNotice" class="notice hidden">សូមបំពេញ Supabase URL និង Publishable Key ក្នុងឯកសារ <code>app.js</code> ជាមុនសិន។</section>
     <section id="loginPanel" class="login-card">
@@ -308,7 +315,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=annual-overview-year-selector-20261203-v1"></script>
+  </main><script defer src="app.js?v=apple-minimal-loader-20261204-v1"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
