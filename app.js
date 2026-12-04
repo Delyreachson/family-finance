@@ -861,7 +861,11 @@ $('systemHistoryPagination')?.addEventListener('click',event=>{
  systemHistoryPage=Number(button.dataset.systemHistoryPage)||1;
  renderSystemHistory();
  requestAnimationFrame(()=>{
-  document.querySelector('#systemHistoryView .system-history-panel')?.scrollIntoView({behavior:'smooth',block:'start'});
+  const heading=document.querySelector('#systemHistoryView .system-history-heading');
+  if(heading){
+   const top=window.scrollY+heading.getBoundingClientRect().top;
+   window.scrollTo({top,behavior:'smooth'});
+  }
  });
 });
 
