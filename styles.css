@@ -12194,3 +12194,38 @@ html.data-loading .app-loading-screen{display:flex}
   .system-functions-table-section{padding:12px;margin-top:14px}
   .system-functions-section-heading h4{font-size:14px}
 }
+
+
+/* System Modification History: keep mobile pagination controls on one line. */
+@media (max-width: 760px) {
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls button {
+    flex: 0 0 auto;
+    min-width: 29px;
+    min-height: 34px;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  #appPanel > #systemHistoryView:not(.hidden) .system-history-pagination .pagination-controls .pagination-ellipsis {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
