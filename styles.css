@@ -12188,8 +12188,16 @@ html.data-loading .app-loading-screen{display:flex}
 .system-functions-section-heading{justify-content:flex-start;margin-bottom:8px}
 .system-functions-section-heading h4{margin:5px 0 0;font-size:15px;color:var(--text-main)}
 .system-functions-table-wrap{width:100%;max-width:100%;margin-top:10px;overflow-x:auto}
-.system-functions-table{width:100%;min-width:100%;table-layout:fixed}
+.system-functions-table{width:100%;min-width:590px;table-layout:fixed;border-collapse:collapse}
+.system-functions-table th,.system-functions-table td{vertical-align:middle;padding:9px 10px}
 .system-functions-table td{white-space:normal;text-align:center}
+.system-functions-table .system-functions-number{width:64px;text-align:center}
+.system-functions-table .system-functions-name{width:auto;text-align:left;overflow-wrap:anywhere}
+.system-functions-table .system-functions-date{width:178px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.system-function-pr-link{color:#168b79;font-weight:650;text-decoration:none}
+.system-function-pr-link:hover{text-decoration:underline}
+:root[data-theme="dark"] .system-function-pr-link{color:#65c7aa}
+:root[data-theme="dark"] .system-functions-table td{border-bottom-color:var(--border-main)}
 @media(max-width:760px){
   .system-functions-table-section{padding:12px;margin-top:14px}
   .system-functions-section-heading h4{font-size:14px}
