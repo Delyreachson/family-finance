@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=system-history-pagination-centered-v1">
+  <link rel="stylesheet" href="styles.css?v=system-functions-panel-v1">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -81,6 +81,7 @@
           <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
           <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span class="sidebar-link-label">ប្តូរ Password</span></button>
           <a href="#systemHistoryView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path><path d="M16 2v4M8 2v4"></path></svg></span><span class="sidebar-link-label">ប្រវត្តិកែប្រែប្រព័ន្ធ</span></a>
+          <a href="#systemFunctionsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path><path d="M12 2v4"></path></svg></span><span class="sidebar-link-label">មុខងាររបស់ប្រព័ន្ធ</span></a>
           <button id="logoutBtn" class="sidebar-action-btn sidebar-logout-btn hidden" type="button" aria-label="ចាកចេញ" title="ចាកចេញ"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span class="sidebar-link-label">ចាកចេញ</span></button>
         </nav>
       </aside>
@@ -97,6 +98,7 @@
         <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="mobile-utility-label">Dark Mode</span></button>
         <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
         <a href="#systemHistoryView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path><path d="M16 2v4M8 2v4"></path></svg></span> ប្រវត្តិកែប្រែប្រព័ន្ធ</a>
+        <a href="#systemFunctionsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path><path d="M12 2v4"></path></svg></span> មុខងាររបស់ប្រព័ន្ធ</a>
         <button id="mobileLogoutBtn" type="button" aria-label="ចាកចេញ"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span>ចាកចេញ</span></button>
       </nav>
       <section id="dashboardView" class="app-view">
@@ -328,6 +330,42 @@
             </table>
           </div>
           <div id="systemHistoryPagination" class="transaction-pagination system-history-pagination" aria-label="ទំព័រប្រវត្តិកែប្រែប្រព័ន្ធ"></div>
+        </section>
+      </section>
+      <section id="systemFunctionsView" class="app-view hidden" aria-labelledby="systemFunctionsTitle">
+        <section class="panel system-functions-panel">
+          <div class="panel-head system-history-heading">
+            <div>
+              <div class="eyebrow">SYSTEM FUNCTIONS</div>
+              <h3 id="systemFunctionsTitle">មុខងាររបស់ប្រព័ន្ធ</h3>
+            </div>
+          </div>
+          <section class="system-functions-table-section" aria-labelledby="systemOperationTitle">
+            <div class="panel-head system-functions-section-heading">
+              <div>
+                <div class="eyebrow">SYSTEM OPERATION</div>
+                <h4 id="systemOperationTitle">ដំណើរការប្រព័ន្ធ</h4>
+              </div>
+            </div>
+            <div class="table-wrap system-functions-table-wrap">
+              <table class="system-functions-table" aria-labelledby="systemOperationTitle">
+                <tbody><tr><td class="empty">តារាងដំណើរការប្រព័ន្ធ</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="system-functions-table-section" aria-labelledby="coreFunctionsTitle">
+            <div class="panel-head system-functions-section-heading">
+              <div>
+                <div class="eyebrow">CORE FUNCTIONS</div>
+                <h4 id="coreFunctionsTitle">មុខងារស្នូល</h4>
+              </div>
+            </div>
+            <div class="table-wrap system-functions-table-wrap">
+              <table class="system-functions-table" aria-labelledby="coreFunctionsTitle">
+                <tbody><tr><td class="empty">តារាងមុខងារស្នូល</td></tr></tbody>
+              </table>
+            </div>
+          </section>
         </section>
       </section>
       <div class="page-scroll-controls" aria-label="ការរំកិលទំព័រ">
