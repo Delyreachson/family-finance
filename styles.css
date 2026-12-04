@@ -11929,6 +11929,15 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
+/* Mobile Savings Transactions: keep the "សកម្មភាព" row label aligned left,
+   while action buttons remain grouped on the right. */
+@media (max-width: 760px) {
+  #savingsGoalsView .savings-transactions-table tbody td.savings-contribution-actions::before {
+    margin-right: auto;
+    text-align: left;
+  }
+}
+
 /* Mobile Savings Transactions: center the pagination summary and controls. */
 @media (max-width: 760px) {
   #savingsGoalsView #savingsContributionPagination {
