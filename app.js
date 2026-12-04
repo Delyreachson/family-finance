@@ -907,16 +907,38 @@ function formatCoreFunctionDate(value){
  if(Number.isNaN(date.getTime()))return '—';
  return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Phnom_Penh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
 }
+const CORE_FUNCTIONS_PAGE_SIZE=10;
+let coreFunctionsPage=1;
 function renderCoreFunctions(){
  const rows=$('coreFunctionsRows');
- if(!rows)return;
- rows.innerHTML=CORE_FUNCTIONS_DATA.map((item,index)=>{
+ const pagination=$('coreFunctionsPagination');
+ if(!rows||!pagination)return;
+ const total=CORE_FUNCTIONS_DATA.length;
+ const pageCount=Math.max(1,Math.ceil(total/CORE_FUNCTIONS_PAGE_SIZE));
+ coreFunctionsPage=Math.min(Math.max(1,coreFunctionsPage),pageCount);
+ const start=(coreFunctionsPage-1)*CORE_FUNCTIONS_PAGE_SIZE;
+ const visible=CORE_FUNCTIONS_DATA.slice(start,start+CORE_FUNCTIONS_PAGE_SIZE);
+ rows.innerHTML=visible.map((item,index)=>{
   const name=item.pr
    ?'<a class="system-function-pr-link" href="https://github.com/Delyreachson/family-finance/pull/'+item.pr+'" target="_blank" rel="noopener noreferrer" title="មើល PR ដំបូង #'+item.pr+'">'+escapeHtml(item.name)+'</a>'
    :escapeHtml(item.name);
-  return '<tr><td class="system-functions-number">'+(index+1)+'</td><td class="system-functions-name">'+name+'</td><td class="system-functions-date"'+(item.pr?' title="PR ដំបូង #'+item.pr+' បាន Merge"':'')+'>'+formatCoreFunctionDate(item.mergedAt)+'</td></tr>';
+  return '<tr><td class="system-functions-number">'+(start+index+1)+'</td><td class="system-functions-name">'+name+'</td><td class="system-functions-date"'+(item.pr?' title="PR ដំបូង #'+item.pr+' បាន Merge"':'')+'>'+formatCoreFunctionDate(item.mergedAt)+'</td></tr>';
  }).join('');
+ const buttons=[];
+ buttons.push('<button type="button" data-core-functions-page="'+(coreFunctionsPage-1)+'" '+(coreFunctionsPage===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button>');
+ const first=Math.max(1,coreFunctionsPage-2),last=Math.min(pageCount,coreFunctionsPage+2);
+ if(first>1)buttons.push('<button type="button" data-core-functions-page="1">1</button>'+(first>2?'<span class="pagination-ellipsis">…</span>':''));
+ for(let page=first;page<=last;page++)buttons.push('<button type="button" data-core-functions-page="'+page+'" class="'+(page===coreFunctionsPage?'active':'')+'" '+(page===coreFunctionsPage?'aria-current="page"':'')+'>'+page+'</button>');
+ if(last<pageCount)buttons.push((last<pageCount-1?'<span class="pagination-ellipsis">…</span>':'')+'<button type="button" data-core-functions-page="'+pageCount+'">'+pageCount+'</button>');
+ buttons.push('<button type="button" data-core-functions-page="'+(coreFunctionsPage+1)+'" '+(coreFunctionsPage===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button>');
+ pagination.innerHTML='<span class="pagination-info">សរុបចំនួន '+total+' មុខងារ · បង្ហាញ '+(start+1)+'–'+Math.min(start+CORE_FUNCTIONS_PAGE_SIZE,total)+'</span><div class="pagination-controls">'+buttons.join('')+'</div>';
 }
+$('coreFunctionsPagination')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-core-functions-page]');
+ if(!button||button.disabled)return;
+ coreFunctionsPage=Number(button.dataset.coreFunctionsPage)||1;
+ renderCoreFunctions();
+});
 renderCoreFunctions();
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='systemFunctionsView')renderCoreFunctions()});
 
