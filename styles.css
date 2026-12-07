@@ -11985,3 +11985,56 @@ html.data-loading .app-loading-screen{display:flex}
   border-color: var(--border-main);
   box-shadow: 0 0 0 2px var(--border-main);
 }
+
+
+/* Daily expense push notification settings */
+.daily-notification-panel{
+  display:grid;
+  gap:12px;
+  margin:0 0 14px;
+  padding:20px 22px;
+}
+.daily-notification-panel .panel-head p{margin-top:5px}
+.daily-notification-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.daily-notification-toggle{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  color:var(--text-main,#40536c);
+  font-size:13px;
+  font-weight:650;
+}
+.daily-notification-toggle input{
+  width:20px;
+  height:20px;
+  margin:0;
+  accent-color:#168b79;
+  cursor:pointer;
+}
+.daily-notification-toggle input:disabled{cursor:wait;opacity:.65}
+.daily-notification-time{
+  padding:7px 11px;
+  border:1px solid var(--border-main,#e5edf5);
+  border-radius:10px;
+  color:var(--text-muted,#75849a);
+  font-size:12px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.daily-notification-status{
+  min-height:18px;
+  margin:0;
+  font-size:12px;
+}
+.daily-notification-status.error{color:#c34e4e}
+@media(max-width:600px){
+  .daily-notification-panel{padding:16px;gap:11px}
+  .daily-notification-controls{align-items:flex-start;flex-direction:column;gap:10px}
+}
