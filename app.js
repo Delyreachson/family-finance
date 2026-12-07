@@ -776,7 +776,7 @@ function renderSystemHistory(){
  systemHistoryPage=Math.min(Math.max(1,systemHistoryPage),pageCount);
  const start=(systemHistoryPage-1)*SYSTEM_HISTORY_PAGE_SIZE;
  const visible=systemHistoryItems.slice(start,start+SYSTEM_HISTORY_PAGE_SIZE);
- rows.innerHTML=visible.map((item,index)=>'<tr><td class="system-history-number">'+(start+index+1)+'</td><td><a class="system-history-pr-link" href="'+escapeHtml(item.html_url||('https://github.com/Delyreachson/family-finance/pull/'+item.number))+'" target="_blank" rel="noopener noreferrer">PR #'+item.number+'</a></td><td class="system-history-title">'+escapeHtml(item.title||'—')+'</td><td class="system-history-date">'+formatSystemHistoryDate(item.created_at)+'</td></tr>').join('');
+ rows.innerHTML=visible.map((item,index)=>'<tr><td class="system-history-number">'+(start+index+1)+'</td><td class="system-history-pr">PR #'+item.number+'</td><td class="system-history-title">'+escapeHtml(item.title||'—')+'</td><td class="system-history-date">'+formatSystemHistoryDate(item.created_at)+'</td></tr>').join('');
  wrap.classList.remove('hidden');
  if(total<=SYSTEM_HISTORY_PAGE_SIZE){pagination.innerHTML='';return}
  const buttons=[];
