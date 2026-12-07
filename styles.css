@@ -12329,6 +12329,19 @@ html.data-loading .app-loading-screen{display:flex}
     overflow-wrap: anywhere;
   }
 
+  /* Align each mobile header directly over its matching data column. */
+  #systemFunctionsView .system-functions-table thead .system-functions-number {
+    text-align: center;
+  }
+
+  #systemFunctionsView .system-functions-table thead .system-functions-name {
+    text-align: left;
+  }
+
+  #systemFunctionsView .system-functions-table thead .system-functions-date {
+    text-align: center;
+  }
+
   #systemFunctionsView .system-functions-table .system-functions-date {
     width: 178px;
     text-align: center;
