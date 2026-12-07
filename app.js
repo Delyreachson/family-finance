@@ -255,6 +255,7 @@ async function loadDailyExpenseNotificationSettings(){
   if(error)throw error;
   dailyExpenseNotificationSettings={enabled:false,time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,...(data?.setting_value||{})};
   $('dailyExpenseNotificationEnabled').checked=Boolean(dailyExpenseNotificationSettings.enabled);
+  $('dailyExpenseNotificationEnabled').disabled=false;
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
    setDailyExpenseNotificationStatus('កម្មវិធីរុករកនេះមិនគាំទ្រ Push Notification ទេ។',true);
    return;
