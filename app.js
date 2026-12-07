@@ -6,6 +6,13 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_wk15NsgFvDCkZbUuHVeyWg_YEHveiFp
 const $ = (id) => document.getElementById(id);
 
 let db = null, charts = {financeChart:null,dashboardFinanceChart:null}, allTransactions = [], allCategories = [], categoryChannel = null, editingTransactionId = null;
+const DAILY_EXPENSE_NOTIFICATION_SETTING_KEY = 'daily_expense_notification';
+const DAILY_EXPENSE_NOTIFICATION_TIME = '19:00';
+const DAILY_EXPENSE_NOTIFICATION_TIMEZONE = 'Asia/Phnom_Penh';
+// Public VAPID key is intentionally configured after the matching private key is added to Supabase Edge Function secrets.
+const DAILY_EXPENSE_VAPID_PUBLIC_KEY = 'ADD_VAPID_PUBLIC_KEY_HERE';
+let dailyExpenseNotificationSettings = {enabled:false,time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
+
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
 // Independent pagination for the income and expense Category Settings tables.
 let categoryTablePages={income:1,expense:1};
@@ -209,12 +216,97 @@ $('changePasswordBtn').addEventListener('click',()=>{
 });
 
 $('logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();showLogin()});
+$('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
+ const input=$('dailyExpenseNotificationEnabled');
+ input.disabled=true;
+ try{
+  if(input.checked)await enableDailyExpensePushNotifications();
+  else await saveDailyExpenseNotificationSettings(false);
+ }catch(error){
+  input.checked=Boolean(dailyExpenseNotificationSettings.enabled);
+  setDailyExpenseNotificationStatus(error.message||'មិនអាចកំណត់ការជូនដំណឹងបានទេ។',true);
+  showToast('មិនអាចកំណត់ការជូនដំណឹងបានទេ។',true);
+ }finally{input.disabled=false}
+});
+
 $('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard();syncReportPeriodStepButtons()});$('yearFilter').addEventListener('change',()=>{renderDashboard();syncReportPeriodStepButtons()});
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',()=>{renderDashboard();syncAnnualYearStepButtons()});
 document.querySelectorAll('.annual-year-segmented [data-annual-year-step]').forEach(button=>button.addEventListener('click',()=>stepAnnualYear(Number(button.dataset.annualYearStep))));
 $('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
 $('transactionForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;setMessage('formMessage','កំពុងរក្សាទុក...');const payload={transaction_type:$('type').value,amount:Number($('amount').value),currency:'KHR',category:$('category').value.trim(),description:$('description').value.trim()||null,transaction_date:$('date').value};const wasEditing=Boolean(editingTransactionId);try{const query=editingTransactionId?db.from('transactions').update(payload).eq('id',editingTransactionId):db.from('transactions').insert(payload);const {error}=await query;if(error){setMessage('formMessage','មិនអាចរក្សាទុកបានទេ៖ '+error.message,true);showToast('មិនអាចរក្សាទុកប្រតិបត្តិការបានទេ។',true);return}resetTransactionForm();closeTransactionModal();const successMessage=wasEditing?'បានកែប្រែប្រតិបត្តិការដោយជោគជ័យ។':'បានរក្សាទុកប្រតិបត្តិការដោយជោគជ័យ។';setMessage('formMessage',successMessage);showToast(successMessage);await loadTransactions()}catch(error){setMessage('formMessage','មានបញ្ហា៖ '+error.message,true);showToast('មានបញ្ហាក្នុងការរក្សាទុកទិន្នន័យ។',true)}});
 $('cancelEditBtn').addEventListener('click',()=>{resetTransactionForm();closeTransactionModal()});
+
+function setDailyExpenseNotificationStatus(message,error=false){
+ const status=$('dailyExpenseNotificationStatus');
+ if(!status)return;
+ status.textContent=message;
+ status.classList.toggle('error',error);
+}
+function urlBase64ToUint8Array(value){
+ const padding='='.repeat((4-value.length%4)%4);
+ const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
+ const raw=atob(base64);
+ return Uint8Array.from([...raw].map(char=>char.charCodeAt(0)));
+}
+async function loadDailyExpenseNotificationSettings(){
+ if(!db)return;
+ try{
+  const {data,error}=await db.from('app_settings').select('setting_value').eq('setting_key',DAILY_EXPENSE_NOTIFICATION_SETTING_KEY).maybeSingle();
+  if(error)throw error;
+  dailyExpenseNotificationSettings={enabled:false,time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,...(data?.setting_value||{})};
+  $('dailyExpenseNotificationEnabled').checked=Boolean(dailyExpenseNotificationSettings.enabled);
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+   setDailyExpenseNotificationStatus('កម្មវិធីរុករកនេះមិនគាំទ្រ Push Notification ទេ។',true);
+   return;
+  }
+  const permission=Notification.permission;
+  const registration=await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  if(dailyExpenseNotificationSettings.enabled&&permission==='granted'&&subscription){
+   setDailyExpenseNotificationStatus('បានបើកការជូនដំណឹងរួចរាល់ · រៀងរាល់ម៉ោង 7:00 យប់');
+  }else if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE'){
+   setDailyExpenseNotificationStatus('មុខងារនេះត្រូវការកំណត់ Push Key មុនពេលប្រើ។');
+  }else if(permission==='denied'){
+   setDailyExpenseNotificationStatus('ការអនុញ្ញាត Notification ត្រូវបានបិទក្នុង Browser Settings។',true);
+  }else{
+   setDailyExpenseNotificationStatus('មិនទាន់បើកការជូនដំណឹងទេ · ម៉ោង 7:00 យប់');
+  }
+ }catch(error){
+  console.warn('Daily expense notification settings could not be loaded:',error);
+  setDailyExpenseNotificationStatus('មិនអាចផ្ទុកការកំណត់ Notification បានទេ។ សូមពិនិត្យការរៀបចំ Supabase។',true);
+ }
+}
+async function persistDailyExpenseNotificationSettings(enabled){
+ const next={enabled:Boolean(enabled),time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
+ const {error}=await db.from('app_settings').upsert({setting_key:DAILY_EXPENSE_NOTIFICATION_SETTING_KEY,setting_value:next},{onConflict:'setting_key'});
+ if(error)throw error;
+ dailyExpenseNotificationSettings=next;
+ $('dailyExpenseNotificationEnabled').checked=next.enabled;
+}
+async function saveDailyExpenseNotificationSettings(enabled){
+ await persistDailyExpenseNotificationSettings(enabled);
+ setDailyExpenseNotificationStatus(enabled?'បានបិទ/បើកការជូនដំណឹងតាមការកំណត់រួចរាល់។':'បានបិទការជូនដំណឹងប្រចាំថ្ងៃ។');
+ showToast(enabled?'បានរក្សាទុកការកំណត់ Notification។':'បានបិទការជូនដំណឹងប្រចាំថ្ងៃ។');
+}
+async function enableDailyExpensePushNotifications(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('Browser នេះមិនគាំទ្រ Push Notification ទេ។');
+ if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE')throw new Error('មិនទាន់បានកំណត់ VAPID Public Key សម្រាប់ Push Notification ទេ។');
+ let permission=Notification.permission;
+ if(permission!=='granted')permission=await Notification.requestPermission();
+ if(permission!=='granted')throw new Error('សូមអនុញ្ញាត Notification ក្នុង Browser ដើម្បីទទួលការរំលឹក។');
+ const registration=await navigator.serviceWorker.ready;
+ let subscription=await registration.pushManager.getSubscription();
+ if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(DAILY_EXPENSE_VAPID_PUBLIC_KEY)});
+ const {data:userResult,error:userError}=await db.auth.getUser();
+ if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលបើក Notification។');
+ const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+ const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
+ if(subscriptionError)throw new Error('មិនអាចរក្សាទុក Push Subscription បានទេ៖ '+subscriptionError.message);
+ await persistDailyExpenseNotificationSettings(true);
+ setDailyExpenseNotificationStatus('បានបើក Push Notification រួចរាល់ · រៀងរាល់ម៉ោង 7:00 យប់');
+ showToast('បានបើកការជូនដំណឹងប្រចាំថ្ងៃរួចរាល់។');
+}
+
 let appLoadingPromise=null,appVisible=false;
 async function showApp(){
  if(appVisible)return;
@@ -222,7 +314,7 @@ async function showApp(){
  document.documentElement.classList.add('data-loading');
  appLoadingPromise=(async()=>{
   $('loginPanel').classList.add('hidden');document.body.classList.add('app-authenticated');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('themeToggle').classList.remove('hidden');$('changePasswordBtn').classList.remove('hidden');
-  await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
+  await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals(),loadDailyExpenseNotificationSettings()]);
   subscribeCategories();appVisible=true;
  })();
  try{return await appLoadingPromise}
