@@ -4,7 +4,7 @@ This feature sends a daily Khmer/KHR expense summary to registered browsers at *
 
 ## Setup after merging
 
-1. Run `supabase/setup/daily-expense-push-notification.sql` in the Supabase SQL Editor. This enables `pg_cron` and `pg_net`, creates the RLS-protected device subscription table, and schedules the daily job.
+1. Run `supabase/setup/daily-expense-push-notification.sql` in the Supabase SQL Editor. This enables `pg_cron` and `pg_net` and creates the RLS-protected device subscription table. It does **not** schedule the job yet.
 2. Generate a VAPID key pair with `npx --yes web-push generate-vapid-keys`.
 3. In Supabase Dashboard → Edge Functions → Secrets, add:
    - `VAPID_PUBLIC_KEY`: the generated public key
@@ -15,7 +15,9 @@ This feature sends a daily Khmer/KHR expense summary to registered browsers at *
    `select vault.create_secret('YOUR_CRON_SECRET', 'family_finance_cron_secret');`
 5. Deploy `supabase/functions/send-daily-expense-notification/index.ts` as the Edge Function named `send-daily-expense-notification`, with JWT verification disabled because the function authenticates the cron request using `x-cron-secret`.
 6. Put the VAPID public key generated in step 2 into `DAILY_EXPENSE_VAPID_PUBLIC_KEY` in `app.js`, replacing `ADD_VAPID_PUBLIC_KEY_HERE`, then deploy the updated app.
-7. Open Family Finance on each device, sign in, and turn on **បើកការជូនដំណឹងប្រចាំថ្ងៃ**. Allow browser notifications when prompted.
+7. Run `supabase/setup/schedule-daily-expense-push.sql` in the SQL Editor to schedule the 7:00 PM Cambodia delivery. This is deliberately separate so the job is not activated before secrets exist.
+8. Put the generated **public** VAPID key in `DAILY_EXPENSE_VAPID_PUBLIC_KEY` in `app.js`, replacing `ADD_VAPID_PUBLIC_KEY_HERE`, then deploy the updated app.
+9. Open Family Finance on each device, sign in, and turn on **បើកការជូនដំណឹងប្រចាំថ្ងៃ**. Allow browser notifications when prompted.
 
 **Security:** Never commit the VAPID private key, service-role key, or cron secret to GitHub or browser JavaScript. Only the VAPID public key belongs in `app.js`.
 
