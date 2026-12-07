@@ -314,7 +314,8 @@ async function showApp(){
  document.documentElement.classList.add('data-loading');
  appLoadingPromise=(async()=>{
   $('loginPanel').classList.add('hidden');document.body.classList.add('app-authenticated');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('themeToggle').classList.remove('hidden');$('changePasswordBtn').classList.remove('hidden');
-  await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals(),loadDailyExpenseNotificationSettings()]);
+  await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
+   void loadDailyExpenseNotificationSettings();
   subscribeCategories();appVisible=true;
  })();
  try{return await appLoadingPromise}
