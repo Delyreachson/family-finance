@@ -12250,42 +12250,89 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #systemFunctionsView .system-functions-pagination .pagination-controls button.active{color:#fff;background:#176b9f;border-color:#3288bd}
 
 
-/* Core Functions: fit all three columns on mobile without horizontal scrolling. */
+/* Core Functions: preserve the real three-column table on mobile.
+   The generic .table-wrap mobile card layout otherwise hides the header and
+   labels column 2 as date and column 3 as information. */
 @media (max-width: 760px) {
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table-wrap {
-    overflow-x: hidden;
+  #systemFunctionsView .system-functions-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table {
+  #systemFunctionsView .system-functions-table {
+    display: table;
     width: 100%;
-    min-width: 0;
+    min-width: 590px;
     table-layout: fixed;
   }
 
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table th,
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table td {
-    padding: 8px 5px;
-    font-size: 12px;
+  #systemFunctionsView .system-functions-table thead {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-number {
-    width: 38px;
+  #systemFunctionsView .system-functions-table tbody {
+    display: table-row-group;
+    width: auto;
+    min-width: 0;
+  }
+
+  #systemFunctionsView .system-functions-table tbody tr {
+    display: table-row;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #systemFunctionsView .system-functions-table th,
+  #systemFunctionsView .system-functions-table tbody td {
+    display: table-cell;
+    padding: 8px 7px;
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  #systemFunctionsView .system-functions-table tbody td {
+    width: auto;
+    border: 0;
+    border-bottom: 1px solid var(--border-main);
     text-align: center;
   }
 
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-name {
+  #systemFunctionsView .system-functions-table tbody td::before {
+    content: none;
+    display: none;
+  }
+
+  #systemFunctionsView .system-functions-table .system-functions-number {
+    width: 64px;
+    text-align: center;
+  }
+
+  #systemFunctionsView .system-functions-table .system-functions-name {
     width: auto;
     text-align: left;
     overflow-wrap: anywhere;
-    word-break: normal;
   }
 
-  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-date {
-    width: 108px;
-    white-space: normal;
+  #systemFunctionsView .system-functions-table .system-functions-date {
+    width: 178px;
     text-align: center;
-    line-height: 1.4;
-    overflow-wrap: normal;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 }
