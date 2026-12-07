@@ -10,7 +10,7 @@ const DAILY_EXPENSE_NOTIFICATION_SETTING_KEY = 'daily_expense_notification';
 const DAILY_EXPENSE_NOTIFICATION_TIME = '19:00';
 const DAILY_EXPENSE_NOTIFICATION_TIMEZONE = 'Asia/Phnom_Penh';
 // Public VAPID key is intentionally configured after the matching private key is added to Supabase Edge Function secrets.
-const DAILY_EXPENSE_VAPID_PUBLIC_KEY = 'BIHFpBXUzu38qkvg2OuKtQPfM2CZPY3AqU2Lsje8GmhvtI6YPZwLPeU_LvjmE8eliyhNtIMxHzGR2eQ8qMsxmGw';
+const DAILY_EXPENSE_VAPID_PUBLIC_KEY = 'BOw_p21AVzCYl9NXX0Mx9pQpqKsnm2AZxRav8nbe6gORvWy_x7sHyG9rP07LVMibjwvVZY3PdIJcQDS_ruNiRfE';
 let dailyExpenseNotificationSettings = {enabled:false,time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
 
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
