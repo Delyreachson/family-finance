@@ -920,7 +920,7 @@ function renderRows(rows){
  const filtered=rows.filter(x=>{
   const searchable=[x.category,x.description,x.amount,x.transaction_type].join(' ').toLowerCase();
   return (!query||searchable.includes(query))&&(!type||x.transaction_type===type)&&(!category||x.category===category)&&(!from||x.transaction_date>=from)&&(!to||x.transaction_date<=to);
- });
+ }).sort((a,b)=>String(b.transaction_date||'').localeCompare(String(a.transaction_date||'')));
  const incomeTotal=filtered.filter(x=>x.transaction_type==='income').reduce((s,x)=>s+(Number(x.amount)||0),0);
  const expenseTotal=filtered.filter(x=>x.transaction_type==='expense').reduce((s,x)=>s+(Number(x.amount)||0),0);
  const netTotal=incomeTotal-expenseTotal;
