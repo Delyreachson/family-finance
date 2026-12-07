@@ -12248,3 +12248,44 @@ html.data-loading .app-loading-screen{display:flex}
 #systemFunctionsView .system-functions-pagination .pagination-controls button:disabled{opacity:.45;cursor:not-allowed}
 :root[data-theme="dark"] #systemFunctionsView .system-functions-pagination .pagination-controls button{color:#e3edf9;background:#1c2c40;border-color:#42556e}
 :root[data-theme="dark"] #systemFunctionsView .system-functions-pagination .pagination-controls button.active{color:#fff;background:#176b9f;border-color:#3288bd}
+
+
+/* Core Functions: fit all three columns on mobile without horizontal scrolling. */
+@media (max-width: 760px) {
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table-wrap {
+    overflow-x: hidden;
+  }
+
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table th,
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-table td {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-number {
+    width: 38px;
+    text-align: center;
+  }
+
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-name {
+    width: auto;
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #systemFunctionsView .system-functions-table-section[aria-labelledby="coreFunctionsTitle"] .system-functions-date {
+    width: 108px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}
