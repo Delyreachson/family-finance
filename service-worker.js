@@ -1,10 +1,10 @@
-const CACHE_NAME = "family-finance-pwa-v114";
+const CACHE_NAME = "family-finance-pwa-v115";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=family-finance-cleanup-20261207",
+  "./styles.css?v=daily-expense-push-20261207",
   "./mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8",
-  "./app.js?v=family-finance-cleanup-20261207",
+  "./app.js?v=daily-expense-push-20261207",
   "./manifest.webmanifest",
   "./icons/family-finance.svg"
 ];
@@ -65,5 +65,41 @@ self.addEventListener("fetch", event => {
         return response;
       })
       .catch(() => caches.match(request, { ignoreSearch: true }))
+  );
+});
+
+
+self.addEventListener("push", event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (error) {
+    payload = { body: event.data ? event.data.text() : "" };
+  }
+  const title = payload.title || "សង្ខេបចំណាយប្រចាំថ្ងៃ";
+  const options = {
+    body: payload.body || "សូមបើក Family Finance ដើម្បីមើលចំណាយប្រចាំថ្ងៃ។",
+    icon: "./icons/family-finance-original.jpg",
+    badge: "./icons/family-finance-original.jpg",
+    tag: payload.tag || "family-finance-daily-expense",
+    renotify: false,
+    data: { url: "./#dashboardView" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const targetUrl = new URL(event.notification.data?.url || "./#dashboardView", self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async clients => {
+      for (const client of clients) {
+        if (new URL(client.url).origin === self.location.origin) {
+          if ("navigate" in client) await client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(targetUrl);
+    })
   );
 });

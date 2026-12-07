@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=family-finance-cleanup-20261207">
+  <link rel="stylesheet" href="styles.css?v=daily-expense-push-20261207">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -107,6 +107,14 @@
       <div class="month-tools-section" aria-labelledby="monthToolsTitle"><div class="month-tools-heading"><div class="eyebrow">REPORT PERIOD</div><h3 id="monthToolsTitle">ជ្រើសរើសរយៈពេលរបាយការណ៍</h3><p class="muted">កំណត់ខែ និងឆ្នាំ ដើម្បីមើលសង្ខេបចំណូល ចំណាយ និងទឹកប្រាក់នៅសល់</p></div>
       <div class="month-tools"><label><span class="month-tool-label">របាយការណ៍សម្រាប់ខែ</span><span class="report-period-segmented"><button type="button" class="report-period-step" data-period-target="monthFilter" data-period-step="-1" aria-label="ខែមុន">‹</button><span class="report-period-value"><select id="monthFilter" aria-label="របាយការណ៍សម្រាប់ខែ"></select></span><button type="button" class="report-period-step" data-period-target="monthFilter" data-period-step="1" aria-label="ខែបន្ទាប់">›</button></span></label><label><span class="month-tool-label">របាយការណ៍សម្រាប់ឆ្នាំ</span><span class="report-period-segmented"><button type="button" class="report-period-step" data-period-target="yearFilter" data-period-step="-1" aria-label="ឆ្នាំមុន">‹</button><span class="report-period-value"><select id="yearFilter" aria-label="របាយការណ៍សម្រាប់ឆ្នាំ"></select></span><button type="button" class="report-period-step" data-period-target="yearFilter" data-period-step="1" aria-label="ឆ្នាំបន្ទាប់">›</button></span></label></div>
       <div class="stats monthly-stats"><article class="stat income"><span>ចំណូលក្នុងខែ</span><strong id="monthIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយក្នុងខែ</span><strong id="monthExpense">0 ៛</strong></article><article class="stat balance"><span>ទឹកប្រាក់នៅសល់ក្នុងខែ</span><strong id="monthBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំខែ</span><strong id="monthRecordCount">0 ប្រតិបត្តិការ</strong></article></div></div>
+      <section id="dailyExpenseNotificationPanel" class="panel daily-notification-panel" aria-labelledby="dailyExpenseNotificationTitle">
+        <div class="panel-head"><div><div class="eyebrow">DAILY EXPENSE NOTIFICATION</div><h3 id="dailyExpenseNotificationTitle">ការជូនដំណឹងសរុបចំណាយប្រចាំថ្ងៃ</h3><p class="muted">ទទួលសេចក្តីសង្ខេបចំណាយប្រចាំថ្ងៃដោយស្វ័យប្រវត្តិ រៀងរាល់ម៉ោង 7:00 យប់</p></div></div>
+        <div class="daily-notification-controls">
+          <label class="daily-notification-toggle" for="dailyExpenseNotificationEnabled"><input id="dailyExpenseNotificationEnabled" type="checkbox" disabled><span>បើកការជូនដំណឹងប្រចាំថ្ងៃ</span></label>
+          <span class="daily-notification-time">7:00 យប់ · ម៉ោងកម្ពុជា</span>
+        </div>
+        <p id="dailyExpenseNotificationStatus" class="muted daily-notification-status" role="status" aria-live="polite">កំពុងពិនិត្យស្ថានភាព Notification...</p>
+      </section>
       <section id="dailyTransactionsPanel" class="panel daily-activity-panel" aria-labelledby="dailyDailyActivityTitle">
           <div class="panel-head"><div><div class="eyebrow">TOTAL EXPENSE TODAY</div><h3 id="dailyDailyActivityTitle">ប្រតិបត្តិការចំណាយប្រចាំថ្ងៃ</h3></div></div>
           <section class="transaction-calendar" aria-labelledby="dailyTransactionCalendarTitle">
@@ -319,7 +327,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=family-finance-cleanup-20261207"></script>
+  </main><script defer src="app.js?v=daily-expense-push-20261207"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
