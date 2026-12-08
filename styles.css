@@ -12065,6 +12065,9 @@ html.data-loading .app-loading-screen{display:flex}
 #notificationsView .notification-info-card span{color:var(--text-muted);font-size:12px;font-weight:650}
 #notificationsView .notification-info-card strong{color:var(--text-main);font-size:14px;overflow-wrap:anywhere}
 #notificationsView .notification-test-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;min-height:100%;box-sizing:border-box}
+@media(min-width:761px){
+ #notificationsView .notification-test-row{justify-content:flex-end;padding-bottom:15px}
+}
 #notificationsView .notification-history-panel{margin-top:14px}
 #notificationsView .notification-history-panel .panel-head{align-items:center;justify-content:space-between;gap:12px}
 #notificationsView .notification-history-table{width:100%;border-collapse:collapse}
