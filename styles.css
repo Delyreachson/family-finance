@@ -12211,3 +12211,18 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #transactionsView #transactionsPanel .table-wrap tbody td.amount-in{
   color:#6ee7b7 !important;
 }
+
+
+/* Desktop: center toast notifications along the bottom edge, away from right-side controls.
+   Mobile positioning remains unchanged by this desktop-only rule. */
+@media (min-width: 761px) {
+  .app-toast {
+    left: 50%;
+    right: auto;
+    bottom: 22px;
+    transform: translate(-50%, 12px);
+  }
+  .app-toast.visible {
+    transform: translate(-50%, 0);
+  }
+}
