@@ -12038,3 +12038,23 @@ html.data-loading .app-loading-screen{display:flex}
   .daily-notification-panel{padding:16px;gap:11px}
   .daily-notification-controls{align-items:flex-start;flex-direction:column;gap:10px}
 }
+
+
+/* Desktop-only compact layout for the dedicated notification page */
+@media (min-width:761px){
+  #notificationsView .daily-notification-panel{
+    gap:10px;
+    padding:18px 22px;
+  }
+  #notificationsView .daily-notification-panel .panel-head p{
+    margin-top:4px;
+  }
+  #notificationsView .daily-notification-controls{
+    justify-content:flex-start;
+    gap:18px;
+    flex-wrap:nowrap;
+  }
+  #notificationsView .daily-notification-status{
+    margin-top:0;
+  }
+}
