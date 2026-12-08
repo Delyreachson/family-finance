@@ -12202,3 +12202,12 @@ html.data-loading .app-loading-screen{display:flex}
     box-shadow:none;
   }
 }
+
+
+/* Keep income amounts green only in the Recent Activity table. */
+#transactionsView #transactionsPanel .table-wrap tbody td.amount-in{
+  color:#159574 !important;
+}
+:root[data-theme="dark"] #transactionsView #transactionsPanel .table-wrap tbody td.amount-in{
+  color:#6ee7b7 !important;
+}
