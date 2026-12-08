@@ -83,7 +83,7 @@ self.addEventListener("push", event => {
     badge: "./icons/family-finance-original.jpg",
     tag: payload.tag || "family-finance-daily-expense",
     renotify: false,
-    data: { url: "./#dashboardView" }
+    data: { url: payload.url || "./#dashboardView" }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
