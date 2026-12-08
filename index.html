@@ -163,9 +163,19 @@
           <div class="panel-head"><div><div class="eyebrow">DAILY EXPENSE NOTIFICATION</div><h3 id="dailyExpenseNotificationTitle">ការជូនដំណឹងសរុបចំណាយប្រចាំថ្ងៃ</h3><p class="muted">ទទួលសេចក្តីសង្ខេបចំណាយប្រចាំថ្ងៃដោយស្វ័យប្រវត្តិ រៀងរាល់ម៉ោង 7:00 យប់</p></div></div>
           <div class="daily-notification-controls">
             <label class="daily-notification-toggle" for="dailyExpenseNotificationEnabled"><input id="dailyExpenseNotificationEnabled" type="checkbox" disabled><span>បើកការជូនដំណឹងប្រចាំថ្ងៃ</span></label>
-            <span class="daily-notification-time">7:00 យប់ · ម៉ោងកម្ពុជា</span>
+            <span class="daily-notification-time">7:00 យប់ · ម៉ោងកម្ពុជា (Asia/Phnom_Penh)</span>
           </div>
           <p id="dailyExpenseNotificationStatus" class="muted daily-notification-status" role="status" aria-live="polite">កំពុងពិនិត្យស្ថានភាព Notification...</p>
+          <div class="notification-overview-grid">
+            <article class="notification-info-card"><span>សិទ្ធិ Browser</span><strong id="notificationPermissionValue">កំពុងពិនិត្យ...</strong></article>
+            <article class="notification-info-card"><span>ឧបករណ៍បានភ្ជាប់</span><strong id="notificationDeviceCount">កំពុងផ្ទុក...</strong></article>
+            <article class="notification-info-card"><span>ផ្ញើចុងក្រោយ</span><strong id="notificationLastSent">កំពុងផ្ទុក...</strong></article>
+          </div>
+          <div class="notification-test-row"><span class="muted">សាកល្បងការបង្ហាញ Notification លើ Browser នេះ</span><button id="testDailyExpenseNotificationBtn" type="button" class="btn btn-light">សាកល្បង Notification</button></div>
+        </section>
+        <section class="panel notification-history-panel">
+          <div class="panel-head"><div><div class="eyebrow">DELIVERY HISTORY</div><h3>ប្រវត្តិការជូនដំណឹង</h3></div><span id="notificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
+          <div class="table-wrap"><table class="notification-history-table"><thead><tr><th>កាលបរិច្ឆេទ និងម៉ោង</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th><th>សេចក្តីសង្ខេបចំណាយ</th></tr></thead><tbody id="notificationHistoryRows"><tr><td colspan="4" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
         </section>
       </section>
       <section id="summaryView" class="app-view hidden">

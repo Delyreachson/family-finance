@@ -277,6 +277,49 @@ async function loadDailyExpenseNotificationSettings(){
   setDailyExpenseNotificationStatus('មិនអាចផ្ទុកការកំណត់ Notification បានទេ។ សូមពិនិត្យការរៀបចំ Supabase។',true);
  }
 }
+async function loadNotificationDashboard(){
+ if(!db||!$('notificationPermissionValue'))return;
+ const permission=window.Notification?Notification.permission:'unsupported';
+ const permissionLabels={granted:'បានអនុញ្ញាត',denied:'បានបិទក្នុង Browser',default:'មិនទាន់ស្នើសុំ',unsupported:'មិនគាំទ្រ'};
+ $('notificationPermissionValue').textContent=permissionLabels[permission]||permission;
+ try{
+  const {count,error}=await db.from('push_subscriptions').select('id',{count:'exact',head:true});
+  if(error)throw error;
+  $('notificationDeviceCount').textContent=String(count??0)+' ឧបករណ៍';
+  const {data,error:historyError}=await db.from('notification_delivery_history')
+   .select('id,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,top_category,top_category_total,created_at')
+   .order('created_at',{ascending:false}).limit(7);
+  if(historyError)throw historyError;
+  const rows=data||[];
+  $('notificationLastSent').textContent=rows.length
+   ?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(rows[0].created_at))
+   :'មិនទាន់មានប្រវត្តិផ្ញើ';
+  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
+  const body=$('notificationHistoryRows');
+  body.innerHTML=rows.length?rows.map(row=>{
+   const date=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at));
+   const details=row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ';
+   return '<tr><td>'+escapeHtml(date)+'</td><td>'+escapeHtml(statusNames[row.status]||row.status)+'</td><td>'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td>'+escapeHtml(details)+'</td></tr>';
+  }).join(''):'<tr><td colspan="4" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
+  $('notificationHistorySummary').textContent='បង្ហាញ '+rows.length+' កំណត់ត្រាចុងក្រោយ';
+ }catch(error){
+  console.warn('Notification dashboard could not be loaded:',error);
+  $('notificationDeviceCount').textContent='មិនអាចផ្ទុកបាន';
+  $('notificationLastSent').textContent='មិនអាចផ្ទុកបាន';
+  $('notificationHistoryRows').innerHTML='<tr><td colspan="4" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>';
+  $('notificationHistorySummary').textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ';
+ }
+}
+$('testDailyExpenseNotificationBtn')?.addEventListener('click',()=>{
+ if(!('Notification' in window)||Notification.permission!=='granted'){
+  setDailyExpenseNotificationStatus('សូមបើកការអនុញ្ញាត Notification ក្នុង Browser ជាមុនសិន។',true);
+  return;
+ }
+ try{
+  new Notification('Family Finance · សាកល្បង Notification',{body:'ការជូនដំណឹងនៅលើ Browser នេះដំណើរការហើយ។',icon:'./logo.png',tag:'family-finance-notification-test'});
+  setDailyExpenseNotificationStatus('បានបង្ហាញការជូនដំណឹងសាកល្បងលើ Browser នេះ។');
+ }catch(error){setDailyExpenseNotificationStatus('មិនអាចបង្ហាញ Notification សាកល្បងបានទេ។',true)}
+});
 async function persistDailyExpenseNotificationSettings(enabled){
  const next={enabled:Boolean(enabled),time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
  const {error}=await db.from('app_settings').upsert({setting_key:DAILY_EXPENSE_NOTIFICATION_SETTING_KEY,setting_value:next},{onConflict:'setting_key'});
@@ -317,6 +360,7 @@ async function showApp(){
   $('loginPanel').classList.add('hidden');document.body.classList.add('app-authenticated');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('themeToggle').classList.remove('hidden');$('changePasswordBtn').classList.remove('hidden');
   await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
    void loadDailyExpenseNotificationSettings();
+  void loadNotificationDashboard();
   subscribeCategories();appVisible=true;
  })();
  try{return await appLoadingPromise}
@@ -838,7 +882,7 @@ function renderDashboard(){
   renderRows(rows);
  }
 }
-window.addEventListener('family-finance:viewchange',()=>renderDashboard());
+window.addEventListener('family-finance:viewchange',()=>{renderDashboard();if(document.querySelector('#notificationsView:not(.hidden)'))void loadNotificationDashboard();});
 
 document.addEventListener('change',event=>{
  const panel=event.target.closest('.top-expense-panel[data-category-type]');
