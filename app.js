@@ -310,15 +310,32 @@ async function loadNotificationDashboard(){
   $('notificationHistorySummary').textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ';
  }
 }
-$('testDailyExpenseNotificationBtn')?.addEventListener('click',()=>{
+$('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
  if(!('Notification' in window)||Notification.permission!=='granted'){
   setDailyExpenseNotificationStatus('សូមបើកការអនុញ្ញាត Notification ក្នុង Browser ជាមុនសិន។',true);
   return;
  }
+ if(!('serviceWorker' in navigator)){
+  setDailyExpenseNotificationStatus('Browser នេះមិនគាំទ្រ Service Worker Notification ទេ។',true);
+  return;
+ }
+ const button=$('testDailyExpenseNotificationBtn');
+ if(button)button.disabled=true;
  try{
-  new Notification('Family Finance · សាកល្បង Notification',{body:'ការជូនដំណឹងនៅលើ Browser នេះដំណើរការហើយ។',icon:'./logo.png',tag:'family-finance-notification-test'});
-  setDailyExpenseNotificationStatus('បានបង្ហាញការជូនដំណឹងសាកល្បងលើ Browser នេះ។');
- }catch(error){setDailyExpenseNotificationStatus('មិនអាចបង្ហាញ Notification សាកល្បងបានទេ។',true)}
+  const registration=await navigator.serviceWorker.ready;
+  await registration.showNotification('Family Finance · សាកល្បង Notification',{
+   body:'ការជូនដំណឹងនៅលើឧបករណ៍នេះដំណើរការហើយ។',
+   icon:'./icons/family-finance-original.jpg',
+   badge:'./icons/family-finance-original.jpg',
+   tag:'family-finance-notification-test',
+   renotify:true,
+   data:{url:'./#notificationsView'}
+  });
+  setDailyExpenseNotificationStatus('បានផ្ញើការជូនដំណឹងសាកល្បងទៅ Service Worker រួចរាល់។');
+ }catch(error){
+  console.warn('Test notification could not be displayed:',error);
+  setDailyExpenseNotificationStatus('មិនអាចបង្ហាញ Notification សាកល្បងបានទេ។ សូមពិនិត្យសិទ្ធិ Notification និងការដំឡើង App។',true);
+ }finally{if(button)button.disabled=false;}
 });
 async function persistDailyExpenseNotificationSettings(enabled){
  const next={enabled:Boolean(enabled),time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
