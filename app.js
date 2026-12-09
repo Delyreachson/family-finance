@@ -1710,7 +1710,7 @@ function savingsDateLabel(value){
  if(!value)return 'មិនទាន់កំណត់';
  return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00'));
 }
-async function dataChangeLogPageSize(){return matchMedia('(max-width: 760px)').matches?5:10;}
+function dataChangeLogPageSize(){return matchMedia('(max-width: 760px)').matches?5:10;}
 function dataChangeLogDate(value){return value?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Phnom_Penh'}).format(new Date(value)):'—';}
 function dataChangeLogEntity(r){return ({transactions:'ប្រតិបត្តិការ',categories:'ប្រភេទចំណូល/ចំណាយ',savings_goals:'គោលដៅសន្សំ',savings_goal_contributions:'ប្រតិបត្តិការសន្សំ'})[r.table_name]||'ទិន្នន័យ';}
 function dataChangeLogDetail(r){
