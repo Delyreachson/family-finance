@@ -12088,7 +12088,9 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* Notification page: make the manual test action easy to spot. */
 #notificationsView #testDailyExpenseNotificationBtn{
-  display:inline-flex;
+  display:flex;
+  width:100%;
+  box-sizing:border-box;
   align-items:center;
   justify-content:center;
   min-height:42px;
