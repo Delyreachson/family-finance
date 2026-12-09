@@ -12406,3 +12406,60 @@ html.data-loading .app-loading-screen{display:flex}
   font-weight:650;
   line-height:1.4;
 }
+
+
+/* Data Protection Center: compact, theme-aware status overview. */
+#backupView .data-protection-panel{margin:0}
+#backupView .data-protection-panel .panel-head p{margin-top:5px}
+#backupView .data-protection-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+#backupView .data-protection-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:8px;
+  min-width:0;
+  padding:13px 14px;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#backupView .data-protection-card span{
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:650;
+}
+#backupView .data-protection-card strong{
+  color:var(--text-main);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#backupView #dataProtectionBackupStatus.is-ready{color:#168b68}
+#backupView #dataProtectionBackupStatus.is-due{color:#c34e4e}
+#backupView #dataProtectionBackupStatus.is-error{color:#c34e4e}
+#backupView .data-protection-note{
+  margin:13px 0 0;
+  padding:11px 13px;
+  border:1px solid var(--border-main);
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.7;
+}
+:root[data-theme="dark"] #backupView #dataProtectionBackupStatus.is-ready{color:#6ee7b7}
+:root[data-theme="dark"] #backupView #dataProtectionBackupStatus.is-due,
+:root[data-theme="dark"] #backupView #dataProtectionBackupStatus.is-error{color:#fca5a5}
+@media(max-width:900px){
+  #backupView .data-protection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #backupView .data-protection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #backupView .data-protection-card{padding:12px}
+}
+@media(max-width:420px){
+  #backupView .data-protection-grid{grid-template-columns:1fr}
+}
