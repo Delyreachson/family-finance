@@ -12647,7 +12647,7 @@ html.data-loading .app-loading-screen{display:flex}
 .system-features-table .system-feature-date{width:30%;text-align:center}
 .system-features-table .system-feature-status-cell{width:22%;text-align:center}
 .system-feature-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border:1px solid #b9e6c7;border-radius:999px;background:#eaf8ee;color:#187044;font-size:11px;font-weight:750;line-height:1.4;white-space:nowrap}
-.system-features-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:var(--text-muted);font-size:12px}
+.system-features-pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px;color:var(--text-muted);font-size:12px}
 .system-features-page-controls{display:flex;align-items:center;gap:8px}
 .system-features-page-controls button{min-width:34px;height:34px;padding:0 9px;border:1px solid var(--border-main);border-radius:9px;background:var(--surface);color:var(--text-main);font:inherit;font-weight:700;cursor:pointer}
 .system-features-page-controls button:disabled{opacity:.4;cursor:not-allowed}
