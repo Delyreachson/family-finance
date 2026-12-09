@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=system-features-inventory-20261209">
+  <link rel="stylesheet" href="styles.css?v=system-features-first-pr-dates-20261209">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -590,11 +590,14 @@
     {name:'បង្ហាញសារបញ្ជាក់ពេលរក្សាទុក កែប្រែ និងលុប',created:''},
     {name:'គ្រប់គ្រង Session និងចាកចេញពីគណនី',created:''},
   ];
+  // First recorded introduction history, using the earliest matching merged PR.
+  // "baseline" means the feature was already present before the available PR history.
+  const firstFeatureHistory=[{"created":"baseline","firstPr":null},{"created":"baseline","firstPr":null},{"created":"baseline","firstPr":null},{"created":"2026-11-14","firstPr":207},{"created":"2026-11-14","firstPr":216},{"created":"2026-11-11","firstPr":16},{"created":"baseline","firstPr":null},{"created":"2026-11-11","firstPr":21},{"created":"2026-11-11","firstPr":4},{"created":"2026-11-13","firstPr":147},{"created":"2026-11-12","firstPr":105},{"created":"2026-11-20","firstPr":329},{"created":"2026-11-11","firstPr":21},{"created":"2026-11-13","firstPr":127},{"created":"2026-11-13","firstPr":120},{"created":"baseline","firstPr":null},{"created":"2026-11-11","firstPr":2},{"created":"baseline","firstPr":null},{"created":"2026-11-11","firstPr":3},{"created":"2026-11-11","firstPr":48},{"created":"2026-11-12","firstPr":105},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-11","firstPr":21},{"created":"2026-11-11","firstPr":21},{"created":"2026-11-11","firstPr":7},{"created":"2026-11-11","firstPr":8},{"created":"2026-11-11","firstPr":9},{"created":"2026-11-19","firstPr":312},{"created":"2026-11-11","firstPr":9},{"created":"2026-12-09","firstPr":624},{"created":"2026-12-07","firstPr":597},{"created":"2026-12-07","firstPr":597},{"created":"2026-12-08","firstPr":610},{"created":"2026-12-08","firstPr":604},{"created":"2026-12-09","firstPr":615},{"created":"2026-11-16","firstPr":259},{"created":"2026-11-16","firstPr":269},{"created":"2026-11-16","firstPr":267},{"created":"2026-11-16","firstPr":262},{"created":"2026-12-02","firstPr":494},{"created":"2026-11-19","firstPr":322},{"created":"2026-11-12","firstPr":53},{"created":"2026-12-09","firstPr":631},{"created":"baseline","firstPr":null},{"created":"2026-11-11","firstPr":4},{"created":"2026-11-12","firstPr":105},{"created":"2026-11-20","firstPr":329},{"created":"2026-11-11","firstPr":21},{"created":"2026-11-11","firstPr":3},{"created":"baseline","firstPr":null},{"created":"baseline","firstPr":null},{"created":"baseline","firstPr":null},{"created":"2026-11-11","firstPr":3},{"created":"2026-11-11","firstPr":48},{"created":"2026-11-11","firstPr":2},{"created":"2026-11-12","firstPr":109},{"created":"2026-11-12","firstPr":103},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-10","firstPr":1},{"created":"2026-11-11","firstPr":7},{"created":"2026-11-11","firstPr":7},{"created":"2026-11-11","firstPr":7},{"created":"2026-11-11","firstPr":8},{"created":"2026-11-11","firstPr":9},{"created":"2026-11-19","firstPr":312},{"created":"2026-11-19","firstPr":312},{"created":"2026-11-19","firstPr":312},{"created":"2026-11-16","firstPr":259},{"created":"2026-11-16","firstPr":259},{"created":"2026-11-16","firstPr":259},{"created":"2026-11-16","firstPr":269},{"created":"2026-11-16","firstPr":259},{"created":"2026-11-19","firstPr":322},{"created":"2026-11-19","firstPr":322},{"created":"2026-12-02","firstPr":494},{"created":"2026-12-07","firstPr":597},{"created":"2026-12-07","firstPr":597},{"created":"2026-12-08","firstPr":604},{"created":"2026-12-08","firstPr":610},{"created":"2026-12-09","firstPr":614},{"created":"2026-12-08","firstPr":604},{"created":"2026-12-09","firstPr":615},{"created":"2026-11-11","firstPr":16},{"created":"2026-11-12","firstPr":53},{"created":"2026-11-16","firstPr":276},{"created":"2026-12-08","firstPr":612},{"created":"2026-11-12","firstPr":109},{"created":"baseline","firstPr":null}];
   const renderSystemFeatures=()=>{
     const rows=document.getElementById('systemFeaturesRows');
     const pagination=document.getElementById('systemFeaturesPagination');
     if(!rows||!pagination)return;
-    const features=[...builtInSystemFeatures];
+    const features=builtInSystemFeatures.map((feature,index)=>({...feature,...firstFeatureHistory[index]}));
     const knownViewIds=new Set(['dashboardView','notificationsView','summaryView','transactionsView','categoriesView','exportBackupView','savingsGoalsView','systemFeaturesView']);
     document.querySelectorAll('.app-view').forEach(view=>{
       if(knownViewIds.has(view.id))return;
@@ -603,7 +606,7 @@
         features.push({name,created:view.dataset.featureCreated||''});
       }
     });
-    features.sort((a,b)=>(a.created||'9999-12-31').localeCompare(b.created||'9999-12-31')||a.name.localeCompare(b.name,'km'));
+    features.sort((a,b)=>(a.created==='baseline'?'0000-00-00':a.created).localeCompare(b.created==='baseline'?'0000-00-00':b.created)||a.name.localeCompare(b.name,'km'));
     const pageSize=window.matchMedia('(max-width: 760px)').matches?5:10;
     const pageCount=Math.max(1,Math.ceil(features.length/pageSize));
     systemFeaturesPage=Math.min(systemFeaturesPage,pageCount);
@@ -611,14 +614,22 @@
     const visible=features.slice(start,start+pageSize);
     const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const formatDate=value=>{
+      if(value==='baseline')return 'មុខងារដើម';
       if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value))return 'មិនទាន់កំណត់';
       const date=new Date(value+'T00:00:00');
       return Number.isNaN(date.getTime())?'មិនទាន់កំណត់':new Intl.DateTimeFormat('km-KH',{day:'numeric',month:'long',year:'numeric'}).format(date);
     };
-    rows.innerHTML=visible.map((feature,index)=>'<tr><td class="system-feature-number">'+(start+index+1)+'</td><td>'+escapeText(feature.name)+'</td><td class="system-feature-date">'+formatDate(feature.created)+'</td><td class="system-feature-status-cell"><span class="system-feature-status">បង្កើតរួចរាល់</span></td></tr>').join('')||'<tr><td colspan="4" class="empty">មិនទាន់មានមុខងារទេ។</td></tr>';
+    rows.innerHTML=visible.map((feature,index)=>'<tr><td class="system-feature-number">'+(start+index+1)+'</td><td>'+escapeText(feature.name)+'</td><td class="system-feature-date" title="'+(feature.firstPr?'PR ដំបូង #'+feature.firstPr+' បាន Merge':'មុខងារដើម មុនប្រវត្តិ PR')+'">'+formatDate(feature.created)+'</td><td class="system-feature-status-cell"><span class="system-feature-status">បង្កើតរួចរាល់</span></td></tr>').join('')||'<tr><td colspan="4" class="empty">មិនទាន់មានមុខងារទេ។</td></tr>';
     const end=Math.min(start+pageSize,features.length);
     document.getElementById('systemFeaturesTotal').textContent=features.length+' មុខងារ';
-    pagination.innerHTML='<span class="system-features-range">បង្ហាញ '+(features.length?start+1:0)+'–'+end+' នៃ '+features.length+' មុខងារ</span><div class="system-features-page-controls"><button type="button" data-feature-page="'+(systemFeaturesPage-1)+'" '+(systemFeaturesPage===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button><span>ទំព័រ '+systemFeaturesPage+' / '+pageCount+'</span><button type="button" data-feature-page="'+(systemFeaturesPage+1)+'" '+(systemFeaturesPage===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button></div>';
+    const pageButtons=[];
+    pageButtons.push('<button type="button" data-feature-page="'+(systemFeaturesPage-1)+'" '+(systemFeaturesPage===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button>');
+    const firstPage=Math.max(1,systemFeaturesPage-2),lastPage=Math.min(pageCount,systemFeaturesPage+2);
+    if(firstPage>1)pageButtons.push('<button type="button" data-feature-page="1">1</button>'+(firstPage>2?'<span class="pagination-ellipsis">…</span>':''));
+    for(let page=firstPage;page<=lastPage;page++)pageButtons.push('<button type="button" data-feature-page="'+page+'" class="'+(page===systemFeaturesPage?'active':'')+'" '+(page===systemFeaturesPage?'aria-current="page"':'')+'>'+page+'</button>');
+    if(lastPage<pageCount)pageButtons.push((lastPage<pageCount-1?'<span class="pagination-ellipsis">…</span>':'')+'<button type="button" data-feature-page="'+pageCount+'">'+pageCount+'</button>');
+    pageButtons.push('<button type="button" data-feature-page="'+(systemFeaturesPage+1)+'" '+(systemFeaturesPage===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button>');
+    pagination.innerHTML='<span class="pagination-info">សរុបចំនួន '+features.length+' មុខងារ · បង្ហាញ '+(features.length?start+1:0)+'–'+end+'</span><div class="pagination-controls">'+pageButtons.join('')+'</div>';
   };
   document.getElementById('systemFeaturesPagination')?.addEventListener('click',event=>{
     const button=event.target.closest('button[data-feature-page]');
