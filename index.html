@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=system-features-20261209">
+  <link rel="stylesheet" href="styles.css?v=system-features-inventory-20261209">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -493,14 +493,69 @@
   };
 
   let systemFeaturesPage=1;
+  // Explicit inventory of the app's existing user-facing modules. Page-level
+  // views are also discovered automatically below, so newly added pages appear
+  // without needing another change to this list.
+  const builtInSystemFeatures=[
+    {name:'ការចូលប្រើគណនី និងការផ្ទៀងផ្ទាត់',created:''},
+    {name:'Remember Me និងការរក្សាទុកការចូលប្រើ',created:''},
+    {name:'បង្ហាញ និងលាក់ Password',created:''},
+    {name:'ភ្លេច Password និងកំណត់ Password ឡើងវិញ',created:''},
+    {name:'ប្តូរ Password គណនី',created:''},
+    {name:'ប្តូរ Light Mode / Dark Mode',created:''},
+    {name:'ទំព័រដើម និងផ្ទាំងសង្ខេប Dashboard',created:'2026-11-10'},
+    {name:'ជ្រើសរើសរយៈពេលរបាយការណ៍ប្រចាំខែ និងឆ្នាំ',created:''},
+    {name:'សង្ខេបចំណូល ចំណាយ និងទឹកប្រាក់នៅសល់',created:''},
+    {name:'តារាងប្រតិបត្តិការប្រចាំថ្ងៃ និងចំណាយថ្ងៃនេះ',created:''},
+    {name:'ប្រតិទិនប្រតិបត្តិការប្រចាំថ្ងៃ និងតម្រងតាមកាលបរិច្ឆេទ',created:''},
+    {name:'របាយការណ៍ប្រាក់សន្សំប្រចាំខែ និងឆ្នាំលើ Dashboard',created:''},
+    {name:'ក្រាហ្វប្រៀបធៀបចំណូល ចំណាយ និងប្រាក់សន្សំ',created:''},
+    {name:'ប្រភេទចំណូលច្រើនជាងគេ',created:''},
+    {name:'ប្រភេទចំណាយច្រើនជាងគេ',created:''},
+    {name:'បញ្ចូលប្រតិបត្តិការចំណូល និងចំណាយ',created:''},
+    {name:'កែប្រែ លុប និងចម្លងប្រតិបត្តិការ',created:''},
+    {name:'Recent Activity និងប្រវត្តិប្រតិបត្តិការ',created:''},
+    {name:'ស្វែងរក និងតម្រងប្រតិបត្តិការ',created:''},
+    {name:'Pagination ប្រវត្តិប្រតិបត្តិការ',created:''},
+    {name:'ប្រតិទិនប្រតិបត្តិការតាមខែ',created:''},
+    {name:'គ្រប់គ្រងប្រភេទចំណូល និងចំណាយ',created:'2026-11-10'},
+    {name:'បន្ថែម កែប្រែ និងលុបប្រភេទ',created:''},
+    {name:'សង្ខេបរបាយការណ៍ប្រចាំឆ្នាំ Annual Overview',created:'2026-11-12'},
+    {name:'ក្រាហ្វហិរញ្ញវត្ថុប្រចាំឆ្នាំ',created:''},
+    {name:'Export របាយការណ៍ទៅ Excel',created:''},
+    {name:'Export របាយការណ៍ទៅ PDF',created:''},
+    {name:'Backup ទិន្នន័យជាឯកសារ JSON',created:''},
+    {name:'អ៊ិនគ្រីប Backup ដោយ Password',created:''},
+    {name:'Restore និងស្ដារទិន្នន័យពី Backup',created:''},
+    {name:'មជ្ឈមណ្ឌលការពារទិន្នន័យ Data Protection Center',created:''},
+    {name:'ការជូនដំណឹងសរុបចំណាយប្រចាំថ្ងៃ',created:'2026-12-08'},
+    {name:'Push Notification និងការគ្រប់គ្រងការជូនដំណឹង',created:''},
+    {name:'ការជូនដំណឹងក្រោយពេលបញ្ចូលចំណូល',created:''},
+    {name:'ប្រវត្តិការផ្ញើការជូនដំណឹង Delivery History',created:''},
+    {name:'ការរំលឹក Backup ដោយស្វ័យប្រវត្តិ',created:''},
+    {name:'គ្រប់គ្រងគោលដៅសន្សំប្រាក់',created:'2026-11-16'},
+    {name:'កត់ត្រាការដាក់ប្រាក់សន្សំ',created:''},
+    {name:'កែប្រែ និងលុបប្រតិបត្តិការសន្សំ',created:''},
+    {name:'ប្រវត្តិប្រតិបត្តិការសន្សំ Savings Transactions',created:''},
+    {name:'ប្រតិទិនប្រាក់សន្សំប្រចាំថ្ងៃ',created:''},
+    {name:'របាយការណ៍ប្រាក់សន្សំប្រចាំខែ និងឆ្នាំ',created:''},
+    {name:'មុខងាររុករក Menu សម្រាប់ Desktop និង Mobile',created:''},
+    {name:'System Features និងបញ្ជីមុខងារប្រព័ន្ធ',created:'2026-12-09'}
+  ];
   const renderSystemFeatures=()=>{
     const rows=document.getElementById('systemFeaturesRows');
     const pagination=document.getElementById('systemFeaturesPagination');
     if(!rows||!pagination)return;
-    const features=[...document.querySelectorAll('.app-view')].filter(view=>view.id!=='systemFeaturesView').map(view=>({
-      name:view.dataset.featureName||view.querySelector('h3')?.textContent?.trim()||view.id,
-      created:view.dataset.featureCreated||''
-    })).sort((a,b)=>(a.created||'9999-12-31').localeCompare(b.created||'9999-12-31')||a.name.localeCompare(b.name));
+    const features=[...builtInSystemFeatures];
+    const knownViewIds=new Set(['dashboardView','notificationsView','summaryView','transactionsView','categoriesView','exportBackupView','savingsGoalsView','systemFeaturesView']);
+    document.querySelectorAll('.app-view').forEach(view=>{
+      if(knownViewIds.has(view.id))return;
+      const name=view.dataset.featureName||view.querySelector('h3')?.textContent?.trim()||view.id;
+      if(name&&!features.some(feature=>feature.name===name)){
+        features.push({name,created:view.dataset.featureCreated||''});
+      }
+    });
+    features.sort((a,b)=>(a.created||'9999-12-31').localeCompare(b.created||'9999-12-31')||a.name.localeCompare(b.name,'km'));
     const pageSize=window.matchMedia('(max-width: 760px)').matches?5:10;
     const pageCount=Math.max(1,Math.ceil(features.length/pageSize));
     systemFeaturesPage=Math.min(systemFeaturesPage,pageCount);
@@ -508,7 +563,7 @@
     const visible=features.slice(start,start+pageSize);
     const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const formatDate=value=>{
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return 'មិនទាន់កំណត់';
+      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return 'មិនទាន់កំណត់';
       const date=new Date(value+'T00:00:00');
       return Number.isNaN(date.getTime())?'មិនទាន់កំណត់':new Intl.DateTimeFormat('km-KH',{day:'numeric',month:'long',year:'numeric'}).format(date);
     };
