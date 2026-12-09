@@ -12521,3 +12521,30 @@ html.data-loading .app-loading-screen{display:flex}
     width:100%;
   }
 }
+
+
+/* Place the Backup navigation action inside the same info-card layout as the Notification test action. */
+#notificationsView .backup-reminder-actions.notification-test-row{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:100%;
+  margin-top:12px;
+  box-sizing:border-box;
+}
+@media(min-width:761px){
+  #notificationsView .backup-reminder-actions.notification-test-row{
+    justify-content:flex-end;
+    padding-bottom:15px;
+  }
+}
+@media(max-width:760px){
+  #notificationsView .backup-reminder-actions.notification-test-row{
+    align-items:stretch;
+    flex-direction:column;
+    gap:10px;
+    min-height:0;
+  }
+}
