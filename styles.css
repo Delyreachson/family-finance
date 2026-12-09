@@ -12463,3 +12463,67 @@ html.data-loading .app-loading-screen{display:flex}
 @media(max-width:420px){
   #backupView .data-protection-grid{grid-template-columns:1fr}
 }
+
+
+/* Export & Backup: render the three data areas as independent, theme-aware panels. */
+#exportBackupView > #exportBackupPanel{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:12px !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#exportBackupPanel > .export-backup-section{
+  display:flex !important;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#exportBackupPanel > #exportView{
+  padding:0 !important;
+  border:0 !important;
+}
+#exportBackupPanel > #backupView{flex:0 0 auto !important;min-height:0 !important}
+#exportBackupPanel #exportPanel,
+#exportBackupPanel #backupPanel,
+#exportBackupPanel #dataProtectionCenter{
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:var(--ff-panel-padding,22px) !important;
+  border:1px solid var(--border-main) !important;
+  border-radius:var(--ff-panel-radius,18px) !important;
+  background:var(--surface) !important;
+  box-shadow:var(--shadow-soft) !important;
+}
+#exportBackupPanel .data-tools-panel{margin:0 !important}
+#exportBackupPanel .backup-panel{margin:0 !important}
+#exportBackupPanel .data-protection-panel{margin:0 !important}
+#exportBackupPanel .data-protection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){
+  #exportBackupPanel .data-protection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #exportBackupView > #exportBackupPanel{gap:9px !important}
+  #exportBackupPanel > .export-backup-section{gap:9px}
+  #exportBackupPanel .data-protection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
+@media(max-width:420px){
+  #exportBackupPanel .data-protection-grid{grid-template-columns:1fr}
+}
