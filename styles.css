@@ -12647,11 +12647,16 @@ html.data-loading .app-loading-screen{display:flex}
 .system-features-table .system-feature-date{width:30%;text-align:center}
 .system-features-table .system-feature-status-cell{width:22%;text-align:center}
 .system-feature-status{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border:1px solid #b9e6c7;border-radius:999px;background:#eaf8ee;color:#187044;font-size:11px;font-weight:750;line-height:1.4;white-space:nowrap}
-.system-features-pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px;color:var(--text-muted);font-size:12px}
-.system-features-page-controls{display:flex;align-items:center;gap:8px}
-.system-features-page-controls button{min-width:34px;height:34px;padding:0 9px;border:1px solid var(--border-main);border-radius:9px;background:var(--surface);color:var(--text-main);font:inherit;font-weight:700;cursor:pointer}
-.system-features-page-controls button:disabled{opacity:.4;cursor:not-allowed}
-.system-features-page-controls span{min-width:76px;text-align:center}
+/* Match the previous Core Functions pagination: count first, numbered controls below. */
+.system-features-pagination{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-main);color:var(--text-muted);font-size:12px}
+.system-features-pagination .pagination-info{color:var(--text-muted);font-size:12px;text-align:center}
+.system-features-pagination .pagination-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.system-features-pagination .pagination-controls button{min-width:34px;min-height:34px;padding:6px 10px;border:1px solid var(--border-main);border-radius:8px;background:var(--surface);color:var(--text-main);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.system-features-pagination .pagination-controls button.active{background:#176b9f;color:#fff;border-color:#3288bd}
+.system-features-pagination .pagination-controls button:disabled{opacity:.45;cursor:not-allowed}
+.system-features-pagination .pagination-ellipsis{padding:0 3px;color:var(--text-muted)}
+:root[data-theme="dark"] .system-features-pagination .pagination-controls button{color:#e3edf9;background:#1c2c40;border-color:#42556e}
+:root[data-theme="dark"] .system-features-pagination .pagination-controls button.active{color:#fff;background:#176b9f;border-color:#3288bd}
 :root[data-theme="dark"] .system-feature-status{border-color:#376b50;background:#1d3b2c;color:#9ce4b6}
 @media(max-width:760px){
   .system-features-heading{gap:10px}
@@ -12664,6 +12669,6 @@ html.data-loading .app-loading-screen{display:flex}
   .system-features-table .system-feature-date{width:32%}
   .system-features-table .system-feature-status-cell{width:25%}
   .system-feature-status{padding:4px 6px;font-size:10px;white-space:normal}
-  .system-features-pagination{align-items:flex-start;flex-direction:column;gap:9px}
-  .system-features-page-controls{align-self:center}
+  .system-features-pagination{align-items:center;flex-direction:column;gap:9px}
+  .system-features-pagination .pagination-controls{align-self:center;width:100%}
 }
