@@ -295,7 +295,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   const {data:dateRows,error:dateError}=await db.from('notification_delivery_history')
    .select('notification_date').order('notification_date',{ascending:false}).limit(1000);
   if(dateError)throw dateError;
-  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value));
+  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value));
   const years=[...new Set(availableDates.map(value=>value.slice(0,4)))].sort((a,b)=>b.localeCompare(a));
   const current=getCambodiaYearMonth();
   const latestDate=availableDates[0]||'';
@@ -314,7 +314,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  }
  const year=yearSelect.value;
  const month=monthSelect.value;
- if(!/^\\d{4}$/.test(year)||!/^\\d{2}$/.test(month))return;
+ if(!/^\d{4}$/.test(year)||!/^\d{2}$/.test(month))return;
  const startDate=year+'-'+month+'-01';
  const nextMonth=new Date(Date.UTC(Number(year),Number(month),1)).toISOString().slice(0,10);
  const {data,error}=await db.from('notification_delivery_history')
