@@ -12672,3 +12672,30 @@ html.data-loading .app-loading-screen{display:flex}
   .system-features-pagination{align-items:center;flex-direction:column;gap:9px}
   .system-features-pagination .pagination-controls{align-self:center;width:100%}
 }
+
+
+/* Mobile System Features: keep every table layer on the shared Dark Mode surfaces. */
+@media (max-width: 760px) {
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table-wrap {
+    background-color: var(--surface-soft);
+    border-color: var(--border-main);
+  }
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table,
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table tbody,
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table tbody tr,
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table tbody td {
+    background-color: var(--surface);
+    color: var(--text-main);
+    border-color: var(--border-main);
+  }
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table thead,
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table thead tr,
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table thead th {
+    background-color: var(--surface-soft);
+    color: var(--text-main);
+    border-color: var(--border-main);
+  }
+  :root[data-theme="dark"] #systemFeaturesView .system-features-table tbody td::before {
+    color: var(--text-muted);
+  }
+}

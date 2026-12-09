@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=system-features-first-pr-dates-20261209">
+  <link rel="stylesheet" href="styles.css?v=system-features-mobile-dark-scroll-20261209">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -636,6 +636,11 @@
     if(!button||button.disabled)return;
     systemFeaturesPage=Number(button.dataset.featurePage)||1;
     renderSystemFeatures();
+    // Match the previous refresh-like pagination behavior on mobile:
+    // return to the top after changing the System Features page.
+    if(window.matchMedia('(max-width: 760px)').matches){
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
   });
   renderSystemFeatures();
   window.addEventListener('resize',()=>{
