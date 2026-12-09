@@ -12299,183 +12299,54 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* Notification panels: distinct, accessible color identities across both themes.
-   Keep the existing layout and behavior unchanged; color is limited to the three panels. */
-#notificationsView .daily-notification-panel{
-  --notification-accent:#2878bd;
-  --notification-border:#b9d8f2;
-  --notification-surface:#f1f7fd;
-  --notification-card:#e7f2fc;
-  border:1px solid var(--notification-border);
-  border-left:4px solid var(--notification-accent);
-  background:var(--notification-surface);
-}
+/* Notification panels: retain accent colors only for titles and explanatory text. */
 #notificationsView .daily-notification-panel .eyebrow,
 #notificationsView .daily-notification-panel .panel-head h3{
-  color:var(--notification-accent);
+  color:#2878bd;
 }
 #notificationsView .daily-notification-panel .panel-head p,
 #notificationsView .daily-notification-panel .daily-notification-status{
   color:#456b8d;
 }
-#notificationsView .daily-notification-panel .notification-info-card{
-  border-color:#c9def1;
-  background:var(--notification-card);
-}
-#notificationsView .daily-notification-panel .notification-info-card span{
-  color:#52799b;
-}
-#notificationsView .daily-notification-panel .notification-info-card strong,
-#notificationsView .daily-notification-panel .daily-notification-toggle{
-  color:#244f76;
-}
-#notificationsView .daily-notification-panel .daily-notification-time{
-  border-color:#b9d8f2;
-  background:#e2effb;
-  color:#2d6699;
-}
 
-#notificationsView .notification-history-panel{
-  --notification-accent:#8055b5;
-  --notification-border:#d7c5ed;
-  --notification-surface:#f8f4fc;
-  border:1px solid var(--notification-border);
-  border-left:4px solid var(--notification-accent);
-  background:var(--notification-surface);
-}
 #notificationsView .notification-history-panel .eyebrow,
 #notificationsView .notification-history-panel .panel-head h3{
-  color:var(--notification-accent);
+  color:#8055b5;
 }
-#notificationsView .notification-history-panel .panel-head > span{
+#notificationsView .notification-history-panel .panel-head p{
   color:#79579f;
-}
-#notificationsView .notification-history-panel .notification-history-controls label{
-  color:#79579f;
-}
-#notificationsView .notification-history-panel .notification-history-controls select{
-  border-color:#d7c5ed;
-  background:#f1eafa;
-  color:#563879;
-}
-#notificationsView .notification-history-panel .notification-history-table th{
-  background:#eee5f8;
-  color:#684393;
-}
-#notificationsView .notification-history-panel .notification-history-table td{
-  color:#49365f;
-}
-#notificationsView .notification-history-panel .notification-history-table tbody tr{
-  background:#fcfaff;
-}
-#notificationsView .notification-history-panel .notification-history-table tbody tr td{
-  border-color:#e8def2;
 }
 
-#notificationsView .backup-reminder-panel{
-  --notification-accent:#21845d;
-  --notification-border:#b9dfcc;
-  --notification-surface:#f1f9f4;
-  --notification-card:#e5f4eb;
-  border:1px solid var(--notification-border);
-  border-left:4px solid var(--notification-accent);
-  background:var(--notification-surface);
-}
 #notificationsView .backup-reminder-panel .eyebrow,
 #notificationsView .backup-reminder-panel .panel-head h3{
-  color:var(--notification-accent);
+  color:#21845d;
 }
 #notificationsView .backup-reminder-panel .panel-head p{
   color:#47795f;
 }
-#notificationsView .backup-reminder-panel .notification-info-card{
-  border-color:#c6e3d2;
-  background:var(--notification-card);
-}
-#notificationsView .backup-reminder-panel .notification-info-card span{
-  color:#4b8063;
-}
-#notificationsView .backup-reminder-panel .notification-info-card strong{
-  color:#245b3f;
-}
 
-:root[data-theme="dark"] #notificationsView .daily-notification-panel{
-  --notification-accent:#80bdf0;
-  --notification-border:#315c7e;
-  --notification-surface:#172b3d;
-  --notification-card:#203b52;
-  background:var(--notification-surface);
+/* Keep title and explanatory text accents readable in Dark Mode. */
+:root[data-theme="dark"] #notificationsView .daily-notification-panel .eyebrow,
+:root[data-theme="dark"] #notificationsView .daily-notification-panel .panel-head h3{
+  color:#80bdf0;
 }
 :root[data-theme="dark"] #notificationsView .daily-notification-panel .panel-head p,
 :root[data-theme="dark"] #notificationsView .daily-notification-panel .daily-notification-status{
   color:#b0cce3;
 }
-:root[data-theme="dark"] #notificationsView .daily-notification-panel .notification-info-card{
-  border-color:#365d7d;
-  background:var(--notification-card);
+:root[data-theme="dark"] #notificationsView .notification-history-panel .eyebrow,
+:root[data-theme="dark"] #notificationsView .notification-history-panel .panel-head h3{
+  color:#c5a0ed;
 }
-:root[data-theme="dark"] #notificationsView .daily-notification-panel .notification-info-card span{
-  color:#a8c7e1;
-}
-:root[data-theme="dark"] #notificationsView .daily-notification-panel .notification-info-card strong,
-:root[data-theme="dark"] #notificationsView .daily-notification-panel .daily-notification-toggle{
-  color:#e0effb;
-}
-:root[data-theme="dark"] #notificationsView .daily-notification-panel .daily-notification-time{
-  border-color:#426987;
-  background:#24445e;
-  color:#c1def5;
-}
-
-:root[data-theme="dark"] #notificationsView .notification-history-panel{
-  --notification-accent:#c5a0ed;
-  --notification-border:#594477;
-  --notification-surface:#292238;
-  background:var(--notification-surface);
-}
-:root[data-theme="dark"] #notificationsView .notification-history-panel .panel-head > span,
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-controls label{
+:root[data-theme="dark"] #notificationsView .notification-history-panel .panel-head p{
   color:#c4a8e6;
 }
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-controls select{
-  border-color:#594477;
-  background:#382d4b;
-  color:#eadcfb;
-}
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-table th{
-  background:#403451;
-  color:#d8c0f2;
-}
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-table td{
-  color:#e8def3;
-  border-color:#493c5b;
-}
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-table tbody tr{
-  background:#302840;
-}
-:root[data-theme="dark"] #notificationsView .notification-history-panel .notification-history-table tbody tr td{
-  border-color:#493c5b;
-}
-
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel{
-  --notification-accent:#7bd5a5;
-  --notification-border:#326b4e;
-  --notification-surface:#192f25;
-  --notification-card:#234333;
-  background:var(--notification-surface);
+:root[data-theme="dark"] #notificationsView .backup-reminder-panel .eyebrow,
+:root[data-theme="dark"] #notificationsView .backup-reminder-panel .panel-head h3{
+  color:#7bd5a5;
 }
 :root[data-theme="dark"] #notificationsView .backup-reminder-panel .panel-head p{
   color:#b2ddc3;
-}
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .notification-info-card{
-  border-color:#396d52;
-  background:var(--notification-card);
-}
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .notification-info-card span{
-  color:#b2ddc3;
-}
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .notification-info-card strong{
-  color:#e0f7e9;
 }
 
 
