@@ -497,7 +497,7 @@
     const rows=document.getElementById('systemFeaturesRows');
     const pagination=document.getElementById('systemFeaturesPagination');
     if(!rows||!pagination)return;
-    const features=[...document.querySelectorAll('.app-view')].map(view=>({
+    const features=[...document.querySelectorAll('.app-view')].filter(view=>view.id!=='systemFeaturesView').map(view=>({
       name:view.dataset.featureName||view.querySelector('h3')?.textContent?.trim()||view.id,
       created:view.dataset.featureCreated||''
     })).sort((a,b)=>(a.created||'9999-12-31').localeCompare(b.created||'9999-12-31')||a.name.localeCompare(b.name));
