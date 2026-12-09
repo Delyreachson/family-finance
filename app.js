@@ -1345,6 +1345,32 @@ function formatBackupReminderDate(value){
  if(!value)return 'មិនទាន់មាន Backup';
  return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Phnom_Penh'}).format(new Date(value));
 }
+function updateDataProtectionCenter(loadError=false){
+ const status=$('dataProtectionBackupStatus');
+ if(!status)return;
+ const last=$('dataProtectionBackupLast');
+ const encryption=$('dataProtectionEncryptionStatus');
+ const restore=$('dataProtectionRestoreStatus');
+ const coverage=$('dataProtectionCoverage');
+ if(loadError){
+  status.textContent='មិនអាចផ្ទុកស្ថានភាពបានទេ';
+  status.classList.remove('is-ready','is-due');
+  status.classList.add('is-error');
+  if(last)last.textContent='មិនអាចផ្ទុកបាន';
+ }else{
+  const hasBackup=Boolean(backupReminderLastSuccessAt);
+  const dueAt=hasBackup?new Date(backupReminderLastSuccessAt).getTime()+BACKUP_REMINDER_INTERVAL_MS:0;
+  const due=!hasBackup||Date.now()>=dueAt;
+  status.textContent=due?(hasBackup?'ដល់ពេលត្រូវ Backup ហើយ':'មិនទាន់មានប្រវត្តិ Backup'):'Backup នៅទាន់ពេល';
+  status.classList.toggle('is-due',due);
+  status.classList.toggle('is-ready',!due);
+  status.classList.remove('is-error');
+  if(last)last.textContent=formatBackupReminderDate(backupReminderLastSuccessAt);
+ }
+ if(encryption)encryption.textContent=window.crypto?.subtle?'គាំទ្រ AES-256-GCM':'Browser មិនគាំទ្រការអ៊ិនគ្រីប';
+ if(restore)restore.textContent='បង្កើត Backup មុនពេល Restore';
+ if(coverage)coverage.textContent=Object.keys(BACKUP_TABLES).length+' តារាងទិន្នន័យ';
+}
 function updateBackupReminderPanel(){
  const status=$('backupReminderStatus'),last=$('backupReminderLast'),next=$('backupReminderNext');
  if(!status||!last||!next)return;
@@ -1355,6 +1381,7 @@ function updateBackupReminderPanel(){
  status.textContent=due?(backupReminderLastSuccessAt?'ដល់ពេលត្រូវ Backup ហើយ':'មិនទាន់មានប្រវត្តិ Backup · សូម Backup ឥឡូវនេះ'):'បានកំណត់រំលឹករៀងរាល់ 7 ថ្ងៃ';
  status.classList.toggle('due',due);
  next.textContent=due?'ត្រូវ Backup ឥឡូវនេះ':'នៅសល់ '+Math.ceil(remaining/86400000)+' ថ្ងៃ';
+ updateDataProtectionCenter();
  if(backupReminderTimer)clearTimeout(backupReminderTimer);
  if(!due)backupReminderTimer=setTimeout(()=>{updateBackupReminderPanel();showBackupReminderNotification()},remaining);
 }
@@ -1381,6 +1408,7 @@ async function loadBackupReminderStatus(){
   $('backupReminderStatus').textContent='មិនអាចផ្ទុកស្ថានភាព Backup បានទេ';
   $('backupReminderLast').textContent='មិនអាចផ្ទុកបាន';
   $('backupReminderNext').textContent='សូមព្យាយាមម្ដងទៀត';
+  updateDataProtectionCenter(true);
  }
 }
 async function recordBackupReminderSuccess(){
