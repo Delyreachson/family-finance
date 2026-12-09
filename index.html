@@ -173,6 +173,15 @@
             <div class="notification-test-row notification-info-card"><span class="muted">សាកល្បងការបង្ហាញ Notification លើ Browser នេះ</span><button id="testDailyExpenseNotificationBtn" type="button" class="btn btn-light">សាកល្បង Notification</button></div>
           </div>
         </section>
+        <section class="panel backup-reminder-panel" aria-labelledby="backupReminderTitle">
+          <div class="panel-head"><div><div class="eyebrow">SMART BACKUP REMINDER</div><h3 id="backupReminderTitle">ការរំលឹកបម្រុងទុកទិន្នន័យ</h3><p class="muted">រំលឹករៀងរាល់ 7 ថ្ងៃ បន្ទាប់ពី Backup បានបង្កើតជោគជ័យ។</p></div></div>
+          <div class="backup-reminder-grid">
+            <article class="notification-info-card"><span>ស្ថានភាព</span><strong id="backupReminderStatus">កំពុងពិនិត្យ...</strong></article>
+            <article class="notification-info-card"><span>Backup ជោគជ័យចុងក្រោយ</span><strong id="backupReminderLast">កំពុងផ្ទុក...</strong></article>
+            <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
+          </div>
+          <div class="backup-reminder-actions"><a class="btn btn-light" href="#exportView">ទៅកាន់ Export &amp; Backup</a></div>
+        </section>
         <section class="panel notification-history-panel">
           <div class="panel-head"><div><div class="eyebrow">DELIVERY HISTORY</div><h3>ប្រវត្តិការជូនដំណឹង</h3></div><span id="notificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
           <div class="notification-history-controls"><label for="notificationHistoryMonthFilter">ជ្រើសរើសខែ<select id="notificationHistoryMonthFilter" aria-label="ជ្រើសរើសខែសម្រាប់ប្រវត្តិការជូនដំណឹង"><option value="">កំពុងផ្ទុក...</option></select></label><label for="notificationHistoryYearFilter">ជ្រើសរើសឆ្នាំ<select id="notificationHistoryYearFilter" aria-label="ជ្រើសរើសឆ្នាំសម្រាប់ប្រវត្តិការជូនដំណឹង"><option value="">កំពុងផ្ទុក...</option></select></label></div>
