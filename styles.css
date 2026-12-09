@@ -12576,3 +12576,61 @@ html.data-loading .app-loading-screen{display:flex}
 @media(max-width:760px){
   #exportBackupPanel .data-protection-card{padding:12px}
 }
+
+
+/* Data Protection Center: readable stacked status rows on mobile only. */
+@media(max-width:760px){
+  #exportBackupPanel .data-protection-panel .panel-head{
+    align-items:flex-start;
+    gap:8px;
+  }
+  #exportBackupPanel .data-protection-panel .panel-head > div{
+    min-width:0;
+    width:100%;
+  }
+  #exportBackupPanel .data-protection-panel .panel-head h3{
+    font-size:18px;
+    line-height:1.45;
+  }
+  #exportBackupPanel .data-protection-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:8px !important;
+    margin-top:12px;
+  }
+  #exportBackupPanel .data-protection-card{
+    display:grid;
+    grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);
+    align-items:center;
+    gap:10px;
+    min-height:58px;
+    padding:11px 13px !important;
+    border-radius:11px;
+  }
+  #exportBackupPanel .data-protection-card span{
+    font-size:12px;
+    line-height:1.45;
+  }
+  #exportBackupPanel .data-protection-card strong{
+    min-width:0;
+    font-size:13px;
+    line-height:1.5;
+    text-align:right;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  #exportBackupPanel .data-protection-note{
+    margin-top:10px;
+    padding:10px 12px;
+    font-size:11px;
+    line-height:1.65;
+  }
+}
+@media(max-width:380px){
+  #exportBackupPanel .data-protection-card{
+    grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);
+    gap:8px;
+    padding:10px 11px !important;
+  }
+  #exportBackupPanel .data-protection-card span{font-size:11px}
+  #exportBackupPanel .data-protection-card strong{font-size:12px}
+}
