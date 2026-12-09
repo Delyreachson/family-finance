@@ -12669,6 +12669,6 @@ html.data-loading .app-loading-screen{display:flex}
   .system-features-table .system-feature-date{width:32%}
   .system-features-table .system-feature-status-cell{width:25%}
   .system-feature-status{padding:4px 6px;font-size:10px;white-space:normal}
-  .system-features-pagination{align-items:flex-start;flex-direction:column;gap:9px}
-  .system-features-page-controls{align-self:center}
+  .system-features-pagination{align-items:center;flex-direction:column;gap:9px}
+  .system-features-pagination .pagination-controls{align-self:center;width:100%}
 }
