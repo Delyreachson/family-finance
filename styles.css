@@ -12257,3 +12257,41 @@ html.data-loading .app-loading-screen{display:flex}
  #notificationsView .backup-reminder-grid{grid-template-columns:1fr;gap:9px}
  #notificationsView .backup-reminder-actions .btn{width:100%;text-align:center}
 }
+
+
+/* Smart Backup Reminder: place the action on a high-contrast green button in both themes. */
+#notificationsView .backup-reminder-actions .backup-reminder-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:10px 18px;
+  border:1px solid #13866f;
+  border-radius:10px;
+  background:#168b79;
+  color:#fff !important;
+  font-weight:750;
+  text-decoration:none;
+  box-shadow:0 3px 9px rgba(22,139,121,.18);
+  transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#notificationsView .backup-reminder-actions .backup-reminder-link:hover{
+  background:#117461;
+  box-shadow:0 5px 13px rgba(22,139,121,.24);
+  transform:translateY(-1px);
+}
+#notificationsView .backup-reminder-actions .backup-reminder-link:focus-visible{
+  outline:3px solid rgba(22,139,121,.3);
+  outline-offset:2px;
+}
+:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link{
+  background:#176b5d;
+  border-color:#2b9c86;
+  color:#f2fffb !important;
+}
+:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link:hover{
+  background:#218572;
+}
+@media(max-width:760px){
+  #notificationsView .backup-reminder-actions .backup-reminder-link{width:100%}
+}
