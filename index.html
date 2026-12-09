@@ -463,7 +463,7 @@
 
   // Delegate navigation clicks from each menu so taps on nested icons/text
   // are handled consistently across mobile and desktop navigation.
-  const navigationContainers=document.querySelectorAll('.desktop-compact-topbar, .desktop-compact-nav, .sidebar-nav, .modern-tab-nav, .mobile-bottom-nav, .mobile-more-menu, .desktop-more-menu');
+  const navigationContainers=document.querySelectorAll('.desktop-compact-topbar, .desktop-compact-nav, .sidebar-nav, .modern-tab-nav, .mobile-bottom-nav, .mobile-more-menu, .desktop-more-menu, .backup-reminder-actions');
   navigationContainers.forEach(container=>container.addEventListener('click',event=>{
     const link=event.target.closest('a[href^="#"]');
     if(!link||!container.contains(link))return;
