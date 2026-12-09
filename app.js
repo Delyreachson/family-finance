@@ -426,7 +426,18 @@ async function showApp(){
  document.documentElement.classList.add('data-loading');
  appLoadingPromise=(async()=>{
   $('loginPanel').classList.add('hidden');document.body.classList.add('app-authenticated');$('appPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('themeToggle').classList.remove('hidden');$('changePasswordBtn').classList.remove('hidden');
-  await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
+  // Bound initial data loading so a stalled request cannot hold the full-screen
+  // startup overlay indefinitely. Outstanding requests may finish in the background.
+  let startupLoadTimer;
+  const initialLoads=Promise.allSettled([loadCategories(),loadTransactions(),loadSavingsGoals()]);
+  const loadOutcome=await Promise.race([
+   initialLoads.then(()=> 'loaded'),
+   new Promise(resolve=>{startupLoadTimer=setTimeout(()=>resolve('timeout'),15000)})
+  ]);
+  clearTimeout(startupLoadTimer);
+  if(loadOutcome==='timeout'){
+   showToast('ការផ្ទុកទិន្នន័យចំណាយពេលយូរ។ កម្មវិធីនឹងបន្តបើក ហើយទិន្នន័យនឹងបង្ហាញនៅពេលរួចរាល់។',true);
+  }
    void loadDailyExpenseNotificationSettings();
   void loadNotificationDashboard();
   void loadBackupReminderStatus();
@@ -1305,9 +1316,23 @@ $('transactionPagination').addEventListener('click',e=>{const button=e.target.cl
 $('transactionRows').addEventListener('click',async e=>{const duplicate=e.target.closest('[data-duplicate]');if(duplicate){startDuplicateTransaction(duplicate.dataset.duplicate);return}const edit=e.target.closest('[data-edit]');if(edit){startEditTransaction(edit.dataset.edit);return}const b=e.target.closest('[data-delete]');if(!b)return;const item=allTransactions.find(x=>x.id===b.dataset.delete);if(!item)return;if(!await showDeleteConfirmation(item))return;try{const {error}=await db.from('transactions').delete().eq('id',item.id);if(error){showToast('មិនអាចលុបប្រតិបត្តិការបានទេ៖ '+error.message,true);return}showToast('បានលុបប្រតិបត្តិការដោយជោគជ័យ។');await loadTransactions()}catch(error){showToast('មានបញ្ហាក្នុងការលុបប្រតិបត្តិការ។',true)}});
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if(db){
+ // Fall back to login if Supabase never emits the initial auth event.
+ // Do not clear persisted session; a late auth response can still recover.
+ let authStartupEventReceived=false;
+ const authStartupWatchdog=setTimeout(()=>{
+  if(authStartupEventReceived)return;
+  document.documentElement.classList.remove('auth-initializing');
+  showLogin();
+  restoreLoginForm();
+  showToast('ការតភ្ជាប់គណនីចំណាយពេលយូរ។ សូមពិនិត្យ Internet រួចសាកល្បងចូលម្តងទៀត។',true);
+ },15000);
  // Supabase emits INITIAL_SESSION after restoring the persisted session.
  // Defer UI/data work out of the auth callback to avoid holding the auth lock.
  db.auth.onAuthStateChange((event,session)=>{
+  if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='PASSWORD_RECOVERY'){
+   authStartupEventReceived=true;
+   clearTimeout(authStartupWatchdog);
+  }
   if(event==='PASSWORD_RECOVERY'){
    setTimeout(()=>{
     document.documentElement.classList.remove('auth-initializing');
