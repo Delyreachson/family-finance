@@ -66,8 +66,11 @@ Deno.serve(async (request) => {
       .eq("transaction_date", today);
     if (expenseError) throw expenseError;
 
+    const count = expenses?.length ?? 0;
     const total = (expenses ?? []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-    const body = `ចំណាយសរុប៖ ${money(total)}`;
+    const body = count
+      ? `ចំណាយសរុប៖ ${money(total)} · ${count} ប្រតិបត្តិការ`
+      : "ថ្ងៃនេះមិនទាន់មានប្រតិបត្តិការចំណាយទេ។";
 
     const { data: subscriptions, error: subscriptionsError } = await supabase
       .from("push_subscriptions")
