@@ -12527,3 +12527,52 @@ html.data-loading .app-loading-screen{display:flex}
 @media(max-width:420px){
   #exportBackupPanel .data-protection-grid{grid-template-columns:1fr}
 }
+
+
+/* Data Protection Center moved to the top-level stack; keep its card styling scoped to the shared container. */
+#exportBackupPanel .data-protection-panel .panel-head p{margin-top:5px}
+#exportBackupPanel .data-protection-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+#exportBackupPanel .data-protection-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:8px;
+  min-width:0;
+  padding:13px 14px;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#exportBackupPanel .data-protection-card span{
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:650;
+}
+#exportBackupPanel .data-protection-card strong{
+  color:var(--text-main);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#exportBackupPanel #dataProtectionBackupStatus.is-ready{color:#168b68}
+#exportBackupPanel #dataProtectionBackupStatus.is-due,
+#exportBackupPanel #dataProtectionBackupStatus.is-error{color:#c34e4e}
+#exportBackupPanel .data-protection-note{
+  margin:13px 0 0;
+  padding:11px 13px;
+  border:1px solid var(--border-main);
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.7;
+}
+:root[data-theme="dark"] #exportBackupPanel #dataProtectionBackupStatus.is-ready{color:#6ee7b7}
+:root[data-theme="dark"] #exportBackupPanel #dataProtectionBackupStatus.is-due,
+:root[data-theme="dark"] #exportBackupPanel #dataProtectionBackupStatus.is-error{color:#fca5a5}
+@media(max-width:760px){
+  #exportBackupPanel .data-protection-card{padding:12px}
+}
