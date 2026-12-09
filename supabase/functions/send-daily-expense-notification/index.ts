@@ -61,7 +61,7 @@ Deno.serve(async (request) => {
     const today = getCambodiaDate();
     const { data: expenses, error: expenseError } = await supabase
       .from("transactions")
-      .select("amount,category")
+      .select("amount")
       .eq("transaction_type", "expense")
       .eq("transaction_date", today);
     if (expenseError) throw expenseError;
@@ -84,7 +84,7 @@ Deno.serve(async (request) => {
       tag: `family-finance-expense-${today}`,
       date: today,
       total,
-       currency: "KHR",
+      currency: "KHR",
     });
 
     let sent = 0;
