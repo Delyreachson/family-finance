@@ -66,19 +66,8 @@ Deno.serve(async (request) => {
       .eq("transaction_date", today);
     if (expenseError) throw expenseError;
 
-    const categoryTotals = new Map<string, number>();
-    let total = 0;
-    for (const item of expenses ?? []) {
-      const amount = Number(item.amount) || 0;
-      total += amount;
-      const category = String(item.category || "មិនបានកំណត់");
-      categoryTotals.set(category, (categoryTotals.get(category) ?? 0) + amount);
-    }
-    const topCategory = [...categoryTotals.entries()].sort((a, b) => b[1] - a[1])[0];
-    const count = expenses?.length ?? 0;
-    const body = count
-      ? `ចំណាយសរុប៖ ${money(total)} · ${count} ប្រតិបត្តិការ · ច្រើនជាងគេ៖ ${topCategory?.[0] ?? "—"} (${money(topCategory?.[1] ?? 0)})`
-      : "ថ្ងៃនេះមិនទាន់មានប្រតិបត្តិការចំណាយទេ។";
+    const total = (expenses ?? []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+    const body = `ចំណាយសរុប៖ ${money(total)}`;
 
     const { data: subscriptions, error: subscriptionsError } = await supabase
       .from("push_subscriptions")
@@ -95,8 +84,7 @@ Deno.serve(async (request) => {
       tag: `family-finance-expense-${today}`,
       date: today,
       total,
-      count,
-      currency: "KHR",
+       currency: "KHR",
     });
 
     let sent = 0;
