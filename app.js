@@ -428,6 +428,7 @@ async function showApp(){
   await Promise.all([loadCategories(),loadTransactions(),loadSavingsGoals()]);
    void loadDailyExpenseNotificationSettings();
   void loadNotificationDashboard();
+  void loadBackupReminderStatus();
   subscribeCategories();appVisible=true;
  })();
  try{return await appLoadingPromise}
@@ -1336,6 +1337,67 @@ if(db){
 
 // Backup & Restore: browser-side JSON export/import for authenticated family data.
 const BACKUP_VERSION = 3;
+const BACKUP_REMINDER_SETTING_KEY = 'backup_reminder_last_success';
+const BACKUP_REMINDER_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+let backupReminderLastSuccessAt = null;
+let backupReminderTimer = null;
+function formatBackupReminderDate(value){
+ if(!value)return 'មិនទាន់មាន Backup';
+ return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Phnom_Penh'}).format(new Date(value));
+}
+function updateBackupReminderPanel(){
+ const status=$('backupReminderStatus'),last=$('backupReminderLast'),next=$('backupReminderNext');
+ if(!status||!last||!next)return;
+ last.textContent=formatBackupReminderDate(backupReminderLastSuccessAt);
+ const dueAt=backupReminderLastSuccessAt?new Date(backupReminderLastSuccessAt).getTime()+BACKUP_REMINDER_INTERVAL_MS:0;
+ const remaining=dueAt-Date.now();
+ const due=remaining<=0;
+ status.textContent=due?(backupReminderLastSuccessAt?'ដល់ពេលត្រូវ Backup ហើយ':'មិនទាន់មានប្រវត្តិ Backup · សូម Backup ឥឡូវនេះ'):'បានកំណត់រំលឹករៀងរាល់ 7 ថ្ងៃ';
+ status.classList.toggle('due',due);
+ next.textContent=due?'ត្រូវ Backup ឥឡូវនេះ':'នៅសល់ '+Math.ceil(remaining/86400000)+' ថ្ងៃ';
+ if(backupReminderTimer)clearTimeout(backupReminderTimer);
+ if(!due)backupReminderTimer=setTimeout(()=>{updateBackupReminderPanel();showBackupReminderNotification()},remaining);
+}
+function showBackupReminderNotification(){
+ const status=$('backupReminderStatus');
+ if(!status||!status.classList.contains('due'))return;
+ const dueKey=backupReminderLastSuccessAt||'never';
+ try{
+  if(sessionStorage.getItem('family-finance-backup-reminder-shown')===dueKey)return;
+  sessionStorage.setItem('family-finance-backup-reminder-shown',dueKey);
+ }catch(error){}
+ showToast('សូមកុំភ្លេច Backup ទិន្នន័យគ្រួសារ · ដល់ពេលរំលឹករៀងរាល់ 7 ថ្ងៃ។',true);
+}
+async function loadBackupReminderStatus(){
+ if(!db)return;
+ try{
+  const {data,error}=await db.from('app_settings').select('setting_value').eq('setting_key',BACKUP_REMINDER_SETTING_KEY).maybeSingle();
+  if(error)throw error;
+  backupReminderLastSuccessAt=data?.setting_value?.last_success_at||null;
+  updateBackupReminderPanel();
+  showBackupReminderNotification();
+ }catch(error){
+  console.warn('Backup reminder status could not be loaded:',error);
+  $('backupReminderStatus').textContent='មិនអាចផ្ទុកស្ថានភាព Backup បានទេ';
+  $('backupReminderLast').textContent='មិនអាចផ្ទុកបាន';
+  $('backupReminderNext').textContent='សូមព្យាយាមម្ដងទៀត';
+ }
+}
+async function recordBackupReminderSuccess(){
+ const timestamp=new Date().toISOString();
+ backupReminderLastSuccessAt=timestamp;
+ updateBackupReminderPanel();
+ try{
+  const {error}=await db.from('app_settings').upsert({setting_key:BACKUP_REMINDER_SETTING_KEY,setting_value:{last_success_at:timestamp}},{onConflict:'setting_key'});
+  if(error)throw error;
+  try{sessionStorage.removeItem('family-finance-backup-reminder-shown')}catch(storageError){}
+  return true;
+ }catch(error){
+  console.warn('Backup reminder date could not be saved:',error);
+  showToast('Backup បានបង្កើតរួច ប៉ុន្តែមិនអាចរក្សាទុកថ្ងៃរំលឹកបានទេ។',true);
+  return false;
+ }
+}
 const BACKUP_TABLES = {
  family_members: ['id','name','relationship','created_at'],
  categories: ['id','transaction_type','name','created_at'],
@@ -1467,6 +1529,7 @@ async function exportFullBackup(){
    setMessage('backupMessage','Backup បានជោគជ័យ! រក្សាទុក '+total+' កំណត់ត្រា ក្នុងឯកសារ JSON មិនបានអ៊ិនគ្រីប។');
   }
   $('backupPassword').value='';$('backupPasswordConfirm').value='';
+  await recordBackupReminderSuccess();
  }catch(error){setMessage('backupMessage','Backup មិនបានជោគជ័យ៖ '+error.message,true)}
  finally{button.disabled=false}
 }
