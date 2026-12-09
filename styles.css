@@ -12248,11 +12248,11 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* Smart Backup Reminder: reuse notification surfaces and keep theme-aware colors. */
 #notificationsView .backup-reminder-panel{margin-top:14px}
-#notificationsView .backup-reminder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+#notificationsView .backup-reminder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
 #notificationsView .backup-reminder-status{color:var(--text-main)}
 #notificationsView #backupReminderStatus.due{color:#c34e4e}
-#notificationsView .backup-reminder-actions{display:flex;justify-content:flex-start;margin-top:12px}
-#notificationsView .backup-reminder-actions .btn{text-decoration:none}
+#notificationsView .backup-reminder-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;min-width:0;margin:0;box-sizing:border-box}
+#notificationsView .backup-reminder-actions .btn{text-decoration:none;width:100%;text-align:center}
 @media(max-width:760px){
  #notificationsView .backup-reminder-grid{grid-template-columns:1fr;gap:9px}
  #notificationsView .backup-reminder-actions .btn{width:100%;text-align:center}
@@ -12523,28 +12523,13 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* Place the Backup navigation action inside the same info-card layout as the Notification test action. */
-#notificationsView .backup-reminder-actions.notification-test-row{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  min-height:100%;
-  margin-top:12px;
-  box-sizing:border-box;
+/* Keep the Backup navigation card compact and aligned as the fourth item in the reminder row. */
+#notificationsView .backup-reminder-grid .backup-reminder-actions{
+  min-height:0;
+  padding:13px 15px;
 }
-@media(min-width:761px){
-  #notificationsView .backup-reminder-actions.notification-test-row{
-    justify-content:flex-end;
-    padding-bottom:15px;
-  }
-}
-@media(max-width:760px){
-  #notificationsView .backup-reminder-actions.notification-test-row{
-    align-items:stretch;
-    flex-direction:column;
-    gap:10px;
-    min-height:0;
-  }
+#notificationsView .backup-reminder-grid .backup-reminder-actions > span{
+  font-size:12px;
+  font-weight:650;
+  line-height:1.4;
 }
