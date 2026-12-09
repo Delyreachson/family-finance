@@ -14,6 +14,7 @@ const DAILY_EXPENSE_VAPID_PUBLIC_KEY = 'BOw_p21AVzCYl9NXX0Mx9pQpqKsnm2AZxRav8nbe
 let dailyExpenseNotificationSettings = {enabled:false,time:DAILY_EXPENSE_NOTIFICATION_TIME,timezone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE};
 
 let savingsGoalsData = [], savingsGoalContributionsData = [], editingSavingsGoalId = null;
+let dataChangeLogPage=1,dataChangeLogLoadPromise=null;
 // Independent pagination for the income and expense Category Settings tables.
 let categoryTablePages={income:1,expense:1};
 const CATEGORY_TABLE_PAGE_SIZE=5;
@@ -1709,7 +1710,44 @@ function savingsDateLabel(value){
  if(!value)return 'មិនទាន់កំណត់';
  return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00'));
 }
-async function loadSavingsGoals(){
+function dataChangeLogPageSize(){return matchMedia('(max-width: 760px)').matches?5:10;}
+function dataChangeLogDate(value){return value?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Phnom_Penh'}).format(new Date(value)):'—';}
+function dataChangeLogEntity(r){return ({transactions:'ប្រតិបត្តិការ',categories:'ប្រភេទចំណូល/ចំណាយ',savings_goals:'គោលដៅសន្សំ',savings_goal_contributions:'ប្រតិបត្តិការសន្សំ'})[r.table_name]||'ទិន្នន័យ';}
+function dataChangeLogDetail(r){
+ const v=r.action==='DELETE'?(r.old_data||{}):(r.new_data||{}),o=r.old_data||{},m=x=>money(x);
+ if(r.table_name==='transactions'){const d=x=>[(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'),x.category,m(x.amount)].filter(Boolean).join(' · ');return r.action==='UPDATE'?d(o)+' → '+d(v):d(v);}
+ if(r.table_name==='categories')return (v.transaction_type==='income'?'ចំណូល':'ចំណាយ')+' · '+(v.name||'—');
+ if(r.table_name==='savings_goals'){const d=x=>(x.title||'គោលដៅសន្សំ')+' · គោលដៅ '+m(x.target_amount);return r.action==='UPDATE'?d(o)+' → '+d(v):d(v);}
+ if(r.table_name==='savings_goal_contributions'){const d=x=>'សន្សំ '+m(x.amount)+(x.note?' · '+x.note:'');return r.action==='UPDATE'?d(o)+' → '+d(v):d(v);}
+ return '—';
+}
+function renderDataChangeLog(rows,total,page){
+ const per=dataChangeLogPageSize(),start=(page-1)*per,body=$('dataChangeLogRows');
+ if(!rows.length){body.innerHTML='<tr><td colspan="4" class="empty">មិនទាន់មានប្រវត្តិកែប្រែទិន្នន័យទេ។</td></tr>';$('dataChangeLogPagination').innerHTML='';$('dataChangeLogSummary').textContent='សរុប 0 កំណត់ត្រា';return;}
+ const labels={INSERT:'បានបន្ថែម',UPDATE:'បានកែប្រែ',DELETE:'បានលុប'},cls={INSERT:'is-insert',UPDATE:'is-update',DELETE:'is-delete'};
+ body.innerHTML=rows.map((r,i)=>'<tr><td>'+(start+i+1)+'</td><td><span class="data-change-action '+(cls[r.action]||'')+'">'+(labels[r.action]||r.action)+'</span><span class="data-change-entity">'+escapeHtml(dataChangeLogEntity(r))+'</span></td><td class="data-change-detail">'+escapeHtml(dataChangeLogDetail(r))+'</td><td class="data-change-date">'+escapeHtml(dataChangeLogDate(r.changed_at))+'</td></tr>').join('');
+ const pages=Math.max(1,Math.ceil(total/per)),first=Math.max(1,Math.min(page-2,pages-4)),last=Math.min(pages,first+4),buttons=[];
+ for(let n=first;n<=last;n++)buttons.push('<button type="button" class="pagination-page'+(n===page?' active':'')+'" data-change-log-page="'+n+'">'+n+'</button>');
+ $('dataChangeLogPagination').innerHTML='<span class="pagination-info">បង្ហាញ '+(start+1)+'–'+Math.min(start+per,total)+' ក្នុង '+total+' កំណត់ត្រា</span><div class="pagination-controls"><button class="pagination-nav" data-change-log-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>មុន</button>'+buttons.join('')+'<button class="pagination-nav" data-change-log-page="'+(page+1)+'" '+(page===pages?'disabled':'')+'>បន្ទាប់</button></div>';
+ $('dataChangeLogSummary').textContent='សរុប '+total.toLocaleString('km-KH')+' កំណត់ត្រា';
+}
+async function loadDataChangeLog(page=1){
+ if(!db||dataChangeLogLoadPromise)return;
+ dataChangeLogPage=Math.max(1,page);const per=dataChangeLogPageSize();
+ $('dataChangeLogRows').innerHTML='<tr><td colspan="4" class="empty">កំពុងផ្ទុកប្រវត្តិ...</td></tr>';
+ dataChangeLogLoadPromise=(async()=>{try{
+  let q=await db.from('data_change_log').select('id,table_name,record_id,action,changed_at,old_data,new_data',{count:'exact'}).order('changed_at',{ascending:false}).order('id',{ascending:false}).range((dataChangeLogPage-1)*per,dataChangeLogPage*per-1);
+  if(q.error)throw q.error;const total=q.count||0,pages=Math.max(1,Math.ceil(total/per));
+  if(dataChangeLogPage>pages){dataChangeLogPage=pages;q=await db.from('data_change_log').select('id,table_name,record_id,action,changed_at,old_data,new_data',{count:'exact'}).order('changed_at',{ascending:false}).order('id',{ascending:false}).range((pages-1)*per,pages*per-1);if(q.error)throw q.error;}
+  renderDataChangeLog(q.data||[],q.count||0,dataChangeLogPage);
+ }catch(e){console.warn('Data Change Log load failed',e);$('dataChangeLogRows').innerHTML='<tr><td colspan="4" class="empty">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការដំឡើង Data Change Log។</td></tr>';$('dataChangeLogSummary').textContent='មិនអាចផ្ទុកបាន';$('dataChangeLogPagination').innerHTML='';}})();
+ try{await dataChangeLogLoadPromise}finally{dataChangeLogLoadPromise=null;}
+}
+$('dataChangeLogPagination')?.addEventListener('click',e=>{const b=e.target.closest('[data-change-log-page]');if(b&&!b.disabled)void loadDataChangeLog(Number(b.dataset.changeLogPage));});
+window.addEventListener('family-finance:viewchange',e=>{if(e.detail==='dataChangeLogView')void loadDataChangeLog(1);});
+window.addEventListener('resize',()=>{if(document.querySelector('.app-view:not(.hidden)')?.id==='dataChangeLogView')void loadDataChangeLog(dataChangeLogPage);});
+
+function loadSavingsGoals(){
  if(!db)return false;
  // If a fresh load is requested while a read is in flight (for example after a
  // savings mutation), queue one follow-up read so the UI cannot keep stale data.

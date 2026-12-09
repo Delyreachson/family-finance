@@ -12634,3 +12634,41 @@ html.data-loading .app-loading-screen{display:flex}
   #exportBackupPanel .data-protection-card span{font-size:11px}
   #exportBackupPanel .data-protection-card strong{font-size:12px}
 }
+
+
+/* Data Change Log */
+
+#dataChangeLogView .data-change-log-panel{min-width:0}
+#dataChangeLogView .data-change-log-table{width:100%;border-collapse:collapse}
+#dataChangeLogView .data-change-log-table th,#dataChangeLogView .data-change-log-table td{padding:11px 12px;border-bottom:1px solid var(--border-main);text-align:left;vertical-align:middle;font-size:13px}
+#dataChangeLogView .data-change-log-table th{color:var(--text-muted);font-weight:700}
+#dataChangeLogView .data-change-log-table td{color:var(--text-main)}
+#dataChangeLogView .data-change-log-table td.empty{text-align:center;padding:24px 12px}
+#dataChangeLogView .data-change-action{display:inline-flex;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:750;white-space:nowrap}
+#dataChangeLogView .is-insert{background:rgba(22,145,104,.12);color:#168b68}
+#dataChangeLogView .is-update{background:rgba(43,120,190,.12);color:#2878bd}
+#dataChangeLogView .is-delete{background:rgba(196,75,75,.12);color:#c34b4b}
+:root[data-theme="dark"] #dataChangeLogView .is-insert{color:#6ee7b7}
+:root[data-theme="dark"] #dataChangeLogView .is-update{color:#93c5fd}
+:root[data-theme="dark"] #dataChangeLogView .is-delete{color:#fca5a5}
+#dataChangeLogView .data-change-entity{display:block;margin-top:4px;color:var(--text-muted);font-size:11px}
+#dataChangeLogView .data-change-detail{min-width:220px;overflow-wrap:anywhere}
+#dataChangeLogView .data-change-date{white-space:nowrap;color:var(--text-muted);font-size:12px}
+#dataChangeLogView .data-change-log-note{margin:12px 0 0;font-size:11px;line-height:1.65}
+#dataChangeLogView .data-change-log-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media(max-width:760px){
+ #dataChangeLogView .data-change-log-table-wrap{overflow-x:hidden}
+ #dataChangeLogView .data-change-log-table,#dataChangeLogView .data-change-log-table thead,#dataChangeLogView .data-change-log-table tbody{display:block;width:100%;min-width:0}
+ #dataChangeLogView .data-change-log-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ #dataChangeLogView .data-change-log-table tbody tr{display:block;width:100%;box-sizing:border-box;margin:0 0 9px;padding:9px 11px;border:1px solid var(--border-main);border-radius:11px;background:var(--surface)}
+ #dataChangeLogView .data-change-log-table tbody td{display:grid;grid-template-columns:minmax(104px,36%) minmax(0,1fr);gap:8px;width:100%;box-sizing:border-box;padding:8px 0;border:0;border-bottom:1px solid var(--border-main);font-size:12px;white-space:normal;overflow-wrap:anywhere}
+ #dataChangeLogView .data-change-log-table tbody td:last-child{border-bottom:0}
+ #dataChangeLogView .data-change-log-table tbody td::before{color:var(--text-muted);font-size:11px;font-weight:700}
+ #dataChangeLogView .data-change-log-table tbody td:nth-child(1)::before{content:"ល.រ"}
+ #dataChangeLogView .data-change-log-table tbody td:nth-child(2)::before{content:"សកម្មភាព"}
+ #dataChangeLogView .data-change-log-table tbody td:nth-child(3)::before{content:"ទិន្នន័យ"}
+ #dataChangeLogView .data-change-log-table tbody td:nth-child(4)::before{content:"កាលបរិច្ឆេទ និងម៉ោង"}
+ #dataChangeLogView .data-change-log-table tbody td.empty{display:block;text-align:center}
+ #dataChangeLogView .data-change-log-table tbody td.empty::before{content:none}
+ #dataChangeLogView .data-change-date{white-space:normal}
+}

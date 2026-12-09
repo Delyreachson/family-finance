@@ -78,6 +78,7 @@
           <a href="#summaryView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span class="sidebar-link-label">សង្ខេបសរុប</span></a>
           <a href="#categoriesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span class="sidebar-link-label">ប្រភេទចំណូល/ចំណាយ</span></a>
           <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span><span class="sidebar-link-label">Export &amp; Backup</span></a>
+          <a href="#dataChangeLogView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span><span class="sidebar-link-label">ប្រវត្តិកែប្រែទិន្នន័យ</span></a>
           <a href="#notificationsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span><span class="sidebar-link-label">ការជូនដំណឹង</span></a>
           <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
           <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span class="sidebar-link-label">ប្តូរ Password</span></button>
@@ -96,6 +97,7 @@
       <nav id="mobileMoreMenu" class="mobile-more-menu hidden" aria-label="Menu បន្ថែម">
         <a href="#categoriesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span> ប្រភេទចំណូល/ចំណាយ</a>
         <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
+        <a href="#dataChangeLogView"><span aria-hidden="true">▤</span> ប្រវត្តិកែប្រែទិន្នន័យ</a>
         <a href="#notificationsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span> ការជូនដំណឹង</a>
         <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="mobile-utility-label">Dark Mode</span></button>
         <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
@@ -285,6 +287,14 @@
       </section>
       </section>
 
+      <section id="dataChangeLogView" class="app-view hidden">
+        <section class="panel data-change-log-panel" aria-labelledby="dataChangeLogTitle">
+          <div class="panel-head"><div><div class="eyebrow">DATA CHANGE LOG</div><h3 id="dataChangeLogTitle">ប្រវត្តិកែប្រែទិន្នន័យ</h3><p class="muted">កត់ត្រាការបន្ថែម កែប្រែ និងលុបទិន្នន័យហិរញ្ញវត្ថុរបស់គ្រួសារ។</p></div><span id="dataChangeLogSummary" class="muted">កំពុងផ្ទុក...</span></div>
+          <div class="table-wrap data-change-log-table-wrap"><table class="data-change-log-table"><thead><tr><th>ល.រ</th><th>សកម្មភាព</th><th>ទិន្នន័យដែលបានកែប្រែ</th><th>កាលបរិច្ឆេទ និងម៉ោង</th></tr></thead><tbody id="dataChangeLogRows"><tr><td colspan="4" class="empty">កំពុងផ្ទុកប្រវត្តិ...</td></tr></tbody></table></div>
+          <div id="dataChangeLogPagination" class="transaction-pagination data-change-log-pagination" aria-label="ទំព័រប្រវត្តិកែប្រែទិន្នន័យ"></div>
+          <p class="data-change-log-note muted">ប្រវត្តិនឹងចាប់ផ្តើមកត់ត្រាចាប់ពីពេលមុខងារនេះដំណើរការ។ មិនមានការបង្កើតប្រវត្តិចាស់ឡើងវិញទេ។</p>
+        </section>
+      </section>
       <section id="savingsGoalsView" class="app-view hidden">
         <section class="panel savings-goals-overview">
           <div class="panel-head"><div><div class="eyebrow">FAMILY SAVINGS</div><h3>គោលដៅសន្សំប្រាក់</h3></div><button id="newSavingsGoalBtn" class="btn btn-primary" type="button">＋ បង្កើតគោលដៅថ្មី</button></div>
@@ -364,7 +374,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=daily-expense-push-20261207"></script>
+  </main><script defer src="app.js?v=data-change-log-20261209"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
@@ -441,7 +451,7 @@
       group.classList.toggle('has-active',!!group.querySelector('a[aria-current="page"]'));
     });
     const desktopMode=window.matchMedia('(min-width: 761px)').matches;
-    const moreViewIds=desktopMode?['exportView','backupView','notificationsView']:['categoriesView','exportView','backupView','notificationsView'];
+    const moreViewIds=desktopMode?['exportView','backupView','notificationsView','dataChangeLogView']:['categoriesView','exportView','backupView','notificationsView','dataChangeLogView'];
     const moreActive=moreViewIds.includes(viewId);
     if(moreToggle){
       moreToggle.classList.toggle('is-active',!desktopMode&&moreActive);
