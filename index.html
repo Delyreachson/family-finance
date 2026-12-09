@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=data-protection-mobile-layout-20261209">
+  <link rel="stylesheet" href="styles.css?v=system-features-20261209">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -80,6 +80,7 @@
           <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span><span class="sidebar-link-label">Export &amp; Backup</span></a>
           <a href="#notificationsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span><span class="sidebar-link-label">ការជូនដំណឹង</span></a>
           <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
+          <a href="#systemFeaturesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span><span class="sidebar-link-label">System Features</span></a>
           <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span class="sidebar-link-label">ប្តូរ Password</span></button>
 
 
@@ -98,12 +99,13 @@
         <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
         <a href="#notificationsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span> ការជូនដំណឹង</a>
         <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="mobile-utility-label">Dark Mode</span></button>
+        <a href="#systemFeaturesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span> System Features</a>
         <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
 
 
         <button id="mobileLogoutBtn" type="button" aria-label="ចាកចេញ"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span>ចាកចេញ</span></button>
       </nav>
-      <section id="dashboardView" class="app-view">
+      <section id="dashboardView" class="app-view" data-feature-name="Dashboard" data-feature-created="2026-11-10">
       
       
       <div class="month-tools-section" aria-labelledby="monthToolsTitle"><div class="month-tools-heading"><div class="eyebrow">REPORT PERIOD</div><h3 id="monthToolsTitle">ជ្រើសរើសរយៈពេលរបាយការណ៍</h3><p class="muted">កំណត់ខែ និងឆ្នាំ ដើម្បីមើលសង្ខេបចំណូល ចំណាយ និងទឹកប្រាក់នៅសល់</p></div>
@@ -158,7 +160,7 @@
         <section class="panel top-expense-panel" data-category-type="expense"><div class="panel-head"><div><div class="eyebrow">TOP EXPENSE CATEGORIES</div><h3>ប្រភេទចំណាយច្រើនជាងគេ</h3></div></div><div class="top-category-controls"><label>រយៈពេល<select id="dashboardTopExpenseCategoriesMode" class="top-category-filter top-category-mode" aria-label="ជ្រើសរើសប្រភេទរយៈពេល"><option value="monthly">ប្រចាំខែ</option><option value="yearly">ប្រចាំឆ្នាំ</option></select></label><label class="top-category-month-control">ជ្រើសរើសខែ<select id="dashboardTopExpenseCategoriesMonthFilter" class="top-category-filter top-category-month" aria-label="ជ្រើសរើសខែ"><option value="">កំពុងផ្ទុក...</option></select></label><label class="top-category-year-control hidden">ជ្រើសរើសឆ្នាំ<select id="dashboardTopExpenseCategoriesYearFilter" class="top-category-filter top-category-year" aria-label="ជ្រើសរើសឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></label></div><div id="dashboardTopExpenseCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
       </section>
       </section>
-      <section id="notificationsView" class="app-view hidden">
+      <section id="notificationsView" class="app-view hidden" data-feature-name="Notifications" data-feature-created="2026-12-08">
         <section class="panel daily-notification-panel" aria-labelledby="dailyExpenseNotificationTitle">
           <div class="panel-head"><div><div class="eyebrow">DAILY EXPENSE NOTIFICATION</div><h3 id="dailyExpenseNotificationTitle">ការជូនដំណឹងសរុបចំណាយប្រចាំថ្ងៃ</h3><p class="muted">ទទួលសេចក្តីសង្ខេបចំណាយប្រចាំថ្ងៃដោយស្វ័យប្រវត្តិ រៀងរាល់ម៉ោង 7:00 យប់</p></div></div>
           <div class="daily-notification-controls">
@@ -189,7 +191,23 @@
           </div>
         </section>
       </section>
-      <section id="summaryView" class="app-view hidden">
+      <section id="systemFeaturesView" class="app-view hidden" data-feature-name="System Features" data-feature-created="2026-12-09">
+        <section class="panel system-features-panel" aria-labelledby="systemFeaturesHeading">
+          <div class="panel-head system-features-heading">
+            <div><div class="eyebrow">SYSTEM FEATURES</div><h3 id="systemFeaturesHeading">មុខងាររបស់ប្រព័ន្ធ</h3><p class="muted">បញ្ជីមុខងារទាំងអស់ដែលមាននៅក្នុង Family Finance។ មុខងារថ្មីនឹងបង្ហាញនៅទីនេះដោយស្វ័យប្រវត្តិ។</p></div>
+            <span id="systemFeaturesTotal" class="system-features-total">0 មុខងារ</span>
+          </div>
+          <div class="table-wrap system-features-table-wrap">
+            <table class="system-features-table">
+              <thead><tr><th class="system-feature-number">ល.រ</th><th>មុខងារប្រព័ន្ធ</th><th class="system-feature-date">កាលបរិច្ឆេទបង្កើត</th><th class="system-feature-status-cell">ស្ថានភាព</th></tr></thead>
+              <tbody id="systemFeaturesRows"><tr><td colspan="4" class="empty">កំពុងផ្ទុកបញ្ជីមុខងារ...</td></tr></tbody>
+            </table>
+          </div>
+          <nav id="systemFeaturesPagination" class="system-features-pagination" aria-label="ទំព័របញ្ជីមុខងារប្រព័ន្ធ"></nav>
+        </section>
+      </section>
+
+      <section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
         <section class="panel annual-panel"><div class="panel-head"><div><div class="eyebrow">ANNUAL OVERVIEW</div><h3>សង្ខេបរបាយការណ៍ប្រចាំឆ្នាំ</h3></div><label class="annual-year-filter" for="annualYearFilter">ជ្រើសរើសឆ្នាំ<div class="report-period-segmented annual-year-segmented"><button class="report-period-step" type="button" data-annual-year-step="-1" aria-label="ឆ្នាំមុន">‹</button><span class="report-period-value"><select id="annualYearFilter" aria-label="ជ្រើសរើសឆ្នាំសម្រាប់សង្ខេបប្រចាំឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></span><button class="report-period-step" type="button" data-annual-year-step="1" aria-label="ឆ្នាំបន្ទាប់">›</button></div></label></div><div class="stats annual-stats"><article class="stat income"><span>ចំណូលសរុបប្រចាំឆ្នាំ</span><strong id="yearIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយសរុបប្រចាំឆ្នាំ</span><strong id="yearExpense">0 ៛</strong></article><article class="stat balance"><span>ទឹកប្រាក់នៅសល់ក្នុងឆ្នាំ</span><strong id="yearBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំឆ្នាំ</span><strong id="yearRecordCount">0 ប្រតិបត្តិការ</strong></article></div></section>
 
         <section class="dashboard-reports summary-reports" aria-label="របាយការណ៍ហិរញ្ញវត្ថុ">
@@ -199,7 +217,7 @@
           <section class="panel top-expense-panel" data-category-type="expense"><div class="panel-head"><div><div class="eyebrow">TOP EXPENSE CATEGORIES</div><h3>ប្រភេទចំណាយច្រើនជាងគេ</h3></div></div><div class="top-category-controls"><label>រយៈពេល<select id="summaryTopExpenseCategoriesMode" class="top-category-filter top-category-mode" aria-label="ជ្រើសរើសប្រភេទរយៈពេល"><option value="monthly">ប្រចាំខែ</option><option value="yearly">ប្រចាំឆ្នាំ</option></select></label><label class="top-category-month-control">ជ្រើសរើសខែ<select id="summaryTopExpenseCategoriesMonthFilter" class="top-category-filter top-category-month" aria-label="ជ្រើសរើសខែ"><option value="">កំពុងផ្ទុក...</option></select></label><label class="top-category-year-control hidden">ជ្រើសរើសឆ្នាំ<select id="summaryTopExpenseCategoriesYearFilter" class="top-category-filter top-category-year" aria-label="ជ្រើសរើសឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></label></div><div id="summaryTopExpenseCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
         </section>
       </section>
-      <section id="transactionsView" class="app-view hidden">
+      <section id="transactionsView" class="app-view hidden" data-feature-name="Transactions" data-feature-created="2026-11-10">
       <div class="content-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3>បញ្ចូលប្រតិបត្តិការ</h3></div></div>
         <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense">ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><button id="cancelEditBtn" class="btn btn-light full hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary full" type="submit">＋ រក្សាទុកទិន្នន័យ</button><p id="formMessage" class="message full" role="status"></p></form>
       </section><section id="transactionsPanel" class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>ប្រវត្តិប្រតិបត្តិការ</h3></div></div>
@@ -223,10 +241,10 @@
         <div id="transactionSummary" class="transaction-summary" aria-live="polite"><article class="search-total income"><span>ចំណូលសរុប</span><strong>0 ៛</strong></article><article class="search-total expense"><span>ចំណាយសរុប</span><strong>0 ៛</strong></article><article class="search-total balance"><span>សមតុល្យសុទ្ធ</span><strong>0 ៛</strong></article><article class="search-total count"><span>ចំនួនប្រតិបត្តិការ</span><strong>0 ប្រតិបត្តិការ</strong></article></div>
         <div class="table-wrap"><table><thead><tr><th class="transaction-number">ល.រ</th><th>កាលបរិច្ឆេទ</th><th>ព័ត៌មាន</th><th>ចំនួន</th><th></th></tr></thead><tbody id="transactionRows"><tr><td colspan="5" class="empty">មិនទាន់មានទិន្នន័យ</td></tr></tbody></table></div><nav id="transactionPagination" class="transaction-pagination" aria-label="ទំព័រប្រវត្តិប្រតិបត្តិការ"></nav></section></div>
       </section>
-      <section id="categoriesView" class="app-view hidden">
+      <section id="categoriesView" class="app-view hidden" data-feature-name="Categories" data-feature-created="2026-11-10">
       <section id="categoryManager" class="category-manager"><div class="panel-head"><div><div class="eyebrow">CATEGORY SETTINGS</div><h3>បញ្ជីប្រភេទចំណូល និងចំណាយ</h3></div><button id="addCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div><div id="categoryRows" class="category-rows"><span class="muted">កំពុងផ្ទុក...</span></div><p id="categoryMessage" class="message" role="status"></p></section>
       </section>
-      <section id="exportBackupView" class="app-view hidden">
+      <section id="exportBackupView" class="app-view hidden" data-feature-name="Export &amp; Backup" data-feature-created="2026-11-11">
       <section id="exportBackupPanel" class="export-backup-shared-panel">
       <section id="dataProtectionCenter" class="panel data-protection-panel" aria-labelledby="dataProtectionTitle">
         <div class="panel-head"><div><div class="eyebrow">DATA PROTECTION CENTER</div><h3 id="dataProtectionTitle">មជ្ឈមណ្ឌលការពារទិន្នន័យ</h3><p class="muted">ត្រួតពិនិត្យស្ថានភាព Backup ការអ៊ិនគ្រីប និងការការពារពេល Restore។</p></div></div>
@@ -285,7 +303,7 @@
       </section>
       </section>
 
-      <section id="savingsGoalsView" class="app-view hidden">
+      <section id="savingsGoalsView" class="app-view hidden" data-feature-name="Savings Goals" data-feature-created="2026-11-16">
         <section class="panel savings-goals-overview">
           <div class="panel-head"><div><div class="eyebrow">FAMILY SAVINGS</div><h3>គោលដៅសន្សំប្រាក់</h3></div><button id="newSavingsGoalBtn" class="btn btn-primary" type="button">＋ បង្កើតគោលដៅថ្មី</button></div>
           <p class="muted">កំណត់គោលដៅសន្សំ និងតាមដានវឌ្ឍនភាពរបស់គ្រួសារ។ អ្នកអាចបញ្ចូលប្រាក់ដោយដៃ ឬបែងចែកពីប្រតិបត្តិការ INCOME។</p>
@@ -364,7 +382,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=daily-expense-push-20261207"></script>
+  </main><script defer src="app.js?v=system-features-20261209"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
@@ -441,7 +459,7 @@
       group.classList.toggle('has-active',!!group.querySelector('a[aria-current="page"]'));
     });
     const desktopMode=window.matchMedia('(min-width: 761px)').matches;
-    const moreViewIds=desktopMode?['exportView','backupView','notificationsView']:['categoriesView','exportView','backupView','notificationsView'];
+    const moreViewIds=desktopMode?['exportView','backupView','notificationsView']:['categoriesView','exportView','backupView','notificationsView','systemFeaturesView'];
     const moreActive=moreViewIds.includes(viewId);
     if(moreToggle){
       moreToggle.classList.toggle('is-active',!desktopMode&&moreActive);
@@ -473,6 +491,42 @@
     };
     resetSelectedViewScroll();
   };
+
+  let systemFeaturesPage=1;
+  const renderSystemFeatures=()=>{
+    const rows=document.getElementById('systemFeaturesRows');
+    const pagination=document.getElementById('systemFeaturesPagination');
+    if(!rows||!pagination)return;
+    const features=[...document.querySelectorAll('.app-view')].map(view=>({
+      name:view.dataset.featureName||view.querySelector('h3')?.textContent?.trim()||view.id,
+      created:view.dataset.featureCreated||''
+    })).sort((a,b)=>(a.created||'9999-12-31').localeCompare(b.created||'9999-12-31')||a.name.localeCompare(b.name));
+    const pageSize=window.matchMedia('(max-width: 760px)').matches?5:10;
+    const pageCount=Math.max(1,Math.ceil(features.length/pageSize));
+    systemFeaturesPage=Math.min(systemFeaturesPage,pageCount);
+    const start=(systemFeaturesPage-1)*pageSize;
+    const visible=features.slice(start,start+pageSize);
+    const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const formatDate=value=>{
+      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return 'មិនទាន់កំណត់';
+      const date=new Date(value+'T00:00:00');
+      return Number.isNaN(date.getTime())?'មិនទាន់កំណត់':new Intl.DateTimeFormat('km-KH',{day:'numeric',month:'long',year:'numeric'}).format(date);
+    };
+    rows.innerHTML=visible.map((feature,index)=>'<tr><td class="system-feature-number">'+(start+index+1)+'</td><td>'+escapeText(feature.name)+'</td><td class="system-feature-date">'+formatDate(feature.created)+'</td><td class="system-feature-status-cell"><span class="system-feature-status">បង្កើតរួចរាល់</span></td></tr>').join('')||'<tr><td colspan="4" class="empty">មិនទាន់មានមុខងារទេ។</td></tr>';
+    const end=Math.min(start+pageSize,features.length);
+    document.getElementById('systemFeaturesTotal').textContent=features.length+' មុខងារ';
+    pagination.innerHTML='<span class="system-features-range">បង្ហាញ '+(features.length?start+1:0)+'–'+end+' នៃ '+features.length+' មុខងារ</span><div class="system-features-page-controls"><button type="button" data-feature-page="'+(systemFeaturesPage-1)+'" '+(systemFeaturesPage===1?'disabled':'')+' aria-label="ទំព័រមុន">‹</button><span>ទំព័រ '+systemFeaturesPage+' / '+pageCount+'</span><button type="button" data-feature-page="'+(systemFeaturesPage+1)+'" '+(systemFeaturesPage===pageCount?'disabled':'')+' aria-label="ទំព័របន្ទាប់">›</button></div>';
+  };
+  document.getElementById('systemFeaturesPagination')?.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-feature-page]');
+    if(!button||button.disabled)return;
+    systemFeaturesPage=Number(button.dataset.featurePage)||1;
+    renderSystemFeatures();
+  });
+  renderSystemFeatures();
+  window.addEventListener('resize',()=>{
+    if(!document.getElementById('systemFeaturesView')?.classList.contains('hidden'))renderSystemFeatures();
+  });
 
   // Delegate navigation clicks from each menu so taps on nested icons/text
   // are handled consistently across mobile and desktop navigation.
