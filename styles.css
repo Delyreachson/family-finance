@@ -12861,3 +12861,16 @@ html.data-loading .app-loading-screen{display:flex}
     border-bottom:1px solid var(--border-main);
   }
 }
+
+
+/* Delivery History mobile: draw the outer right edge on the table itself,
+   so it remains visible even when collapsed cell borders are suppressed. */
+@media (max-width:760px){
+  #notificationsView .notification-history-table{
+    box-shadow:inset -1px 0 0 var(--border-main) !important;
+  }
+  #notificationsView .notification-history-table thead th:last-child,
+  #notificationsView .notification-history-table tbody td:last-child{
+    box-shadow:inset -1px 0 0 var(--border-main) !important;
+  }
+}
