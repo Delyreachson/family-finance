@@ -221,9 +221,9 @@ $('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
  input.disabled=true;
  try{
   if(input.checked)await enableDailyExpensePushNotifications();
-  else await saveDailyExpenseNotificationSettings(false);
+  else await disableCurrentDevicePushNotifications();
  }catch(error){
-  input.checked=Boolean(dailyExpenseNotificationSettings.enabled);
+  input.checked=Boolean(dailyExpenseNotificationSettings.enabled&&window.Notification?.permission==='granted');
   setDailyExpenseNotificationStatus(error.message||'មិនអាចកំណត់ការជូនដំណឹងបានទេ។',true);
   showToast('មិនអាចកំណត់ការជូនដំណឹងបានទេ។',true);
  }finally{input.disabled=false}
@@ -263,8 +263,27 @@ async function loadDailyExpenseNotificationSettings(){
   const permission=Notification.permission;
   const registration=await navigator.serviceWorker.ready;
   const subscription=await registration.pushManager.getSubscription();
-  if(dailyExpenseNotificationSettings.enabled&&permission==='granted'&&subscription){
-   setDailyExpenseNotificationStatus('បានបើកការជូនដំណឹងរួចរាល់ · រៀងរាល់ម៉ោង 7:00 យប់');
+  const deviceReady=permission==='granted'&&Boolean(subscription);
+  $('dailyExpenseNotificationEnabled').checked=Boolean(dailyExpenseNotificationSettings.enabled&&deviceReady);
+  // Re-sync an existing browser subscription so devices recover after a transient DB issue.
+  if(deviceReady){
+   const {data:userResult,error:userError}=await db.auth.getUser();
+   if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលធ្វើបច្ចុប្បន្នភាព Push Subscription។');
+   const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+   const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
+   if(subscriptionError)throw subscriptionError;
+  }
+  if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE'){
+   setDailyExpenseNotificationStatus('មុខងារនេះត្រូវការកំណត់ Push Key មុនពេលប្រើ។');
+   return;
+  }else if(permission==='denied'){
+   setDailyExpenseNotificationStatus('ការអនុញ្ញាត Notification ត្រូវបានបិទក្នុង Browser Settings។',true);
+  }else if(dailyExpenseNotificationSettings.enabled&&deviceReady){
+   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបានចុះឈ្មោះទទួល Notification រួចរាល់ · ម៉ោង 7:00 យប់');
+  }else if(dailyExpenseNotificationSettings.enabled){
+   setDailyExpenseNotificationStatus('ប្រព័ន្ធបានបើកហើយ ប៉ុន្តែឧបករណ៍នេះមិនទាន់ចុះឈ្មោះទេ។ សូមបើកការជូនដំណឹងលើឧបករណ៍នេះ។');
+  }else{
+   setDailyExpenseNotificationStatus('មិនទាន់បើកការជូនដំណឹងលើឧបករណ៍នេះទេ · ម៉ោង 7:00 យប់');
   }else if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE'){
    setDailyExpenseNotificationStatus('មុខងារនេះត្រូវការកំណត់ Push Key មុនពេលប្រើ។');
   }else if(permission==='denied'){
@@ -398,6 +417,18 @@ async function saveDailyExpenseNotificationSettings(enabled){
  await persistDailyExpenseNotificationSettings(enabled);
  setDailyExpenseNotificationStatus(enabled?'បានបិទ/បើកការជូនដំណឹងតាមការកំណត់រួចរាល់។':'បានបិទការជូនដំណឹងប្រចាំថ្ងៃ។');
  showToast(enabled?'បានរក្សាទុកការកំណត់ Notification។':'បានបិទការជូនដំណឹងប្រចាំថ្ងៃ។');
+}
+async function disableCurrentDevicePushNotifications(){
+ const registration=await navigator.serviceWorker.ready;
+ const subscription=await registration.pushManager.getSubscription();
+ if(subscription){
+  const {error}=await db.from('push_subscriptions').delete().eq('endpoint',subscription.endpoint);
+  if(error)throw new Error('មិនអាចដកឧបករណ៍នេះចេញពី Push Subscription បានទេ៖ '+error.message);
+  await subscription.unsubscribe();
+ }
+ $('dailyExpenseNotificationEnabled').checked=false;
+ setDailyExpenseNotificationStatus('បានបិទ Notification លើឧបករណ៍នេះប៉ុណ្ណោះ។ ឧបករណ៍ផ្សេងទៀតនៅតែទទួលបានដដែល។');
+ showToast('បានបិទ Notification លើឧបករណ៍នេះ។');
 }
 async function enableDailyExpensePushNotifications(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('Browser នេះមិនគាំទ្រ Push Notification ទេ។');
