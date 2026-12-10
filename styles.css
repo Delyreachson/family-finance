@@ -12794,42 +12794,22 @@ html.data-loading .app-loading-screen{display:flex}
   color:#ffaaa1;
 }
 
-/* Keep a continuous right edge visible on the horizontally scrollable mobile DELIVERY HISTORY viewport.
-   The edge is drawn by the scroll wrapper itself, so it remains visible while the table is scrolled. */
+/* DELIVERY HISTORY: use the same full-width stacked mobile cards as SYSTEM FEATURES.
+   Remove the old 560px table minimum and viewport-edge overlay that caused the right side to be clipped. */
 @media(max-width:760px){
   #notificationsView .notification-history-panel .system-features-table-wrap{
-    position:relative;
-    isolation:isolate;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:hidden;
   }
-  #notificationsView .notification-history-panel .system-features-table-wrap::after{
-    content:"";
-    position:absolute;
-    z-index:5;
-    top:0;
-    right:0;
-    bottom:0;
-    width:1px;
-    background:var(--border-main);
-    pointer-events:none;
-  }
-}
-
-/* DELIVERY HISTORY uses the same table component and theme surfaces as SYSTEM FEATURES. */
-@media(max-width:760px){
-  #notificationsView .notification-history-table{
-    min-width:560px;
+  #notificationsView .notification-history-panel .notification-history-table{
+    display:block;
+    width:100%;
+    min-width:0 !important;
+    max-width:100%;
     table-layout:fixed;
   }
-  #notificationsView .notification-history-table th:nth-child(1),
-  #notificationsView .notification-history-table td:nth-child(1){width:26%}
-  #notificationsView .notification-history-table th:nth-child(2),
-  #notificationsView .notification-history-table td:nth-child(2){width:14%;text-align:center}
-  #notificationsView .notification-history-table th:nth-child(3),
-  #notificationsView .notification-history-table td:nth-child(3){width:24%;text-align:center}
-  #notificationsView .notification-history-table th:nth-child(4),
-  #notificationsView .notification-history-table td:nth-child(4){width:36%}
-}
-@media(max-width:760px){
   :root[data-theme="dark"] #notificationsView .system-features-table-wrap{
     background-color:var(--surface-soft);
     border-color:var(--border-main);
