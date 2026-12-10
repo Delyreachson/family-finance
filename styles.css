@@ -12226,49 +12226,32 @@ html.data-loading .app-loading-screen{display:flex}
   background:#218572;
 }
 
-/* Mobile DELIVERY HISTORY uses the same standard table-row layout as SYSTEM FEATURES. */
+/* Mobile DELIVERY HISTORY follows the same table sizing and cell spacing as SYSTEM FEATURES. */
 @media(max-width:760px){
-  #notificationsView .notification-history-panel .table-wrap{
-    width:100%;
-    max-width:100%;
-    overflow-x:auto;
-    min-width:0;
-  }
   #notificationsView .notification-history-table{
-    display:table;
     width:100%;
-    /* Match SYSTEM FEATURES: preserve readable mobile columns and allow horizontal scrolling. */
     min-width:560px;
     table-layout:fixed;
-    border-collapse:collapse;
   }
-  #notificationsView .notification-history-table thead{display:table-header-group;position:static}
-  #notificationsView .notification-history-table tbody{display:table-row-group}
-  #notificationsView .notification-history-table tr{display:table-row}
   #notificationsView .notification-history-table th,
   #notificationsView .notification-history-table td{
-    display:table-cell;
-    padding:10px 5px;
-    border-bottom:1px solid var(--border-main);
+    padding:10px 6px;
     vertical-align:middle;
-    text-align:left;
     white-space:normal;
     overflow-wrap:anywhere;
-    word-break:normal;
-    font-size:11px;
     line-height:1.55;
+    font-size:11px;
   }
+  /* Keep the four columns readable within the same 560px mobile table width. */
   #notificationsView .notification-history-table th:nth-child(1),
-  #notificationsView .notification-history-table td:nth-child(1){width:31%}
+  #notificationsView .notification-history-table td:nth-child(1){width:26%}
   #notificationsView .notification-history-table th:nth-child(2),
-  #notificationsView .notification-history-table td:nth-child(2){width:14%}
+  #notificationsView .notification-history-table td:nth-child(2){width:14%;text-align:center}
   #notificationsView .notification-history-table th:nth-child(3),
-  #notificationsView .notification-history-table td:nth-child(3){width:21%}
+  #notificationsView .notification-history-table td:nth-child(3){width:24%;text-align:center}
   #notificationsView .notification-history-table th:nth-child(4),
-  #notificationsView .notification-history-table td:nth-child(4){width:34%}
-  #notificationsView .notification-history-table tbody tr:last-child td{border-bottom:1px solid var(--border-main)}
+  #notificationsView .notification-history-table td:nth-child(4){width:36%}
   #notificationsView .notification-history-table tbody td[colspan]{
-    display:table-cell;
     padding:14px 8px;
     text-align:center !important;
     vertical-align:middle;
