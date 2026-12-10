@@ -12830,3 +12830,59 @@ html.data-loading .app-loading-screen{display:flex}
     border-color:var(--border-main);
   }
 }
+
+
+/* Delivery History mobile: render the exact Desktop column headings beside each value.
+   Keep this presentation scoped to phones; the Desktop table remains unchanged. */
+@media(max-width:760px){
+  #notificationsView .notification-history-table thead{
+    display:none;
+  }
+  #notificationsView .notification-history-table tbody{
+    display:grid;
+    gap:10px;
+    width:100%;
+  }
+  #notificationsView .notification-history-table tbody tr{
+    display:block;
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border-main);
+    border-radius:12px;
+    background:var(--surface);
+  }
+  #notificationsView .notification-history-table tbody td{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    width:100%;
+    padding:8px 0;
+    border:0;
+    border-bottom:1px solid var(--table-line);
+    text-align:right;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:12px;
+  }
+  #notificationsView .notification-history-table tbody td:last-child{
+    border-bottom:0;
+  }
+  #notificationsView .notification-history-table tbody td::before{
+    content:attr(data-label);
+    flex:0 0 44%;
+    color:var(--text-muted);
+    font-size:11px;
+    font-weight:700;
+    line-height:1.5;
+    text-align:left;
+  }
+  #notificationsView .notification-history-table tbody td[colspan]{
+    display:block;
+    border:0;
+    text-align:center;
+  }
+  #notificationsView .notification-history-table tbody td[colspan]::before{
+    content:none;
+  }
+}
