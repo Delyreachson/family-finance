@@ -12848,10 +12848,23 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* Delivery History mobile: restore the table's right edge and keep a divider below every record, including the final row. */
-@media(max-width:760px){
-  #notificationsView .notification-history-table th:last-child,
-  #notificationsView .notification-history-table td:last-child{
+/* Delivery History mobile: keep the visible scroll viewport's right edge outlined.
+   The wrapper is the scroll container, so its border stays visible even while the
+   560px table is horizontally scrolled. Separate borders also preserve the true
+   table edge when the user reaches the far-right end. */
+@media (max-width:760px){
+  #notificationsView .notification-history-panel .table-wrap{
+    box-sizing:border-box;
+    border-right:1px solid var(--border-main);
+    border-radius:0 0 2px 0;
+  }
+  #notificationsView .notification-history-table{
+    border-collapse:separate;
+    border-spacing:0;
+    border-right:1px solid var(--border-main);
+  }
+  #notificationsView .notification-history-table thead th:last-child,
+  #notificationsView .notification-history-table tbody td:last-child{
     border-right:1px solid var(--border-main);
   }
   #notificationsView .notification-history-table tbody td{
@@ -12859,18 +12872,5 @@ html.data-loading .app-loading-screen{display:flex}
   }
   #notificationsView .notification-history-table tbody tr:last-child td{
     border-bottom:1px solid var(--border-main);
-  }
-}
-
-
-/* Delivery History mobile: draw the outer right edge on the table itself,
-   so it remains visible even when collapsed cell borders are suppressed. */
-@media (max-width:760px){
-  #notificationsView .notification-history-table{
-    box-shadow:inset -1px 0 0 var(--border-main) !important;
-  }
-  #notificationsView .notification-history-table thead th:last-child,
-  #notificationsView .notification-history-table tbody td:last-child{
-    box-shadow:inset -1px 0 0 var(--border-main) !important;
   }
 }
