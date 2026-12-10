@@ -12799,3 +12799,83 @@ html.data-loading .app-loading-screen{display:flex}
     color: var(--text-muted);
   }
 }
+
+
+/* Category Settings mobile: style income/expense headings as distinct rounded accents,
+   and center the result count above the pagination controls. */
+@media (max-width: 760px) {
+  #categoryManager .category-table-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:48px;
+    margin:4px 0 10px;
+    padding:10px 13px;
+    border:1px solid transparent;
+    border-radius:13px;
+    border-bottom:1px solid transparent;
+  }
+  #categoryManager .category-table-income .category-table-heading {
+    background:linear-gradient(115deg,#e8f8ef 0%,#f2fbf5 100%);
+    border-color:#c9ead5;
+  }
+  #categoryManager .category-table-expense .category-table-heading {
+    background:linear-gradient(115deg,#fff0ee 0%,#fff7f5 100%);
+    border-color:#f4d1cc;
+  }
+  #categoryManager .category-table-income .category-table-heading strong {
+    color:#16834a;
+  }
+  #categoryManager .category-table-expense .category-table-heading strong {
+    color:#c94f48;
+  }
+  #categoryManager .category-table-count {
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  #categoryManager .category-table-pagination {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    margin-top:12px;
+    padding:12px 0 2px;
+    border-top:1px solid var(--border-main);
+  }
+  #categoryManager .category-table-pagination .pagination-info {
+    flex:none;
+    width:100%;
+    min-width:0;
+    text-align:center;
+    white-space:normal;
+    font-size:12px;
+    line-height:1.5;
+  }
+  #categoryManager .category-table-pagination .pagination-controls {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    width:100%;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+}
+:root[data-theme="dark"] #categoryManager .category-table-income .category-table-heading {
+  background:linear-gradient(115deg,#173d31 0%,#1b332f 100%);
+  border-color:#326a53;
+}
+:root[data-theme="dark"] #categoryManager .category-table-expense .category-table-heading {
+  background:linear-gradient(115deg,#482b32 0%,#392832 100%);
+  border-color:#75434a;
+}
+:root[data-theme="dark"] #categoryManager .category-table-income .category-table-heading strong {
+  color:#7de0aa;
+}
+:root[data-theme="dark"] #categoryManager .category-table-expense .category-table-heading strong {
+  color:#ffaaa1;
+}
