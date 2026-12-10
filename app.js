@@ -296,6 +296,7 @@ const NOTIFICATION_HISTORY_MONTHS=[
  ['09','កញ្ញា'],['10','តុលា'],['11','វិច្ឆិកា'],['12','ធ្នូ']
 ];
 let notificationHistoryFiltersInitialized=false;
+let notificationHistoryPage=1;
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
  return {year:parts.find(part=>part.type==='year')?.value||String(new Date().getFullYear()),month:parts.find(part=>part.type==='month')?.value||'01'};
@@ -320,8 +321,8 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   yearSelect.value=defaultYear;
   monthSelect.value=defaultMonth;
   if(!notificationHistoryFiltersInitialized){
-   monthSelect.addEventListener('change',()=>loadNotificationHistory().catch(handleNotificationHistoryError));
-   yearSelect.addEventListener('change',()=>loadNotificationHistory().catch(handleNotificationHistoryError));
+   monthSelect.addEventListener('change',()=>{notificationHistoryPage=1;loadNotificationHistory().catch(handleNotificationHistoryError)});
+   yearSelect.addEventListener('change',()=>{notificationHistoryPage=1;loadNotificationHistory().catch(handleNotificationHistoryError)});
    notificationHistoryFiltersInitialized=true;
   }
  }
@@ -338,16 +339,28 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const rows=data||[];
  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
  const body=$('notificationHistoryRows');
- body.innerHTML=rows.length?rows.map(row=>{
+ const perPage=getResponsivePaginationPageSize();
+ const pageCount=Math.max(1,Math.ceil(rows.length/perPage));
+ notificationHistoryPage=Math.min(Math.max(1,notificationHistoryPage),pageCount);
+ const startIndex=(notificationHistoryPage-1)*perPage;
+ const visibleRows=rows.slice(startIndex,startIndex+perPage);
+ body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const date=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at));
   const details=row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ';
-  return '<tr><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
- }).join(''):'<tr><td colspan="4" class="muted">មិនមានប្រវត្តិការជូនដំណឹងក្នុងខែនេះទេ។</td></tr>';
+  return '<tr><td data-label="ល.រ">'+(startIndex+index+1)+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="muted">មិនមានប្រវត្តិការជូនដំណឹងក្នុងខែនេះទេ។</td></tr>';
+ const pagination=$('notificationHistoryPagination');
+ if(pagination){
+  const buttons=Array.from({length:pageCount},(_,i)=>{const page=i+1;return '<button type="button" class="pagination-page'+(page===notificationHistoryPage?' active':'')+'" data-notification-history-page="'+page+'" aria-label="ទំព័រ '+page+'" '+(page===notificationHistoryPage?'aria-current="page"':'')+'>'+page+'</button>'}).join('');
+  pagination.innerHTML=rows.length>perPage?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,rows.length)+' ក្នុង '+rows.length+' កំណត់ត្រា</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage-1)+'" '+(notificationHistoryPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage+1)+'" '+(notificationHistoryPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
+ }
  $('notificationHistorySummary').textContent='សរុប '+rows.length+' កំណត់ត្រា';
 }
+$('notificationHistoryPagination')?.addEventListener('click',event=>{const button=event.target.closest('[data-notification-history-page]');if(!button||button.disabled)return;notificationHistoryPage=Number(button.dataset.notificationHistoryPage)||1;loadNotificationHistory().catch(handleNotificationHistoryError)});
 function handleNotificationHistoryError(error){
  console.warn('Notification history could not be loaded:',error);
- $('notificationHistoryRows').innerHTML='<tr><td colspan="4" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>';
+ $('notificationHistoryRows').innerHTML='<tr><td colspan="5" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>';
+ $('notificationHistoryPagination').innerHTML='';
  $('notificationHistorySummary').textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ';
 }
 async function loadNotificationDashboard(){
