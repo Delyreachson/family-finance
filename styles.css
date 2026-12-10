@@ -12794,6 +12794,26 @@ html.data-loading .app-loading-screen{display:flex}
   color:#ffaaa1;
 }
 
+/* Keep a continuous right edge visible on the horizontally scrollable mobile DELIVERY HISTORY viewport.
+   The edge is drawn by the scroll wrapper itself, so it remains visible while the table is scrolled. */
+@media(max-width:760px){
+  #notificationsView .notification-history-panel .system-features-table-wrap{
+    position:relative;
+    isolation:isolate;
+  }
+  #notificationsView .notification-history-panel .system-features-table-wrap::after{
+    content:"";
+    position:absolute;
+    z-index:5;
+    top:0;
+    right:0;
+    bottom:0;
+    width:1px;
+    background:var(--border-main);
+    pointer-events:none;
+  }
+}
+
 /* DELIVERY HISTORY uses the same table component and theme surfaces as SYSTEM FEATURES. */
 @media(max-width:760px){
   #notificationsView .notification-history-table{
