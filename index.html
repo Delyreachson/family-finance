@@ -219,7 +219,7 @@
       </section>
       <section id="transactionsView" class="app-view hidden" data-feature-name="Transactions" data-feature-created="2026-11-10">
       <div class="content-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3>បញ្ចូលប្រតិបត្តិការ</h3></div></div>
-        <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense" selected>ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><button id="cancelEditBtn" class="btn btn-light full hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary full" type="submit">＋ រក្សាទុកទិន្នន័យ</button><p id="formMessage" class="message full" role="status"></p></form>
+        <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense">ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><button id="cancelEditBtn" class="btn btn-light full hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary full" type="submit">＋ រក្សាទុកទិន្នន័យ</button><p id="formMessage" class="message full" role="status"></p></form>
       </section><section id="transactionsPanel" class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>ប្រវត្តិប្រតិបត្តិការ</h3></div></div>
         <section class="transaction-calendar" aria-labelledby="transactionCalendarTitle">
           <div class="calendar-heading">
@@ -382,7 +382,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=new-record-default-expense-20261210"></script>
+  </main><script defer src="app.js?v=daily-push-device-fix-20261210"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
