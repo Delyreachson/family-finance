@@ -12237,7 +12237,8 @@ html.data-loading .app-loading-screen{display:flex}
   #notificationsView .notification-history-table{
     display:table;
     width:100%;
-    min-width:0;
+    /* Match SYSTEM FEATURES: preserve readable mobile columns and allow horizontal scrolling. */
+    min-width:560px;
     table-layout:fixed;
     border-collapse:collapse;
   }
