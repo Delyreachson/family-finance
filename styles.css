@@ -12281,7 +12281,7 @@ html.data-loading .app-loading-screen{display:flex}
     font-size:12px;
     line-height:1.5;
   }
-  #notificationsView .notification-history-table tbody td:last-child{border-bottom:0}
+  #notificationsView .notification-history-table tbody td:not([colspan]):last-child{border-bottom:1px solid var(--border-main)}
   #notificationsView .notification-history-table tbody td::before{
     color:var(--text-muted);
     font-size:11px;
