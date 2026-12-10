@@ -68,7 +68,9 @@ Deno.serve(async (request) => {
 
     const count = expenses?.length ?? 0;
     const total = (expenses ?? []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-    const body = count
+    // Daily push intentionally includes only the total and transaction count.
+    // Do not add largest-expense details to this notification payload.
+    const body = count > 0
       ? `ចំណាយសរុប៖ ${money(total)} · ${count} ប្រតិបត្តិការ`
       : "ថ្ងៃនេះមិនទាន់មានប្រតិបត្តិការចំណាយទេ។";
 
