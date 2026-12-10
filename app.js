@@ -341,7 +341,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  body.innerHTML=rows.length?rows.map(row=>{
   const date=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at));
   const details=row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ';
-  return '<tr><td>'+escapeHtml(date)+'</td><td>'+escapeHtml(statusNames[row.status]||row.status)+'</td><td>'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td>'+escapeHtml(details)+'</td></tr>';
+  return '<tr><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
  }).join(''):'<tr><td colspan="4" class="muted">មិនមានប្រវត្តិការជូនដំណឹងក្នុងខែនេះទេ។</td></tr>';
  $('notificationHistorySummary').textContent='សរុប '+rows.length+' កំណត់ត្រា';
 }
