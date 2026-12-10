@@ -12226,85 +12226,68 @@ html.data-loading .app-loading-screen{display:flex}
   background:#218572;
 }
 
-/* Mobile DELIVERY HISTORY follows the app's standard compact record-card table. */
+/* Mobile DELIVERY HISTORY uses the same standard table-row layout as SYSTEM FEATURES. */
 @media(max-width:760px){
   #notificationsView .notification-history-panel .table-wrap{
     width:100%;
     max-width:100%;
-    overflow-x:hidden;
+    overflow-x:auto;
     min-width:0;
   }
-  #notificationsView .notification-history-table,
-  #notificationsView .notification-history-table thead,
-  #notificationsView .notification-history-table tbody{
-    display:block;
+  #notificationsView .notification-history-table{
+    display:table;
     width:100%;
     min-width:0;
+    table-layout:fixed;
+    border-collapse:collapse;
   }
-  #notificationsView .notification-history-table thead{
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-  #notificationsView .notification-history-table tbody tr{
-    display:block;
-    width:100%;
-    box-sizing:border-box;
-    margin:0 0 10px;
-    padding:10px 12px;
-    border:1px solid var(--border-main);
-    border-radius:12px;
-    background:var(--surface);
-    box-shadow:0 2px 8px rgba(20,35,60,.06);
-  }
-  #notificationsView .notification-history-table tbody td{
-    display:grid;
-    grid-template-columns:minmax(104px,38%) minmax(0,1fr);
-    align-items:start;
-    gap:8px;
-    width:100%;
-    box-sizing:border-box;
-    padding:8px 0;
-    border:0;
+  #notificationsView .notification-history-table thead{display:table-header-group;position:static}
+  #notificationsView .notification-history-table tbody{display:table-row-group}
+  #notificationsView .notification-history-table tr{display:table-row}
+  #notificationsView .notification-history-table th,
+  #notificationsView .notification-history-table td{
+    display:table-cell;
+    padding:10px 5px;
     border-bottom:1px solid var(--border-main);
-    color:var(--text-main);
+    vertical-align:middle;
     text-align:left;
     white-space:normal;
     overflow-wrap:anywhere;
     word-break:normal;
-    font-size:12px;
-    line-height:1.5;
-  }
-  #notificationsView .notification-history-table tbody td:not([colspan]):last-child{border-bottom:1px solid var(--border-main)}
-  #notificationsView .notification-history-table tbody td::before{
-    color:var(--text-muted);
     font-size:11px;
-    font-weight:700;
-    text-align:left;
+    line-height:1.55;
   }
-  #notificationsView .notification-history-table tbody td:nth-child(1)::before{content:"កាលបរិច្ឆេទ និងម៉ោង"}
-  #notificationsView .notification-history-table tbody td:nth-child(2)::before{content:"លទ្ធផល"}
-  #notificationsView .notification-history-table tbody td:nth-child(3)::before{content:"ផ្ញើបាន / ឧបករណ៍"}
-  #notificationsView .notification-history-table tbody td:nth-child(4)::before{content:"សេចក្តីសង្ខេបចំណាយ"}
+  #notificationsView .notification-history-table th:nth-child(1),
+  #notificationsView .notification-history-table td:nth-child(1){width:31%}
+  #notificationsView .notification-history-table th:nth-child(2),
+  #notificationsView .notification-history-table td:nth-child(2){width:14%}
+  #notificationsView .notification-history-table th:nth-child(3),
+  #notificationsView .notification-history-table td:nth-child(3){width:21%}
+  #notificationsView .notification-history-table th:nth-child(4),
+  #notificationsView .notification-history-table td:nth-child(4){width:34%}
+  #notificationsView .notification-history-table tbody tr:last-child td{border-bottom:1px solid var(--border-main)}
   #notificationsView .notification-history-table tbody td[colspan]{
-    display:block;
+    display:table-cell;
     padding:14px 8px;
-    border:0;
-    text-align:center;
+    text-align:center !important;
+    vertical-align:middle;
   }
-  #notificationsView .notification-history-table tbody td[colspan]::before{content:none}
-  :root[data-theme="dark"] #notificationsView .notification-history-table tbody tr{
+  :root[data-theme="dark"] #notificationsView .notification-history-table,
+  :root[data-theme="dark"] #notificationsView .notification-history-table tbody,
+  :root[data-theme="dark"] #notificationsView .notification-history-table tbody tr,
+  :root[data-theme="dark"] #notificationsView .notification-history-table tbody td{
     background:var(--surface);
-    box-shadow:none;
+    color:var(--text-main);
+    border-color:var(--border-main);
+  }
+  :root[data-theme="dark"] #notificationsView .notification-history-table thead,
+  :root[data-theme="dark"] #notificationsView .notification-history-table thead tr,
+  :root[data-theme="dark"] #notificationsView .notification-history-table thead th{
+    background:var(--surface-soft);
+    color:var(--text-main);
+    border-color:var(--border-main);
   }
 }
-
 
 /* Keep income amounts green only in the Recent Activity table. */
 #transactionsView #transactionsPanel .table-wrap tbody td.amount-in{
