@@ -284,12 +284,6 @@ async function loadDailyExpenseNotificationSettings(){
    setDailyExpenseNotificationStatus('ប្រព័ន្ធបានបើកហើយ ប៉ុន្តែឧបករណ៍នេះមិនទាន់ចុះឈ្មោះទេ។ សូមបើកការជូនដំណឹងលើឧបករណ៍នេះ។');
   }else{
    setDailyExpenseNotificationStatus('មិនទាន់បើកការជូនដំណឹងលើឧបករណ៍នេះទេ · ម៉ោង 7:00 យប់');
-  }else if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE'){
-   setDailyExpenseNotificationStatus('មុខងារនេះត្រូវការកំណត់ Push Key មុនពេលប្រើ។');
-  }else if(permission==='denied'){
-   setDailyExpenseNotificationStatus('ការអនុញ្ញាត Notification ត្រូវបានបិទក្នុង Browser Settings។',true);
-  }else{
-   setDailyExpenseNotificationStatus('មិនទាន់បើកការជូនដំណឹងទេ · ម៉ោង 7:00 យប់');
   }
  }catch(error){
   console.warn('Daily expense notification settings could not be loaded:',error);
