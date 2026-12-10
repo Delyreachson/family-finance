@@ -12846,3 +12846,18 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #categoryManager .category-table-expense .category-table-heading strong {
   color:#ffaaa1;
 }
+
+
+/* Delivery History mobile: restore the table's right edge and keep a divider below every record, including the final row. */
+@media(max-width:760px){
+  #notificationsView .notification-history-table th:last-child,
+  #notificationsView .notification-history-table td:last-child{
+    border-right:1px solid var(--border-main);
+  }
+  #notificationsView .notification-history-table tbody td{
+    border-bottom:1px solid var(--border-main);
+  }
+  #notificationsView .notification-history-table tbody tr:last-child td{
+    border-bottom:1px solid var(--border-main);
+  }
+}
