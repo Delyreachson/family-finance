@@ -12977,3 +12977,38 @@ html.data-loading .app-loading-screen{display:flex}
     font-weight:700;
   }
 }
+
+
+/* Mobile refinement: match Delivery History section heading bars to Category Settings
+   and tighten only the gap between the Expense and Income sections. */
+@media(max-width:760px){
+  #notificationsView .notification-history-panel .notification-history-section>.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-direction:row;
+    gap:8px;
+    margin:0;
+    padding:10px;
+    border-bottom:1px solid var(--border-main);
+    background:var(--surface-soft);
+  }
+  #notificationsView .notification-history-section>.panel-head .eyebrow{
+    font-size:13px;
+    letter-spacing:normal;
+    line-height:1.4;
+    font-weight:700;
+  }
+  #notificationsView .notification-history-section>.panel-head>span{
+    font-size:12px;
+  }
+  #notificationsView .notification-history-section+.notification-history-section{
+    margin-top:4px;
+    padding-top:0;
+    border-top:0;
+  }
+  #notificationsView .notification-history-pagination{
+    padding-top:8px;
+    padding-bottom:4px;
+  }
+}
