@@ -12886,6 +12886,7 @@ html.data-loading .app-loading-screen{display:flex}
 }
 #notificationsView .notification-history-section>.panel-head{
   display:flex;
+  flex-wrap:nowrap;
   align-items:center;
   justify-content:space-between;
   gap:8px;
@@ -12893,6 +12894,13 @@ html.data-loading .app-loading-screen{display:flex}
   padding:12px;
   border-bottom:1px solid var(--border-main);
   background:var(--surface-soft);
+}
+#notificationsView .notification-history-section>.panel-head>div{
+  flex:1 1 auto;
+  min-width:0;
+}
+#notificationsView .notification-history-section>.panel-head .eyebrow{
+  white-space:nowrap;
 }
 #notificationsView .expense-notification-history>.panel-head .eyebrow{
   color:var(--text-danger,#dc3545);
@@ -12936,7 +12944,7 @@ html.data-loading .app-loading-screen{display:flex}
 }
 @media(max-width:760px){
   #notificationsView .notification-history-sections{
-    gap:8px;
+    gap:0;
   }
   #notificationsView .notification-history-section{
     overflow:visible;
@@ -12946,9 +12954,10 @@ html.data-loading .app-loading-screen{display:flex}
   }
   #notificationsView .notification-history-section>.panel-head{
     display:flex;
+    flex-wrap:nowrap;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
+    gap:7px;
     min-height:48px;
     margin:4px 0 10px;
     padding:10px 13px;
@@ -12977,7 +12986,8 @@ html.data-loading .app-loading-screen{display:flex}
     font-weight:700;
   }
   #notificationsView .notification-history-section>.panel-head>span{
-    font-size:12px;
+    flex:0 0 auto;
+    font-size:11px;
     font-weight:700;
     white-space:nowrap;
   }
@@ -12986,7 +12996,9 @@ html.data-loading .app-loading-screen{display:flex}
     padding:9px 7px;
   }
   #notificationsView .notification-history-pagination{
-    padding:10px 0 2px;
+    margin:0;
+    padding:4px 0 0;
+    border-top:0;
   }
   #notificationsView .notification-history-pagination:empty{
     display:none;
