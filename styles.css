@@ -13093,3 +13093,24 @@ html.data-loading .app-loading-screen{display:flex}
     margin-top:0;
   }
 }
+
+
+/* Mobile DELIVERY HISTORY: remove the empty pagination footprint that creates
+   excess space between the Expense and Income data tables. */
+@media (max-width: 760px) {
+  #notificationsView .notification-history-pagination:empty {
+    display:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    min-height:0 !important;
+  }
+  #notificationsView .notification-history-section + .notification-history-section {
+    margin-top:10px;
+    padding-top:0;
+    border-top:0;
+  }
+  #notificationsView .notification-history-section + .notification-history-section > .panel-head {
+    margin-top:0;
+  }
+}
