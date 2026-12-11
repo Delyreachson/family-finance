@@ -13074,3 +13074,22 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head .eyebrow {
   color:#7de0aa;
 }
+
+
+/* Mobile DELIVERY HISTORY spacing: add breathing room below each heading chip,
+   while bringing the Expense and Income data tables closer together. */
+@media (max-width: 760px) {
+  #notificationsView .notification-history-section > .panel-head {
+    margin-bottom:16px;
+  }
+  #notificationsView .notification-history-pagination {
+    padding-top:6px;
+    padding-bottom:2px;
+  }
+  #notificationsView .notification-history-section + .notification-history-section {
+    margin-top:0;
+  }
+  #notificationsView .notification-history-section + .notification-history-section > .panel-head {
+    margin-top:0;
+  }
+}
