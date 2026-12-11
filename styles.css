@@ -12895,3 +12895,12 @@ html.data-loading .app-loading-screen{display:flex}
     content:none;
   }
 }
+
+
+/* Distinct semantic colors for the three DELIVERY HISTORY section headings. */
+#notificationsView .expense-notification-history > .panel-head .eyebrow{color:#dc5555}
+#notificationsView .income-notification-history > .panel-head .eyebrow{color:#159b68}
+#notificationsView .test-notification-history > .panel-head .eyebrow{color:#347fc8}
+:root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head .eyebrow{color:#ff8585}
+:root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head .eyebrow{color:#62d6a0}
+:root[data-theme="dark"] #notificationsView .test-notification-history > .panel-head .eyebrow{color:#83baff}
