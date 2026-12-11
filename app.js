@@ -334,10 +334,35 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const {data,error}=await db.from('notification_delivery_history')
   .select('id,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,created_at')
   .gte('notification_date',startDate).lt('notification_date',nextMonth)
-  .order('created_at',{ascending:false}).limit(1000);
+  .order('notification_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error)throw error;
- const rows=data||[];
- const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
+ const historyByDate=new Map();
+ (data||[]).forEach(row=>{
+  const dateKey=String(row.notification_date||'');
+  if(dateKey&&!historyByDate.has(dateKey))historyByDate.set(dateKey,row);
+ });
+ const currentDateParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const currentDateValues=Object.fromEntries(currentDateParts.map(part=>[part.type,part.value]));
+ const todayKey=currentDateValues.year+'-'+currentDateValues.month+'-'+currentDateValues.day;
+ const lastCalendarDay=new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate();
+ const selectedMonthIsFuture=startDate>todayKey;
+ const lastDayToShow=selectedMonthIsFuture?0:(year+'-'+month===todayKey.slice(0,7)?Number(todayKey.slice(8,10)):lastCalendarDay);
+ const rows=[];
+ for(let day=lastDayToShow;day>=1;day--){
+  const dateKey=year+'-'+month+'-'+String(day).padStart(2,'0');
+  rows.push(historyByDate.get(dateKey)||{
+   id:'no-notification-'+dateKey,
+   notification_date:dateKey,
+   status:'no_notification',
+   device_count:0,
+   sent_count:0,
+   failed_count:0,
+   expense_total:0,
+   expense_count:0,
+   created_at:null
+  });
+ }
+ const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  const body=$('notificationHistoryRows');
  const perPage=getResponsivePaginationPageSize();
  const pageCount=Math.max(1,Math.ceil(rows.length/perPage));
@@ -345,18 +370,20 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const startIndex=(notificationHistoryPage-1)*perPage;
  const visibleRows=rows.slice(startIndex,startIndex+perPage);
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
-  const date=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at));
-  const details=row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ';
-  return '<tr><td data-label="ល.រ">'+(startIndex+index+1)+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+escapeHtml(String(row.sent_count)+'/'+String(row.device_count))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
- }).join(''):'<tr><td colspan="5" class="muted">មិនមានប្រវត្តិការជូនដំណឹងក្នុងខែនេះទេ។</td></tr>';
+  const date=row.created_at
+   ?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at))
+   :new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.notification_date+'T12:00:00+07:00'));
+  const isNoNotification=row.status==='no_notification';
+  const details=isNoNotification?'មិនមានការជូនដំណឹង':(row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ');
+  return '<tr><td data-label="ល.រ">'+(startIndex+index+1)+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+(isNoNotification?'—':escapeHtml(String(row.sent_count)+'/'+String(row.device_count)))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="muted">មិនទាន់ដល់ខែនេះទេ។</td></tr>';
  const pagination=$('notificationHistoryPagination');
  if(pagination){
   const buttons=Array.from({length:pageCount},(_,i)=>{const page=i+1;return '<button type="button" class="pagination-page'+(page===notificationHistoryPage?' active':'')+'" data-notification-history-page="'+page+'" aria-label="ទំព័រ '+page+'" '+(page===notificationHistoryPage?'aria-current="page"':'')+'>'+page+'</button>'}).join('');
-  pagination.innerHTML=rows.length>perPage?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,rows.length)+' ក្នុង '+rows.length+' កំណត់ត្រា</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage-1)+'" '+(notificationHistoryPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage+1)+'" '+(notificationHistoryPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
+  pagination.innerHTML=rows.length>perPage?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,rows.length)+' ក្នុង '+rows.length+' ថ្ងៃ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage-1)+'" '+(notificationHistoryPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage+1)+'" '+(notificationHistoryPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
  }
- $('notificationHistorySummary').textContent='សរុប '+rows.length+' កំណត់ត្រា';
+ $('notificationHistorySummary').textContent='សរុប '+rows.length+' ថ្ងៃ';
 }
-$('notificationHistoryPagination')?.addEventListener('click',event=>{const button=event.target.closest('[data-notification-history-page]');if(!button||button.disabled)return;notificationHistoryPage=Number(button.dataset.notificationHistoryPage)||1;loadNotificationHistory().catch(handleNotificationHistoryError)});
 function handleNotificationHistoryError(error){
  console.warn('Notification history could not be loaded:',error);
  $('notificationHistoryRows').innerHTML='<tr><td colspan="5" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>';
