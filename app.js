@@ -345,7 +345,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  if(initializeFilters&&!notificationHistoryFiltersInitialized){
   const {data:dateRows,error:dateError}=await db.from('notification_delivery_history').select('notification_date').order('notification_date',{ascending:false}).limit(1000);
   if(dateError)throw dateError;
-  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value));
+  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value));
   const years=[...new Set(availableDates.map(value=>value.slice(0,4)))].sort((a,b)=>b.localeCompare(a)),current=getCambodiaYearMonth(),latestDate=availableDates[0]||'';
   const defaultYear=years.includes(current.year)?current.year:(latestDate.slice(0,4)||current.year);
   const defaultMonth=availableDates.some(value=>value.startsWith(defaultYear+'-'+current.month))?current.month:(latestDate.startsWith(defaultYear+'-')?latestDate.slice(5,7):current.month);
@@ -358,7 +358,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   }
  }
  const year=yearSelect.value,month=monthSelect.value;
- if(!/^\\d{4}$/.test(year)||!/^\\d{2}$/.test(month))return;
+ if(!/^\d{4}$/.test(year)||!/^\d{2}$/.test(month))return;
  const startDate=year+'-'+month+'-01',nextMonth=new Date(Date.UTC(Number(year),Number(month),1)).toISOString().slice(0,10);
  const {data,error}=await db.from('notification_delivery_history').select('id,notification_type,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,income_total,income_count,created_at').gte('notification_date',startDate).lt('notification_date',nextMonth).order('notification_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error)throw error;
