@@ -12860,3 +12860,11 @@ html.data-loading .app-loading-screen{display:flex}
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+
+/* Transactions only: keep the four RECENT ACTIVITY summary cards on one desktop row. */
+@media (min-width: 761px) {
+  #transactionsView #transactionSummary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
