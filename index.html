@@ -189,20 +189,6 @@
             <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ</th><th>ទឹកប្រាក់ចំណូល</th><th>ចំនួនប្រតិបត្តិការ</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th></tr></thead><tbody id="incomeNotificationHistoryRows"><tr><td colspan="6" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
             <div id="incomeNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Income Notification"></div>
           </div>
-          <div class="notification-history-section test-notification-history">
-            <div class="panel-head"><div><div class="eyebrow">TEST NOTIFICATION</div></div><span id="testNotificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
-            <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ និងម៉ោង</th><th>លទ្ធផលផ្ញើ</th><th>ចំនួនឧបករណ៍ដែលទទួលបាន</th></tr></thead><tbody id="testNotificationHistoryRows"><tr><td colspan="4" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
-            <div id="testNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Test Notification"></div>
-          </div>
-        </section>
-        <section class="panel backup-reminder-panel" aria-labelledby="backupReminderTitle">
-          <div class="panel-head"><div><div class="eyebrow">SMART BACKUP REMINDER</div><h3 id="backupReminderTitle">ការរំលឹកបម្រុងទុកទិន្នន័យ</h3><p class="muted">រំលឹករៀងរាល់ 7 ថ្ងៃ បន្ទាប់ពី Backup បានបង្កើតជោគជ័យ។</p></div></div>
-          <div class="backup-reminder-grid">
-            <article class="notification-info-card"><span>ស្ថានភាព</span><strong id="backupReminderStatus">កំពុងពិនិត្យ...</strong></article>
-            <article class="notification-info-card"><span>Backup ជោគជ័យចុងក្រោយ</span><strong id="backupReminderLast">កំពុងផ្ទុក...</strong></article>
-            <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
-            <div class="notification-info-card backup-reminder-actions"><span>ចូលទៅកាន់ទំព័រ Export &amp; Backup</span><a class="btn backup-reminder-link" href="#exportView">ទៅកាន់ Export &amp; Backup</a></div>
-          </div>
         </section>
       </section>
       <section id="systemFeaturesView" class="app-view hidden" data-feature-name="System Features" data-feature-created="2026-12-09">
@@ -312,6 +298,14 @@
         <div class="backup-note"><strong>ចំណាំសុវត្ថិភាព៖</strong> Restore នឹងបន្ថែម ឬធ្វើបច្ចុប្បន្នភាពទិន្នន័យដែលមាន ID ដូចគ្នា ហើយមិនលុបទិន្នន័យថ្មីៗដែលមានស្រាប់ទេ។ មុន Restore ប្រព័ន្ធនឹងទាញយក Backup ទិន្នន័យបច្ចុប្បន្នជាមុន។ ឯកសារ Backup ដែលបានអ៊ិនគ្រីបត្រូវការ Password ដូចគ្នាដើម្បី Restore។ សូមរក្សា Password ដោយសុវត្ថិភាព ព្រោះមិនអាចស្ដារឯកសារដែលបាត់ Password បានទេ។</div>
         <p id="backupMessage" class="message backup-message" role="status"></p>
         <button id="restoreNowBtn" class="btn btn-primary hidden" type="button" disabled>ស្ដារទិន្នន័យ (Restore)</button>
+      </section>
+      <section class="panel backup-reminder-panel" aria-labelledby="backupReminderTitle">
+        <div class="panel-head"><div><div class="eyebrow">SMART BACKUP REMINDER</div><h3 id="backupReminderTitle">ការរំលឹកបម្រុងទុកទិន្នន័យ</h3><p class="muted">រំលឹករៀងរាល់ 7 ថ្ងៃ បន្ទាប់ពី Backup បានបង្កើតជោគជ័យ។</p></div></div>
+        <div class="backup-reminder-grid">
+          <article class="notification-info-card"><span>ស្ថានភាព</span><strong id="backupReminderStatus">កំពុងពិនិត្យ...</strong></article>
+          <article class="notification-info-card"><span>Backup ជោគជ័យចុងក្រោយ</span><strong id="backupReminderLast">កំពុងផ្ទុក...</strong></article>
+          <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
+        </div>
       </section>
       </section>
       </section>
