@@ -12965,3 +12965,15 @@ html.data-loading .app-loading-screen{display:flex}
     margin-top:8px;
   }
 }
+
+
+/* Mobile only: make DELIVERY HISTORY section labels match Category Settings headings.
+   Keep the table, desktop layout, and notification behavior untouched. */
+@media(max-width:760px){
+  #notificationsView .notification-history-section>.panel-head .eyebrow{
+    font-size:13px;
+    letter-spacing:normal;
+    line-height:1.4;
+    font-weight:700;
+  }
+}
