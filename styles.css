@@ -12852,3 +12852,11 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head .eyebrow{color:#ff8585}
 :root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head .eyebrow{color:#62d6a0}
 :root[data-theme="dark"] #notificationsView .test-notification-history > .panel-head .eyebrow{color:#83baff}
+
+
+/* Dashboard only: keep the four TOTAL EXPENSE TODAY summary cards on one desktop row. */
+@media (min-width: 761px) {
+  #dashboardView #dailyTransactionSummary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
