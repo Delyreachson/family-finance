@@ -296,99 +296,83 @@ const NOTIFICATION_HISTORY_MONTHS=[
  ['09','កញ្ញា'],['10','តុលា'],['11','វិច្ឆិកា'],['12','ធ្នូ']
 ];
 let notificationHistoryFiltersInitialized=false;
-let notificationHistoryPage=1;
+const notificationHistoryPages={expense:1,income:1,test:1};
+const notificationHistoryRowsByType={expense:[],income:[],test:[]};
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
  return {year:parts.find(part=>part.type==='year')?.value||String(new Date().getFullYear()),month:parts.find(part=>part.type==='month')?.value||'01'};
 }
+function formatNotificationHistoryDate(value,{includeTime=false}={}){
+ if(includeTime)return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(value));
+ return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(String(value)+'T12:00:00+07:00'));
+}
+function renderNotificationHistoryTable(type){
+ const rows=notificationHistoryRowsByType[type]||[];
+ const config={
+  expense:{body:'expenseNotificationHistoryRows',pagination:'expenseNotificationHistoryPagination',summary:'expenseNotificationHistorySummary',columns:6},
+  income:{body:'incomeNotificationHistoryRows',pagination:'incomeNotificationHistoryPagination',summary:'incomeNotificationHistorySummary',columns:6},
+  test:{body:'testNotificationHistoryRows',pagination:'testNotificationHistoryPagination',summary:'testNotificationHistorySummary',columns:4}
+ }[type];
+ if(!config)return;
+ const body=$(config.body),pagination=$(config.pagination),summary=$(config.summary);
+ if(!body||!pagination||!summary)return;
+ const perPage=getResponsivePaginationPageSize(),pageCount=Math.max(1,Math.ceil(rows.length/perPage));
+ notificationHistoryPages[type]=Math.min(Math.max(1,notificationHistoryPages[type]||1),pageCount);
+ const page=notificationHistoryPages[type],startIndex=(page-1)*perPage;
+ const visibleRows=rows.slice(startIndex,startIndex+perPage);
+ const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
+ body.innerHTML=rows.length?visibleRows.map((row,index)=>{
+  const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
+  const sentDevices=escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
+  if(type==='expense')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+escapeHtml(money(row.expense_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.expense_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
+  if(type==='income')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
+  return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(formatNotificationHistoryDate(row.created_at,{includeTime:true}))+'</td><td data-label="លទ្ធផលផ្ញើ">'+status+'</td><td data-label="ចំនួនឧបករណ៍ដែលទទួលបាន">'+escapeHtml(String(row.sent_count??0))+'</td></tr>';
+ }).join(''):'<tr><td colspan="'+config.columns+'" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
+ if(rows.length>perPage){
+  const buttons=Array.from({length:pageCount},(_,index)=>{const value=index+1;return '<button type="button" class="pagination-page'+(value===page?' active':'')+'" data-notification-type-page="'+value+'" aria-label="ទំព័រ '+value+'" '+(value===page?'aria-current="page"':'')+'>'+value+'</button>'}).join('');
+  pagination.innerHTML='<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,rows.length)+' ក្នុង '+rows.length+' កំណត់ត្រា</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-notification-type-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-notification-type-page="'+(page+1)+'" '+(page===pageCount?'disabled':'')+'>បន្ទាប់</button></div>';
+  pagination.querySelectorAll('[data-notification-type-page]').forEach(button=>button.addEventListener('click',()=>{
+   const nextPage=Number(button.getAttribute('data-notification-type-page'));
+   if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===notificationHistoryPages[type])return;
+   notificationHistoryPages[type]=nextPage;renderNotificationHistoryTable(type);
+  }));
+ }else pagination.innerHTML='';
+ summary.textContent='សរុប '+rows.length+' កំណត់ត្រា';
+}
 async function loadNotificationHistory({initializeFilters=false}={}){
- const monthSelect=$('notificationHistoryMonthFilter');
- const yearSelect=$('notificationHistoryYearFilter');
+ const monthSelect=$('notificationHistoryMonthFilter'),yearSelect=$('notificationHistoryYearFilter');
  if(!monthSelect||!yearSelect)return;
  if(initializeFilters&&!notificationHistoryFiltersInitialized){
-  const {data:dateRows,error:dateError}=await db.from('notification_delivery_history')
-   .select('notification_date').order('notification_date',{ascending:false}).limit(1000);
+  const {data:dateRows,error:dateError}=await db.from('notification_delivery_history').select('notification_date').order('notification_date',{ascending:false}).limit(1000);
   if(dateError)throw dateError;
-  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value));
-  const years=[...new Set(availableDates.map(value=>value.slice(0,4)))].sort((a,b)=>b.localeCompare(a));
-  const current=getCambodiaYearMonth();
-  const latestDate=availableDates[0]||'';
+  const availableDates=(dateRows||[]).map(row=>String(row.notification_date||'')).filter(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(value));
+  const years=[...new Set(availableDates.map(value=>value.slice(0,4)))].sort((a,b)=>b.localeCompare(a)),current=getCambodiaYearMonth(),latestDate=availableDates[0]||'';
   const defaultYear=years.includes(current.year)?current.year:(latestDate.slice(0,4)||current.year);
-  const defaultMonth=availableDates.some(value=>value.startsWith(defaultYear+'-'+current.month))?current.month:
-   (latestDate.startsWith(defaultYear+'-')?latestDate.slice(5,7):current.month);
+  const defaultMonth=availableDates.some(value=>value.startsWith(defaultYear+'-'+current.month))?current.month:(latestDate.startsWith(defaultYear+'-')?latestDate.slice(5,7):current.month);
   yearSelect.innerHTML=(years.includes(current.year)?years:[current.year,...years]).map(year=>'<option value="'+year+'">'+year+'</option>').join('');
   monthSelect.innerHTML=NOTIFICATION_HISTORY_MONTHS.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');
-  yearSelect.value=defaultYear;
-  monthSelect.value=defaultMonth;
+  yearSelect.value=defaultYear;monthSelect.value=defaultMonth;
   if(!notificationHistoryFiltersInitialized){
-   monthSelect.addEventListener('change',()=>{notificationHistoryPage=1;loadNotificationHistory().catch(handleNotificationHistoryError)});
-   yearSelect.addEventListener('change',()=>{notificationHistoryPage=1;loadNotificationHistory().catch(handleNotificationHistoryError)});
-   notificationHistoryFiltersInitialized=true;
+   const reload=()=>{Object.keys(notificationHistoryPages).forEach(type=>notificationHistoryPages[type]=1);loadNotificationHistory().catch(handleNotificationHistoryError)};
+   monthSelect.addEventListener('change',reload);yearSelect.addEventListener('change',reload);notificationHistoryFiltersInitialized=true;
   }
  }
- const year=yearSelect.value;
- const month=monthSelect.value;
- if(!/^\d{4}$/.test(year)||!/^\d{2}$/.test(month))return;
- const startDate=year+'-'+month+'-01';
- const nextMonth=new Date(Date.UTC(Number(year),Number(month),1)).toISOString().slice(0,10);
- const {data,error}=await db.from('notification_delivery_history')
-  .select('id,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,created_at')
-  .gte('notification_date',startDate).lt('notification_date',nextMonth)
-  .order('notification_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
+ const year=yearSelect.value,month=monthSelect.value;
+ if(!/^\\d{4}$/.test(year)||!/^\\d{2}$/.test(month))return;
+ const startDate=year+'-'+month+'-01',nextMonth=new Date(Date.UTC(Number(year),Number(month),1)).toISOString().slice(0,10);
+ const {data,error}=await db.from('notification_delivery_history').select('id,notification_type,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,income_total,income_count,created_at').gte('notification_date',startDate).lt('notification_date',nextMonth).order('notification_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error)throw error;
- const historyByDate=new Map();
- (data||[]).forEach(row=>{
-  const dateKey=String(row.notification_date||'');
-  if(dateKey&&!historyByDate.has(dateKey))historyByDate.set(dateKey,row);
- });
- const currentDateParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
- const currentDateValues=Object.fromEntries(currentDateParts.map(part=>[part.type,part.value]));
- const todayKey=currentDateValues.year+'-'+currentDateValues.month+'-'+currentDateValues.day;
- const lastCalendarDay=new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate();
- const selectedMonthIsFuture=startDate>todayKey;
- const lastDayToShow=selectedMonthIsFuture?0:(year+'-'+month===todayKey.slice(0,7)?Number(todayKey.slice(8,10)):lastCalendarDay);
- const rows=[];
- for(let day=lastDayToShow;day>=1;day--){
-  const dateKey=year+'-'+month+'-'+String(day).padStart(2,'0');
-  rows.push(historyByDate.get(dateKey)||{
-   id:'no-notification-'+dateKey,
-   notification_date:dateKey,
-   status:'no_notification',
-   device_count:0,
-   sent_count:0,
-   failed_count:0,
-   expense_total:0,
-   expense_count:0,
-   created_at:null
-  });
- }
- const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
- const body=$('notificationHistoryRows');
- const perPage=getResponsivePaginationPageSize();
- const pageCount=Math.max(1,Math.ceil(rows.length/perPage));
- notificationHistoryPage=Math.min(Math.max(1,notificationHistoryPage),pageCount);
- const startIndex=(notificationHistoryPage-1)*perPage;
- const visibleRows=rows.slice(startIndex,startIndex+perPage);
- body.innerHTML=rows.length?visibleRows.map((row,index)=>{
-  const date=row.created_at
-   ?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at))
-   :new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.notification_date+'T12:00:00+07:00'));
-  const isNoNotification=row.status==='no_notification';
-  const details=isNoNotification?'មិនមានការជូនដំណឹង':(row.expense_count?money(row.expense_total)+' · '+row.expense_count+' ប្រតិបត្តិការ':'គ្មានចំណាយ');
-  return '<tr><td data-label="ល.រ">'+(startIndex+index+1)+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(date)+'</td><td data-label="លទ្ធផល">'+escapeHtml(statusNames[row.status]||row.status)+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+(isNoNotification?'—':escapeHtml(String(row.sent_count)+'/'+String(row.device_count)))+'</td><td data-label="សេចក្តីសង្ខេបចំណាយ">'+escapeHtml(details)+'</td></tr>';
- }).join(''):'<tr><td colspan="5" class="muted">មិនទាន់ដល់ខែនេះទេ។</td></tr>';
- const pagination=$('notificationHistoryPagination');
- if(pagination){
-  const buttons=Array.from({length:pageCount},(_,i)=>{const page=i+1;return '<button type="button" class="pagination-page'+(page===notificationHistoryPage?' active':'')+'" data-notification-history-page="'+page+'" aria-label="ទំព័រ '+page+'" '+(page===notificationHistoryPage?'aria-current="page"':'')+'>'+page+'</button>'}).join('');
-  pagination.innerHTML=rows.length>perPage?'<span class="pagination-info">បង្ហាញ '+(startIndex+1)+'–'+Math.min(startIndex+perPage,rows.length)+' ក្នុង '+rows.length+' ថ្ងៃ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage-1)+'" '+(notificationHistoryPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-notification-history-page="'+(notificationHistoryPage+1)+'" '+(notificationHistoryPage===pageCount?'disabled':'')+'>បន្ទាប់</button></div>':'';
- }
- $('notificationHistorySummary').textContent='សរុប '+rows.length+' ថ្ងៃ';
+ const allRows=data||[];
+ notificationHistoryRowsByType.expense=allRows.filter(row=>row.notification_type==='expense');
+ notificationHistoryRowsByType.income=allRows.filter(row=>row.notification_type==='income');
+ notificationHistoryRowsByType.test=allRows.filter(row=>row.notification_type==='test');
+ ['expense','income','test'].forEach(renderNotificationHistoryTable);
 }
 function handleNotificationHistoryError(error){
  console.warn('Notification history could not be loaded:',error);
- $('notificationHistoryRows').innerHTML='<tr><td colspan="5" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>';
- $('notificationHistoryPagination').innerHTML='';
- $('notificationHistorySummary').textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ';
+ [['expenseNotificationHistoryRows',6],['incomeNotificationHistoryRows',6],['testNotificationHistoryRows',4]].forEach(([id,columns])=>{const body=$(id);if(body)body.innerHTML='<tr><td colspan="'+columns+'" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>'});
+ ['expenseNotificationHistoryPagination','incomeNotificationHistoryPagination','testNotificationHistoryPagination'].forEach(id=>{if($(id))$(id).innerHTML=''});
+ ['expenseNotificationHistorySummary','incomeNotificationHistorySummary','testNotificationHistorySummary'].forEach(id=>{if($(id))$(id).textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ'});
 }
 async function loadNotificationDashboard(){
  if(!db||!$('notificationPermissionValue'))return;
@@ -414,30 +398,22 @@ async function loadNotificationDashboard(){
  }
 }
 $('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
- if(!('Notification' in window)||Notification.permission!=='granted'){
-  setDailyExpenseNotificationStatus('សូមបើកការអនុញ្ញាត Notification ក្នុង Browser ជាមុនសិន។',true);
-  return;
- }
- if(!('serviceWorker' in navigator)){
-  setDailyExpenseNotificationStatus('Browser នេះមិនគាំទ្រ Service Worker Notification ទេ។',true);
-  return;
- }
- const button=$('testDailyExpenseNotificationBtn');
- if(button)button.disabled=true;
+ const button=$('testDailyExpenseNotificationBtn');if(button)button.disabled=true;
  try{
-  const registration=await navigator.serviceWorker.ready;
-  await registration.showNotification('Family Finance · សាកល្បង Notification',{
-   body:'ការជូនដំណឹងនៅលើឧបករណ៍នេះដំណើរការហើយ។',
-   icon:'./icons/family-finance-original.jpg',
-   badge:'./icons/family-finance-original.jpg',
-   tag:'family-finance-notification-test',
-   renotify:true,
-   data:{url:'./#notificationsView'}
-  });
-  setDailyExpenseNotificationStatus('បានផ្ញើការជូនដំណឹងសាកល្បងទៅ Service Worker រួចរាល់។');
+  setDailyExpenseNotificationStatus('កំពុងផ្ញើ Test Notification ទៅឧបករណ៍ដែលបានចុះឈ្មោះ...');
+  const {data,error}=await db.functions.invoke('send-test-notification',{body:{}});
+  if(error)throw error;
+  const sent=Number(data?.sent||0),total=Number(data?.totalDevices||0);
+  if(data?.status==='no_devices')setDailyExpenseNotificationStatus('មិនមានឧបករណ៍ដែលបានចុះឈ្មោះទទួល Push Notification ទេ។',true);
+  else if(data?.status==='partial')setDailyExpenseNotificationStatus('បានផ្ញើ Test Notification ទៅ '+sent+'/'+total+' ឧបករណ៍។ មានឧបករណ៍មួយចំនួនបរាជ័យ។',true);
+  else if(data?.ok)setDailyExpenseNotificationStatus('បានផ្ញើ Test Notification ជោគជ័យទៅ '+sent+'/'+total+' ឧបករណ៍។');
+  else setDailyExpenseNotificationStatus('ការផ្ញើ Test Notification បរាជ័យ។ សូមពិនិត្យ Delivery History។',true);
+  await loadNotificationHistory();
+  const {data:latestRows,error:latestError}=await db.from('notification_delivery_history').select('created_at').order('created_at',{ascending:false}).limit(1);
+  if(!latestError&&latestRows?.length)$('notificationLastSent').textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(latestRows[0].created_at));
  }catch(error){
-  console.warn('Test notification could not be displayed:',error);
-  setDailyExpenseNotificationStatus('មិនអាចបង្ហាញ Notification សាកល្បងបានទេ។ សូមពិនិត្យសិទ្ធិ Notification និងការដំឡើង App។',true);
+  console.warn('Test push notification could not be sent:',error);
+  setDailyExpenseNotificationStatus('មិនអាចផ្ញើ Test Notification បានទេ។ សូមពិនិត្យការតភ្ជាប់ និងសិទ្ធិគណនី។',true);
  }finally{if(button)button.disabled=false;}
 });
 async function persistDailyExpenseNotificationSettings(enabled){
