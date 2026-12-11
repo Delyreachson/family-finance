@@ -8,7 +8,7 @@
 
 .transaction-filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(4,minmax(125px,1fr));gap:10px;margin-top:18px;padding:14px;background:#f7fafc;border:1px solid #e8eef4;border-radius:14px}.transaction-filters label{font-size:12px}.transaction-filters input,.transaction-filters select{padding:10px;font-size:13px}.transaction-filters .search-filter{min-width:0}@media(max-width:900px){.transaction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-filters .search-filter{grid-column:1/-1}}@media(max-width:480px){.transaction-filters{grid-template-columns:1fr}.transaction-filters .search-filter{grid-column:auto}}
 
-.transaction-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.search-total{display:flex;flex-direction:column;gap:7px;padding:13px 14px;border:1px solid #e5edf5;border-radius:12px;background:#fff;min-width:0}.search-total span{font-size:12px;color:#718096}.search-total strong{font-size:17px;overflow-wrap:anywhere}.search-total.income strong{color:#159574}.search-total.expense strong{color:#df6a61}.search-total.balance strong{color:#236eae}.search-total.count strong{color:#40536c;font-size:15px}@media(max-width:760px){.transaction-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.search-total{padding:11px}.search-total strong{font-size:15px}}
+.transaction-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.search-total{display:flex;flex-direction:column;gap:7px;padding:13px 14px;border:1px solid #e5edf5;border-radius:12px;background:#fff;min-width:0}.search-total span{font-size:12px;color:#718096}.search-total strong{font-size:17px;overflow-wrap:anywhere}.search-total.income strong{color:#159574}.search-total.expense strong{color:#df6a61}.search-total.balance strong{color:#236eae}.search-total.count strong{color:#40536c;font-size:15px}@media(max-width:760px){.transaction-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.search-total{padding:11px}.search-total strong{font-size:15px}}
 
 /* Keep all transaction filters inside the panel on desktop. */
 .transaction-filters{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));}
@@ -12272,55 +12272,10 @@ html.data-loading .app-loading-screen{display:flex}
 
 
 /* Smart Backup Reminder: reuse notification surfaces and keep theme-aware colors. */
-#notificationsView .backup-reminder-panel{margin-top:14px}
-#notificationsView .backup-reminder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
-#notificationsView .backup-reminder-status{color:var(--text-main)}
-#notificationsView #backupReminderStatus.due{color:#c34e4e}
-#notificationsView .backup-reminder-actions{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;min-width:0;margin:0;box-sizing:border-box}
-#notificationsView .backup-reminder-actions .btn{text-decoration:none;width:100%;text-align:center}
-@media(max-width:760px){
- #notificationsView .backup-reminder-grid{grid-template-columns:1fr;gap:9px}
- #notificationsView .backup-reminder-actions .btn{width:100%;text-align:center}
-}
-
-
-/* Smart Backup Reminder: place the action on a high-contrast green button in both themes. */
-#notificationsView .backup-reminder-actions .backup-reminder-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:42px;
-  padding:10px 18px;
-  border:1px solid #13866f;
-  border-radius:10px;
-  background:#168b79;
-  color:#fff !important;
-  font-weight:750;
-  text-decoration:none;
-  box-shadow:0 3px 9px rgba(22,139,121,.18);
-  transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease;
-}
-#notificationsView .backup-reminder-actions .backup-reminder-link:hover{
-  background:#117461;
-  box-shadow:0 5px 13px rgba(22,139,121,.24);
-  transform:translateY(-1px);
-}
-#notificationsView .backup-reminder-actions .backup-reminder-link:focus-visible{
-  outline:3px solid rgba(22,139,121,.3);
-  outline-offset:2px;
-}
-:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link{
-  background:#176b5d;
-  border-color:#2b9c86;
-  color:#f2fffb !important;
-}
-:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link:hover{
-  background:#218572;
-}
-@media(max-width:760px){
-  #notificationsView .backup-reminder-actions .backup-reminder-link{width:100%}
-}
-
+#backupView .backup-reminder-panel{margin-top:14px}
+#backupView .backup-reminder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
+#backupView .backup-reminder-status{color:var(--text-main)}
+#backupView #backupReminderStatus.due{color:#c34e4e}
 
 /* Notification panels: retain accent colors only for titles and explanatory text. */
 #notificationsView .daily-notification-panel .eyebrow,
@@ -12340,11 +12295,11 @@ html.data-loading .app-loading-screen{display:flex}
   color:#79579f;
 }
 
-#notificationsView .backup-reminder-panel .eyebrow,
-#notificationsView .backup-reminder-panel .panel-head h3{
+#backupView .backup-reminder-panel .eyebrow,
+#backupView .backup-reminder-panel .panel-head h3{
   color:#21845d;
 }
-#notificationsView .backup-reminder-panel .panel-head p{
+#backupView .backup-reminder-panel .panel-head p{
   color:#47795f;
 }
 
@@ -12364,18 +12319,17 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #notificationsView .notification-history-panel .panel-head p{
   color:#c4a8e6;
 }
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .eyebrow,
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .panel-head h3{
+:root[data-theme="dark"] #backupView .backup-reminder-panel .eyebrow,
+:root[data-theme="dark"] #backupView .backup-reminder-panel .panel-head h3{
   color:#7bd5a5;
 }
-:root[data-theme="dark"] #notificationsView .backup-reminder-panel .panel-head p{
+:root[data-theme="dark"] #backupView .backup-reminder-panel .panel-head p{
   color:#b2ddc3;
 }
 
 
-/* Keep the Backup navigation action visually identical to the Notification test button. */
-#notificationsView #testDailyExpenseNotificationBtn,
-#notificationsView .backup-reminder-actions .backup-reminder-link{
+/* Test push action button. */
+#notificationsView #testDailyExpenseNotificationBtn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -12390,47 +12344,26 @@ html.data-loading .app-loading-screen{display:flex}
   box-shadow:0 3px 9px rgba(22,139,121,.18);
   transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease;
 }
-#notificationsView #testDailyExpenseNotificationBtn:hover:not(:disabled),
-#notificationsView .backup-reminder-actions .backup-reminder-link:hover{
+#notificationsView #testDailyExpenseNotificationBtn:hover:not(:disabled){
   background:#117461;
   box-shadow:0 5px 13px rgba(22,139,121,.24);
   transform:translateY(-1px);
 }
-#notificationsView #testDailyExpenseNotificationBtn:focus-visible,
-#notificationsView .backup-reminder-actions .backup-reminder-link:focus-visible{
+#notificationsView #testDailyExpenseNotificationBtn:focus-visible{
   outline:3px solid rgba(22,139,121,.3);
   outline-offset:2px;
 }
-:root[data-theme="dark"] #notificationsView #testDailyExpenseNotificationBtn,
-:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link{
+:root[data-theme="dark"] #notificationsView #testDailyExpenseNotificationBtn{
   background:#176b5d;
   border-color:#2b9c86;
   color:#f2fffb !important;
 }
-:root[data-theme="dark"] #notificationsView #testDailyExpenseNotificationBtn:hover:not(:disabled),
-:root[data-theme="dark"] #notificationsView .backup-reminder-actions .backup-reminder-link:hover{
+:root[data-theme="dark"] #notificationsView #testDailyExpenseNotificationBtn:hover:not(:disabled){
   background:#218572;
 }
 @media(max-width:760px){
-  #notificationsView #testDailyExpenseNotificationBtn,
-  #notificationsView .backup-reminder-actions .backup-reminder-link{
-    width:100%;
-  }
+  #notificationsView #testDailyExpenseNotificationBtn{width:100%}
 }
-
-
-/* Keep the Backup navigation card compact and aligned as the fourth item in the reminder row. */
-#notificationsView .backup-reminder-grid .backup-reminder-actions{
-  min-height:0;
-  padding:13px 15px;
-}
-#notificationsView .backup-reminder-grid .backup-reminder-actions > span{
-  font-size:12px;
-  font-weight:650;
-  line-height:1.4;
-}
-
-
 /* Data Protection Center: compact, theme-aware status overview. */
 #backupView .data-protection-panel{margin:0}
 #backupView .data-protection-panel .panel-head p{margin-top:5px}
