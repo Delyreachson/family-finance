@@ -12870,8 +12870,13 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* DELIVERY HISTORY: give Expense and Income history their own Category Settings-style sections.
-   Presentation only; table data, filters, and pagination remain unchanged. */
+/* DELIVERY HISTORY: one authoritative layout, following Category Settings structure. */
+#notificationsView .notification-history-sections{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  min-width:0;
+}
 #notificationsView .notification-history-section{
   min-width:0;
   overflow:hidden;
@@ -12884,7 +12889,7 @@ html.data-loading .app-loading-screen{display:flex}
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  margin:0 0 0;
+  margin:0;
   padding:12px;
   border-bottom:1px solid var(--border-main);
   background:var(--surface-soft);
@@ -12901,8 +12906,9 @@ html.data-loading .app-loading-screen{display:flex}
   font-size:12px;
 }
 #notificationsView .notification-history-section .system-features-table-wrap{
-  margin-top:0;
   width:100%;
+  min-width:0;
+  margin-top:0;
   overflow-x:auto;
   -webkit-overflow-scrolling:touch;
 }
@@ -12928,95 +12934,17 @@ html.data-loading .app-loading-screen{display:flex}
   padding:12px;
   border-top:1px solid var(--border-main);
 }
-#notificationsView .notification-history-section+.notification-history-section{
-  margin-top:12px;
-  padding-top:0;
-  border-top:0;
-}
 @media(max-width:760px){
+  #notificationsView .notification-history-sections{
+    gap:8px;
+  }
   #notificationsView .notification-history-section{
+    overflow:visible;
     border:0;
     border-radius:0;
     background:transparent;
-    overflow:visible;
   }
-  #notificationsView .notification-history-panel .notification-history-section>.panel-head{
-    align-items:center;
-    flex-direction:row;
-    padding:10px;
-  }
-  #notificationsView .notification-history-section>.panel-head .eyebrow{
-    font-size:11px;
-  }
-  #notificationsView .notification-history-section>.panel-head>span{
-    font-size:11px;
-  }
-  #notificationsView .notification-history-section .system-features-table-wrap{
-    margin-top:0;
-  }
-  #notificationsView .notification-history-table th,
-  #notificationsView .notification-history-table td{
-    padding:9px 7px;
-  }
-  #notificationsView .notification-history-pagination{
-    padding:10px 0;
-  }
-  #notificationsView .notification-history-section+.notification-history-section{
-    margin-top:8px;
-  }
-}
-
-
-/* Mobile only: make DELIVERY HISTORY section labels match Category Settings headings.
-   Keep the table, desktop layout, and notification behavior untouched. */
-@media(max-width:760px){
-  #notificationsView .notification-history-section>.panel-head .eyebrow{
-    font-size:13px;
-    letter-spacing:normal;
-    line-height:1.4;
-    font-weight:700;
-  }
-}
-
-
-/* Mobile refinement: match Delivery History section heading bars to Category Settings
-   and tighten only the gap between the Expense and Income sections. */
-@media(max-width:760px){
-  #notificationsView .notification-history-panel .notification-history-section>.panel-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-direction:row;
-    gap:8px;
-    margin:0;
-    padding:10px;
-    border-bottom:1px solid var(--border-main);
-    background:var(--surface-soft);
-  }
-  #notificationsView .notification-history-section>.panel-head .eyebrow{
-    font-size:13px;
-    letter-spacing:normal;
-    line-height:1.4;
-    font-weight:700;
-  }
-  #notificationsView .notification-history-section>.panel-head>span{
-    font-size:12px;
-  }
-  #notificationsView .notification-history-section+.notification-history-section{
-    margin-top:4px;
-    padding-top:0;
-    border-top:0;
-  }
-  #notificationsView .notification-history-pagination{
-    padding-top:8px;
-    padding-bottom:4px;
-  }
-}
-
-
-/* Mobile DELIVERY HISTORY: match the separate Income/Expense heading chips in Category Settings exactly. */
-@media (max-width: 760px) {
-  #notificationsView .notification-history-section > .panel-head {
+  #notificationsView .notification-history-section>.panel-head{
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -13026,91 +12954,55 @@ html.data-loading .app-loading-screen{display:flex}
     padding:10px 13px;
     border:1px solid transparent;
     border-radius:13px;
-    border-bottom:1px solid transparent;
     background:var(--surface-soft);
   }
-  #notificationsView .expense-notification-history > .panel-head {
+  #notificationsView .expense-notification-history>.panel-head{
     background:linear-gradient(115deg,#fff0ee 0%,#fff7f5 100%);
     border-color:#f4d1cc;
   }
-  #notificationsView .income-notification-history > .panel-head {
+  #notificationsView .income-notification-history>.panel-head{
     background:linear-gradient(115deg,#e8f8ef 0%,#f2fbf5 100%);
     border-color:#c9ead5;
   }
-  #notificationsView .expense-notification-history > .panel-head .eyebrow {
+  #notificationsView .expense-notification-history>.panel-head .eyebrow{
     color:#c94f48;
   }
-  #notificationsView .income-notification-history > .panel-head .eyebrow {
+  #notificationsView .income-notification-history>.panel-head .eyebrow{
     color:#16834a;
   }
-  #notificationsView .notification-history-section > .panel-head .eyebrow {
+  #notificationsView .notification-history-section>.panel-head .eyebrow{
     font-size:13px;
     letter-spacing:normal;
     line-height:1.4;
     font-weight:700;
   }
-  #notificationsView .notification-history-section > .panel-head > span {
+  #notificationsView .notification-history-section>.panel-head>span{
     font-size:12px;
     font-weight:700;
     white-space:nowrap;
   }
-  #notificationsView .notification-history-section + .notification-history-section {
-    margin-top:4px;
-    padding-top:0;
-    border-top:0;
+  #notificationsView .notification-history-table th,
+  #notificationsView .notification-history-table td{
+    padding:9px 7px;
+  }
+  #notificationsView .notification-history-pagination{
+    padding:10px 0 2px;
+  }
+  #notificationsView .notification-history-pagination:empty{
+    display:none;
   }
 }
-:root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head {
+:root[data-theme="dark"] #notificationsView .expense-notification-history>.panel-head{
   background:linear-gradient(115deg,#482b32 0%,#392832 100%);
   border-color:#75434a;
 }
-:root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head {
+:root[data-theme="dark"] #notificationsView .income-notification-history>.panel-head{
   background:linear-gradient(115deg,#173d31 0%,#1b332f 100%);
   border-color:#326a53;
 }
-:root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head .eyebrow {
+:root[data-theme="dark"] #notificationsView .expense-notification-history>.panel-head .eyebrow{
   color:#ffaaa1;
 }
-:root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head .eyebrow {
+:root[data-theme="dark"] #notificationsView .income-notification-history>.panel-head .eyebrow{
   color:#7de0aa;
-}
-
-
-/* Mobile DELIVERY HISTORY spacing: add breathing room below each heading chip,
-   while bringing the Expense and Income data tables closer together. */
-@media (max-width: 760px) {
-  #notificationsView .notification-history-section > .panel-head {
-    margin-bottom:16px;
-  }
-  #notificationsView .notification-history-pagination {
-    padding-top:6px;
-    padding-bottom:2px;
-  }
-  #notificationsView .notification-history-section + .notification-history-section {
-    margin-top:0;
-  }
-  #notificationsView .notification-history-section + .notification-history-section > .panel-head {
-    margin-top:0;
-  }
-}
-
-
-/* Mobile DELIVERY HISTORY: remove the empty pagination footprint that creates
-   excess space between the Expense and Income data tables. */
-@media (max-width: 760px) {
-  #notificationsView .notification-history-pagination:empty {
-    display:none !important;
-    margin:0 !important;
-    padding:0 !important;
-    border:0 !important;
-    min-height:0 !important;
-  }
-  #notificationsView .notification-history-section + .notification-history-section {
-    margin-top:10px;
-    padding-top:0;
-    border-top:0;
-  }
-  #notificationsView .notification-history-section + .notification-history-section > .panel-head {
-    margin-top:0;
-  }
 }
