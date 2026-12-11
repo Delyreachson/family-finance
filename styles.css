@@ -12868,3 +12868,100 @@ html.data-loading .app-loading-screen{display:flex}
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+
+/* DELIVERY HISTORY: give Expense and Income history their own Category Settings-style sections.
+   Presentation only; table data, filters, and pagination remain unchanged. */
+#notificationsView .notification-history-section{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#notificationsView .notification-history-section>.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 0;
+  padding:12px;
+  border-bottom:1px solid var(--border-main);
+  background:var(--surface-soft);
+}
+#notificationsView .expense-notification-history>.panel-head .eyebrow{
+  color:var(--text-danger,#dc3545);
+}
+#notificationsView .income-notification-history>.panel-head .eyebrow{
+  color:var(--text-success,#16834a);
+}
+#notificationsView .notification-history-section>.panel-head>span{
+  flex:0 0 auto;
+  color:var(--text-muted);
+  font-size:12px;
+}
+#notificationsView .notification-history-section .system-features-table-wrap{
+  margin-top:0;
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#notificationsView .notification-history-table{
+  border-collapse:collapse;
+}
+#notificationsView .notification-history-table th,
+#notificationsView .notification-history-table td{
+  padding:10px 9px;
+  border-bottom:1px solid var(--table-line,var(--border-main));
+}
+#notificationsView .notification-history-table thead th{
+  background:var(--surface-soft);
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:700;
+}
+#notificationsView .notification-history-table tbody tr:last-child td{
+  border-bottom:1px solid var(--table-line,var(--border-main));
+}
+#notificationsView .notification-history-pagination{
+  margin:0;
+  padding:12px;
+  border-top:1px solid var(--border-main);
+}
+#notificationsView .notification-history-section+.notification-history-section{
+  margin-top:12px;
+  padding-top:0;
+  border-top:0;
+}
+@media(max-width:760px){
+  #notificationsView .notification-history-section{
+    border:0;
+    border-radius:0;
+    background:transparent;
+    overflow:visible;
+  }
+  #notificationsView .notification-history-section>.panel-head{
+    align-items:center;
+    flex-direction:row;
+    padding:10px;
+  }
+  #notificationsView .notification-history-section>.panel-head .eyebrow{
+    font-size:11px;
+  }
+  #notificationsView .notification-history-section>.panel-head>span{
+    font-size:11px;
+  }
+  #notificationsView .notification-history-section .system-features-table-wrap{
+    margin-top:0;
+  }
+  #notificationsView .notification-history-table th,
+  #notificationsView .notification-history-table td{
+    padding:9px 7px;
+  }
+  #notificationsView .notification-history-pagination{
+    padding:10px 0;
+  }
+  #notificationsView .notification-history-section+.notification-history-section{
+    margin-top:8px;
+  }
+}
