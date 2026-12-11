@@ -432,14 +432,26 @@ async function loadNotificationDashboard(){
 $('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
  const button=$('testDailyExpenseNotificationBtn');if(button)button.disabled=true;
  try{
-  setDailyExpenseNotificationStatus('កំពុងផ្ញើ Test Notification ទៅឧបករណ៍ដែលបានចុះឈ្មោះ...');
-  const {data,error}=await db.functions.invoke('send-test-notification',{body:{}});
+  setDailyExpenseNotificationStatus('កំពុងពិនិត្យ Push Subscription និងផ្ញើ Test Notification...');
+  const registration=await navigator.serviceWorker.ready;
+  const currentSubscription=await registration.pushManager.getSubscription();
+  const {data,error}=await db.functions.invoke('send-test-notification',{body:{currentEndpoint:currentSubscription?.endpoint||null}});
   if(error)throw error;
-  const sent=Number(data?.sent||0),total=Number(data?.totalDevices||0);
-  if(data?.status==='no_devices')setDailyExpenseNotificationStatus('មិនមានឧបករណ៍ដែលបានចុះឈ្មោះទទួល Push Notification ទេ។',true);
-  else if(data?.status==='partial')setDailyExpenseNotificationStatus('បានផ្ញើ Test Notification ទៅ '+sent+'/'+total+' ឧបករណ៍។ មានឧបករណ៍មួយចំនួនបរាជ័យ។',true);
-  else if(data?.ok)setDailyExpenseNotificationStatus('បានផ្ញើ Test Notification ជោគជ័យទៅ '+sent+'/'+total+' ឧបករណ៍។');
-  else setDailyExpenseNotificationStatus('ការផ្ញើ Test Notification បរាជ័យ។ សូមពិនិត្យ Delivery History។',true);
+  const sent=Number(data?.sent||0),total=Number(data?.totalDevices||0),currentDevice=data?.currentDevice||{status:'not_registered'};
+  if(currentDevice.status==='expired'){
+   await currentSubscription?.unsubscribe();
+   $('dailyExpenseNotificationEnabled').checked=false;
+   setDailyExpenseNotificationStatus('Push Subscription របស់ឧបករណ៍នេះផុតសុពលភាពហើយ (HTTP '+(currentDevice.statusCode||'404/410')+')។ សូមបិទ/បើក Notification ម្តងទៀត ដើម្បីចុះឈ្មោះថ្មី។',true);
+  }else if(currentDevice.status==='failed'){
+   const code=currentDevice.statusCode?' · HTTP '+currentDevice.statusCode:'';
+   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបរាជ័យក្នុងការផ្ញើ Push'+code+'។ ឧបករណ៍ផ្សេងទៀត៖ '+sent+'/'+total+' ជោគជ័យ។',true);
+  }else if(currentDevice.status==='sent'){
+   setDailyExpenseNotificationStatus('Server បានទទួលស្គាល់ Push សម្រាប់ឧបករណ៍នេះ។ សរុប '+sent+'/'+total+' ឧបករណ៍ជោគជ័យ។');
+  }else if(data?.status==='no_devices'){
+   setDailyExpenseNotificationStatus('មិនមានឧបករណ៍ដែលបានចុះឈ្មោះទទួល Push Notification ទេ។',true);
+  }else{
+   setDailyExpenseNotificationStatus('ឧបករណ៍នេះមិនមាន Push Subscription នៅក្នុង Server ទេ។ សូមបើក Notification លើឧបករណ៍នេះម្ដងទៀត។',true);
+  }
   await loadNotificationHistory();
   const {data:latestRows,error:latestError}=await db.from('notification_delivery_history').select('created_at').order('created_at',{ascending:false}).limit(1);
   if(!latestError&&latestRows?.length)$('notificationLastSent').textContent=new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(latestRows[0].created_at));
