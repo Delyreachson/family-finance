@@ -98,6 +98,17 @@ Deno.serve(async (request) => {
           })
           .eq("id", item.id);
         if (update.error) throw update.error;
+        const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+          notification_type: "income",
+          notification_date: item.transaction_date,
+          status: "no_devices",
+          device_count: 0,
+          sent_count: 0,
+          failed_count: 0,
+          income_total: Number(item.amount) || 0,
+          income_count: 1,
+        });
+        if (historyError) throw historyError;
         failedRecords++;
         continue;
       }
@@ -140,6 +151,21 @@ Deno.serve(async (request) => {
         processed_at: new Date().toISOString(),
       }).eq("id", item.id);
       if (update.error) throw update.error;
+      const deliveredCount = results.filter((result) => result.status === "sent").length;
+      const historyStatus = deliveredCount === 0
+        ? "failed"
+        : (deliveredCount < results.length ? "partial" : "sent");
+      const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+        notification_type: "income",
+        notification_date: item.transaction_date,
+        status: historyStatus,
+        device_count: results.length,
+        sent_count: deliveredCount,
+        failed_count: results.length - deliveredCount,
+        income_total: Number(item.amount) || 0,
+        income_count: 1,
+      });
+      if (historyError) throw historyError;
       if (sent) sentRecords++;
       else failedRecords++;
     }
