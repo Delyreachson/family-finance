@@ -13012,3 +13012,65 @@ html.data-loading .app-loading-screen{display:flex}
     padding-bottom:4px;
   }
 }
+
+
+/* Mobile DELIVERY HISTORY: match the separate Income/Expense heading chips in Category Settings exactly. */
+@media (max-width: 760px) {
+  #notificationsView .notification-history-section > .panel-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:48px;
+    margin:4px 0 10px;
+    padding:10px 13px;
+    border:1px solid transparent;
+    border-radius:13px;
+    border-bottom:1px solid transparent;
+    background:var(--surface-soft);
+  }
+  #notificationsView .expense-notification-history > .panel-head {
+    background:linear-gradient(115deg,#fff0ee 0%,#fff7f5 100%);
+    border-color:#f4d1cc;
+  }
+  #notificationsView .income-notification-history > .panel-head {
+    background:linear-gradient(115deg,#e8f8ef 0%,#f2fbf5 100%);
+    border-color:#c9ead5;
+  }
+  #notificationsView .expense-notification-history > .panel-head .eyebrow {
+    color:#c94f48;
+  }
+  #notificationsView .income-notification-history > .panel-head .eyebrow {
+    color:#16834a;
+  }
+  #notificationsView .notification-history-section > .panel-head .eyebrow {
+    font-size:13px;
+    letter-spacing:normal;
+    line-height:1.4;
+    font-weight:700;
+  }
+  #notificationsView .notification-history-section > .panel-head > span {
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  #notificationsView .notification-history-section + .notification-history-section {
+    margin-top:4px;
+    padding-top:0;
+    border-top:0;
+  }
+}
+:root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head {
+  background:linear-gradient(115deg,#482b32 0%,#392832 100%);
+  border-color:#75434a;
+}
+:root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head {
+  background:linear-gradient(115deg,#173d31 0%,#1b332f 100%);
+  border-color:#326a53;
+}
+:root[data-theme="dark"] #notificationsView .expense-notification-history > .panel-head .eyebrow {
+  color:#ffaaa1;
+}
+:root[data-theme="dark"] #notificationsView .income-notification-history > .panel-head .eyebrow {
+  color:#7de0aa;
+}
