@@ -99,10 +99,10 @@ Deno.serve(async (request) => {
 
     const count = expenses?.length ?? 0;
     const total = (expenses ?? []).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-    // Daily push intentionally includes only the total and transaction count.
-    // Do not add largest-expense details to this notification payload.
+    // Daily push intentionally includes only the total expense amount.
+    // Keep transaction counts and largest-expense details out of this notification payload.
     const body = count > 0
-      ? `ចំណាយសរុប៖ ${money(total)} · ${count} ប្រតិបត្តិការ`
+      ? `ចំណាយសរុប៖ ${money(total)}`
       : "ថ្ងៃនេះមិនទាន់មានប្រតិបត្តិការចំណាយទេ។";
 
     const { data: subscriptions, error: subscriptionsError } = await supabase
@@ -110,6 +110,17 @@ Deno.serve(async (request) => {
       .select("id,endpoint,subscription");
     if (subscriptionsError) throw subscriptionsError;
     if (!subscriptions?.length) {
+      const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+        notification_type: "expense",
+        notification_date: today,
+        status: "no_devices",
+        device_count: 0,
+        sent_count: 0,
+        failed_count: 0,
+        expense_total: total,
+        expense_count: count,
+      });
+      if (historyError) throw historyError;
       return json({ ok: true, date: today, totalDevices: 0, sent: 0, failed: 0, removed: 0, reason: "No registered devices." });
     }
 
@@ -142,6 +153,20 @@ Deno.serve(async (request) => {
     const sent = results.filter((item) => item.status === "sent").length;
     const removed = results.filter((item) => item.status === "expired").length;
     const failedResults = results.filter((item) => item.status === "failed");
+    const historyStatus = sent === 0
+      ? "failed"
+      : (failedResults.length > 0 || removed > 0 ? "partial" : "sent");
+    const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+      notification_type: "expense",
+      notification_date: today,
+      status: historyStatus,
+      device_count: subscriptions.length,
+      sent_count: sent,
+      failed_count: subscriptions.length - sent,
+      expense_total: total,
+      expense_count: count,
+    });
+    if (historyError) throw historyError;
     return json({
       ok: failedResults.length === 0,
       date: today,
