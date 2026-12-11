@@ -13018,3 +13018,56 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #notificationsView .income-notification-history>.panel-head .eyebrow{
   color:#7de0aa;
 }
+
+
+/* Notification history headings: use a two-column grid so the title and record count
+   are structurally locked to the same row on desktop and mobile. */
+#notificationsView .notification-history-section > .panel-head{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) max-content !important;
+  align-items:center !important;
+  column-gap:8px !important;
+  flex-wrap:initial !important;
+  width:100%;
+  min-width:0;
+}
+#notificationsView .notification-history-section > .panel-head > div{
+  display:block;
+  min-width:0;
+  width:100%;
+}
+#notificationsView .notification-history-section > .panel-head .eyebrow{
+  display:block;
+  width:100%;
+  min-width:0;
+  white-space:nowrap !important;
+  overflow:visible;
+  font-size:12px;
+  letter-spacing:0;
+  line-height:1.35;
+}
+#notificationsView .notification-history-section > .panel-head > span{
+  display:block;
+  justify-self:end;
+  min-width:max-content;
+  max-width:none;
+  white-space:nowrap !important;
+  text-align:right;
+  font-size:12px;
+  line-height:1.35;
+}
+@media(max-width:760px){
+  #notificationsView .notification-history-section > .panel-head{
+    grid-template-columns:minmax(0,1fr) max-content !important;
+    column-gap:6px !important;
+    padding-left:12px;
+    padding-right:12px;
+  }
+  #notificationsView .notification-history-section > .panel-head .eyebrow{
+    font-size:12px;
+    letter-spacing:0;
+  }
+  #notificationsView .notification-history-section > .panel-head > span{
+    font-size:11px;
+  }
+}
