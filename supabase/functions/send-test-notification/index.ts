@@ -16,7 +16,7 @@ const FAMILY_OWNER_ID = "4362d855-55f8-4ad8-b23a-7029f4579d97";
 const TIME_ZONE = "Asia/Phnom_Penh";
 const MAX_SEND_ATTEMPTS = 3;
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://delyreachson.github.io",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
