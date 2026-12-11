@@ -365,11 +365,14 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const allRows=data||[];
  const expenseRows=allRows.filter(row=>row.notification_type==='expense');
  const expenseByDate=new Map();expenseRows.forEach(row=>{if(!expenseByDate.has(row.notification_date))expenseByDate.set(row.notification_date,row)});
- const currentParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const now=new Date();
+ const currentParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(now);
  const currentValues=Object.fromEntries(currentParts.map(part=>[part.type,part.value]));
  const todayKey=currentValues.year+'-'+currentValues.month+'-'+currentValues.day;
+ const notificationTimeReached=Number(currentValues.hour)>=19;
  const lastDay=new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate();
- const lastDayToShow=startDate>todayKey?0:(year+'-'+month===todayKey.slice(0,7)?Number(todayKey.slice(8,10)):lastDay);
+ const isCurrentMonth=year+'-'+month===todayKey.slice(0,7);
+ const lastDayToShow=startDate>todayKey?0:(isCurrentMonth?Number(todayKey.slice(8,10))-(notificationTimeReached?0:1):lastDay);
  notificationHistoryRowsByType.expense=[];
  for(let day=lastDayToShow;day>=1;day--){const dateKey=year+'-'+month+'-'+String(day).padStart(2,'0');notificationHistoryRowsByType.expense.push(expenseByDate.get(dateKey)||{id:'no-expense-notification-'+dateKey,notification_date:dateKey,status:'no_notification',device_count:0,sent_count:0,failed_count:0,expense_total:0,expense_count:0})}
  notificationHistoryRowsByType.income=allRows.filter(row=>row.notification_type==='income');
