@@ -12271,11 +12271,26 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* Smart Backup Reminder: reuse notification surfaces and keep theme-aware colors. */
+/* Smart Backup Reminder: preserve the original Notification card styling on Export & Backup. */
 #backupView .backup-reminder-panel{margin-top:14px}
 #backupView .backup-reminder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
+#backupView .backup-reminder-grid .notification-info-card{
+ display:flex;flex-direction:column;gap:7px;min-width:0;
+ padding:13px 15px;border:1px solid var(--border-main);
+ border-radius:12px;background:var(--surface);
+}
+#backupView .backup-reminder-grid .notification-info-card span{
+ color:var(--text-muted);font-size:12px;font-weight:650;
+}
+#backupView .backup-reminder-grid .notification-info-card strong{
+ color:var(--text-main);font-size:14px;overflow-wrap:anywhere;
+}
 #backupView .backup-reminder-status{color:var(--text-main)}
 #backupView #backupReminderStatus.due{color:#c34e4e}
+@media(max-width:760px){
+ #backupView .backup-reminder-grid{grid-template-columns:1fr;gap:9px}
+ #backupView .backup-reminder-grid .notification-info-card{padding:12px 13px}
+}
 
 /* Notification panels: retain accent colors only for titles and explanatory text. */
 #notificationsView .daily-notification-panel .eyebrow,
