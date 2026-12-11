@@ -320,11 +320,11 @@ function renderNotificationHistoryTable(type){
  notificationHistoryPages[type]=Math.min(Math.max(1,notificationHistoryPages[type]||1),pageCount);
  const page=notificationHistoryPages[type],startIndex=(page-1)*perPage;
  const visibleRows=rows.slice(startIndex,startIndex+perPage);
- const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
+ const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
-  const sentDevices=escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
-  if(type==='expense')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+escapeHtml(money(row.expense_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.expense_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
+  const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
+  if(type==='expense')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   if(type==='income')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(formatNotificationHistoryDate(row.created_at,{includeTime:true}))+'</td><td data-label="លទ្ធផលផ្ញើ">'+status+'</td><td data-label="ចំនួនឧបករណ៍ដែលទទួលបាន">'+escapeHtml(String(row.sent_count??0))+'</td></tr>';
  }).join(''):'<tr><td colspan="'+config.columns+'" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
@@ -363,7 +363,15 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const {data,error}=await db.from('notification_delivery_history').select('id,notification_type,notification_date,status,device_count,sent_count,failed_count,expense_total,expense_count,income_total,income_count,created_at').gte('notification_date',startDate).lt('notification_date',nextMonth).order('notification_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(error)throw error;
  const allRows=data||[];
- notificationHistoryRowsByType.expense=allRows.filter(row=>row.notification_type==='expense');
+ const expenseRows=allRows.filter(row=>row.notification_type==='expense');
+ const expenseByDate=new Map();expenseRows.forEach(row=>{if(!expenseByDate.has(row.notification_date))expenseByDate.set(row.notification_date,row)});
+ const currentParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const currentValues=Object.fromEntries(currentParts.map(part=>[part.type,part.value]));
+ const todayKey=currentValues.year+'-'+currentValues.month+'-'+currentValues.day;
+ const lastDay=new Date(Date.UTC(Number(year),Number(month),0)).getUTCDate();
+ const lastDayToShow=startDate>todayKey?0:(year+'-'+month===todayKey.slice(0,7)?Number(todayKey.slice(8,10)):lastDay);
+ notificationHistoryRowsByType.expense=[];
+ for(let day=lastDayToShow;day>=1;day--){const dateKey=year+'-'+month+'-'+String(day).padStart(2,'0');notificationHistoryRowsByType.expense.push(expenseByDate.get(dateKey)||{id:'no-expense-notification-'+dateKey,notification_date:dateKey,status:'no_notification',device_count:0,sent_count:0,failed_count:0,expense_total:0,expense_count:0})}
  notificationHistoryRowsByType.income=allRows.filter(row=>row.notification_type==='income');
  notificationHistoryRowsByType.test=allRows.filter(row=>row.notification_type==='test');
  ['expense','income','test'].forEach(renderNotificationHistoryTable);
