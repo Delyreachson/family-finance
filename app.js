@@ -296,8 +296,8 @@ const NOTIFICATION_HISTORY_MONTHS=[
  ['09','កញ្ញា'],['10','តុលា'],['11','វិច្ឆិកា'],['12','ធ្នូ']
 ];
 let notificationHistoryFiltersInitialized=false;
-const notificationHistoryPages={expense:1,income:1,test:1};
-const notificationHistoryRowsByType={expense:[],income:[],test:[]};
+const notificationHistoryPages={expense:1,income:1};
+const notificationHistoryRowsByType={expense:[],income:[]};
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
  return {year:parts.find(part=>part.type==='year')?.value||String(new Date().getFullYear()),month:parts.find(part=>part.type==='month')?.value||'01'};
@@ -310,8 +310,7 @@ function renderNotificationHistoryTable(type){
  const rows=notificationHistoryRowsByType[type]||[];
  const config={
   expense:{body:'expenseNotificationHistoryRows',pagination:'expenseNotificationHistoryPagination',summary:'expenseNotificationHistorySummary',columns:6},
-  income:{body:'incomeNotificationHistoryRows',pagination:'incomeNotificationHistoryPagination',summary:'incomeNotificationHistorySummary',columns:6},
-  test:{body:'testNotificationHistoryRows',pagination:'testNotificationHistoryPagination',summary:'testNotificationHistorySummary',columns:4}
+  income:{body:'incomeNotificationHistoryRows',pagination:'incomeNotificationHistoryPagination',summary:'incomeNotificationHistorySummary',columns:6}
  }[type];
  if(!config)return;
  const body=$(config.body),pagination=$(config.pagination),summary=$(config.summary);
@@ -325,8 +324,7 @@ function renderNotificationHistoryTable(type){
   const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
-  if(type==='income')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
-  return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(formatNotificationHistoryDate(row.created_at,{includeTime:true}))+'</td><td data-label="លទ្ធផលផ្ញើ">'+status+'</td><td data-label="ចំនួនឧបករណ៍ដែលទទួលបាន">'+escapeHtml(String(row.sent_count??0))+'</td></tr>';
+  return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
  }).join(''):'<tr><td colspan="'+config.columns+'" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
  if(rows.length>perPage){
   const buttons=Array.from({length:pageCount},(_,index)=>{const value=index+1;return '<button type="button" class="pagination-page'+(value===page?' active':'')+'" data-notification-type-page="'+value+'" aria-label="ទំព័រ '+value+'" '+(value===page?'aria-current="page"':'')+'>'+value+'</button>'}).join('');
@@ -400,14 +398,13 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  notificationHistoryRowsByType.expense=[];
  for(let day=lastDayToShow;day>=1;day--){const dateKey=year+'-'+month+'-'+String(day).padStart(2,'0');const delivery=expenseByDate.get(dateKey)||{};const actualTotals=expenseTotalsByDate.get(dateKey)||{expense_total:0,expense_count:0};notificationHistoryRowsByType.expense.push({...delivery,id:delivery.id||'no-expense-notification-'+dateKey,notification_date:dateKey,status:delivery.status||'no_notification',device_count:delivery.device_count||0,sent_count:delivery.sent_count||0,failed_count:delivery.failed_count||0,...actualTotals})}
  notificationHistoryRowsByType.income=allRows.filter(row=>row.notification_type==='income');
- notificationHistoryRowsByType.test=allRows.filter(row=>row.notification_type==='test');
- ['expense','income','test'].forEach(renderNotificationHistoryTable);
+ ['expense','income'].forEach(renderNotificationHistoryTable);
 }
 function handleNotificationHistoryError(error){
  console.warn('Notification history could not be loaded:',error);
- [['expenseNotificationHistoryRows',6],['incomeNotificationHistoryRows',6],['testNotificationHistoryRows',4]].forEach(([id,columns])=>{const body=$(id);if(body)body.innerHTML='<tr><td colspan="'+columns+'" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>'});
- ['expenseNotificationHistoryPagination','incomeNotificationHistoryPagination','testNotificationHistoryPagination'].forEach(id=>{if($(id))$(id).innerHTML=''});
- ['expenseNotificationHistorySummary','incomeNotificationHistorySummary','testNotificationHistorySummary'].forEach(id=>{if($(id))$(id).textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ'});
+ [['expenseNotificationHistoryRows',6],['incomeNotificationHistoryRows',6]].forEach(([id,columns])=>{const body=$(id);if(body)body.innerHTML='<tr><td colspan="'+columns+'" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>'});
+ ['expenseNotificationHistoryPagination','incomeNotificationHistoryPagination'].forEach(id=>{if($(id))$(id).innerHTML=''});
+ ['expenseNotificationHistorySummary','incomeNotificationHistorySummary'].forEach(id=>{if($(id))$(id).textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ'});
 }
 async function loadNotificationDashboard(){
  if(!db||!$('notificationPermissionValue'))return;
