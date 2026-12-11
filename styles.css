@@ -12940,7 +12940,7 @@ html.data-loading .app-loading-screen{display:flex}
     background:transparent;
     overflow:visible;
   }
-  #notificationsView .notification-history-section>.panel-head{
+  #notificationsView .notification-history-panel .notification-history-section>.panel-head{
     align-items:center;
     flex-direction:row;
     padding:10px;
