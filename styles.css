@@ -12273,7 +12273,7 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* Smart Backup Reminder: reuse notification surfaces and keep theme-aware colors. */
 #backupView .backup-reminder-panel{margin-top:14px}
-#backupView .backup-reminder-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
+#backupView .backup-reminder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px;align-items:stretch}
 #backupView .backup-reminder-status{color:var(--text-main)}
 #backupView #backupReminderStatus.due{color:#c34e4e}
 
