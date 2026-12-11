@@ -48,7 +48,7 @@ function isRetryable(statusCode: number | null) {
 async function sendWithRetry(subscription: unknown, payload: string) {
   for (let attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
     try {
-      await webpush.sendNotification(subscription as webpush.PushSubscription, payload, { TTL: 3600 });
+      await webpush.sendNotification(subscription as Parameters<typeof webpush.sendNotification>[0], payload, { TTL: 3600 });
       return { status: "sent" as const, attempts: attempt };
     } catch (error) {
       const detail = getPushError(error);
