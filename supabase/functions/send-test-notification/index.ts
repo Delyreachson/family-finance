@@ -91,9 +91,19 @@ Deno.serve(async (request) => {
       return json({ error: "Unauthorized" }, 401);
     }
 
+    let currentEndpoint: string | null = null;
+    try {
+      const body = await request.json();
+      if (typeof body?.currentEndpoint === "string" && body.currentEndpoint.length <= 4096) {
+        currentEndpoint = body.currentEndpoint;
+      }
+    } catch {
+      // Older clients may send an empty body; aggregate testing remains supported.
+    }
+
     const { data: subscriptions, error: subscriptionError } = await supabase
       .from("push_subscriptions")
-      .select("id,subscription");
+      .select("id,endpoint,subscription");
     if (subscriptionError) throw subscriptionError;
 
     const today = getCambodiaDate();
@@ -107,7 +117,7 @@ Deno.serve(async (request) => {
         failed_count: 0,
       });
       if (historyError) throw historyError;
-      return json({ ok: true, status: "no_devices", totalDevices: 0, sent: 0, failed: 0 });
+      return json({ ok: true, status: "no_devices", totalDevices: 0, sent: 0, failed: 0, currentDevice: { status: "not_registered" } });
     }
 
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
@@ -123,13 +133,13 @@ Deno.serve(async (request) => {
       if (delivery.status === "expired") {
         const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
         return deleteError
-          ? { deviceId: row.id, status: "failed", error: "Expired subscription cleanup failed." }
-          : { deviceId: row.id, status: "expired" };
+          ? { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "failed", statusCode: delivery.statusCode, attempts: delivery.attempts, error: "Expired subscription cleanup failed." }
+          : { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "expired", statusCode: delivery.statusCode, attempts: delivery.attempts };
       }
       if (delivery.status === "failed") {
-        return { deviceId: row.id, status: "failed", error: delivery.message };
+        return { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "failed", statusCode: delivery.statusCode, attempts: delivery.attempts, error: delivery.message };
       }
-      return { deviceId: row.id, status: "sent" };
+      return { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "sent", attempts: delivery.attempts };
     }));
 
     const sent = results.filter((result) => result.status === "sent").length;
@@ -151,6 +161,7 @@ Deno.serve(async (request) => {
       totalDevices: results.length,
       sent,
       failed,
+      currentDevice: results.find((result) => result.isCurrentDevice) ?? { status: "not_registered" },
     });
   } catch (error) {
     console.error("Test push notification failed:", error);
