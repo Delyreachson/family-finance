@@ -12171,6 +12171,15 @@ html.data-loading .app-loading-screen{display:flex}
 #notificationsView .notification-history-panel{margin-top:14px}
 #notificationsView .notification-history-panel .panel-head{align-items:center;justify-content:space-between;gap:12px}
 /* DELIVERY HISTORY reuses the shared SYSTEM FEATURES table styles. */
+#notificationsView .notification-history-section + .notification-history-section{
+ margin-top:18px;
+ padding-top:16px;
+ border-top:1px solid var(--border-main);
+}
+#notificationsView .notification-history-section>.panel-head{
+ margin-bottom:10px;
+}
+
 @media(max-width:760px){
  #notificationsView .notification-overview-grid{grid-template-columns:1fr;gap:9px}
  #notificationsView .notification-info-card{padding:12px 13px}
