@@ -15,6 +15,17 @@ const VAPID_PRIVATE_KEY = (Deno.env.get("VAPID_PRIVATE_KEY") ?? "").trim();
 const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") ?? "https://delyreachson.github.io/family-finance/";
 const MAX_SEND_ATTEMPTS = 3;
 
+function getCambodiaDate(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Phnom_Penh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -98,6 +109,17 @@ Deno.serve(async (request) => {
           })
           .eq("id", item.id);
         if (update.error) throw update.error;
+        const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+          notification_type: "income",
+          notification_date: getCambodiaDate(),
+          status: "no_devices",
+          device_count: 0,
+          sent_count: 0,
+          failed_count: 0,
+          income_total: Number(item.amount) || 0,
+          income_count: 1,
+        });
+        if (historyError) throw historyError;
         failedRecords++;
         continue;
       }
@@ -140,6 +162,21 @@ Deno.serve(async (request) => {
         processed_at: new Date().toISOString(),
       }).eq("id", item.id);
       if (update.error) throw update.error;
+      const deliveredCount = results.filter((result) => result.status === "sent").length;
+      const historyStatus = deliveredCount === 0
+        ? "failed"
+        : (deliveredCount < results.length ? "partial" : "sent");
+      const { error: historyError } = await supabase.from("notification_delivery_history").insert({
+        notification_type: "income",
+        notification_date: getCambodiaDate(),
+        status: historyStatus,
+        device_count: results.length,
+        sent_count: deliveredCount,
+        failed_count: results.length - deliveredCount,
+        income_total: Number(item.amount) || 0,
+        income_count: 1,
+      });
+      if (historyError) throw historyError;
       if (sent) sentRecords++;
       else failedRecords++;
     }
