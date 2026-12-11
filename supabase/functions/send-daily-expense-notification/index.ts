@@ -10,6 +10,7 @@ const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") ?? "https://delyreachson.git
 
 const SETTINGS_KEY = "daily_expense_notification";
 const TIME_ZONE = "Asia/Phnom_Penh";
+const MAX_SEND_ATTEMPTS = 3;
 
 function getCambodiaDate(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -31,6 +32,36 @@ function json(data: unknown, status = 200) {
     status,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
+}
+
+function getPushError(error: unknown) {
+  const statusCode = Number((error as { statusCode?: number })?.statusCode) || null;
+  const message = error instanceof Error ? error.message : String(error);
+  return { statusCode, message: message.slice(0, 500) };
+}
+
+function isRetryable(statusCode: number | null) {
+  return statusCode === null || statusCode === 408 || statusCode === 425 ||
+    statusCode === 429 || (statusCode >= 500 && statusCode <= 599);
+}
+
+async function sendWithRetry(subscription: unknown, payload: string) {
+  for (let attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
+    try {
+      await webpush.sendNotification(subscription as Parameters<typeof webpush.sendNotification>[0], payload, { TTL: 3600 });
+      return { status: "sent" as const, attempts: attempt };
+    } catch (error) {
+      const detail = getPushError(error);
+      if (detail.statusCode === 404 || detail.statusCode === 410) {
+        return { status: "expired" as const, attempts: attempt, ...detail };
+      }
+      if (!isRetryable(detail.statusCode) || attempt === MAX_SEND_ATTEMPTS) {
+        return { status: "failed" as const, attempts: attempt, ...detail };
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** (attempt - 1))));
+    }
+  }
+  return { status: "failed" as const, attempts: MAX_SEND_ATTEMPTS, statusCode: null, message: "Push delivery attempts exhausted." };
 }
 
 Deno.serve(async (request) => {
@@ -79,7 +110,7 @@ Deno.serve(async (request) => {
       .select("id,endpoint,subscription");
     if (subscriptionsError) throw subscriptionsError;
     if (!subscriptions?.length) {
-      return json({ ok: true, sent: 0, date: today, reason: "No registered devices." });
+      return json({ ok: true, date: today, totalDevices: 0, sent: 0, failed: 0, removed: 0, reason: "No registered devices." });
     }
 
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
@@ -92,26 +123,34 @@ Deno.serve(async (request) => {
       currency: "KHR",
     });
 
-    let sent = 0;
-    let removed = 0;
-    const failures: string[] = [];
-    await Promise.all(subscriptions.map(async (row) => {
-      try {
-        await webpush.sendNotification(row.subscription, payload, { TTL: 3600 });
-        sent++;
-      } catch (error) {
-        const statusCode = Number((error as { statusCode?: number })?.statusCode);
-        if (statusCode === 404 || statusCode === 410) {
-          const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
-          if (!deleteError) removed++;
-          else failures.push(deleteError.message);
-        } else {
-          failures.push(error instanceof Error ? error.message : String(error));
+    // Each device is handled independently. A failed device never stops the others.
+    const results = await Promise.all(subscriptions.map(async (row) => {
+      const delivery = await sendWithRetry(row.subscription, payload);
+      if (delivery.status === "expired") {
+        const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
+        if (deleteError) {
+          return { deviceId: row.id, status: "failed", attempts: delivery.attempts, error: `Expired subscription cleanup failed: ${deleteError.message}` };
         }
+        return { deviceId: row.id, status: "expired", attempts: delivery.attempts, statusCode: delivery.statusCode };
       }
+      if (delivery.status === "failed") {
+        return { deviceId: row.id, status: "failed", attempts: delivery.attempts, statusCode: delivery.statusCode, error: delivery.message };
+      }
+      return { deviceId: row.id, status: "sent", attempts: delivery.attempts };
     }));
 
-    return json({ ok: true, date: today, sent, removed, failed: failures.length, failures: failures.slice(0, 5) });
+    const sent = results.filter((item) => item.status === "sent").length;
+    const removed = results.filter((item) => item.status === "expired").length;
+    const failedResults = results.filter((item) => item.status === "failed");
+    return json({
+      ok: failedResults.length === 0,
+      date: today,
+      totalDevices: subscriptions.length,
+      sent,
+      removed,
+      failed: failedResults.length,
+      results,
+    });
   } catch (error) {
     console.error("Daily expense push failed:", error);
     return json({ error: error instanceof Error ? error.message : "Unexpected error" }, 500);

@@ -13,12 +13,43 @@ const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const VAPID_PUBLIC_KEY = (Deno.env.get("VAPID_PUBLIC_KEY") ?? "").trim();
 const VAPID_PRIVATE_KEY = (Deno.env.get("VAPID_PRIVATE_KEY") ?? "").trim();
 const VAPID_SUBJECT = Deno.env.get("VAPID_SUBJECT") ?? "https://delyreachson.github.io/family-finance/";
+const MAX_SEND_ATTEMPTS = 3;
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
+}
+
+function getPushError(error: unknown) {
+  const statusCode = Number((error as { statusCode?: number })?.statusCode) || null;
+  const message = error instanceof Error ? error.message : String(error);
+  return { statusCode, message: message.slice(0, 500) };
+}
+
+function isRetryable(statusCode: number | null) {
+  return statusCode === null || statusCode === 408 || statusCode === 425 ||
+    statusCode === 429 || (statusCode >= 500 && statusCode <= 599);
+}
+
+async function sendWithRetry(subscription: unknown, payload: string) {
+  for (let attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
+    try {
+      await webpush.sendNotification(subscription as Parameters<typeof webpush.sendNotification>[0], payload, { TTL: 86400 });
+      return { status: "sent" as const, attempts: attempt };
+    } catch (error) {
+      const detail = getPushError(error);
+      if (detail.statusCode === 404 || detail.statusCode === 410) {
+        return { status: "expired" as const, attempts: attempt, ...detail };
+      }
+      if (!isRetryable(detail.statusCode) || attempt === MAX_SEND_ATTEMPTS) {
+        return { status: "failed" as const, attempts: attempt, ...detail };
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500 * (2 ** (attempt - 1))));
+    }
+  }
+  return { status: "failed" as const, attempts: MAX_SEND_ATTEMPTS, statusCode: null, message: "Push delivery attempts exhausted." };
 }
 
 Deno.serve(async (request) => {
@@ -41,21 +72,32 @@ Deno.serve(async (request) => {
   try {
     const { data: due, error: claimError } = await supabase.rpc("claim_due_income_notifications", { batch_size: 50 });
     if (claimError) throw claimError;
-    if (!due?.length) return json({ ok: true, claimed: 0, sent: 0 });
+    if (!due?.length) return json({ ok: true, claimed: 0, sent: 0, failed: 0 });
 
     const { data: subscriptions, error: subscriptionError } = await supabase
-      .from("push_subscriptions").select("id,subscription");
+      .from("push_subscriptions")
+      .select("id,subscription");
     if (subscriptionError) throw subscriptionError;
 
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     let sentRecords = 0;
     let failedRecords = 0;
+    let totalDeviceDeliveries = 0;
+    let successfulDeviceDeliveries = 0;
+    let failedDeviceDeliveries = 0;
+    const expiredSubscriptionIds = new Set<string>();
 
     for (const item of due) {
-      if (!subscriptions?.length) {
-        await supabase.from("pending_income_notifications")
-          .update({ status: "failed", last_error: "No registered push devices.", processed_at: new Date().toISOString() })
+      const activeSubscriptions = (subscriptions ?? []).filter((row) => !expiredSubscriptionIds.has(row.id));
+      if (!activeSubscriptions.length) {
+        const update = await supabase.from("pending_income_notifications")
+          .update({
+            status: "failed",
+            last_error: "No active registered push devices.",
+            processed_at: new Date().toISOString(),
+          })
           .eq("id", item.id);
+        if (update.error) throw update.error;
         failedRecords++;
         continue;
       }
@@ -68,35 +110,50 @@ Deno.serve(async (request) => {
         url: "./#transactionsView",
       });
 
-      let sent = 0;
-      const failures: string[] = [];
-      await Promise.all(subscriptions.map(async (row) => {
-        try {
-          await webpush.sendNotification(row.subscription, payload, { TTL: 86400 });
-          sent++;
-        } catch (error) {
-          const statusCode = Number((error as { statusCode?: number })?.statusCode);
-          if (statusCode === 404 || statusCode === 410) {
-            const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
-            if (deleteError) failures.push(deleteError.message);
-          } else {
-            failures.push(error instanceof Error ? error.message : String(error));
-          }
+      // Device-level failures are isolated; transient failures get up to three attempts.
+      const results = await Promise.all(activeSubscriptions.map(async (row) => {
+        const delivery = await sendWithRetry(row.subscription, payload);
+        if (delivery.status === "expired") {
+          expiredSubscriptionIds.add(row.id);
+          const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
+          return deleteError
+            ? { deviceId: row.id, status: "failed", attempts: delivery.attempts, error: `Expired subscription cleanup failed: ${deleteError.message}` }
+            : { deviceId: row.id, status: "expired", attempts: delivery.attempts, statusCode: delivery.statusCode };
         }
+        if (delivery.status === "failed") {
+          return { deviceId: row.id, status: "failed", attempts: delivery.attempts, statusCode: delivery.statusCode, error: delivery.message };
+        }
+        return { deviceId: row.id, status: "sent", attempts: delivery.attempts };
       }));
 
-      const status = sent > 0 ? "sent" : "failed";
+      totalDeviceDeliveries += results.length;
+      successfulDeviceDeliveries += results.filter((result) => result.status === "sent").length;
+      const failed = results.filter((result) => result.status === "failed");
+      failedDeviceDeliveries += failed.length;
+      const sent = results.some((result) => result.status === "sent");
+      const status = sent ? "sent" : "failed";
       const update = await supabase.from("pending_income_notifications").update({
         status,
-        last_error: failures.length ? failures.slice(0, 3).join("; ").slice(0, 1000) : null,
+        last_error: failed.length
+          ? failed.map((result) => `Device ${result.deviceId}: ${result.error ?? "Delivery failed"}`).join("; ").slice(0, 1000)
+          : null,
         processed_at: new Date().toISOString(),
       }).eq("id", item.id);
       if (update.error) throw update.error;
-      if (sent > 0) sentRecords++;
+      if (sent) sentRecords++;
       else failedRecords++;
     }
 
-    return json({ ok: true, claimed: due.length, sent: sentRecords, failed: failedRecords });
+    return json({
+      ok: failedDeviceDeliveries === 0,
+      claimed: due.length,
+      sent: sentRecords,
+      failed: failedRecords,
+      totalDeviceDeliveries,
+      successfulDeviceDeliveries,
+      failedDeviceDeliveries,
+      removedExpiredSubscriptions: expiredSubscriptionIds.size,
+    });
   } catch (error) {
     console.error("Income push notification failed:", error);
     return json({ error: error instanceof Error ? error.message : "Unexpected error" }, 500);
