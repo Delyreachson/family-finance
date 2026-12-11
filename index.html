@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=delivery-history-full-width-mobile-cards-v4-20261210">
+  <link rel="stylesheet" href="styles.css?v=delivery-history-category-layout-20261211">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -179,15 +179,17 @@
         <section class="panel notification-history-panel">
           <div class="panel-head"><div><div class="eyebrow">DELIVERY HISTORY</div><h3>ប្រវត្តិការជូនដំណឹង</h3></div></div>
           <div class="notification-history-controls"><label for="notificationHistoryMonthFilter">ជ្រើសរើសខែ<select id="notificationHistoryMonthFilter" aria-label="ជ្រើសរើសខែសម្រាប់ប្រវត្តិការជូនដំណឹង"><option value="">កំពុងផ្ទុក...</option></select></label><label for="notificationHistoryYearFilter">ជ្រើសរើសឆ្នាំ<select id="notificationHistoryYearFilter" aria-label="ជ្រើសរើសឆ្នាំសម្រាប់ប្រវត្តិការជូនដំណឹង"><option value="">កំពុងផ្ទុក...</option></select></label></div>
-          <div class="notification-history-section expense-notification-history">
-            <div class="panel-head"><div><div class="eyebrow">EXPENSE NOTIFICATION</div></div><span id="expenseNotificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
-            <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ</th><th>ទឹកប្រាក់ចំណាយ</th><th>ចំនួនប្រតិបត្តិការ</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th></tr></thead><tbody id="expenseNotificationHistoryRows"><tr><td colspan="6" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
-            <div id="expenseNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Expense Notification"></div>
-          </div>
-          <div class="notification-history-section income-notification-history">
-            <div class="panel-head"><div><div class="eyebrow">INCOME NOTIFICATION</div></div><span id="incomeNotificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
-            <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ</th><th>ទឹកប្រាក់ចំណូល</th><th>ចំនួនប្រតិបត្តិការ</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th></tr></thead><tbody id="incomeNotificationHistoryRows"><tr><td colspan="6" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
-            <div id="incomeNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Income Notification"></div>
+                    <div class="notification-history-sections">
+  <div class="notification-history-section expense-notification-history">
+              <div class="panel-head"><div><div class="eyebrow">EXPENSE NOTIFICATION</div></div><span id="expenseNotificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
+              <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ</th><th>ទឹកប្រាក់ចំណាយ</th><th>ចំនួនប្រតិបត្តិការ</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th></tr></thead><tbody id="expenseNotificationHistoryRows"><tr><td colspan="6" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
+              <div id="expenseNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Expense Notification"></div>
+            </div>
+            <div class="notification-history-section income-notification-history">
+              <div class="panel-head"><div><div class="eyebrow">INCOME NOTIFICATION</div></div><span id="incomeNotificationHistorySummary" class="muted">កំពុងផ្ទុក...</span></div>
+              <div class="table-wrap system-features-table-wrap"><table class="system-features-table notification-history-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទ</th><th>ទឹកប្រាក់ចំណូល</th><th>ចំនួនប្រតិបត្តិការ</th><th>លទ្ធផល</th><th>ផ្ញើបាន / ឧបករណ៍</th></tr></thead><tbody id="incomeNotificationHistoryRows"><tr><td colspan="6" class="muted">កំពុងផ្ទុក...</td></tr></tbody></table></div>
+              <div id="incomeNotificationHistoryPagination" class="transaction-pagination notification-history-pagination" aria-label="Pagination Income Notification"></div>
+            </div>
           </div>
         </section>
       </section>
