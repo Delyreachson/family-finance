@@ -12797,7 +12797,7 @@ html.data-loading .app-loading-screen{display:flex}
   }
   #notificationsView .notification-history-table tbody{
     display:grid;
-    gap:10px;
+    gap:6px;
     width:100%;
   }
   #notificationsView .notification-history-table tbody tr{
