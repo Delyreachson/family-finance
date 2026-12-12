@@ -13074,3 +13074,13 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* Keep SMART BACKUP REMINDER aligned with the DATA SAFETY panel gap. */
 #backupView .backup-reminder-panel{margin-top:0 !important}
+
+
+/* Desktop only: keep INCOME NOTIFICATION heading spacing consistent with EXPENSE NOTIFICATION. */
+@media (min-width:761px){
+  #notificationsView .notification-history-section + .notification-history-section{
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+  }
+}
