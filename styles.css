@@ -13194,3 +13194,9 @@ html.data-loading .app-loading-screen{display:flex}
     white-space: nowrap;
   }
 }
+
+
+/* Keep date and time readable in the daily, savings, and notification history tables. */
+@media(max-width:760px){
+  .table-wrap .transaction-date-time .transaction-time{font-size:9px}
+}
