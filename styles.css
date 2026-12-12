@@ -13071,3 +13071,6 @@ html.data-loading .app-loading-screen{display:flex}
     font-size:11px;
   }
 }
+
+/* Keep SMART BACKUP REMINDER aligned with the DATA SAFETY panel gap. */
+#backupView .backup-reminder-panel{margin-top:0 !important}
