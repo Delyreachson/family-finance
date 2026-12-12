@@ -439,13 +439,18 @@ async function loadNotificationDashboard(){
   handleNotificationHistoryError(error);
  }
 }
+async function getDailyExpenseVapidKeyFingerprint(){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(DAILY_EXPENSE_VAPID_PUBLIC_KEY));
+ return Array.from(new Uint8Array(digest)).slice(0,8).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+}
 $('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
  const button=$('testDailyExpenseNotificationBtn');if(button)button.disabled=true;
  try{
   setDailyExpenseNotificationStatus('កំពុងពិនិត្យ Push Subscription និងផ្ញើ Test Notification...');
   const registration=await navigator.serviceWorker.ready;
   const currentSubscription=await registration.pushManager.getSubscription();
-  const {data,error}=await db.functions.invoke('send-test-notification',{body:{currentEndpoint:currentSubscription?.endpoint||null}});
+  const vapidPublicKeyFingerprint=await getDailyExpenseVapidKeyFingerprint();
+  const {data,error}=await db.functions.invoke('send-test-notification',{body:{currentEndpoint:currentSubscription?.endpoint||null,vapidPublicKeyFingerprint}});
   if(error)throw error;
   const sent=Number(data?.sent||0),total=Number(data?.totalDevices||0),currentDevice=data?.currentDevice||{status:'not_registered'};
   if(currentDevice.status==='expired'){
@@ -456,7 +461,9 @@ $('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
    const code=currentDevice.statusCode?' · HTTP '+currentDevice.statusCode:'';
    const pushHost=currentDevice.pushServiceHost?' · '+currentDevice.pushServiceHost:'';
    const detail=String(currentDevice.responseBody||currentDevice.error||'មិនមានព័ត៌មានលម្អិតពី Push Service។').slice(0,240);
-   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបរាជ័យក្នុងការផ្ញើ Push'+code+pushHost+'។ Detail: '+detail+'។ ឧបករណ៍ផ្សេងទៀត៖ '+sent+'/'+total+' ជោគជ័យ។',true);
+   const keyDiagnostic=data?.vapidKeyDiagnostic;
+   const keyStatus=keyDiagnostic?.match===true?' · VAPID Key: MATCH ('+keyDiagnostic.clientFingerprint+')':keyDiagnostic?.match===false?' · VAPID KEY MISMATCH · Client: '+keyDiagnostic.clientFingerprint+' / Server: '+keyDiagnostic.serverFingerprint:keyDiagnostic?.match===null?' · VAPID Key: មិនអាចប្រៀបធៀបបាន':'';
+   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបរាជ័យក្នុងការផ្ញើ Push'+code+pushHost+keyStatus+'។ Detail: '+detail+'។ ឧបករណ៍ផ្សេងទៀត៖ '+sent+'/'+total+' ជោគជ័យ។',true);
   }else if(currentDevice.status==='sent'){
    setDailyExpenseNotificationStatus('Server បានទទួលស្គាល់ Push សម្រាប់ឧបករណ៍នេះ។ សរុប '+sent+'/'+total+' ឧបករណ៍ជោគជ័យ។');
   }else if(data?.status==='no_devices'){
