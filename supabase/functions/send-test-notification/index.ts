@@ -37,9 +37,17 @@ function getCambodiaDate(date = new Date()) {
 }
 
 function getPushError(error: unknown) {
-  const statusCode = Number((error as { statusCode?: number })?.statusCode) || null;
+  const pushError = error as { statusCode?: number; body?: unknown };
+  const statusCode = Number(pushError?.statusCode) || null;
   const message = error instanceof Error ? error.message : String(error);
-  return { statusCode, message: message.slice(0, 500) };
+  const responseBody = typeof pushError?.body === "string"
+    ? pushError.body
+    : pushError?.body == null ? "" : JSON.stringify(pushError.body);
+  return {
+    statusCode,
+    message: message.slice(0, 500),
+    responseBody: responseBody.slice(0, 500),
+  };
 }
 
 function isRetryable(statusCode: number | null) {
@@ -133,11 +141,20 @@ Deno.serve(async (request) => {
       if (delivery.status === "expired") {
         const { error: deleteError } = await supabase.from("push_subscriptions").delete().eq("id", row.id);
         return deleteError
-          ? { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "failed", statusCode: delivery.statusCode, attempts: delivery.attempts, error: "Expired subscription cleanup failed." }
-          : { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "expired", statusCode: delivery.statusCode, attempts: delivery.attempts };
+          ? { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "failed", statusCode: delivery.statusCode, attempts: delivery.attempts, error: "Expired subscription cleanup failed.", pushServiceHost: new URL(row.endpoint).host }
+          : { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "expired", statusCode: delivery.statusCode, attempts: delivery.attempts, pushServiceHost: new URL(row.endpoint).host };
       }
       if (delivery.status === "failed") {
-        return { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "failed", statusCode: delivery.statusCode, attempts: delivery.attempts, error: delivery.message };
+        return {
+          deviceId: row.id,
+          isCurrentDevice: row.endpoint === currentEndpoint,
+          status: "failed",
+          statusCode: delivery.statusCode,
+          attempts: delivery.attempts,
+          error: delivery.message,
+          responseBody: delivery.responseBody,
+          pushServiceHost: new URL(row.endpoint).host,
+        };
       }
       return { deviceId: row.id, isCurrentDevice: row.endpoint === currentEndpoint, status: "sent", attempts: delivery.attempts };
     }));

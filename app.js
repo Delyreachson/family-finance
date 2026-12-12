@@ -444,7 +444,9 @@ $('testDailyExpenseNotificationBtn')?.addEventListener('click',async()=>{
    setDailyExpenseNotificationStatus('Push Subscription របស់ឧបករណ៍នេះផុតសុពលភាពហើយ (HTTP '+(currentDevice.statusCode||'404/410')+')។ សូមបិទ/បើក Notification ម្តងទៀត ដើម្បីចុះឈ្មោះថ្មី។',true);
   }else if(currentDevice.status==='failed'){
    const code=currentDevice.statusCode?' · HTTP '+currentDevice.statusCode:'';
-   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបរាជ័យក្នុងការផ្ញើ Push'+code+'។ ឧបករណ៍ផ្សេងទៀត៖ '+sent+'/'+total+' ជោគជ័យ។',true);
+   const pushHost=currentDevice.pushServiceHost?' · '+currentDevice.pushServiceHost:'';
+   const detail=String(currentDevice.responseBody||currentDevice.error||'មិនមានព័ត៌មានលម្អិតពី Push Service។').slice(0,240);
+   setDailyExpenseNotificationStatus('ឧបករណ៍នេះបរាជ័យក្នុងការផ្ញើ Push'+code+pushHost+'។ Detail: '+detail+'។ ឧបករណ៍ផ្សេងទៀត៖ '+sent+'/'+total+' ជោគជ័យ។',true);
   }else if(currentDevice.status==='sent'){
    setDailyExpenseNotificationStatus('Server បានទទួលស្គាល់ Push សម្រាប់ឧបករណ៍នេះ។ សរុប '+sent+'/'+total+' ឧបករណ៍ជោគជ័យ។');
   }else if(data?.status==='no_devices'){
