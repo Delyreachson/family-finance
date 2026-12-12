@@ -13084,3 +13084,62 @@ html.data-loading .app-loading-screen{display:flex}
     border-top:0;
   }
 }
+
+/* Export & Backup: clearer accent typography for Data Protection Center and Smart Backup Reminder. */
+#exportBackupPanel .data-protection-panel .panel-head .eyebrow,
+#exportBackupPanel .data-protection-panel .panel-head h3{
+  color:#2468a8;
+}
+#exportBackupPanel .data-protection-panel .panel-head p{
+  color:#52718e;
+}
+#exportBackupPanel .data-protection-card span{
+  color:#52718e;
+}
+#exportBackupPanel .data-protection-card strong{
+  color:#2468a8;
+}
+#exportBackupPanel .data-protection-note{
+  color:#456b8d;
+}
+
+#backupView .backup-reminder-panel .panel-head .eyebrow,
+#backupView .backup-reminder-panel .panel-head h3{
+  color:#18734f;
+}
+#backupView .backup-reminder-panel .panel-head p{
+  color:#527b63;
+}
+#backupView .backup-reminder-grid .notification-info-card span{
+  color:#527b63;
+}
+#backupView .backup-reminder-grid .notification-info-card strong{
+  color:#18734f;
+}
+
+/* Keep both accent palettes readable in Dark Mode without changing status colors. */
+:root[data-theme="dark"] #exportBackupPanel .data-protection-panel .panel-head .eyebrow,
+:root[data-theme="dark"] #exportBackupPanel .data-protection-panel .panel-head h3{
+  color:#8fc8ff;
+}
+:root[data-theme="dark"] #exportBackupPanel .data-protection-panel .panel-head p,
+:root[data-theme="dark"] #exportBackupPanel .data-protection-card span,
+:root[data-theme="dark"] #exportBackupPanel .data-protection-note{
+  color:#b4d2ed;
+}
+:root[data-theme="dark"] #exportBackupPanel .data-protection-card strong{
+  color:#8fc8ff;
+}
+
+:root[data-theme="dark"] #backupView .backup-reminder-panel .panel-head .eyebrow,
+:root[data-theme="dark"] #backupView .backup-reminder-panel .panel-head h3{
+  color:#83dfad;
+}
+:root[data-theme="dark"] #backupView .backup-reminder-panel .panel-head p,
+:root[data-theme="dark"] #backupView .backup-reminder-grid .notification-info-card span{
+  color:#b2ddc3;
+}
+:root[data-theme="dark"] #backupView .backup-reminder-grid .notification-info-card strong{
+  color:#83dfad;
+}
+
