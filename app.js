@@ -322,6 +322,11 @@ function formatNotificationHistoryDate(value,{includeTime=false}={}){
  if(includeTime)return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(value));
  return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(String(value)+'T12:00:00+07:00'));
 }
+function formatNotificationHistoryDateTime(row){
+ const date=formatNotificationHistoryDate(row.notification_date);
+ const time=formatRecentActivityTime(row.created_at);
+ return '<span class="transaction-date-time">'+escapeHtml(date)+(time?'<span class="muted transaction-time">'+escapeHtml(time)+'</span>':'')+'</span>';
+}
 function renderNotificationHistoryTable(type){
  const rows=notificationHistoryRowsByType[type]||[];
  const config={
@@ -339,8 +344,8 @@ function renderNotificationHistoryTable(type){
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
-  if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
-  return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+escapeHtml(formatNotificationHistoryDate(row.notification_date))+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
+  if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
+  return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
  }).join(''):'<tr><td colspan="'+config.columns+'" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
  if(rows.length>perPage){
   const buttons=Array.from({length:pageCount},(_,index)=>{const value=index+1;return '<button type="button" class="pagination-page'+(value===page?' active':'')+'" data-notification-type-page="'+value+'" aria-label="ទំព័រ '+value+'" '+(value===page?'aria-current="page"':'')+'>'+value+'</button>'}).join('');
@@ -1211,7 +1216,7 @@ function renderDailyActivity(){
  dailyTransactionPage=Math.max(1,Math.min(dailyTransactionPage,Math.max(1,pageCount)));
  const startIndex=(dailyTransactionPage-1)*perPage;
  const rows=filtered.slice(startIndex,startIndex+perPage);
- $('dailyTransactionRows').innerHTML=rows.length?rows.map((x,n)=>'<tr><td class="transaction-number">'+(startIndex+n+1)+'</td><td>'+escapeHtml(x.transaction_date||'')+'</td><td><strong>'+escapeHtml(x.category)+'</strong><br><span class="muted">'+escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))+'</span></td><td class="'+(x.transaction_type==='income'?'amount-in':'amount-out')+'">'+(x.transaction_type==='income'?'+':'−')+money(x.amount)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">'+(selectedActivityDate?'មិនមានប្រតិបត្តិការនៅថ្ងៃ '+escapeHtml(selectedActivityDate)+' ទេ។':'មិនទាន់មានប្រតិបត្តិការទេ។')+'</td></tr>';
+ $('dailyTransactionRows').innerHTML=rows.length?rows.map((x,n)=>'<tr><td class="transaction-number">'+(startIndex+n+1)+'</td><td class="transaction-date-time">'+escapeHtml(x.transaction_date||'')+(formatRecentActivityTime(x.created_at)?'<span class="muted transaction-time">'+escapeHtml(formatRecentActivityTime(x.created_at))+'</span>':'')+'</td><td><strong>'+escapeHtml(x.category)+'</strong><br><span class="muted">'+escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))+'</span></td><td class="'+(x.transaction_type==='income'?'amount-in':'amount-out')+'">'+(x.transaction_type==='income'?'+':'−')+money(x.amount)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">'+(selectedActivityDate?'មិនមានប្រតិបត្តិការនៅថ្ងៃ '+escapeHtml(selectedActivityDate)+' ទេ។':'មិនទាន់មានប្រតិបត្តិការទេ។')+'</td></tr>';
  const firstPage=Math.max(1,dailyTransactionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
  const pageButtons=[];
@@ -1964,7 +1969,7 @@ function renderSavingsContributionHistory(){
  $('savingsTotalKHR').textContent=savingsMoney(totalSavedKHR,'KHR');
  const goalNames=new Map(savingsGoalsData.map(goal=>[goal.id,goal.title]));
  const entries=khrContributions.map(item=>({
-  id:item.id,goalId:item.goal_id,date:item.contribution_date||'',
+  id:item.id,goalId:item.goal_id,date:item.contribution_date||'',createdAt:item.created_at,
   sortDate:item.created_at||item.contribution_date,
   title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',
   amount:Number(item.amount)||0,note:item.note||'—'
@@ -1986,7 +1991,7 @@ function renderSavingsContributionHistory(){
   return '<tr class="savings-contribution-entry">'+
    '<td data-label="ល.រ" class="transaction-number">'+(startIndex+index+1)+'</td>'+
    '<td data-label="ប្រភេទ"><span class="savings-entry-type is-contribution">ដាក់ប្រាក់សន្សំ</span></td>'+
-   '<td data-label="កាលបរិច្ឆេទ">'+escapeHtml(savingsDateLabel(item.date))+'</td>'+
+   '<td data-label="កាលបរិច្ឆេទ" class="transaction-date-time">'+escapeHtml(savingsDateLabel(item.date))+(formatRecentActivityTime(item.createdAt)?'<span class="muted transaction-time">'+escapeHtml(formatRecentActivityTime(item.createdAt))+'</span>':'')+'</td>'+
    '<td data-label="ឈ្មោះការសន្សំ">'+escapeHtml(item.title)+'</td>'+
    '<td data-label="ចំនួនប្រាក់សន្សំ (KHR)" class="savings-amount">'+escapeHtml(savingsMoney(item.amount,'KHR'))+'</td>'+
    '<td data-label="កំណត់ចំណាំ">'+escapeHtml(item.note)+'</td>'+
@@ -2018,7 +2023,7 @@ function renderSavingsPeriodReport(instance='savings'){
  yearFilter.value=availableYears.includes(selectedYear)?selectedYear:currentYear;yearFilter.dataset.initialized='true';
  const selectedMonth=monthFilter.value||'all',year=yearFilter.value||'all';
  const goalNames=new Map(savingsGoalsData.map(goal=>[goal.id,goal.title]));
- const entries=savingsGoalContributionsData.filter(item=>(item.currency||'KHR').toUpperCase()==='KHR').map(item=>({id:item.id,date:item.contribution_date||'',sortDate:item.created_at||item.contribution_date,title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',amount:Number(item.amount)||0,note:item.note||'—'}))
+ const entries=savingsGoalContributionsData.filter(item=>(item.currency||'KHR').toUpperCase()==='KHR').map(item=>({id:item.id,date:item.contribution_date||'',createdAt:item.created_at,sortDate:item.created_at||item.contribution_date,title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',amount:Number(item.amount)||0,note:item.note||'—'}))
   .filter(item=>(selectedMonth==='all'||item.date.slice(5,7)===selectedMonth)&&(year==='all'||item.date.slice(0,4)===year))
   .sort((a,b)=>(Date.parse(b.sortDate||'')||0)-(Date.parse(a.sortDate||'')||0));
  $(ids.total).textContent=savingsMoney(entries.reduce((sum,item)=>sum+item.amount,0),'KHR');$(ids.count).textContent=String(entries.length).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+' ប្រតិបត្តិការ';
@@ -2030,7 +2035,7 @@ function renderSavingsPeriodReport(instance='savings'){
  rowsElement.innerHTML=pageEntries.length?pageEntries.map((item,index)=>'<tr class="savings-contribution-entry">'+
   '<td data-label="ល.រ" class="transaction-number">'+(startIndex+index+1)+'</td>'+
   '<td data-label="ប្រភេទ"><span class="savings-entry-type is-contribution">ដាក់ប្រាក់សន្សំ</span></td>'+
-  '<td data-label="កាលបរិច្ឆេទ">'+escapeHtml(savingsDateLabel(item.date))+'</td>'+
+  '<td data-label="កាលបរិច្ឆេទ" class="transaction-date-time">'+escapeHtml(savingsDateLabel(item.date))+(formatRecentActivityTime(item.createdAt)?'<span class="muted transaction-time">'+escapeHtml(formatRecentActivityTime(item.createdAt))+'</span>':'')+'</td>'+
   '<td data-label="ឈ្មោះការសន្សំ">'+escapeHtml(item.title)+'</td>'+
   '<td data-label="ចំនួនប្រាក់សន្សំ (KHR)" class="savings-amount">'+escapeHtml(savingsMoney(item.amount,'KHR'))+'</td>'+
   '<td data-label="កំណត់ចំណាំ">'+escapeHtml(item.note)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">មិនមានប្រតិបត្តិការសន្សំក្នុងរយៈពេលដែលបានជ្រើសរើសទេ។</td></tr>';
