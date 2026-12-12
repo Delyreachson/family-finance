@@ -312,6 +312,12 @@ function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
  return {year:parts.find(part=>part.type==='year')?.value||String(new Date().getFullYear()),month:parts.find(part=>part.type==='month')?.value||'01'};
 }
+function formatRecentActivityTime(value){
+ if(!value)return '';
+ const timestamp=new Date(value);
+ if(Number.isNaN(timestamp.getTime()))return '';
+ return new Intl.DateTimeFormat('en-US',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,hour:'2-digit',minute:'2-digit',hour12:true}).format(timestamp);
+}
 function formatNotificationHistoryDate(value,{includeTime=false}={}){
  if(includeTime)return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(value));
  return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(String(value)+'T12:00:00+07:00'));
@@ -1280,7 +1286,7 @@ function renderRows(rows){
  }
  const startIndex=(transactionPage-1)*perPage;
  const pageRows=filtered.slice(startIndex,startIndex+perPage);
- $('transactionRows').innerHTML=pageRows.map((x,index)=>`<tr><td class="transaction-number">${startIndex+index+1}</td><td>${escapeHtml(x.transaction_date||'')}</td><td><strong>${escapeHtml(x.category)}</strong><br><span class="muted">${escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))}</span></td><td class="${x.transaction_type==='income'?'amount-in':'amount-out'}">${x.transaction_type==='income'?'+':'−'}${money(x.amount)}</td><td><div class="transaction-row-actions"><button class="edit" data-edit="${x.id}" aria-label="កែប្រែប្រតិបត្តិការ" title="កែប្រែ">✎ កែ</button><button class="duplicate" data-duplicate="${x.id}" aria-label="ចម្លងប្រតិបត្តិការ" title="ចម្លងប្រតិបត្តិការ">⧉ ចម្លង</button><button class="delete" data-delete="${x.id}" aria-label="លុបប្រតិបត្តិការ" title="លុប"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button></div></td></tr>`).join('');
+ $('transactionRows').innerHTML=pageRows.map((x,index)=>`<tr><td class="transaction-number">${startIndex+index+1}</td><td class="transaction-date-time">${escapeHtml(x.transaction_date||'')}${formatRecentActivityTime(x.created_at)?'<span class="muted transaction-time">'+escapeHtml(formatRecentActivityTime(x.created_at))+'</span>':''}</td><td><strong>${escapeHtml(x.category)}</strong><br><span class="muted">${escapeHtml(x.description||(x.transaction_type==='income'?'ចំណូល':'ចំណាយ'))}</span></td><td class="${x.transaction_type==='income'?'amount-in':'amount-out'}">${x.transaction_type==='income'?'+':'−'}${money(x.amount)}</td><td><div class="transaction-row-actions"><button class="edit" data-edit="${x.id}" aria-label="កែប្រែប្រតិបត្តិការ" title="កែប្រែ">✎ កែ</button><button class="duplicate" data-duplicate="${x.id}" aria-label="ចម្លងប្រតិបត្តិការ" title="ចម្លងប្រតិបត្តិការ">⧉ ចម្លង</button><button class="delete" data-delete="${x.id}" aria-label="លុបប្រតិបត្តិការ" title="លុប"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button></div></td></tr>`).join('');
  const pageButtons=[];
  const firstPage=Math.max(1,transactionPage-2);
  const lastPage=Math.min(pageCount,firstPage+4);
