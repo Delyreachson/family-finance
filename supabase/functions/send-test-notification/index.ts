@@ -28,6 +28,12 @@ function json(data: unknown, status = 200) {
   });
 }
 
+async function getVapidPublicKeyFingerprint() {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(VAPID_PUBLIC_KEY));
+  return Array.from(new Uint8Array(digest)).slice(0, 8)
+    .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 function getCambodiaDate(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
@@ -100,10 +106,15 @@ Deno.serve(async (request) => {
     }
 
     let currentEndpoint: string | null = null;
+    let clientVapidFingerprint: string | null = null;
     try {
       const body = await request.json();
       if (typeof body?.currentEndpoint === "string" && body.currentEndpoint.length <= 4096) {
         currentEndpoint = body.currentEndpoint;
+      }
+      if (typeof body?.vapidPublicKeyFingerprint === "string" &&
+          /^[a-f0-9]{16}$/.test(body.vapidPublicKeyFingerprint)) {
+        clientVapidFingerprint = body.vapidPublicKeyFingerprint;
       }
     } catch {
       // Older clients may send an empty body; aggregate testing remains supported.
@@ -127,6 +138,13 @@ Deno.serve(async (request) => {
       if (historyError) throw historyError;
       return json({ ok: true, status: "no_devices", totalDevices: 0, sent: 0, failed: 0, currentDevice: { status: "not_registered" } });
     }
+
+    const serverVapidFingerprint = await getVapidPublicKeyFingerprint();
+    const vapidKeyDiagnostic = {
+      clientFingerprint: clientVapidFingerprint,
+      serverFingerprint: serverVapidFingerprint,
+      match: clientVapidFingerprint === null ? null : clientVapidFingerprint === serverVapidFingerprint,
+    };
 
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     const payload = JSON.stringify({
@@ -178,6 +196,7 @@ Deno.serve(async (request) => {
       totalDevices: results.length,
       sent,
       failed,
+      vapidKeyDiagnostic,
       currentDevice: results.find((result) => result.isCurrentDevice) ?? { status: "not_registered" },
     });
   } catch (error) {
