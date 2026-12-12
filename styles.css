@@ -13143,3 +13143,50 @@ html.data-loading .app-loading-screen{display:flex}
   color:#83dfad;
 }
 
+
+
+/* Desktop pagination standard: center every table pager and keep its summary
+   and page controls together on one horizontal row. Mobile layouts are unchanged. */
+@media (min-width: 761px) {
+  #appPanel .app-view .transaction-pagination,
+  #appPanel .app-view .savings-transaction-pagination,
+  #appPanel .app-view .category-table-pagination,
+  #appPanel .app-view .system-features-pagination,
+  #appPanel .app-view .notification-history-pagination {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  #appPanel .app-view .transaction-pagination .pagination-info,
+  #appPanel .app-view .savings-transaction-pagination .pagination-info,
+  #appPanel .app-view .category-table-pagination .pagination-info,
+  #appPanel .app-view .system-features-pagination .pagination-info,
+  #appPanel .app-view .notification-history-pagination .pagination-info {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0;
+    white-space: nowrap;
+    text-align: center !important;
+  }
+
+  #appPanel .app-view .transaction-pagination .pagination-controls,
+  #appPanel .app-view .savings-transaction-pagination .pagination-controls,
+  #appPanel .app-view .category-table-pagination .pagination-controls,
+  #appPanel .app-view .system-features-pagination .pagination-controls,
+  #appPanel .app-view .notification-history-pagination .pagination-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    white-space: nowrap;
+  }
+}
