@@ -216,6 +216,16 @@ $('changePasswordBtn').addEventListener('click',()=>{
 });
 
 $('logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();showLogin()});
+$('repairCurrentDevicePushBtn').addEventListener('click',async()=>{
+ const button=$('repairCurrentDevicePushBtn');
+ button.disabled=true;
+ try{
+  await repairCurrentDevicePushSubscription();
+ }catch(error){
+  setDailyExpenseNotificationStatus(error.message||'មិនអាចជួសជុល Push Subscription បានទេ។',true);
+  showToast('មិនអាចជួសជុល Push Subscription បានទេ។',true);
+ }finally{button.disabled=false}
+});
 $('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
  const input=$('dailyExpenseNotificationEnabled');
  input.disabled=true;
@@ -503,6 +513,41 @@ async function enableDailyExpensePushNotifications(){
  await persistDailyExpenseNotificationSettings(true);
  setDailyExpenseNotificationStatus('បានបើក Push Notification រួចរាល់ · រៀងរាល់ម៉ោង 7:00 យប់');
  showToast('បានបើកការជូនដំណឹងប្រចាំថ្ងៃរួចរាល់។');
+}
+
+async function repairCurrentDevicePushSubscription(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('Browser នេះមិនគាំទ្រ Push Notification ទេ។');
+ if(DAILY_EXPENSE_VAPID_PUBLIC_KEY==='ADD_VAPID_PUBLIC_KEY_HERE')throw new Error('មិនទាន់បានកំណត់ VAPID Public Key សម្រាប់ Push Notification ទេ។');
+ if(Notification.permission!=='granted')throw new Error('សូមអនុញ្ញាត Notification ក្នុង Browser Settings ជាមុនសិន។');
+ const {data:userResult,error:userError}=await db.auth.getUser();
+ if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលជួសជុល Push Subscription។');
+ const registration=await navigator.serviceWorker.ready;
+ const oldSubscription=await registration.pushManager.getSubscription();
+ const oldEndpoint=oldSubscription?.endpoint||null;
+ if(oldSubscription){
+  const unsubscribed=await oldSubscription.unsubscribe();
+  if(!unsubscribed)throw new Error('មិនអាចដក Push Subscription ចាស់ចេញពី Browser បានទេ។ សូមសាកល្បងម្តងទៀត។');
+ }
+ let newSubscription;
+ try{
+  newSubscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(DAILY_EXPENSE_VAPID_PUBLIC_KEY)});
+ }catch(error){
+  throw new Error('មិនអាចបង្កើត Push Subscription ថ្មីបានទេ៖ '+(error?.message||String(error)));
+ }
+ const payload={user_id:userResult.user.id,endpoint:newSubscription.endpoint,subscription:newSubscription.toJSON(),updated_at:new Date().toISOString()};
+ const {error:saveError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
+ if(saveError){
+  await newSubscription.unsubscribe();
+  throw new Error('មិនអាចរក្សាទុក Push Subscription ថ្មីបានទេ៖ '+saveError.message);
+ }
+ if(oldEndpoint&&oldEndpoint!==newSubscription.endpoint){
+  const {error:deleteError}=await db.from('push_subscriptions').delete().eq('endpoint',oldEndpoint);
+  if(deleteError)console.warn('Old device push subscription cleanup failed:',deleteError);
+ }
+ await persistDailyExpenseNotificationSettings(true);
+ $('dailyExpenseNotificationEnabled').checked=true;
+ setDailyExpenseNotificationStatus('បានចុះឈ្មោះ Push Subscription ថ្មីលើឧបករណ៍នេះរួចរាល់។ សូមចុច Test Notification ដើម្បីផ្ទៀងផ្ទាត់។');
+ showToast('បានជួសជុល Push Subscription លើឧបករណ៍នេះរួចរាល់។');
 }
 
 let appLoadingPromise=null,appVisible=false;
