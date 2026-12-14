@@ -1856,7 +1856,7 @@ $('restoreNowBtn').addEventListener('click',restoreBackup);
 // Debt Type 1: separate USD loan profiles and manually entered installment schedules.
 let debtUsdLoans=[],debtUsdInstallments=[],debtUsdSelectedLoanId=null,debtUsdPage=1,debtUsdLastLoadedAt=0,debtUsdLoadingPromise=null;
 const debtUsdMoney=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0);
-function debtUsdDateLabel(value){if(!value)return '—';return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00'))}
+function debtUsdDateLabel(value){if(!value)return '—';const parts=String(value).slice(0,10).split('-').map(Number);if(parts.length!==3||!parts[0]||!parts[1]||!parts[2])return '—';const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];const khmerDigits=number=>String(number).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)]);return khmerDigits(String(parts[2]).padStart(2,'0'))+' '+months[parts[1]-1]+' '+khmerDigits(parts[0])}
 async function loadDebtUsd(force=false){
  if(!db)return false;
  if(debtUsdLoadingPromise)return debtUsdLoadingPromise;
