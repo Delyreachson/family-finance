@@ -13243,3 +13243,40 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView .debt-details-grid{grid-template-columns:minmax(0,1fr)}
  #debtManagementView .debt-details-grid>.full{grid-column:auto}
 }
+
+/* Debt Type 1 USD: separate manual loan ledger, visually consistent with Debt Management. */
+#debtManagementView .debt-usd-panel{margin-top:12px}
+#debtManagementView .debt-usd-loan-layout{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(0,2fr);gap:12px;align-items:start}
+#debtManagementView .debt-usd-loan-list,#debtManagementView .debt-usd-schedule{min-width:0;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);overflow:hidden}
+#debtManagementView .debt-usd-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid var(--border-main);background:var(--surface-soft)}
+#debtManagementView .debt-usd-subhead>div{min-width:0}
+#debtManagementView .debt-usd-subhead p{margin:4px 0 0;font-size:12px}
+#debtManagementView .debt-usd-loan-rows{display:grid;gap:8px;padding:10px}
+#debtManagementView .debt-usd-loan-card{display:flex;align-items:center;gap:6px;padding:9px;border:1px solid var(--border-main);border-radius:10px;background:var(--surface)}
+#debtManagementView .debt-usd-loan-card.selected{border-color:var(--accent,#16834a);background:var(--surface-soft)}
+#debtManagementView .debt-usd-loan-select{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:transparent;color:var(--text-main);text-align:left;cursor:pointer}
+#debtManagementView .debt-usd-loan-select strong{overflow-wrap:anywhere}
+#debtManagementView .debt-usd-loan-select span{color:var(--text-success,#16834a);font-weight:800}
+#debtManagementView .debt-usd-loan-select small{color:var(--text-muted)}
+#debtManagementView .debt-usd-loan-actions{display:flex;flex:0 0 auto;gap:2px}
+#debtManagementView .debt-usd-table{min-width:1120px}
+#debtManagementView .debt-usd-table th,#debtManagementView .debt-usd-table td{white-space:nowrap}
+#debtManagementView .debt-usd-status{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+#debtManagementView .debt-usd-status.pending{background:rgba(100,116,139,.13);color:var(--text-muted)}
+#debtManagementView .debt-usd-status.success{background:rgba(22,145,93,.13);color:#16834a}
+:root[data-theme="dark"] #debtManagementView .debt-usd-status.success{color:#7de0aa}
+#debtManagementView #debtUsdAddInstallmentBtn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){#debtManagementView .debt-usd-loan-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #debtManagementView .debt-usd-subhead{align-items:flex-start;flex-wrap:wrap}
+ #debtManagementView .debt-usd-subhead>.btn{width:100%}
+ #debtManagementView .debt-usd-table{min-width:0}
+ #debtManagementView .debt-usd-table thead{display:none}
+ #debtManagementView .debt-usd-table tbody{display:grid;gap:8px;padding:8px}
+ #debtManagementView .debt-usd-table tbody tr{display:block;padding:8px 10px;border:1px solid var(--border-main);border-radius:11px;background:var(--surface)}
+ #debtManagementView .debt-usd-table tbody td{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 2px;border:0;border-bottom:1px solid var(--table-line,var(--border-main));white-space:normal;text-align:right;overflow-wrap:anywhere}
+ #debtManagementView .debt-usd-table tbody td:last-child{border-bottom:0}
+ #debtManagementView .debt-usd-table tbody td::before{content:attr(data-label);flex:0 0 43%;color:var(--text-muted);font-size:11px;font-weight:700;line-height:1.5;text-align:left}
+ #debtManagementView .debt-usd-table tbody td[colspan]{display:block;text-align:center}
+ #debtManagementView .debt-usd-table tbody td[colspan]::before{content:none}
+}
