@@ -1344,6 +1344,7 @@ if(window.visualViewport){
 window.addEventListener('resize',syncTransactionModalViewport,{passive:true});
 function openTransactionModal(title){
  const modal=ensureTransactionModal();
+ modal.dataset.lockDismiss='';
  // Discard every inline measurement from the previous opening so repeated
  // Edit/Copy actions always start from a clean, centered layout.
  modal.dataset.fixedTop='';
@@ -1367,6 +1368,7 @@ function openTransactionModal(title){
 function closeTransactionModal(){if(transactionModal?.open)transactionModal.close()}
 function showSimpleConfirmation(title,message,detail=''){
  const modal=ensureTransactionModal();
+ modal.dataset.lockDismiss='';
  modal.dataset.fixedTop='';
  modal.querySelector('#transactionModalTitle').textContent=title;
  modal.querySelector('#transactionModalBody').innerHTML='<div class="delete-confirm-content"><p>'+escapeHtml(message)+'</p>'+(detail?'<p class="muted">'+escapeHtml(detail)+'</p>':'')+'<div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-modal-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-modal-confirm>បញ្ជាក់</button></div></div>';
