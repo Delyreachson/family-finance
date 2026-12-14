@@ -13544,3 +13544,36 @@ html.data-loading .app-loading-screen{display:flex}
     justify-content:center;
   }
 }
+
+
+/* USD repayment schedule: keep action/status and key values on separate, readable columns. */
+#debtManagementView .debt-usd-table-wrap{overflow-x:auto}
+#debtManagementView .debt-usd-table{width:100%;min-width:1120px;table-layout:fixed}
+#debtManagementView .debt-usd-table th,
+#debtManagementView .debt-usd-table td{overflow-wrap:normal;word-break:normal}
+#debtManagementView .debt-usd-table th:nth-child(1),
+#debtManagementView .debt-usd-table td:nth-child(1){width:6%;white-space:nowrap;text-align:center}
+#debtManagementView .debt-usd-table th:nth-child(2),
+#debtManagementView .debt-usd-table td:nth-child(2){width:13%;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(3),
+#debtManagementView .debt-usd-table td:nth-child(3),
+#debtManagementView .debt-usd-table th:nth-child(4),
+#debtManagementView .debt-usd-table td:nth-child(4),
+#debtManagementView .debt-usd-table th:nth-child(5),
+#debtManagementView .debt-usd-table td:nth-child(5),
+#debtManagementView .debt-usd-table th:nth-child(6),
+#debtManagementView .debt-usd-table td:nth-child(6){width:10.5%}
+#debtManagementView .debt-usd-table th:nth-child(7),
+#debtManagementView .debt-usd-table td:nth-child(7){width:13%;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(8),
+#debtManagementView .debt-usd-table td:nth-child(8){width:12%;white-space:nowrap;text-align:center}
+#debtManagementView .debt-usd-table th:nth-child(9),
+#debtManagementView .debt-usd-table td:nth-child(9){width:14%;white-space:nowrap;text-align:center}
+#debtManagementView .debt-usd-table td.category-table-actions{min-width:0;padding-left:6px;padding-right:6px}
+#debtManagementView .debt-usd-table .category-table-actions .category-actions{display:flex;width:100%;justify-content:center;gap:6px;flex-wrap:nowrap}
+#debtManagementView .debt-usd-table .category-table-actions .category-edit-btn,
+#debtManagementView .debt-usd-table .category-table-actions .category-delete-btn{min-width:56px;padding:7px 6px;flex:0 0 auto}
+@media(max-width:760px){
+ #debtManagementView .debt-usd-table-wrap{overflow-x:auto}
+ #debtManagementView .debt-usd-table{min-width:1120px}
+}
