@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=five-table-date-time-20261212">
+  <link rel="stylesheet" href="styles.css?v=debt-type-one-usd-20261214">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -237,6 +237,20 @@
           </div>
           <nav id="debtPagination" class="transaction-pagination" aria-label="Pagination Debt Management"></nav>
         </section>
+        <section class="panel debt-usd-panel" aria-labelledby="debtUsdTitle">
+          <div class="panel-head"><div><div class="eyebrow">DEBT TYPE 1 · USD</div><h3 id="debtUsdTitle">បំណុលប្រភេទទី១ (USD)</h3><p class="muted">គ្រប់គ្រងព័ត៌មានកម្ចី និងបញ្ចូលតារាងបង់ប្រាក់ដោយដៃ។ មិនមានការគណនាស្វ័យប្រវត្តិទេ។</p></div><button id="debtUsdNewLoanBtn" class="btn btn-primary" type="button">＋ បន្ថែមព័ត៌មានកម្ចី</button></div>
+          <div class="debt-usd-loan-layout">
+            <section class="debt-usd-loan-list" aria-label="បញ្ជីព័ត៌មានកម្ចី USD">
+              <div class="debt-usd-subhead"><strong>បញ្ជីព័ត៌មានកម្ចី</strong><span id="debtUsdLoanCount" class="muted">0 កម្ចី</span></div>
+              <div id="debtUsdLoanRows" class="debt-usd-loan-rows"><p class="muted">កំពុងផ្ទុកព័ត៌មានកម្ចី...</p></div>
+            </section>
+            <section class="debt-usd-schedule" aria-label="តារាងកាលវិភាគបង់ប្រាក់ USD">
+              <div class="debt-usd-subhead"><div><strong>តារាងកាលវិភាគបង់ប្រាក់</strong><p id="debtUsdSelectedLoan" class="muted">សូមជ្រើសរើសព័ត៌មានកម្ចីមួយ</p></div><button id="debtUsdAddInstallmentBtn" class="btn btn-primary" type="button" disabled>＋ បន្ថែមជួរបង់ប្រាក់</button></div>
+              <div class="table-wrap debt-usd-table-wrap"><table class="transactions-table debt-usd-table"><thead><tr><th>លេខរៀង</th><th>កាលបរិច្ឆេទបង់ប្រាក់</th><th>ប្រាក់សរុបត្រូវបង់</th><th>ថ្លៃសេវាត្រូវបង់</th><th>ការប្រាក់ត្រូវបង់</th><th>ប្រាក់ដើមត្រូវបង់</th><th>ប្រាក់ដើមនៅជំពាក់</th><th>ស្ថានភាព</th><th>សកម្មភាព</th></tr></thead><tbody id="debtUsdInstallmentRows"><tr><td colspan="9" class="empty">សូមជ្រើសរើសព័ត៌មានកម្ចីជាមុនសិន។</td></tr></tbody></table></div>
+              <nav id="debtUsdInstallmentPagination" class="transaction-pagination" aria-label="Pagination USD installments"></nav>
+            </section>
+          </div>
+        </section>
       </section>
 
       <section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
@@ -422,7 +436,7 @@
       </div>
     </section>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=five-table-date-time-20261212"></script>
+  </main><script defer src="app.js?v=debt-type-one-usd-20261214"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
