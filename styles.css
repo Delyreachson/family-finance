@@ -13317,3 +13317,147 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView .debt-usd-table .category-table-actions .category-edit-btn,
  #debtManagementView .debt-usd-table .category-table-actions .category-delete-btn{min-width:52px;min-height:34px;padding:6px 8px}
 }
+
+
+/* Debt Type 1 USD: balance the heading, table spacing, pagination, and action column. */
+#debtManagementView .debt-usd-panel > .panel-head{
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:18px;
+}
+#debtManagementView .debt-usd-panel > .panel-head > div{
+  min-width:0;
+}
+#debtManagementView .debt-usd-panel > .panel-head .eyebrow{
+  margin:0 0 6px;
+  line-height:1.35;
+  letter-spacing:.08em;
+}
+#debtManagementView .debt-usd-panel > .panel-head h3{
+  margin:0;
+  line-height:1.4;
+}
+#debtManagementView .debt-usd-panel > .panel-head p{
+  margin:6px 0 0;
+}
+#debtManagementView .debt-usd-schedule > .debt-usd-subhead{
+  margin:0;
+}
+#debtManagementView .debt-usd-table-wrap{
+  margin:0;
+  border-radius:0;
+}
+#debtManagementView .debt-usd-table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+}
+#debtManagementView .debt-usd-table th:nth-child(1),
+#debtManagementView .debt-usd-table td:nth-child(1){width:6%}
+#debtManagementView .debt-usd-table th:nth-child(2),
+#debtManagementView .debt-usd-table td:nth-child(2){width:12%}
+#debtManagementView .debt-usd-table th:nth-child(3),
+#debtManagementView .debt-usd-table td:nth-child(3),
+#debtManagementView .debt-usd-table th:nth-child(4),
+#debtManagementView .debt-usd-table td:nth-child(4),
+#debtManagementView .debt-usd-table th:nth-child(5),
+#debtManagementView .debt-usd-table td:nth-child(5),
+#debtManagementView .debt-usd-table th:nth-child(6),
+#debtManagementView .debt-usd-table td:nth-child(6),
+#debtManagementView .debt-usd-table th:nth-child(7),
+#debtManagementView .debt-usd-table td:nth-child(7){width:10%}
+#debtManagementView .debt-usd-table th:nth-child(8),
+#debtManagementView .debt-usd-table td:nth-child(8){width:12%}
+#debtManagementView .debt-usd-table th:nth-child(9),
+#debtManagementView .debt-usd-table td:nth-child(9){width:20%}
+#debtManagementView .debt-usd-table td.category-table-actions{
+  min-width:0;
+  padding-left:6px;
+  padding-right:8px;
+  text-align:center;
+}
+#debtManagementView .debt-usd-table .category-table-actions .category-actions{
+  display:flex;
+  width:100%;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:nowrap;
+}
+#debtManagementView .debt-usd-table .category-table-actions .category-edit-btn,
+#debtManagementView .debt-usd-table .category-table-actions .category-delete-btn{
+  flex:1 1 0;
+  min-width:0;
+  max-width:76px;
+  padding:6px 7px;
+}
+#debtManagementView #debtUsdInstallmentPagination{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin:0;
+  padding:14px 12px 12px;
+  border-top:1px solid var(--border-main);
+  text-align:center;
+}
+#debtManagementView #debtUsdInstallmentPagination .pagination-info{
+  width:100%;
+  text-align:center;
+  line-height:1.5;
+}
+#debtManagementView #debtUsdInstallmentPagination .pagination-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
+  width:100%;
+}
+#debtManagementView #debtUsdInstallmentPagination .pagination-controls button{
+  min-width:34px;
+  min-height:34px;
+}
+@media(max-width:760px){
+  #debtManagementView .debt-usd-panel > .panel-head{
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  #debtManagementView .debt-usd-panel > .panel-head > .btn{
+    width:100%;
+  }
+  #debtManagementView .debt-usd-table th,
+  #debtManagementView .debt-usd-table td{
+    width:auto;
+  }
+  #debtManagementView .debt-usd-table td.category-table-actions{
+    display:flex;
+    width:100%;
+    min-width:0;
+    align-items:center;
+    justify-content:space-between;
+    text-align:right;
+  }
+  #debtManagementView .debt-usd-table .category-table-actions .category-actions{
+    width:auto;
+    flex:0 0 auto;
+    justify-content:flex-end;
+  }
+  #debtManagementView .debt-usd-table .category-table-actions .category-edit-btn,
+  #debtManagementView .debt-usd-table .category-table-actions .category-delete-btn{
+    flex:0 0 auto;
+    min-width:58px;
+    max-width:none;
+  }
+  #debtManagementView #debtUsdInstallmentPagination{
+    gap:9px;
+    padding:12px 10px;
+  }
+  #debtManagementView #debtUsdInstallmentPagination .pagination-controls{
+    gap:4px;
+  }
+}
