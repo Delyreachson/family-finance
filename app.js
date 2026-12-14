@@ -1944,6 +1944,93 @@ $('debtRows').addEventListener('click',async event=>{
 window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='debtManagementView')void loadDebtManagement()});
 window.addEventListener('resize',()=>{if(document.querySelector('#debtManagementView:not(.hidden)')){debtPage=1;renderDebtManagement()}});
 
+// Debt Type 1: separate USD loan profiles and manually entered installment schedules.
+let debtUsdLoans=[],debtUsdInstallments=[],debtUsdSelectedLoanId=null,debtUsdPage=1,debtUsdLastLoadedAt=0,debtUsdLoadingPromise=null;
+const debtUsdMoney=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0);
+function debtUsdDateLabel(value){if(!value)return '—';return new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00'))}
+async function loadDebtUsd(force=false){
+ if(!db)return false;
+ if(debtUsdLoadingPromise)return debtUsdLoadingPromise;
+ if(!force&&debtUsdLastLoadedAt&&Date.now()-debtUsdLastLoadedAt<30000){renderDebtUsdLoans();if(debtUsdSelectedLoanId)await loadDebtUsdInstallments();return true}
+ debtUsdLoadingPromise=(async()=>{
+  try{
+   const {data,error}=await db.from('debt_type_one_loans').select('id,person_name,phone_number,account_number,interest_rate,loan_term_months,principal_amount,currency,loan_date,created_at,updated_at').order('loan_date',{ascending:false}).order('created_at',{ascending:false});
+   if(error)throw error;
+   debtUsdLoans=data||[];
+   if(!debtUsdLoans.some(row=>row.id===debtUsdSelectedLoanId))debtUsdSelectedLoanId=debtUsdLoans[0]?.id||null;
+   debtUsdLastLoadedAt=Date.now();renderDebtUsdLoans();
+   if(debtUsdSelectedLoanId)await loadDebtUsdInstallments();else renderDebtUsdInstallments();
+   return true;
+  }catch(error){console.error('USD debt load failed:',error);$('debtUsdLoanRows').innerHTML='<p class="muted">មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ៖ '+escapeHtml(error.message)+'</p>';return false}
+ })();
+ try{return await debtUsdLoadingPromise}finally{debtUsdLoadingPromise=null}
+}
+function renderDebtUsdLoans(){
+ $('debtUsdLoanCount').textContent=debtUsdLoans.length+' កម្ចី';
+ if(!debtUsdLoans.length){$('debtUsdLoanRows').innerHTML='<p class="muted">មិនទាន់មានព័ត៌មានកម្ចីទេ។ ចុច «បន្ថែមព័ត៌មានកម្ចី» ដើម្បីចាប់ផ្តើម។</p>';return}
+ $('debtUsdLoanRows').innerHTML=debtUsdLoans.map(loan=>'<article class="debt-usd-loan-card'+(loan.id===debtUsdSelectedLoanId?' selected':'')+'"><button type="button" class="debt-usd-loan-select" data-debt-usd-select="'+loan.id+'"><strong>'+escapeHtml(loan.person_name)+'</strong><span>'+debtUsdMoney(loan.principal_amount)+'</span><small>'+debtUsdDateLabel(loan.loan_date)+' · '+Number(loan.loan_term_months)+' ខែ</small></button><div class="debt-usd-loan-actions"><button type="button" class="table-action-btn" data-debt-usd-edit="'+loan.id+'">កែ</button><button type="button" class="table-action-btn danger" data-debt-usd-delete="'+loan.id+'">លុប</button></div></article>').join('');
+}
+async function loadDebtUsdInstallments(){
+ if(!debtUsdSelectedLoanId){debtUsdInstallments=[];renderDebtUsdInstallments();return}
+ $('debtUsdInstallmentRows').innerHTML='<tr><td colspan="9" class="empty">កំពុងផ្ទុកតារាងបង់ប្រាក់...</td></tr>';
+ const {data,error}=await db.from('debt_type_one_installments').select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,created_at,updated_at').eq('loan_id',debtUsdSelectedLoanId).order('installment_number',{ascending:true});
+ if(error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="9" class="empty">មិនអាចផ្ទុកតារាងបង់ប្រាក់បានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
+ debtUsdInstallments=data||[];debtUsdPage=1;renderDebtUsdInstallments();
+}
+function renderDebtUsdInstallments(){
+ const loan=debtUsdLoans.find(row=>row.id===debtUsdSelectedLoanId);
+ $('debtUsdSelectedLoan').textContent=loan?loan.person_name+' · '+debtUsdMoney(loan.principal_amount):'សូមជ្រើសរើសព័ត៌មានកម្ចីមួយ';
+ $('debtUsdAddInstallmentBtn').disabled=!loan;
+ const pageSize=getResponsivePaginationPageSize(),pages=Math.max(1,Math.ceil(debtUsdInstallments.length/pageSize));debtUsdPage=Math.min(debtUsdPage,pages);
+ const start=(debtUsdPage-1)*pageSize,rows=debtUsdInstallments.slice(start,start+pageSize);
+ $('debtUsdInstallmentRows').innerHTML=rows.length?rows.map(row=>'<tr><td data-label="លេខរៀង">'+row.installment_number+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+debtUsdDateLabel(row.payment_date)+'</td><td data-label="ប្រាក់សរុបត្រូវបង់">'+debtUsdMoney(row.total_due)+'</td><td data-label="ថ្លៃសេវាត្រូវបង់">'+debtUsdMoney(row.service_fee_due)+'</td><td data-label="ការប្រាក់ត្រូវបង់">'+debtUsdMoney(row.interest_due)+'</td><td data-label="ប្រាក់ដើមត្រូវបង់">'+debtUsdMoney(row.principal_due)+'</td><td data-label="ប្រាក់ដើមនៅជំពាក់">'+debtUsdMoney(row.principal_outstanding)+'</td><td data-label="ស្ថានភាព"><span class="debt-usd-status '+(row.payment_status==='success'?'success':'pending')+'">'+(row.payment_status==='success'?'ជោគជ័យ':'មិនទាន់បានបង់')+'</span></td><td data-label="សកម្មភាព" class="debt-actions"><button type="button" class="table-action-btn" data-debt-usd-installment-edit="'+row.id+'">កែ</button><button type="button" class="table-action-btn danger" data-debt-usd-installment-delete="'+row.id+'">លុប</button></td></tr>').join(''):'<tr><td colspan="9" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូលដោយដៃ។</td></tr>';
+ const pager=$('debtUsdInstallmentPagination');
+ if(debtUsdInstallments.length>pageSize){const buttons=Array.from({length:pages},(_,i)=>'<button type="button" class="pagination-page'+(i+1===debtUsdPage?' active':'')+'" data-debt-usd-page="'+(i+1)+'">'+(i+1)+'</button>').join('');pager.innerHTML='<span class="pagination-info">បង្ហាញ '+(start+1)+'–'+Math.min(start+pageSize,debtUsdInstallments.length)+' ក្នុង '+debtUsdInstallments.length+' ជួរ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage-1)+'" '+(debtUsdPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage+1)+'" '+(debtUsdPage===pages?'disabled':'')+'>បន្ទាប់</button></div>'}else pager.innerHTML='';
+}
+function openDebtUsdLoanForm(loan=null){
+ const modal=openCategoryModal(loan?'កែប្រែព័ត៌មានកម្ចី USD':'បន្ថែមព័ត៌មានកម្ចី USD','<form id="debtUsdLoanForm" class="form-grid"><label class="full">ឈ្មោះ<input id="debtUsdName" maxlength="120" required value="'+escapeHtml(loan?.person_name||'')+'"></label><label>លេខទូរស័ព្ទ<input id="debtUsdPhone" type="tel" maxlength="40" value="'+escapeHtml(loan?.phone_number||'')+'"></label><label>លេខគណនី<input id="debtUsdAccount" maxlength="80" value="'+escapeHtml(loan?.account_number||'')+'"></label><label>អត្រាការប្រាក់ (%)<input id="debtUsdRate" type="number" min="0" max="100" step="0.0001" required value="'+escapeHtml(loan?.interest_rate??'')+'"></label><label>រយៈពេលកម្ចី (ខែ)<input id="debtUsdTerm" type="number" min="1" step="1" required value="'+escapeHtml(loan?.loan_term_months??'')+'"></label><label>ចំនួនប្រាក់កម្ចី ($)<input id="debtUsdPrincipal" type="number" min="0.01" step="0.01" required value="'+escapeHtml(loan?.principal_amount??'')+'"></label><label>កាលបរិច្ឆេទកម្ចី<input id="debtUsdDate" type="date" required value="'+escapeHtml(loan?.loan_date||localDate(new Date()))+'"></label><p class="muted full">រូបិយប័ណ្ណ USD ($) ដាច់ដោយឡែកពីទិន្នន័យ KHR។</p><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-debt-usd-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុក</button></div><p id="debtUsdLoanMessage" class="message full" role="status"></p></form>');
+ const form=modal.querySelector('#debtUsdLoanForm');form.querySelector('[data-debt-usd-cancel]').addEventListener('click',()=>modal.close());
+ form.addEventListener('submit',async event=>{event.preventDefault();const rate=Number(form.querySelector('#debtUsdRate').value),term=Number(form.querySelector('#debtUsdTerm').value),amount=Number(form.querySelector('#debtUsdPrincipal').value);
+  if(!Number.isFinite(rate)||rate<0||rate>100||!Number.isInteger(term)||term<1||!Number.isFinite(amount)||amount<=0){setMessage('debtUsdLoanMessage','សូមពិនិត្យអត្រាការប្រាក់ រយៈពេល និងចំនួនប្រាក់កម្ចី។',true);return}
+  const payload={person_name:form.querySelector('#debtUsdName').value.trim(),phone_number:form.querySelector('#debtUsdPhone').value.trim()||null,account_number:form.querySelector('#debtUsdAccount').value.trim()||null,interest_rate:rate,loan_term_months:term,principal_amount:amount,currency:'USD',loan_date:form.querySelector('#debtUsdDate').value};
+  const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
+  try{const result=loan?await db.from('debt_type_one_loans').update(payload).eq('id',loan.id):await db.from('debt_type_one_loans').insert(payload).select('id').single();if(result.error)throw result.error;modal.close();showToast(loan?'បានកែប្រែព័ត៌មានកម្ចី USD រួចរាល់។':'បានបន្ថែមព័ត៌មានកម្ចី USD រួចរាល់។');debtUsdLastLoadedAt=0;if(!loan&&result.data?.id)debtUsdSelectedLoanId=result.data.id;await loadDebtUsd(true)}
+  catch(error){setMessage('debtUsdLoanMessage','មិនអាចរក្សាទុកព័ត៌មានកម្ចីបានទេ៖ '+error.message,true);submit.disabled=false}
+ });
+}
+function openDebtUsdInstallmentForm(row=null){
+ if(!debtUsdSelectedLoanId)return;
+ const nextNumber=row?.installment_number??(Math.max(0,...debtUsdInstallments.map(item=>Number(item.installment_number)||0))+1);
+ const modal=openCategoryModal(row?'កែប្រែជួរបង់ប្រាក់ USD':'បន្ថែមជួរបង់ប្រាក់ USD','<form id="debtUsdInstallmentForm" class="form-grid"><label>លេខរៀង<input id="debtUsdInstallmentNumber" type="number" min="1" step="1" required value="'+nextNumber+'"></label><label>កាលបរិច្ឆេទបង់ប្រាក់<input id="debtUsdPaymentDate" type="date" required value="'+escapeHtml(row?.payment_date||localDate(new Date()))+'"></label><label>ប្រាក់សរុបត្រូវបង់ ($)<input id="debtUsdTotalDue" type="number" min="0" step="0.01" required value="'+escapeHtml(row?.total_due??'')+'"></label><label>ថ្លៃសេវាត្រូវបង់ ($)<input id="debtUsdServiceFee" type="number" min="0" step="0.01" required value="'+escapeHtml(row?.service_fee_due??'')+'"></label><label>ការប្រាក់ត្រូវបង់ ($)<input id="debtUsdInterest" type="number" min="0" step="0.01" required value="'+escapeHtml(row?.interest_due??'')+'"></label><label>ប្រាក់ដើមត្រូវបង់ ($)<input id="debtUsdPrincipalDue" type="number" min="0" step="0.01" required value="'+escapeHtml(row?.principal_due??'')+'"></label><label>ប្រាក់ដើមនៅជំពាក់ ($)<input id="debtUsdOutstanding" type="number" min="0" step="0.01" required value="'+escapeHtml(row?.principal_outstanding??'')+'"></label><label>ស្ថានភាព<select id="debtUsdPaymentStatus"><option value="pending" '+(row?.payment_status!=='success'?'selected':'')+'>មិនទាន់បានបង់</option><option value="success" '+(row?.payment_status==='success'?'selected':'')+'>ជោគជ័យ</option></select></label><p class="muted full">សូមបញ្ចូលចំនួនទឹកប្រាក់នីមួយៗដោយដៃ។ ប្រព័ន្ធមិនបូក ឬគណនាជំនួសអ្នកទេ។</p><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-debt-usd-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុក</button></div><p id="debtUsdInstallmentMessage" class="message full" role="status"></p></form>');
+ const form=modal.querySelector('#debtUsdInstallmentForm');form.querySelector('[data-debt-usd-cancel]').addEventListener('click',()=>modal.close());
+ form.addEventListener('submit',async event=>{event.preventDefault();const get=id=>Number(form.querySelector(id).value),number=get('#debtUsdInstallmentNumber'),values=['#debtUsdTotalDue','#debtUsdServiceFee','#debtUsdInterest','#debtUsdPrincipalDue','#debtUsdOutstanding'].map(get);
+  if(!Number.isInteger(number)||number<1||values.some(value=>!Number.isFinite(value)||value<0)){setMessage('debtUsdInstallmentMessage','សូមបញ្ចូលលេខរៀង និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
+  const payload={loan_id:debtUsdSelectedLoanId,installment_number:number,payment_date:form.querySelector('#debtUsdPaymentDate').value,total_due:values[0],service_fee_due:values[1],interest_due:values[2],principal_due:values[3],principal_outstanding:values[4],payment_status:form.querySelector('#debtUsdPaymentStatus').value};
+  const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
+  try{const result=row?await db.from('debt_type_one_installments').update(payload).eq('id',row.id):await db.from('debt_type_one_installments').insert(payload);if(result.error)throw result.error;modal.close();showToast(row?'បានកែប្រែជួរបង់ប្រាក់រួចរាល់។':'បានបន្ថែមជួរបង់ប្រាក់រួចរាល់។');await loadDebtUsdInstallments()}
+  catch(error){setMessage('debtUsdInstallmentMessage','មិនអាចរក្សាទុកជួរបង់ប្រាក់បានទេ៖ '+error.message,true);submit.disabled=false}
+ });
+}
+$('debtUsdNewLoanBtn').addEventListener('click',()=>openDebtUsdLoanForm());
+$('debtUsdLoanRows').addEventListener('click',async event=>{
+ const select=event.target.closest('[data-debt-usd-select]'),edit=event.target.closest('[data-debt-usd-edit]'),remove=event.target.closest('[data-debt-usd-delete]');
+ if(select){debtUsdSelectedLoanId=select.dataset.debtUsdSelect;renderDebtUsdLoans();await loadDebtUsdInstallments();return}
+ const id=edit?.dataset.debtUsdEdit||remove?.dataset.debtUsdDelete;if(!id)return;const loan=debtUsdLoans.find(item=>item.id===id);if(!loan)return;
+ if(edit){openDebtUsdLoanForm(loan);return}
+ if(!await showSimpleConfirmation('បញ្ជាក់ការលុបព័ត៌មានកម្ចី','តើអ្នកប្រាកដថាចង់លុបកម្ចីរបស់ '+loan.person_name+' មែនទេ?','ការលុបនេះនឹងលុបជួរបង់ប្រាក់របស់កម្ចីនេះទាំងអស់ផងដែរ។'))return;
+ const {error}=await db.from('debt_type_one_loans').delete().eq('id',id);if(error){showToast('មិនអាចលុបព័ត៌មានកម្ចីបានទេ៖ '+error.message,true);return}if(debtUsdSelectedLoanId===id)debtUsdSelectedLoanId=null;debtUsdLastLoadedAt=0;showToast('បានលុបព័ត៌មានកម្ចីរួចរាល់។');await loadDebtUsd(true);
+});
+$('debtUsdAddInstallmentBtn').addEventListener('click',()=>openDebtUsdInstallmentForm());
+$('debtUsdInstallmentRows').addEventListener('click',async event=>{
+ const edit=event.target.closest('[data-debt-usd-installment-edit]'),remove=event.target.closest('[data-debt-usd-installment-delete]'),id=edit?.dataset.debtUsdInstallmentEdit||remove?.dataset.debtUsdInstallmentDelete;if(!id)return;
+ const row=debtUsdInstallments.find(item=>item.id===id);if(!row)return;if(edit){openDebtUsdInstallmentForm(row);return}
+ if(!await showSimpleConfirmation('បញ្ជាក់ការលុបជួរបង់ប្រាក់','តើអ្នកប្រាកដថាចង់លុបជួរបង់ប្រាក់លេខ '+row.installment_number+' មែនទេ?'))return;
+ const {error}=await db.from('debt_type_one_installments').delete().eq('id',id);if(error){showToast('មិនអាចលុបជួរបង់ប្រាក់បានទេ៖ '+error.message,true);return}showToast('បានលុបជួរបង់ប្រាក់រួចរាល់។');await loadDebtUsdInstallments();
+});
+$('debtUsdInstallmentPagination').addEventListener('click',event=>{const button=event.target.closest('[data-debt-usd-page]');if(!button||button.disabled)return;const page=Number(button.dataset.debtUsdPage);if(Number.isInteger(page)&&page>=1){debtUsdPage=page;renderDebtUsdInstallments()}});
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='debtManagementView')void loadDebtUsd()});
+window.addEventListener('resize',()=>{if(document.querySelector('#debtManagementView:not(.hidden)')){debtUsdPage=1;renderDebtUsdInstallments()}});
+
 // Savings Goals: manual deposits and allocations from existing INCOME transactions.
 function savingsMoney(value,currency='KHR'){
  const amount=Number(value)||0;
