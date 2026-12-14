@@ -13280,3 +13280,19 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView .debt-usd-table tbody td[colspan]{display:block;text-align:center}
  #debtManagementView .debt-usd-table tbody td[colspan]::before{content:none}
 }
+
+/* Type 1 USD loan profile: identity fields above the repayment schedule. */
+#debtManagementView .debt-usd-profile{margin:0 0 12px;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);overflow:hidden}
+#debtManagementView .debt-usd-profile .debt-usd-subhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#debtManagementView .debt-usd-profile .debt-usd-subhead>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#debtManagementView .debt-usd-picker-label{display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:12px;font-weight:700}
+#debtManagementView .debt-usd-picker-label select{min-width:190px;max-width:100%;padding:8px 10px;border:1px solid var(--border-main);border-radius:8px;background:var(--surface);color:var(--text-main)}
+#debtManagementView .debt-usd-loan-rows{padding:14px}
+#debtManagementView .debt-usd-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--text-main)}
+#debtManagementView .debt-usd-profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+#debtManagementView .debt-usd-profile-field{min-width:0;padding:11px 12px;border:1px solid var(--border-main);border-radius:10px;background:var(--surface-soft)}
+#debtManagementView .debt-usd-profile-field dt{margin:0 0 6px;color:var(--text-muted);font-size:12px;font-weight:700;line-height:1.5}
+#debtManagementView .debt-usd-profile-field dd{margin:0;color:var(--text-main);font-size:14px;font-weight:750;overflow-wrap:anywhere}
+#debtManagementView .debt-usd-schedule{min-width:0;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);overflow:hidden}
+@media(max-width:900px){#debtManagementView .debt-usd-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#debtManagementView .debt-usd-profile .debt-usd-subhead{align-items:flex-start;flex-direction:column}#debtManagementView .debt-usd-picker-label{width:100%;align-items:flex-start;flex-direction:column}#debtManagementView .debt-usd-picker-label select{width:100%;min-width:0}#debtManagementView .debt-usd-profile-heading{align-items:flex-start;flex-direction:column}#debtManagementView .debt-usd-profile-grid{grid-template-columns:minmax(0,1fr)}}

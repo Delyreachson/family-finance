@@ -1967,9 +1967,14 @@ async function loadDebtUsd(force=false){
 }
 function renderDebtUsdLoans(){
  $('debtUsdLoanCount').textContent=debtUsdLoans.length+' កម្ចី';
- if(!debtUsdLoans.length){$('debtUsdLoanRows').innerHTML='<p class="muted">មិនទាន់មានព័ត៌មានកម្ចីទេ។ ចុច «បន្ថែមព័ត៌មានកម្ចី» ដើម្បីចាប់ផ្តើម។</p>';return}
- $('debtUsdLoanRows').innerHTML=debtUsdLoans.map(loan=>'<article class="debt-usd-loan-card'+(loan.id===debtUsdSelectedLoanId?' selected':'')+'"><button type="button" class="debt-usd-loan-select" data-debt-usd-select="'+loan.id+'"><strong>'+escapeHtml(loan.person_name)+'</strong><span>'+debtUsdMoney(loan.principal_amount)+'</span><small>'+debtUsdDateLabel(loan.loan_date)+' · '+Number(loan.loan_term_months)+' ខែ</small></button><div class="debt-usd-loan-actions"><button type="button" class="table-action-btn" data-debt-usd-edit="'+loan.id+'">កែ</button><button type="button" class="table-action-btn danger" data-debt-usd-delete="'+loan.id+'">លុប</button></div></article>').join('');
+ const picker=$('debtUsdLoanPicker');
+ picker.innerHTML=debtUsdLoans.length?'<label class="debt-usd-picker-label">ជ្រើសរើសកម្ចី<select id="debtUsdLoanSelect" aria-label="ជ្រើសរើសព័ត៌មានកម្ចី">'+debtUsdLoans.map(loan=>'<option value="'+loan.id+'" '+(loan.id===debtUsdSelectedLoanId?'selected':'')+'>'+escapeHtml(loan.person_name)+' · '+debtUsdMoney(loan.principal_amount)+'</option>').join('')+'</select></label>':'';
+ const loan=debtUsdLoans.find(row=>row.id===debtUsdSelectedLoanId);
+ if(!loan){$('debtUsdLoanRows').innerHTML='<p class="muted">មិនទាន់មានព័ត៌មានកម្ចីទេ។ ចុច «បន្ថែមព័ត៌មានកម្ចី» ដើម្បីចាប់ផ្តើម។</p>';return}
+ const fields=[['ឈ្មោះ',loan.person_name],['លេខទូរស័ព្ទ',loan.phone_number||'—'],['លេខគណនី',loan.account_number||'—'],['អត្រាការប្រាក់ (គិតជាភាគរយ)',String(loan.interest_rate)+'%'],['រយៈពេលខ្ចី (គិតជាខែ)',Number(loan.loan_term_months)+' ខែ'],['ចំនួនទឹកប្រាក់កម្ចី ($)',debtUsdMoney(loan.principal_amount)],['កាលបរិច្ឆេទកម្ចី (Date)',debtUsdDateLabel(loan.loan_date)]];
+ $('debtUsdLoanRows').innerHTML='<div class="debt-usd-profile-heading"><strong>ព័ត៌មានអ្នកខ្ចី និងព័ត៌មានកម្ចី</strong><div class="debt-usd-loan-actions"><button type="button" class="table-action-btn" data-debt-usd-edit="'+loan.id+'">កែប្រែ</button><button type="button" class="table-action-btn danger" data-debt-usd-delete="'+loan.id+'">លុប</button></div></div><dl class="debt-usd-profile-grid">'+fields.map(([label,value])=>'<div class="debt-usd-profile-field"><dt>'+label+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
 }
+
 async function loadDebtUsdInstallments(){
  if(!debtUsdSelectedLoanId){debtUsdInstallments=[];renderDebtUsdInstallments();return}
  $('debtUsdInstallmentRows').innerHTML='<tr><td colspan="9" class="empty">កំពុងផ្ទុកតារាងបង់ប្រាក់...</td></tr>';
@@ -2012,6 +2017,7 @@ function openDebtUsdInstallmentForm(row=null){
  });
 }
 $('debtUsdNewLoanBtn').addEventListener('click',()=>openDebtUsdLoanForm());
+$('debtUsdLoanPicker').addEventListener('change',async event=>{if(event.target.id!=='debtUsdLoanSelect')return;debtUsdSelectedLoanId=event.target.value;renderDebtUsdLoans();await loadDebtUsdInstallments()});
 $('debtUsdLoanRows').addEventListener('click',async event=>{
  const select=event.target.closest('[data-debt-usd-select]'),edit=event.target.closest('[data-debt-usd-edit]'),remove=event.target.closest('[data-debt-usd-delete]');
  if(select){debtUsdSelectedLoanId=select.dataset.debtUsdSelect;renderDebtUsdLoans();await loadDebtUsdInstallments();return}
