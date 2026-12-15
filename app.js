@@ -2042,9 +2042,9 @@ function renderFamilyLoans(){
 }
 async function loadFamilyLoanInstallments(){
  if(!familyLoanSelectedId){familyLoanInstallments=[];renderFamilyLoanInstallments();return}
- $('familyLoanInstallmentRows').innerHTML='<tr><td colspan="6" class="empty">កំពុងផ្ទុកកាលវិភាគបង់ប្រាក់...</td></tr>';
+ $('familyLoanInstallmentRows').innerHTML='<tr><td colspan="7" class="empty">កំពុងផ្ទុកកាលវិភាគបង់ប្រាក់...</td></tr>';
  const {data,error}=await db.from('family_loan_installments').select('id,loan_id,installment_number,payment_date,principal_due,interest_due,payment_status').eq('loan_id',familyLoanSelectedId).order('installment_number',{ascending:true});
- if(error){$('familyLoanInstallmentRows').innerHTML='<tr><td colspan="6" class="empty">មិនអាចផ្ទុកតារាងបានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
+ if(error){$('familyLoanInstallmentRows').innerHTML='<tr><td colspan="7" class="empty">មិនអាចផ្ទុកតារាងបានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
  familyLoanInstallments=data||[];renderFamilyLoanInstallments();
 }
 function renderFamilyLoanInstallments(){
@@ -2059,9 +2059,9 @@ function renderFamilyLoanInstallments(){
  ].map(([label,value])=>'<article><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
  $('familyLoanInstallmentRows').innerHTML=familyLoanInstallments.length?familyLoanInstallments.map((row,index)=>'<tr>'+
   '<td data-label="ល.រ">'+(index+1)+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+familyLoanDateLabel(row.payment_date)+'</td>'+
-  '<td data-label="ប្រាក់ដើមត្រូវបង់">'+familyLoanMoney(row.principal_due)+'</td><td data-label="ការប្រាក់ត្រូវបង់">'+familyLoanMoney(row.interest_due)+'</td>'+
+  '<td data-label="ប្រាក់ដើមត្រូវបង់">'+familyLoanMoney(row.principal_due)+'</td><td data-label="ការប្រាក់ត្រូវបង់">'+familyLoanMoney(row.interest_due)+'</td><td data-label="ប្រាក់សរុបត្រូវបង់">'+familyLoanMoney((Number(row.principal_due)||0)+(Number(row.interest_due)||0))+'</td>'+
   '<td data-label="ស្ថានភាព"><span class="debt-usd-status '+(row.payment_status==='success'?'success':'pending')+'">'+(row.payment_status==='success'?'ជោគជ័យ':'មិនទាន់បានបង់')+'</span></td>'+
-  '<td data-label="សកម្មភាព" class="category-table-actions"><div class="category-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-installment-edit="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>កែ</span></button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-installment-delete="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>លុប</span></button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូល។</td></tr>';
+  '<td data-label="សកម្មភាព" class="category-table-actions"><div class="category-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-installment-edit="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>កែ</span></button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-installment-delete="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>លុប</span></button></div></td></tr>').join(''):'<tr><td colspan="7" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូល។</td></tr>';
 }
 function openFamilyLoanForm(loan=null){
  const modal=openCategoryModal(loan?'កែប្រែព័ត៌មាន FAMILY LOAN':'បន្ថែមព័ត៌មាន FAMILY LOAN','<form id="familyLoanForm" class="form-grid">'+
