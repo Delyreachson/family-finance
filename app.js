@@ -1914,15 +1914,16 @@ async function loadDebtUsdInstallments(){
  debtUsdPage=1;renderDebtUsdInstallments();
 }
 function renderDebtUsdSummary(){
+ const installments=debtUsdSelectedLoanId?debtUsdInstallments:[];
  const totals={
-  total_due:debtUsdInstallments.reduce((sum,row)=>sum+(Number(row.total_due)||0),0),
-  service_fee_due:debtUsdInstallments.reduce((sum,row)=>sum+(Number(row.service_fee_due)||0),0),
-  interest_due:debtUsdInstallments.reduce((sum,row)=>sum+(Number(row.interest_due)||0),0),
-  principal_due:debtUsdInstallments.reduce((sum,row)=>sum+(Number(row.principal_due)||0),0),
-  wing_fee:debtUsdInstallments.length*DEBT_USD_WING_FEE
+  total_due:installments.reduce((sum,row)=>sum+(Number(row.total_due)||0),0),
+  service_fee_due:installments.reduce((sum,row)=>sum+(Number(row.service_fee_due)||0),0),
+  interest_due:installments.reduce((sum,row)=>sum+(Number(row.interest_due)||0),0),
+  principal_due:installments.reduce((sum,row)=>sum+(Number(row.principal_due)||0),0),
+  wing_fee:installments.length*DEBT_USD_WING_FEE
  };
- const successCount=debtUsdInstallments.filter(row=>row.payment_status==='success').length;
- const pendingCount=debtUsdInstallments.filter(row=>row.payment_status!=='success').length;
+ const successCount=installments.filter(row=>row.payment_status==='success').length;
+ const pendingCount=installments.filter(row=>row.payment_status!=='success').length;
  const cards=[
   ['ប្រាក់សរុបត្រូវបង់',debtUsdMoney(totals.total_due),'total'],
   ['ថ្លៃសេវាត្រូវបង់',debtUsdMoney(totals.service_fee_due),''],
