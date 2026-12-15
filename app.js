@@ -2038,7 +2038,7 @@ function renderFamilyLoans(){
   ['កាលបរិច្ឆេទកម្ចី',familyLoanDateLabel(loan.loan_date)],['កាលបរិច្ឆេទបញ្ចប់កម្ចី',familyLoanDateLabel(loan.loan_end_date)],
   ['លេខសម្គាល់កម្ចី',loan.loan_identifier]
  ];
- $('familyLoanDetails').innerHTML='<div class="family-loan-profile-heading"><strong>ព័ត៌មានអ្នកខ្ចី</strong><div class="debt-usd-loan-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-loan-edit="'+loan.id+'">✎ កែ</button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-loan-delete="'+loan.id+'">លុប</button></div></div><dl class="family-loan-profile-grid">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
+ $('familyLoanDetails').innerHTML='<div class="family-loan-profile-heading"><strong>ព័ត៌មានអ្នកខ្ចី</strong><div class="debt-usd-loan-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-loan-edit="'+loan.id+'">✎ កែ</button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-loan-delete="'+loan.id+'"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button></div></div><dl class="family-loan-profile-grid">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
 }
 async function loadFamilyLoanInstallments(){
  if(!familyLoanSelectedId){familyLoanInstallments=[];renderFamilyLoanInstallments();return}
