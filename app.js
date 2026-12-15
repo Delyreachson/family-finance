@@ -1903,7 +1903,7 @@ async function loadDebtUsdInstallments(){
   }));
   const seeded=await db.from('debt_type_one_installments').insert(schedule).select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,created_at,updated_at');
   if(seeded.error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="10" class="empty">មិនអាចបង្កើតកាលបរិច្ឆេទ ៧២ ខែបានទេ៖ '+escapeHtml(seeded.error.message)+'</td></tr>';return}
-  debtUsdInstallments=seeded.data||[];
+  debtUsdInstallments=(seeded.data||[]).slice().sort((a,b)=>String(b.payment_date||'').localeCompare(String(a.payment_date||''))||(Number(b.installment_number)||0)-(Number(a.installment_number)||0));
  }
  // Preserve each installment's total exactly as stored in the repayment schedule.
  renderDebtUsdInstallments();
