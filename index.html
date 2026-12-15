@@ -491,7 +491,7 @@
       group.classList.toggle('has-active',!!group.querySelector('a[aria-current="page"]'));
     });
     const desktopMode=window.matchMedia('(min-width: 761px)').matches;
-    const moreViewIds=desktopMode?['exportView','backupView','notificationsView']:['categoriesView','debtManagementView','exportView','backupView','notificationsView','systemFeaturesView'];
+    const moreViewIds=desktopMode?['exportView','backupView','notificationsView']:[];
     const moreActive=moreViewIds.includes(viewId);
     if(moreToggle){
       moreToggle.classList.toggle('is-active',!desktopMode&&moreActive);
