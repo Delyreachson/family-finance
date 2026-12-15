@@ -14226,6 +14226,26 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
+
+/* Mobile debt profile: keep all eight fields in a two-column, four-row grid. */
+@media(max-width:760px){
+  #debtManagementView .debt-usd-profile-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  #debtManagementView .debt-usd-profile-field{
+    min-width:0;
+  }
+  #debtManagementView .debt-usd-table tbody td:nth-child(2){
+    color:#28658f !important;
+    font-weight:700 !important;
+  }
+  #debtManagementView .debt-usd-table tbody td:nth-child(3){
+    color:#16a34a !important;
+    font-weight:700 !important;
+  }
+}
+
 /* Mobile debt installment pagination: prevent double-tap zoom on repeated taps. */
 @media(max-width:760px){
   #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination,
