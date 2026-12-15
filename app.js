@@ -1937,7 +1937,8 @@ function renderDebtUsdSummary(){
   ['សេវាវីងសរុប',debtUsdMoney(totals.wing_fee),''],
   ['ជោគជ័យសរុប',successCount+' លើក','success'],
   ['មិនទាន់បានបង់សរុប',pendingCount+' លើក','pending'],
-  ['ប្រាក់ដើមនៅជំពាក់',debtUsdMoney(outstandingBalance),'outstanding']
+  ['ប្រាក់ដើមនៅជំពាក់',debtUsdMoney(outstandingBalance),'outstanding'],
+  ['ចំនួនទឹកប្រាក់ដើមកម្ចី',debtUsdMoney(11760),'principal']
  ];
  $('debtUsdSummaryGrid').innerHTML=cards.map(([label,value,type])=>'<article class="debt-usd-summary-item'+(type?' is-'+type:'')+'"><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
 }
