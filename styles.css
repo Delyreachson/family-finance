@@ -14000,3 +14000,16 @@ html.data-loading .app-loading-screen{display:flex}
   #debtManagementView .debt-usd-table th:nth-child(9),
   #debtManagementView .debt-usd-table td:nth-child(9){width:15% !important;}
 }
+
+
+/* Debt schedule desktop: center every data column and emphasize total payment. */
+@media (min-width:761px){
+  #debtManagementView .debt-usd-table thead th,
+  #debtManagementView .debt-usd-table tbody td{
+    text-align:center !important;
+  }
+  #debtManagementView .debt-usd-table tbody td:nth-child(3){
+    color:#16a34a !important;
+    font-weight:700 !important;
+  }
+}
