@@ -1906,7 +1906,7 @@ async function loadDebtUsdInstallments(){
   debtUsdInstallments=seeded.data||[];
  }
  // Preserve each installment's total exactly as stored in the repayment schedule.
- debtUsdPage=1;renderDebtUsdInstallments();
+ renderDebtUsdInstallments();
 }
 function renderDebtUsdSummary(){
  const installments=debtUsdSelectedLoanId?debtUsdInstallments:[];
