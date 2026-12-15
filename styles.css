@@ -14128,3 +14128,7 @@ html.data-loading .app-loading-screen{display:flex}
 #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-pending>strong{color:#c2410c}
 :root[data-theme="dark"] #debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dd:nth-child(n),
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item>strong{filter:brightness(1.2)}
+
+/* Highlight the calculated outstanding balance in the debt summary. */
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-outstanding>strong{color:#2563eb}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-outstanding>strong{color:#8ab4ff}
