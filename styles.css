@@ -13878,3 +13878,30 @@ html.data-loading .app-loading-screen{display:flex}
     white-space:nowrap;
   }
 }
+
+
+/* Debt schedule desktop: center the action controls within the actual table cell. */
+@media (min-width:761px){
+  #debtManagementView .debt-usd-table th:nth-child(9){
+    text-align:center !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions{
+    display:table-cell !important;
+    box-sizing:border-box;
+    text-align:center !important;
+    vertical-align:middle;
+    padding-left:4px;
+    padding-right:4px;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions > .category-actions{
+    display:flex !important;
+    width:max-content;
+    max-width:100%;
+    align-items:center;
+    justify-content:center !important;
+    gap:6px;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    float:none !important;
+  }
+}
