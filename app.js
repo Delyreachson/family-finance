@@ -1927,6 +1927,7 @@ function renderDebtUsdSummary(){
  // Outstanding balance = total scheduled payments minus the fixed payment amount for each successful installment.
  const outstandingBalance=Math.max(0,totals.total_due-(DEBT_USD_FIXED_TOTAL_DUE*successCount));
  const cards=[
+  ['រយៈពេលបង់គិតជាឆ្នាំ','6 ឆ្នាំ','duration'],
   ['ប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.total_due),'total'],
   ['ប្រាក់ដែលបានបង់សរុប',debtUsdMoney(successCount*DEBT_USD_FIXED_TOTAL_DUE),'paid'],
   ['ចំនួនខែមិនទាន់បង់',(72-successCount)+' ខែ','unpaid-months'],
