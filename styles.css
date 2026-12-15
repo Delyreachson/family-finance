@@ -14256,3 +14256,7 @@ html.data-loading .app-loading-screen{display:flex}
     -webkit-tap-highlight-color:transparent;
   }
 }
+
+
+/* Debt repayment schedule: emphasize data in the eight requested columns on desktop and mobile. */
+#debtManagementView .debt-usd-table tbody td:nth-child(-n+8){font-weight:700}
