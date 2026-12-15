@@ -14540,12 +14540,12 @@ html.data-loading .app-loading-screen{display:flex}
   background:var(--surface);
  }
  #debtManagementView #familyLoanView .family-loan-profile-grid dt{
-  font-size:10px;
+  font-size:12px;
   line-height:1.35;
   overflow-wrap:anywhere;
  }
  #debtManagementView #familyLoanView .family-loan-profile-grid dd{
-  font-size:11px;
+  font-size:13px;
   line-height:1.4;
   overflow-wrap:anywhere;
  }
@@ -14559,12 +14559,12 @@ html.data-loading .app-loading-screen{display:flex}
   background:var(--surface);
  }
  #debtManagementView #familyLoanView .family-loan-summary-grid span{
-  font-size:10px;
+  font-size:12px;
   line-height:1.4;
   overflow-wrap:anywhere;
  }
  #debtManagementView #familyLoanView .family-loan-summary-grid strong{
-  font-size:12px;
+  font-size:14px;
   line-height:1.4;
   overflow-wrap:anywhere;
  }
@@ -14615,8 +14615,8 @@ html.data-loading .app-loading-screen{display:flex}
 @media(max-width:380px){
  #debtManagementView #familyLoanView .family-loan-profile-grid{gap:4px}
  #debtManagementView #familyLoanView .family-loan-profile-grid>div{padding:7px 4px}
- #debtManagementView #familyLoanView .family-loan-profile-grid dt{font-size:9px}
- #debtManagementView #familyLoanView .family-loan-profile-grid dd{font-size:10px}
+ #debtManagementView #familyLoanView .family-loan-profile-grid dt{font-size:11px}
+ #debtManagementView #familyLoanView .family-loan-profile-grid dd{font-size:12px}
  #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions{gap:4px}
  #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-edit-btn,
  #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-delete-btn{min-width:44px;padding:6px}
