@@ -1928,6 +1928,7 @@ function renderDebtUsdSummary(){
  const outstandingBalance=Math.max(0,totals.total_due-(DEBT_USD_FIXED_TOTAL_DUE*successCount));
  const cards=[
   ['ប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.total_due),'total'],
+  ['ប្រាក់ដែលបានបង់សរុប',debtUsdMoney(successCount*DEBT_USD_FIXED_TOTAL_DUE),'paid'],
   ['ថ្លៃសេវាត្រូវបង់សរុប',debtUsdMoney(totals.service_fee_due),''],
   ['ការប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.interest_due),''],
   ['ប្រាក់ដើមត្រូវបង់សរុប',debtUsdMoney(totals.principal_due),''],
