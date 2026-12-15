@@ -14086,3 +14086,20 @@ html.data-loading .app-loading-screen{display:flex}
     width:13% !important;
   }
 }
+
+
+/* Debt Type 1: separate all-loan payment totals and status counts into a responsive panel. */
+#debtManagementView .debt-usd-summary{margin:0 0 12px;padding:14px;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);overflow:hidden}
+#debtManagementView .debt-usd-summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:var(--text-main)}
+#debtManagementView .debt-usd-summary-head>strong{font-size:15px;font-weight:800}
+#debtManagementView .debt-usd-summary-head>.muted{font-size:11px}
+#debtManagementView .debt-usd-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#debtManagementView .debt-usd-summary-item{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:76px;padding:11px 12px;border:1px solid var(--border-main);border-radius:10px;background:var(--surface-soft)}
+#debtManagementView .debt-usd-summary-item>span{color:var(--text-muted);font-size:12px;font-weight:700;line-height:1.45}
+#debtManagementView .debt-usd-summary-item>strong{color:var(--text-main);font-size:16px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#debtManagementView .debt-usd-summary-item.is-total>strong,#debtManagementView .debt-usd-summary-item.is-success>strong{color:#16834a}
+#debtManagementView .debt-usd-summary-item.is-pending>strong{color:#b7791f}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-item.is-total>strong,:root[data-theme="dark"] #debtManagementView .debt-usd-summary-item.is-success>strong{color:#7de0aa}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-item.is-pending>strong{color:#f4c66a}
+@media(max-width:900px){#debtManagementView .debt-usd-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#debtManagementView .debt-usd-summary{padding:12px}#debtManagementView .debt-usd-summary-head{align-items:flex-start;flex-direction:column;gap:3px}#debtManagementView .debt-usd-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#debtManagementView .debt-usd-summary-item{min-height:70px;padding:9px 10px}#debtManagementView .debt-usd-summary-item>span{font-size:11px}#debtManagementView .debt-usd-summary-item>strong{font-size:14px}}
