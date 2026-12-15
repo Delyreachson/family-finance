@@ -14621,3 +14621,56 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-edit-btn,
  #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-delete-btn{min-width:44px;padding:6px}
 }
+
+
+/* CAR LOAN summary: give every card label and value its own text color.
+   Text-only styling; preserve existing card surfaces, borders, spacing and layout. */
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(1)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(1)>strong{color:#28658f!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(2)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(2)>strong{color:#16834a!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(3)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(3)>strong{color:#7c3aed!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(4)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(4)>strong{color:#0f766e!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(5)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(5)>strong{color:#b45309!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(6)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(6)>strong{color:#2563eb!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(7)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(7)>strong{color:#0e7490!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(8)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(8)>strong{color:#4f46e5!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(9)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(9)>strong{color:#15803d!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(10)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(10)>strong{color:#c2410c!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(11)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(11)>strong{color:#1d4ed8!important}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>strong{color:#0f766e!important}
+
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(1)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(1)>strong{color:#8ab4d8!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(2)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(2)>strong{color:#7de0aa!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(3)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(3)>strong{color:#c4a5fd!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(4)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(4)>strong{color:#5eead4!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(5)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(5)>strong{color:#fbbf24!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(6)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(6)>strong{color:#93c5fd!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(7)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(7)>strong{color:#67e8f9!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(8)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(8)>strong{color:#a5b4fc!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(9)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(9)>strong{color:#86efac!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(10)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(10)>strong{color:#fdba74!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(11)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(11)>strong{color:#93c5fd!important}
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>span,
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>strong{color:#5eead4!important}
