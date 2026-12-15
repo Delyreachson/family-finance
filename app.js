@@ -1925,13 +1925,13 @@ function renderDebtUsdSummary(){
  const successCount=installments.filter(row=>row.payment_status==='success').length;
  const pendingCount=installments.filter(row=>row.payment_status!=='success').length;
  const cards=[
-  ['ប្រាក់សរុបត្រូវបង់',debtUsdMoney(totals.total_due),'total'],
-  ['ថ្លៃសេវាត្រូវបង់',debtUsdMoney(totals.service_fee_due),''],
-  ['ការប្រាក់ត្រូវបង់',debtUsdMoney(totals.interest_due),''],
-  ['ប្រាក់ដើមត្រូវបង់',debtUsdMoney(totals.principal_due),''],
-  ['សេវាវីង',debtUsdMoney(totals.wing_fee),''],
-  ['ជោគជ័យ',successCount+' លើក','success'],
-  ['មិនទាន់បានបង់',pendingCount+' លើក','pending']
+  ['ប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.total_due),'total'],
+  ['ថ្លៃសេវាត្រូវបង់សរុប',debtUsdMoney(totals.service_fee_due),''],
+  ['ការប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.interest_due),''],
+  ['ប្រាក់ដើមត្រូវបង់សរុប',debtUsdMoney(totals.principal_due),''],
+  ['សេវាវីងសរុប',debtUsdMoney(totals.wing_fee),''],
+  ['ជោគជ័យសរុប',successCount+' លើក','success'],
+  ['មិនទាន់បានបង់សរុប',pendingCount+' លើក','pending']
  ];
  $('debtUsdSummaryGrid').innerHTML=cards.map(([label,value,type])=>'<article class="debt-usd-summary-item'+(type?' is-'+type:'')+'"><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
 }
