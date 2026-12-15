@@ -75,6 +75,7 @@
           <a href="#dashboardView" aria-current="page"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span class="sidebar-link-label">ទំព័រដើម</span></a>
           <a href="#transactionsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h13l-3-3"></path><path d="m20 7-3 3"></path><path d="M17 17H4l3 3"></path><path d="m4 17 3-3"></path></svg></span><span class="sidebar-link-label">ប្រតិបត្តិការ</span></a>
           <a href="#debtManagementView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.5.6L7 13"></path><path d="m7 14-2.5 2.5a2 2 0 0 0 0 3.5H13a3 3 0 0 0 2.1-.9l4.4-4.4a2 2 0 0 0-2.8-2.8L14 14"></path><circle cx="16" cy="5" r="3"></circle></svg></span><span class="sidebar-link-label">ព័ត៌មានកម្ចី</span></a>
+          <a href="#familyLoanView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3M9 11v5m6-5v5"></path></svg></span><span class="sidebar-link-label">FAMILY LOAN</span></a>
           <a href="#savingsGoalsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 8.5A7.5 7.5 0 0 0 6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2.2a7.5 7.5 0 0 0 13.3-5"></path><path d="M7 7 5 4"></path><circle cx="16" cy="11" r="1"></circle><path d="M20 5v4h-4"></path></svg></span><span class="sidebar-link-label">គោលដៅសន្សំ</span></a>
           <a href="#summaryView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span class="sidebar-link-label">សង្ខេបសរុប</span></a>
         <a href="#categoriesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span class="sidebar-link-label">ប្រភេទចំណូល/ចំណាយ</span></a>
@@ -96,6 +97,7 @@
         <button id="mobileMoreToggle" type="button" aria-expanded="false" aria-controls="mobileMoreMenu" aria-label="បង្ហាញ Menu បន្ថែម"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle></svg></span><span>ការកំណត់</span></button>
       </nav>
       <nav id="mobileMoreMenu" class="mobile-more-menu hidden" aria-label="Menu បន្ថែម">
+        <a href="#familyLoanView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span> FAMILY LOAN</a>
         <a href="#summaryView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span> សង្ខេបសរុប</a>
         <a href="#categoriesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span> ប្រភេទចំណូល/ចំណាយ</a>
         <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
@@ -231,7 +233,33 @@
         </section>
       </section>
 
-      <section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
+      
+      <section id="familyLoanView" class="app-view hidden" data-feature-name="FAMILY LOAN" data-feature-created="2026-12-15">
+        <section class="panel family-loan-panel" aria-labelledby="familyLoanTitle">
+          <div class="panel-head"><div><div class="eyebrow">FAMILY LOAN</div><h3 id="familyLoanTitle">កម្ចីសម្រាប់គ្រួសារ</h3><p class="muted">គ្រប់គ្រងព័ត៌មានអ្នកខ្ចី និងកាលវិភាគបង់ប្រាក់ជាប្រាក់រៀល (៛)។</p></div><button id="familyLoanNewBtn" class="btn btn-primary" type="button">＋ បន្ថែមព័ត៌មានកម្ចី</button></div>
+          <section class="family-loan-profile">
+            <div class="family-loan-subhead"><div><strong>ព័ត៌មានអ្នកខ្ចី និងព័ត៌មានកម្ចី</strong><span id="familyLoanCount" class="muted">0 កម្ចី</span></div><label>ជ្រើសរើសកម្ចី<select id="familyLoanSelect" aria-label="ជ្រើសរើសកម្ចី"><option value="">មិនទាន់មានកម្ចី</option></select></label></div>
+            <div id="familyLoanDetails" class="family-loan-details"><p class="muted">មិនទាន់មានព័ត៌មានកម្ចីទេ។ ចុច «បន្ថែមព័ត៌មានកម្ចី» ដើម្បីចាប់ផ្តើម។</p></div>
+          </section>
+          <section class="family-loan-summary">
+            <div class="family-loan-subhead"><strong>សរុបប្រាក់ត្រូវបង់</strong><span class="muted">ការគណនាសរុបនឹងបន្ថែមនៅដំណាក់កាលបន្ទាប់</span></div>
+            <div id="familyLoanSummary" class="family-loan-summary-grid">
+              <article><span>ទឹកប្រាក់ទូទាត់សងសរុប</span><strong>មិនទាន់គណនា</strong></article>
+              <article><span>ប្រាក់ដើមត្រូវបង់សរុប</span><strong>មិនទាន់គណនា</strong></article>
+              <article><span>ការប្រាក់ត្រូវបង់សរុប</span><strong>មិនទាន់គណនា</strong></article>
+              <article><span>ជោគជ័យសរុប</span><strong>0 លើក</strong></article>
+              <article><span>មិនទាន់បានបង់សរុប</span><strong>0 លើក</strong></article>
+            </div>
+          </section>
+          <section class="family-loan-schedule">
+            <div class="family-loan-subhead"><div><strong>តារាងកាលវិភាគបង់ប្រាក់</strong><p id="familyLoanSelected" class="muted">សូមជ្រើសរើសព័ត៌មានកម្ចីមួយ</p></div><button id="familyLoanAddPaymentBtn" class="btn btn-primary" type="button" disabled>＋ បន្ថែមជួរបង់ប្រាក់</button></div>
+            <div class="table-wrap family-loan-table-wrap"><table class="transactions-table family-loan-table"><thead><tr><th>ល.រ</th><th>កាលបរិច្ឆេទបង់ប្រាក់</th><th>ប្រាក់ដើមត្រូវបង់</th><th>ការប្រាក់ត្រូវបង់</th><th>ស្ថានភាព</th><th>សកម្មភាព</th></tr></thead><tbody id="familyLoanInstallmentRows"><tr><td colspan="6" class="empty">សូមជ្រើសរើសព័ត៌មានកម្ចីជាមុនសិន។</td></tr></tbody></table></div>
+            <nav id="familyLoanPagination" class="transaction-pagination" aria-label="Pagination FAMILY LOAN"></nav>
+          </section>
+        </section>
+      </section>
+
+<section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
         <section class="panel annual-panel"><div class="panel-head"><div><div class="eyebrow">ANNUAL OVERVIEW</div><h3>សង្ខេបរបាយការណ៍ប្រចាំឆ្នាំ</h3></div><label class="annual-year-filter" for="annualYearFilter">ជ្រើសរើសឆ្នាំ<div class="report-period-segmented annual-year-segmented"><button class="report-period-step" type="button" data-annual-year-step="-1" aria-label="ឆ្នាំមុន">‹</button><span class="report-period-value"><select id="annualYearFilter" aria-label="ជ្រើសរើសឆ្នាំសម្រាប់សង្ខេបប្រចាំឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></span><button class="report-period-step" type="button" data-annual-year-step="1" aria-label="ឆ្នាំបន្ទាប់">›</button></div></label></div><div class="stats annual-stats"><article class="stat income"><span>ចំណូលសរុបប្រចាំឆ្នាំ</span><strong id="yearIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយសរុបប្រចាំឆ្នាំ</span><strong id="yearExpense">0 ៛</strong></article><article class="stat balance"><span>ទឹកប្រាក់នៅសល់ក្នុងឆ្នាំ</span><strong id="yearBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំឆ្នាំ</span><strong id="yearRecordCount">0 ប្រតិបត្តិការ</strong></article></div></section>
 
         <section class="dashboard-reports summary-reports" aria-label="របាយការណ៍ហិរញ្ញវត្ថុ">
