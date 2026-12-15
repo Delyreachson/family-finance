@@ -13978,3 +13978,25 @@ html.data-loading .app-loading-screen{display:flex}
     padding:4px 5px;
   }
 }
+
+/* Debt schedule desktop: add breathing room between row number and payment date headers. */
+@media (min-width:761px){
+  #debtManagementView .debt-usd-table th:nth-child(1),
+  #debtManagementView .debt-usd-table td:nth-child(1){width:5% !important;}
+  #debtManagementView .debt-usd-table th:nth-child(2),
+  #debtManagementView .debt-usd-table td:nth-child(2){width:15% !important;}
+  #debtManagementView .debt-usd-table th:nth-child(3),
+  #debtManagementView .debt-usd-table td:nth-child(3),
+  #debtManagementView .debt-usd-table th:nth-child(4),
+  #debtManagementView .debt-usd-table td:nth-child(4),
+  #debtManagementView .debt-usd-table th:nth-child(5),
+  #debtManagementView .debt-usd-table td:nth-child(5),
+  #debtManagementView .debt-usd-table th:nth-child(6),
+  #debtManagementView .debt-usd-table td:nth-child(6){width:11% !important;}
+  #debtManagementView .debt-usd-table th:nth-child(7),
+  #debtManagementView .debt-usd-table td:nth-child(7){width:12% !important;}
+  #debtManagementView .debt-usd-table th:nth-child(8),
+  #debtManagementView .debt-usd-table td:nth-child(8){width:9% !important;}
+  #debtManagementView .debt-usd-table th:nth-child(9),
+  #debtManagementView .debt-usd-table td:nth-child(9){width:15% !important;}
+}
