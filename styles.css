@@ -14103,3 +14103,28 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-item.is-pending>strong{color:#f4c66a}
 @media(max-width:900px){#debtManagementView .debt-usd-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#debtManagementView .debt-usd-summary{padding:12px}#debtManagementView .debt-usd-summary-head{align-items:flex-start;flex-direction:column;gap:3px}#debtManagementView .debt-usd-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#debtManagementView .debt-usd-summary-item{min-height:70px;padding:9px 10px}#debtManagementView .debt-usd-summary-item>span{font-size:11px}#debtManagementView .debt-usd-summary-item>strong{font-size:14px}}
+
+
+/* Debt profile and payment summary: neutral card surfaces with distinct readable value colors. */
+#debtManagementView .debt-usd-profile-field,
+#debtManagementView .debt-usd-summary-item{
+  background:var(--surface) !important;
+}
+#debtManagementView .debt-usd-profile-field dd{font-weight:750}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(1) dd{color:#28658f}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(2) dd{color:#0f766e}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(3) dd{color:#7c3aed}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(4) dd{color:#b45309}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(5) dd{color:#2563eb}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(6) dd{color:#16834a}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(7) dd{color:#0f766e}
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field:nth-child(8) dd{color:#7c3aed}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(2)>strong{color:#28658f}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(3)>strong{color:#7c3aed}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(4)>strong{color:#0f766e}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(5)>strong{color:#b45309}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-total>strong,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-success>strong{color:#16834a}
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-pending>strong{color:#c2410c}
+:root[data-theme="dark"] #debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dd:nth-child(n),
+:root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item>strong{filter:brightness(1.2)}
