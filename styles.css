@@ -14132,3 +14132,95 @@ html.data-loading .app-loading-screen{display:flex}
 /* Highlight the calculated outstanding balance in the debt summary. */
 #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-outstanding>strong{color:#2563eb}
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item.is-outstanding>strong{color:#8ab4ff}
+
+
+/* Mobile-only debt profile heading and repayment pagination refinements. */
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-profile-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #debtManagementView .debt-usd-profile-heading > strong {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  #debtManagementView .debt-usd-loan-actions {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+  }
+
+  #debtManagementView .debt-usd-loan-actions .category-edit-btn,
+  #debtManagementView .debt-usd-loan-actions .category-delete-btn {
+    min-height: 29px !important;
+    padding: 4px 6px !important;
+    gap: 3px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination .pagination-info {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination button {
+    min-width: 68px !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    border: 1px solid #3288bd !important;
+    border-radius: 8px !important;
+    background: #176b9f !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination button:disabled {
+    opacity: .42 !important;
+  }
+
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-page-indicator {
+    color: #1459a6 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+
+  :root[data-theme="dark"] #debtManagementView #debtUsdInstallmentPagination .debt-usd-page-indicator {
+    color: #9dccff !important;
+  }
+}
