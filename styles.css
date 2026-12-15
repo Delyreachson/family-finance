@@ -14531,7 +14531,7 @@ html.data-loading .app-loading-screen{display:flex}
   white-space:nowrap;
  }
  #debtManagementView #familyLoanView .family-loan-profile-grid{
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:6px;
  }
  #debtManagementView #familyLoanView .family-loan-profile-grid>div{
@@ -14550,7 +14550,7 @@ html.data-loading .app-loading-screen{display:flex}
   overflow-wrap:anywhere;
  }
  #debtManagementView #familyLoanView .family-loan-summary-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:7px;
  }
  #debtManagementView #familyLoanView .family-loan-summary-grid article{
