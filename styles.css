@@ -14268,7 +14268,7 @@ html.data-loading .app-loading-screen{display:flex}
 
 
 /* FAMILY LOAN: independent KHR-only loan management, aligned with the existing loan panel. */
-#familyLoanView .family-loan-panel{margin-top:12px}
+#debtManagementView .family-loan-panel{margin-top:14px}
 #familyLoanView .family-loan-profile,#familyLoanView .family-loan-summary,#familyLoanView .family-loan-schedule{margin:0 0 14px;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);overflow:hidden}
 #familyLoanView .family-loan-subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--border-main);background:var(--surface-soft)}
 #familyLoanView .family-loan-subhead>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
@@ -14293,14 +14293,10 @@ html.data-loading .app-loading-screen{display:flex}
 #familyLoanView .family-loan-table th:nth-child(3),#familyLoanView .family-loan-table th:nth-child(4){width:19%}
 #familyLoanView .family-loan-table th:nth-child(5){width:15%}
 #familyLoanView .family-loan-table th:nth-child(6){width:21%}
-#familyLoanView #familyLoanPagination{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;margin:0;padding:14px 12px 12px;border-top:1px solid var(--border-main);text-align:center}
-#familyLoanView #familyLoanPagination .pagination-info{width:100%;text-align:center}
-#familyLoanView #familyLoanPagination .pagination-controls{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;width:100%}
-#familyLoanView #familyLoanPagination .pagination-controls button{min-width:34px}
 @media(max-width:900px){#familyLoanView .family-loan-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#familyLoanView .family-loan-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- #familyLoanView .family-loan-panel>.panel-head{align-items:flex-start;flex-direction:column;gap:12px}
- #familyLoanView .family-loan-panel>.panel-head>.btn{width:100%}
+ #debtManagementView .family-loan-panel>.panel-head{align-items:flex-start;flex-direction:column;gap:12px}
+ #debtManagementView .family-loan-panel>.panel-head>.btn{width:100%}
  #familyLoanView .family-loan-subhead{align-items:flex-start;flex-direction:column}
  #familyLoanView .family-loan-subhead label{display:grid;width:100%;gap:5px}
  #familyLoanView .family-loan-subhead select{width:100%;min-width:0}

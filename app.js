@@ -1996,13 +1996,13 @@ $('debtUsdInstallmentRows').addEventListener('click',async event=>{
  const {error}=await db.from('debt_type_one_installments').delete().eq('id',id);if(error){showToast('មិនអាចលុបជួរបង់ប្រាក់បានទេ៖ '+error.message,true);return}showToast('បានលុបជួរបង់ប្រាក់រួចរាល់។');await loadDebtUsdInstallments();
 });
 $('debtUsdInstallmentPagination').addEventListener('click',event=>{const button=event.target.closest('[data-debt-usd-page]');if(!button||button.disabled)return;const page=Number(button.dataset.debtUsdPage);if(Number.isInteger(page)&&page>=1){debtUsdPage=page;renderDebtUsdInstallments()}});
-window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='debtManagementView')void loadDebtUsd()});
+window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='debtManagementView'){void loadDebtUsd();void loadFamilyLoans()}});
 window.addEventListener('resize',()=>{if(document.querySelector('#debtManagementView:not(.hidden)')){debtUsdPage=1;renderDebtUsdInstallments()}});
 
 
 
 // FAMILY LOAN: independent KHR-only borrower profiles and manually entered repayment rows.
-let familyLoans=[],familyLoanInstallments=[],familyLoanSelectedId=null,familyLoanPage=1,familyLoanLoadPromise=null;
+let familyLoans=[],familyLoanInstallments=[],familyLoanSelectedId=null,familyLoanLoadPromise=null;
 const familyLoanMoney=value=>new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(value)||0)+' ៛';
 function familyLoanDateLabel(value){if(!value)return '—';const d=new Date(String(value).slice(0,10)+'T00:00:00');return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('km-KH',{day:'2-digit',month:'long',year:'numeric'}).format(d)}
 async function loadFamilyLoans(){
@@ -2038,14 +2038,14 @@ function renderFamilyLoans(){
   ['កាលបរិច្ឆេទកម្ចី',familyLoanDateLabel(loan.loan_date)],['កាលបរិច្ឆេទបញ្ចប់កម្ចី',familyLoanDateLabel(loan.loan_end_date)],
   ['លេខសម្គាល់កម្ចី',loan.loan_identifier]
  ];
- $('familyLoanDetails').innerHTML='<div class="family-loan-profile-heading"><strong>ព័ត៌មានអ្នកខ្ចី</strong><div class="debt-usd-loan-actions"><button type="button" class="category-edit-btn" data-family-loan-edit="'+loan.id+'">✎ កែ</button><button type="button" class="category-delete-btn" data-family-loan-delete="'+loan.id+'">លុប</button></div></div><dl class="family-loan-profile-grid">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
+ $('familyLoanDetails').innerHTML='<div class="family-loan-profile-heading"><strong>ព័ត៌មានអ្នកខ្ចី</strong><div class="debt-usd-loan-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-loan-edit="'+loan.id+'">✎ កែ</button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-loan-delete="'+loan.id+'">លុប</button></div></div><dl class="family-loan-profile-grid">'+fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('')+'</dl>';
 }
 async function loadFamilyLoanInstallments(){
  if(!familyLoanSelectedId){familyLoanInstallments=[];renderFamilyLoanInstallments();return}
  $('familyLoanInstallmentRows').innerHTML='<tr><td colspan="6" class="empty">កំពុងផ្ទុកកាលវិភាគបង់ប្រាក់...</td></tr>';
  const {data,error}=await db.from('family_loan_installments').select('id,loan_id,installment_number,payment_date,principal_due,interest_due,payment_status').eq('loan_id',familyLoanSelectedId).order('installment_number',{ascending:true});
  if(error){$('familyLoanInstallmentRows').innerHTML='<tr><td colspan="6" class="empty">មិនអាចផ្ទុកតារាងបានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
- familyLoanInstallments=data||[];familyLoanPage=1;renderFamilyLoanInstallments();
+ familyLoanInstallments=data||[];renderFamilyLoanInstallments();
 }
 function renderFamilyLoanInstallments(){
  const loan=familyLoans.find(item=>item.id===familyLoanSelectedId);
@@ -2057,20 +2057,11 @@ function renderFamilyLoanInstallments(){
   ['ទឹកប្រាក់ទូទាត់សងសរុប','មិនទាន់គណនា'],['ប្រាក់ដើមត្រូវបង់សរុប','មិនទាន់គណនា'],
   ['ការប្រាក់ត្រូវបង់សរុប','មិនទាន់គណនា'],['ជោគជ័យសរុប',success+' លើក'],['មិនទាន់បានបង់សរុប',pending+' លើក']
  ].map(([label,value])=>'<article><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
- const perPage=getResponsivePaginationPageSize(),pages=Math.max(1,Math.ceil(familyLoanInstallments.length/perPage));
- familyLoanPage=Math.min(familyLoanPage,pages);
- const start=(familyLoanPage-1)*perPage,rows=familyLoanInstallments.slice(start,start+perPage);
- $('familyLoanInstallmentRows').innerHTML=rows.length?rows.map((row,index)=>'<tr>'+
-  '<td data-label="ល.រ">'+(start+index+1)+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+familyLoanDateLabel(row.payment_date)+'</td>'+
+ $('familyLoanInstallmentRows').innerHTML=familyLoanInstallments.length?familyLoanInstallments.map((row,index)=>'<tr>'+
+  '<td data-label="ល.រ">'+(index+1)+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+familyLoanDateLabel(row.payment_date)+'</td>'+
   '<td data-label="ប្រាក់ដើមត្រូវបង់">'+familyLoanMoney(row.principal_due)+'</td><td data-label="ការប្រាក់ត្រូវបង់">'+familyLoanMoney(row.interest_due)+'</td>'+
   '<td data-label="ស្ថានភាព"><span class="debt-usd-status '+(row.payment_status==='success'?'success':'pending')+'">'+(row.payment_status==='success'?'ជោគជ័យ':'មិនទាន់បានបង់')+'</span></td>'+
-  '<td data-label="សកម្មភាព" class="category-table-actions"><div class="category-actions"><button type="button" class="category-edit-btn" data-family-installment-edit="'+row.id+'">កែ</button><button type="button" class="category-delete-btn" data-family-installment-delete="'+row.id+'">លុប</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូល។</td></tr>';
- const pager=$('familyLoanPagination');
- if(familyLoanInstallments.length>perPage){
-  const first=Math.max(1,familyLoanPage-2),last=Math.min(pages,first+4);
-  const buttons=Array.from({length:last-first+1},(_,i)=>{const p=first+i;return '<button type="button" class="pagination-page'+(p===familyLoanPage?' active':'')+'" data-family-loan-page="'+p+'">'+p+'</button>'}).join('');
-  pager.innerHTML='<span class="pagination-info">បង្ហាញ '+(start+1)+'–'+Math.min(start+perPage,familyLoanInstallments.length)+' ក្នុង '+familyLoanInstallments.length+' ជួរ</span><div class="pagination-controls"><button type="button" class="pagination-nav" data-family-loan-page="'+(familyLoanPage-1)+'" '+(familyLoanPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-family-loan-page="'+(familyLoanPage+1)+'" '+(familyLoanPage===pages?'disabled':'')+'>បន្ទាប់</button></div>';
- }else pager.innerHTML='';
+  '<td data-label="សកម្មភាព" class="category-table-actions"><div class="category-actions"><button type="button" class="category-edit-btn debt-usd-action-edit" data-family-installment-edit="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>កែ</span></button><button type="button" class="category-delete-btn debt-usd-action-delete" data-family-installment-delete="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>លុប</span></button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូល។</td></tr>';
 }
 function openFamilyLoanForm(loan=null){
  const modal=openCategoryModal(loan?'កែប្រែព័ត៌មាន FAMILY LOAN':'បន្ថែមព័ត៌មាន FAMILY LOAN','<form id="familyLoanForm" class="form-grid">'+
@@ -2141,9 +2132,6 @@ $('familyLoanInstallmentRows').addEventListener('click',async event=>{
  if(!await showSimpleConfirmation('បញ្ជាក់ការលុបជួរបង់ប្រាក់','តើអ្នកប្រាកដថាចង់លុបជួរបង់ប្រាក់លេខ '+row.installment_number+' មែនទេ?'))return;
  const {error}=await db.from('family_loan_installments').delete().eq('id',id);if(error){showToast('មិនអាចលុបជួរបង់ប្រាក់បានទេ៖ '+error.message,true);return}showToast('បានលុបជួរបង់ប្រាក់រួចរាល់។');await loadFamilyLoanInstallments();
 });
-$('familyLoanPagination').addEventListener('click',event=>{const button=event.target.closest('[data-family-loan-page]');if(!button||button.disabled)return;const page=Number(button.dataset.familyLoanPage);if(Number.isInteger(page)&&page>=1){familyLoanPage=page;renderFamilyLoanInstallments()}});
-window.addEventListener('family-finance:viewchange',event=>{if(event.detail==='familyLoanView')void loadFamilyLoans()});
-window.addEventListener('resize',()=>{if(document.querySelector('#familyLoanView:not(.hidden)')){familyLoanPage=1;renderFamilyLoanInstallments()}});
 
 // Savings Goals: manual deposits and allocations from existing INCOME transactions.
 function savingsMoney(value,currency='KHR'){
