@@ -1910,16 +1910,17 @@ async function loadDebtUsdInstallments(){
 }
 function renderDebtUsdSummary(){
  const installments=debtUsdSelectedLoanId?debtUsdInstallments:[];
+ const successfulInstallments=installments.filter(row=>row.payment_status==='success');
  const totals={
   total_due:installments.reduce((sum,row)=>sum+(Number(row.total_due)||0),0),
-  service_fee_due:installments.reduce((sum,row)=>sum+(Number(row.service_fee_due)||0),0),
-  interest_due:installments.reduce((sum,row)=>sum+(Number(row.interest_due)||0),0),
-  principal_due:installments.reduce((sum,row)=>sum+(Number(row.principal_due)||0),0),
-  wing_fee:installments.length*DEBT_USD_WING_FEE
+  service_fee_due:successfulInstallments.reduce((sum,row)=>sum+(Number(row.service_fee_due)||0),0),
+  interest_due:successfulInstallments.reduce((sum,row)=>sum+(Number(row.interest_due)||0),0),
+  principal_due:successfulInstallments.reduce((sum,row)=>sum+(Number(row.principal_due)||0),0),
+  wing_fee:successfulInstallments.length*DEBT_USD_WING_FEE
  };
- const successCount=installments.filter(row=>row.payment_status==='success').length;
+ const successCount=successfulInstallments.length;
  const unassignedCount=installments.filter(row=>!row.payment_status).length;
- const paidTotal=installments.filter(row=>row.payment_status==='success').reduce((sum,row)=>sum+(Number(row.total_due)||0),0);
+ const paidTotal=successfulInstallments.reduce((sum,row)=>sum+(Number(row.total_due)||0),0);
  // Remaining scheduled payments are calculated from the actual total for each successful installment.
  const outstandingBalance=Math.max(0,totals.total_due-paidTotal);
  const cards=[
