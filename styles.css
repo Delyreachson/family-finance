@@ -14224,3 +14224,15 @@ html.data-loading .app-loading-screen{display:flex}
     color: #9dccff !important;
   }
 }
+
+
+/* Mobile debt installment pagination: prevent double-tap zoom on repeated taps. */
+@media(max-width:760px){
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination,
+  #debtManagementView #debtUsdInstallmentPagination .debt-usd-compact-pagination button{
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+}
