@@ -13577,3 +13577,193 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView .debt-usd-table-wrap{overflow-x:auto}
  #debtManagementView .debt-usd-table{min-width:1120px}
 }
+
+
+
+/* Debt Type 1 USD repayment schedule: consistent desktop columns and readable mobile cards. */
+#debtManagementView .debt-usd-schedule{
+  min-width:0;
+}
+#debtManagementView .debt-usd-schedule > .debt-usd-subhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 12px;
+}
+#debtManagementView .debt-usd-schedule > .debt-usd-subhead > div{
+  min-width:0;
+}
+#debtManagementView .debt-usd-table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  border-radius:12px;
+}
+#debtManagementView .debt-usd-table{
+  width:100%;
+  min-width:1120px;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+#debtManagementView .debt-usd-table th,
+#debtManagementView .debt-usd-table td{
+  box-sizing:border-box;
+  padding:12px 9px;
+  vertical-align:middle;
+  line-height:1.45;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+#debtManagementView .debt-usd-table th:nth-child(1),
+#debtManagementView .debt-usd-table td:nth-child(1){width:6%;text-align:center;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(2),
+#debtManagementView .debt-usd-table td:nth-child(2){width:13%;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(3),
+#debtManagementView .debt-usd-table td:nth-child(3),
+#debtManagementView .debt-usd-table th:nth-child(4),
+#debtManagementView .debt-usd-table td:nth-child(4),
+#debtManagementView .debt-usd-table th:nth-child(5),
+#debtManagementView .debt-usd-table td:nth-child(5),
+#debtManagementView .debt-usd-table th:nth-child(6),
+#debtManagementView .debt-usd-table td:nth-child(6){width:10.5%;text-align:right;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(7),
+#debtManagementView .debt-usd-table td:nth-child(7){width:13%;text-align:right;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(8),
+#debtManagementView .debt-usd-table td:nth-child(8){width:12%;text-align:center;white-space:nowrap}
+#debtManagementView .debt-usd-table th:nth-child(9),
+#debtManagementView .debt-usd-table td:nth-child(9){width:14%;text-align:center;white-space:nowrap}
+#debtManagementView .debt-usd-table td.category-table-actions{
+  min-width:0;
+  padding-left:6px;
+  padding-right:6px;
+}
+#debtManagementView .debt-usd-table .category-table-actions .category-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  flex-wrap:nowrap;
+}
+#debtManagementView .debt-usd-table .category-table-actions .category-edit-btn,
+#debtManagementView .debt-usd-table .category-table-actions .category-delete-btn{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:52px;
+  min-height:34px;
+  padding:6px 7px;
+  white-space:nowrap;
+}
+#debtManagementView .debt-usd-table .category-table-actions .debt-usd-action-icon{
+  display:block;
+  width:14px;
+  height:14px;
+}
+@media(max-width:760px){
+  #debtManagementView .debt-usd-schedule > .debt-usd-subhead{
+    align-items:stretch;
+    flex-direction:column;
+    gap:9px;
+  }
+  #debtManagementView .debt-usd-schedule > .debt-usd-subhead > .btn{
+    width:100%;
+  }
+  #debtManagementView .debt-usd-table-wrap{
+    overflow:visible;
+    border:0;
+    background:transparent;
+  }
+  #debtManagementView .debt-usd-table{
+    display:block;
+    width:100%;
+    min-width:0;
+    table-layout:auto;
+    border:0;
+    border-collapse:separate;
+    border-spacing:0;
+    background:transparent;
+  }
+  #debtManagementView .debt-usd-table thead{
+    display:none;
+  }
+  #debtManagementView .debt-usd-table tbody{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    width:100%;
+  }
+  #debtManagementView .debt-usd-table tbody tr{
+    display:block;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    border:1px solid var(--border-main);
+    border-radius:12px;
+    background:var(--surface);
+    box-shadow:0 2px 8px rgba(20,40,60,.045);
+  }
+  #debtManagementView .debt-usd-table tbody td,
+  #debtManagementView .debt-usd-table tbody td.category-table-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    align-items:center;
+    gap:10px;
+    width:100%;
+    min-width:0;
+    padding:10px 12px;
+    border:0;
+    border-bottom:1px solid var(--border-main);
+    text-align:right;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  #debtManagementView .debt-usd-table tbody td:last-child{
+    border-bottom:0;
+  }
+  #debtManagementView .debt-usd-table tbody td::before{
+    content:attr(data-label);
+    display:block;
+    min-width:0;
+    color:var(--text-muted);
+    font-size:12px;
+    font-weight:700;
+    line-height:1.45;
+    text-align:left;
+    overflow-wrap:anywhere;
+  }
+  #debtManagementView .debt-usd-table tbody td.empty{
+    display:block;
+    padding:16px 12px;
+    text-align:center;
+  }
+  #debtManagementView .debt-usd-table tbody td.empty::before{
+    content:none;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-actions{
+    display:inline-flex;
+    width:auto;
+    justify-content:flex-end;
+    gap:6px;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-edit-btn,
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-delete-btn{
+    min-width:56px;
+    min-height:36px;
+    padding:7px 9px;
+  }
+  :root[data-theme="dark"] #debtManagementView .debt-usd-table tbody tr{
+    background:var(--surface);
+    box-shadow:none;
+  }
+  #debtManagementView #debtUsdInstallmentPagination{
+    padding:12px 8px;
+  }
+}
