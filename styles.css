@@ -14067,3 +14067,22 @@ html.data-loading .app-loading-screen{display:flex}
  #debtManagementView .debt-usd-table th:nth-child(9),#debtManagementView .debt-usd-table td:nth-child(9){width:9% !important}
  #debtManagementView .debt-usd-table th:nth-child(10),#debtManagementView .debt-usd-table td:nth-child(10){width:13% !important}
 }
+
+
+/* Debt schedule desktop: keep the outstanding-principal column on one line. */
+@media (min-width:761px){
+  #debtManagementView .debt-usd-table th:nth-child(8),
+  #debtManagementView .debt-usd-table td:nth-child(8){
+    white-space:nowrap !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+  }
+  #debtManagementView .debt-usd-table th:nth-child(8),
+  #debtManagementView .debt-usd-table td:nth-child(8){
+    width:12% !important;
+  }
+  #debtManagementView .debt-usd-table th:nth-child(2),
+  #debtManagementView .debt-usd-table td:nth-child(2){
+    width:13% !important;
+  }
+}
