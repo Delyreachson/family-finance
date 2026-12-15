@@ -14458,3 +14458,18 @@ html.data-loading .app-loading-screen{display:flex}
   border-color:#99515a;
  }
 }
+
+
+/* FAMILY LOAN: desktop profile in two rows of five; center and bold schedule table content. */
+@media(min-width:901px){
+ #debtManagementView #familyLoanView .family-loan-profile-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+ }
+}
+@media(min-width:761px){
+ #debtManagementView #familyLoanView .family-loan-table th,
+ #debtManagementView #familyLoanView .family-loan-table td{
+  text-align:center!important;
+  font-weight:700;
+ }
+}
