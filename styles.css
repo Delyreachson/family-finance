@@ -14495,3 +14495,129 @@ html.data-loading .app-loading-screen{display:flex}
   font-weight:700;
  }
 }
+
+
+/* FAMILY LOAN: mobile profile and summary card layout. */
+@media(max-width:760px){
+ #debtManagementView #familyLoanView .family-loan-profile-heading{
+  align-items:center;
+  flex-direction:row;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:nowrap;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-heading>strong{
+  min-width:0;
+  flex:1 1 auto;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 0 auto;
+  flex-wrap:nowrap;
+  gap:5px;
+  white-space:nowrap;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-edit-btn,
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-delete-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-width:48px;
+  min-height:34px;
+  padding:6px 8px;
+  white-space:nowrap;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div{
+  min-width:0;
+  padding:8px 6px;
+  background:var(--surface);
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-grid dt{
+  font-size:10px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-grid dd{
+  font-size:11px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+ }
+ #debtManagementView #familyLoanView .family-loan-summary-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+ }
+ #debtManagementView #familyLoanView .family-loan-summary-grid article{
+  min-width:0;
+  padding:9px 7px;
+  background:var(--surface);
+ }
+ #debtManagementView #familyLoanView .family-loan-summary-grid span{
+  font-size:10px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+ }
+ #debtManagementView #familyLoanView .family-loan-summary-grid strong{
+  font-size:12px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+ }
+ #debtManagementView #familyLoanView .family-loan-summary>.family-loan-subhead{
+  align-items:flex-start;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:5px;
+  text-align:left;
+ }
+ #debtManagementView #familyLoanView .family-loan-summary>.family-loan-subhead>*{
+  align-self:flex-start;
+  text-align:left;
+ }
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+1) dd,
+ #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+1) strong{color:#1677b8}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+2) dd,
+ #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+2) strong{color:#16845b}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+3) dd,
+ #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+3) strong{color:#a66a12}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+4) dd,
+ #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+4) strong{color:#7b61a8}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+5) dd,
+ #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+5) strong{color:#d05a55}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+6) dd{color:#087f8c}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+7) dd{color:#4864b0}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+8) dd{color:#a34d85}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+9) dd{color:#657b35}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+10) dd{color:#b05b2a}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article{background:var(--surface)}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+1) dd,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+1) strong{color:#70bfff}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+2) dd,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+2) strong{color:#68d6a2}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+3) dd,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+3) strong{color:#f0bd68}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+4) dd,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+4) strong{color:#c2a7f0}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+5) dd,
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-summary-grid article:nth-child(5n+5) strong{color:#ff938b}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+6) dd{color:#65d2dc}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+7) dd{color:#9bb0ff}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+8) dd{color:#ee9ccc}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+9) dd{color:#b7d77b}
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-profile-grid>div:nth-child(10n+10) dd{color:#f0a078}
+}
+@media(max-width:380px){
+ #debtManagementView #familyLoanView .family-loan-profile-grid{gap:4px}
+ #debtManagementView #familyLoanView .family-loan-profile-grid>div{padding:7px 4px}
+ #debtManagementView #familyLoanView .family-loan-profile-grid dt{font-size:9px}
+ #debtManagementView #familyLoanView .family-loan-profile-grid dd{font-size:10px}
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions{gap:4px}
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-edit-btn,
+ #debtManagementView #familyLoanView .family-loan-profile-heading .debt-usd-loan-actions .category-delete-btn{min-width:44px;padding:6px}
+}
