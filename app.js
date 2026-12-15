@@ -1918,7 +1918,6 @@ function renderDebtUsdSummary(){
   wing_fee:installments.length*DEBT_USD_WING_FEE
  };
  const successCount=installments.filter(row=>row.payment_status==='success').length;
- const pendingCount=installments.filter(row=>row.payment_status==='pending').length;
  const unassignedCount=installments.filter(row=>!row.payment_status).length;
  const paidTotal=installments.filter(row=>row.payment_status==='success').reduce((sum,row)=>sum+(Number(row.total_due)||0),0);
  // Remaining scheduled payments are calculated from the actual total for each successful installment.
@@ -1933,8 +1932,7 @@ function renderDebtUsdSummary(){
   ['ប្រាក់ដើមត្រូវបង់សរុប',debtUsdMoney(totals.principal_due),''],
   ['សេវាវីងសរុប',debtUsdMoney(totals.wing_fee),''],
   ['ជោគជ័យសរុប',successCount+' លើក','success'],
-  ['មិនទាន់បានបង់សរុប',pendingCount+' លើក','pending'],
-  ['មិនទាន់កំណត់ស្ថានភាព',unassignedCount+' លើក',''],
+  ['ស្ថានភាពមិនទាន់បង់សរុប',unassignedCount+' លើក',''],
   ['ប្រាក់ដើមនៅជំពាក់',debtUsdMoney(outstandingBalance),'outstanding'],
   ['ចំនួនទឹកប្រាក់ដើមកម្ចី',debtUsdMoney(11760),'principal']
  ];
