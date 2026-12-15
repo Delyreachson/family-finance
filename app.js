@@ -1929,6 +1929,7 @@ function renderDebtUsdSummary(){
  const cards=[
   ['ប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.total_due),'total'],
   ['ប្រាក់ដែលបានបង់សរុប',debtUsdMoney(successCount*DEBT_USD_FIXED_TOTAL_DUE),'paid'],
+  ['ចំនួនខែមិនទាន់បង់',(72-successCount)+' ខែ','unpaid-months'],
   ['ថ្លៃសេវាត្រូវបង់សរុប',debtUsdMoney(totals.service_fee_due),''],
   ['ការប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.interest_due),''],
   ['ប្រាក់ដើមត្រូវបង់សរុប',debtUsdMoney(totals.principal_due),''],
