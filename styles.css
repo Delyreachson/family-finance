@@ -14022,3 +14022,33 @@ html.data-loading .app-loading-screen{display:flex}
     font-weight:700 !important;
   }
 }
+
+
+/* Debt schedule: show one overall total row for all installments, not just the visible page. */
+#debtManagementView .debt-usd-table .debt-usd-summary-row td{
+  border-top:2px solid var(--border-main);
+  font-weight:800;
+}
+#debtManagementView .debt-usd-table .debt-usd-summary-title{
+  text-align:center !important;
+  white-space:nowrap;
+}
+#debtManagementView .debt-usd-table .debt-usd-summary-spacer{
+  background:transparent;
+}
+@media(max-width:760px){
+  #debtManagementView .debt-usd-table tbody .debt-usd-summary-row{
+    border:1.5px solid var(--border-main);
+    background:var(--surface);
+  }
+  #debtManagementView .debt-usd-table tbody .debt-usd-summary-row .debt-usd-summary-title{
+    display:block;
+    padding:10px 12px;
+    border-bottom:1px solid var(--border-main);
+    text-align:center !important;
+  }
+  #debtManagementView .debt-usd-table tbody .debt-usd-summary-row .debt-usd-summary-title::before,
+  #debtManagementView .debt-usd-table tbody .debt-usd-summary-row .debt-usd-summary-spacer{
+    display:none;
+  }
+}
