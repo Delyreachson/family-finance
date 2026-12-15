@@ -14013,3 +14013,12 @@ html.data-loading .app-loading-screen{display:flex}
     font-weight:700 !important;
   }
 }
+
+
+/* Debt schedule desktop: emphasize payment dates in the requested blue. */
+@media (min-width:761px){
+  #debtManagementView .debt-usd-table tbody td:nth-child(2){
+    color:#28658f !important;
+    font-weight:700 !important;
+  }
+}
