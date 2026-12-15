@@ -1924,6 +1924,8 @@ function renderDebtUsdSummary(){
  };
  const successCount=installments.filter(row=>row.payment_status==='success').length;
  const pendingCount=installments.filter(row=>row.payment_status!=='success').length;
+ // Outstanding balance = total scheduled payments minus the fixed payment amount for each successful installment.
+ const outstandingBalance=Math.max(0,totals.total_due-(DEBT_USD_FIXED_TOTAL_DUE*successCount));
  const cards=[
   ['ប្រាក់ត្រូវបង់សរុប',debtUsdMoney(totals.total_due),'total'],
   ['ថ្លៃសេវាត្រូវបង់សរុប',debtUsdMoney(totals.service_fee_due),''],
@@ -1931,7 +1933,8 @@ function renderDebtUsdSummary(){
   ['ប្រាក់ដើមត្រូវបង់សរុប',debtUsdMoney(totals.principal_due),''],
   ['សេវាវីងសរុប',debtUsdMoney(totals.wing_fee),''],
   ['ជោគជ័យសរុប',successCount+' លើក','success'],
-  ['មិនទាន់បានបង់សរុប',pendingCount+' លើក','pending']
+  ['មិនទាន់បានបង់សរុប',pendingCount+' លើក','pending'],
+  ['ប្រាក់ដើមនៅជំពាក់',debtUsdMoney(outstandingBalance),'outstanding']
  ];
  $('debtUsdSummaryGrid').innerHTML=cards.map(([label,value,type])=>'<article class="debt-usd-summary-item'+(type?' is-'+type:'')+'"><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
 }
