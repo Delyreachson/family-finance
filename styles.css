@@ -14683,3 +14683,16 @@ html.data-loading .app-loading-screen{display:flex}
 /* FAMILY LOAN installment table: highlight only the date and total-due values. */
 #debtManagementView #familyLoanView #familyLoanInstallmentRows td[data-label="កាលបរិច្ឆេទបង់ប្រាក់"]{color:#28658f!important}
 #debtManagementView #familyLoanView #familyLoanInstallmentRows td[data-label="ប្រាក់សរុបត្រូវបង់"]{color:#16a34a!important}
+
+
+/* Standardize CAR LOAN and FAMILY LOAN profile/summary card text at 16px on desktop and mobile. */
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dt,
+#debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dd,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item>span,
+#debtManagementView .debt-usd-summary-grid .debt-usd-summary-item>strong,
+#debtManagementView #familyLoanView .family-loan-profile-grid dt,
+#debtManagementView #familyLoanView .family-loan-profile-grid dd,
+#debtManagementView #familyLoanView .family-loan-summary-grid span,
+#debtManagementView #familyLoanView .family-loan-summary-grid strong{
+  font-size:16px!important;
+}
