@@ -16032,3 +16032,44 @@ html.data-loading .app-loading-screen{display:flex}
     margin-bottom: 12px !important;
   }
 }
+
+
+/* Dashboard SAVINGS PERIOD REPORT: fit all six columns within the panel on desktop. */
+@media (min-width: 761px) {
+  #dashboardView .dashboard-savings-report-panel .savings-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #dashboardView .dashboard-savings-report-panel .savings-report-table {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th,
+  #dashboardView .dashboard-savings-report-panel .savings-report-table td {
+    box-sizing: border-box;
+    padding: 11px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
+  }
+
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(1) { width: 6%; }
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(2) { width: 13%; }
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(3) { width: 15%; }
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(4) { width: 22%; }
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(5) { width: 20%; }
+  #dashboardView .dashboard-savings-report-panel .savings-report-table th:nth-child(6) { width: 24%; }
+
+  #dashboardView .dashboard-savings-report-panel .savings-report-table td.savings-amount {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
