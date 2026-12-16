@@ -15030,3 +15030,218 @@ html.data-loading .app-loading-screen{display:flex}
     flex: 0 0 13px;
   }
 }
+
+
+/* RECENT ACTIVITY: align the desktop table and use the FAMILY LOAN-style cards on mobile. */
+@media (min-width: 761px) {
+  #transactionsView #transactionsPanel .table-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid var(--border-main);
+    border-radius: 12px;
+    scrollbar-width: thin;
+  }
+  #transactionsView #transactionsPanel .table-wrap table {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 1040px;
+    max-width: none;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  #transactionsView #transactionsPanel .table-wrap th,
+  #transactionsView #transactionsPanel .table-wrap td {
+    box-sizing: border-box;
+    padding: 11px 10px;
+    vertical-align: middle;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  #transactionsView #transactionsPanel .table-wrap th {
+    white-space: normal;
+    text-align: left;
+  }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(1),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(1) { width: 5%; text-align: center; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(2),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(2) { width: 14%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(3),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(3) { width: 15%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(4),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(4) { width: 10%; text-align: center; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(5),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(5) { width: 15%; text-align: right; white-space: nowrap; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(6),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(6) { width: 17%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(7),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(7) { width: 24%; text-align: center; }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-date-time {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 34px;
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  #transactionsView #transactionsPanel .table-wrap {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+  }
+  #transactionsView #transactionsPanel .table-wrap table {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: transparent;
+  }
+  #transactionsView #transactionsPanel .table-wrap thead { display: none; }
+  #transactionsView #transactionsPanel .table-wrap tbody {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody tr {
+    box-sizing: border-box;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-main);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td {
+    display: grid;
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 9px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--border-main);
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(1)::before { content: "លេខរៀង"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(2)::before { content: "កាលបរិច្ឆេទ និងម៉ោង"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(3)::before { content: "ព័ត៌មាន"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(4)::before { content: "ប្រភេទ"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(5)::before { content: "ចំនួនទឹកប្រាក់"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(6)::before { content: "កំណត់ចំណាំ"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(7)::before { content: "សកម្មភាព"; }
+  #transactionsView #transactionsPanel .table-wrap tbody td::before {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(1) {
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(2) .transaction-date-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    min-width: 0;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(2) .transaction-time {
+    font-size: 11px;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(7) {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: stretch;
+    border-bottom: 0;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td:nth-child(7)::before {
+    width: 100%;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td .transaction-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td .transaction-row-actions button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td.empty {
+    display: block;
+    padding: 16px 8px;
+    border: 0;
+    text-align: center;
+  }
+  #transactionsView #transactionsPanel .table-wrap tbody td.empty::before { content: none; }
+  :root[data-theme="dark"] #transactionsView #transactionsPanel .table-wrap tbody tr {
+    background: var(--surface);
+    box-shadow: none;
+  }
+}
