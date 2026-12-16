@@ -15343,3 +15343,30 @@ html.data-loading .app-loading-screen{display:flex}
     flex: 0 0 12px;
   }
 }
+
+
+/* RECENT ACTIVITY desktop: center every column and give row-action buttons balanced proportions. */
+@media (min-width: 761px) {
+  #transactionsView #transactionsPanel .table-wrap > table th,
+  #transactionsView #transactionsPanel .table-wrap > table td {
+    text-align: center !important;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-date-time {
+    align-items: center;
+    text-align: center;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions {
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
