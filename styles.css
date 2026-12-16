@@ -14810,4 +14810,9 @@ html.data-loading .app-loading-screen{display:flex}
   background:var(--surface);
  }
 }
-
+/* FAMILY LOAN: make the first mobile schedule card's top inset match the other three sides. */
+@media(max-width:760px){
+ #debtManagementView #familyLoanView .family-loan-schedule>.family-loan-subhead{
+  margin-bottom:0;
+ }
+}
