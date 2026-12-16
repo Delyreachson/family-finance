@@ -14685,7 +14685,7 @@ html.data-loading .app-loading-screen{display:flex}
 #debtManagementView #familyLoanView #familyLoanInstallmentRows td[data-label="ប្រាក់សរុបត្រូវបង់"]{color:#16a34a!important}
 
 
-/* Standardize CAR LOAN and FAMILY LOAN profile/summary card text at 16px on desktop and mobile. */
+/* Standardize CAR LOAN and FAMILY LOAN profile/summary card text at 14px on desktop and mobile. */
 #debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dt,
 #debtManagementView .debt-usd-profile-grid .debt-usd-profile-field dd,
 #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item>span,
@@ -14694,7 +14694,7 @@ html.data-loading .app-loading-screen{display:flex}
 #debtManagementView #familyLoanView .family-loan-profile-grid dd,
 #debtManagementView #familyLoanView .family-loan-summary-grid span,
 #debtManagementView #familyLoanView .family-loan-summary-grid strong{
-  font-size:16px!important;
+  font-size:14px!important;
 }
 /* FAMILY LOAN: use a padded, single-column mobile card stack like the proven savings cards. */
 @media(max-width:760px){
