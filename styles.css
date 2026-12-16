@@ -14674,3 +14674,7 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(11)>strong{color:#93c5fd!important}
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>span,
 :root[data-theme="dark"] #debtManagementView .debt-usd-summary-grid .debt-usd-summary-item:nth-child(12)>strong{color:#5eead4!important}
+
+
+/* FAMILY LOAN: six summary cards, including the count of pending installments. */
+@media(min-width:901px){#debtManagementView #familyLoanView .family-loan-summary-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
