@@ -15848,3 +15848,26 @@ html.data-loading .app-loading-screen{display:flex}
 :root[data-theme="dark"] #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td::before {
   color: #91abc9;
 }
+
+@media (min-width: 761px) {
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table td .transaction-date-value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+@media (max-width: 760px) {
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table td .transaction-date-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    text-align: right;
+  }
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table td .transaction-time {
+    margin-top: 2px;
+    text-align: right;
+  }
+}
