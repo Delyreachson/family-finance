@@ -14678,3 +14678,8 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* FAMILY LOAN: six summary cards, including the count of pending installments. */
 @media(min-width:901px){#debtManagementView #familyLoanView .family-loan-summary-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+/* FAMILY LOAN installment table: highlight only the date and total-due values. */
+#debtManagementView #familyLoanView #familyLoanInstallmentRows td[data-label="កាលបរិច្ឆេទបង់ប្រាក់"]{color:#28658f!important}
+#debtManagementView #familyLoanView #familyLoanInstallmentRows td[data-label="ប្រាក់សរុបត្រូវបង់"]{color:#16a34a!important}
