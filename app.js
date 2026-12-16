@@ -2048,11 +2048,18 @@ function renderFamilyLoanInstallments(){
  const loan=familyLoans.find(item=>item.id===familyLoanSelectedId);
  $('familyLoanSelected').textContent=loan?loan.person_name+' · '+familyLoanMoney(loan.principal_amount):'សូមជ្រើសរើសព័ត៌មានកម្ចីមួយ';
  $('familyLoanAddPaymentBtn').disabled=!loan;
- const success=familyLoanInstallments.filter(item=>item.payment_status==='success').length;
- const pending=familyLoanInstallments.length-success;
+ const successfulInstallments=familyLoanInstallments.filter(item=>item.payment_status==='success');
+ const sumAmount=(rows,field)=>rows.reduce((total,item)=>total+(Number(item[field])||0),0);
+ const totalDue=sumAmount(familyLoanInstallments,'principal_due')+sumAmount(familyLoanInstallments,'interest_due');
+ const totalRepaid=sumAmount(successfulInstallments,'principal_due')+sumAmount(successfulInstallments,'interest_due');
+ const successfulPrincipal=sumAmount(successfulInstallments,'principal_due');
+ const successfulInterest=sumAmount(successfulInstallments,'interest_due');
  $('familyLoanSummary').innerHTML=[
-  ['ទឹកប្រាក់ទូទាត់សងសរុប','មិនទាន់គណនា'],['ប្រាក់ដើមត្រូវបង់សរុប','មិនទាន់គណនា'],
-  ['ការប្រាក់ត្រូវបង់សរុប','មិនទាន់គណនា'],['ជោគជ័យសរុប',success+' លើក'],['មិនទាន់បានបង់សរុប',pending+' លើក']
+  ['សរុបប្រាក់ត្រូវបង់',familyLoanMoney(totalDue)],
+  ['ទឹកប្រាក់ទូទាត់សងសរុប',familyLoanMoney(totalRepaid)],
+  ['ប្រាក់ដើមត្រូវបង់សរុប',familyLoanMoney(successfulPrincipal)],
+  ['ការប្រាក់ត្រូវបង់សរុប',familyLoanMoney(successfulInterest)],
+  ['ចំនួនជោគជ័យ',successfulInstallments.length+' លើក']
  ].map(([label,value])=>'<article><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
  $('familyLoanInstallmentRows').innerHTML=familyLoanInstallments.length?familyLoanInstallments.map((row,index)=>'<tr>'+
   '<td data-label="ល.រ">'+(index+1)+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+familyLoanDateLabel(row.payment_date)+'</td>'+
