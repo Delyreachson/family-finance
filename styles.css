@@ -14816,3 +14816,122 @@ html.data-loading .app-loading-screen{display:flex}
   margin-bottom:0;
  }
 }
+
+
+/* CAR LOAN: match the FAMILY LOAN mobile installment cards and equal 12px outer spacing. */
+@media(max-width:760px){
+ #debtManagementView .debt-usd-schedule>.debt-usd-subhead{
+  margin-bottom:0;
+ }
+ #debtManagementView .debt-usd-table-wrap{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:12px;
+  margin:0;
+  overflow:hidden;
+ }
+ #debtManagementView .debt-usd-table{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  border:0;
+  border-collapse:separate;
+  border-spacing:0;
+ }
+ #debtManagementView .debt-usd-table tbody{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:0;
+  margin:0;
+ }
+ #debtManagementView .debt-usd-table tbody tr{
+  box-sizing:border-box;
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:8px 10px;
+  overflow:hidden;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+ }
+ #debtManagementView .debt-usd-table tbody td,
+ #debtManagementView .debt-usd-table tbody td.category-table-actions{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:8px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:9px 2px;
+  border:0;
+  border-bottom:1px solid var(--border-main);
+  text-align:right;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+ }
+ #debtManagementView .debt-usd-table tbody td:last-child{
+  border-bottom:0;
+ }
+ #debtManagementView .debt-usd-table tbody td::before{
+  content:attr(data-label);
+  display:block;
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+  text-align:left;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+ }
+ #debtManagementView .debt-usd-table tbody td>*{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+ }
+ #debtManagementView .debt-usd-table tbody td.empty{
+  display:block;
+  padding:14px 4px;
+  text-align:center;
+ }
+ #debtManagementView .debt-usd-table tbody td.empty::before{
+  content:none;
+ }
+ #debtManagementView .debt-usd-table tbody td.category-table-actions{
+  grid-template-columns:minmax(0,1fr) auto;
+ }
+ #debtManagementView .debt-usd-table tbody td.category-table-actions .category-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:6px;
+  min-width:0;
+  max-width:100%;
+ }
+ :root[data-theme="dark"] #debtManagementView .debt-usd-table tbody tr{
+  background:var(--surface);
+ }
+}
