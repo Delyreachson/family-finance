@@ -16073,3 +16073,11 @@ html.data-loading .app-loading-screen{display:flex}
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Dashboard SAVINGS PERIOD REPORT: center every header and cell on desktop only. */
+@media (min-width: 761px) {
+  #dashboardView .dashboard-savings-report-panel .savings-report-table thead th,
+  #dashboardView .dashboard-savings-report-panel .savings-report-table tbody td {
+    text-align: center !important;
+  }
+}
