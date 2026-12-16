@@ -16024,3 +16024,12 @@ html.data-loading .app-loading-screen{display:flex}
     color: #54d6ad !important;
   }
 }
+
+
+/* Add breathing room between Recent Activity summary cards and the first
+   transaction card on mobile, without changing desktop spacing. */
+@media (max-width: 760px) {
+  #transactionsPanel > .table-wrap {
+    margin-top: 24px;
+  }
+}
