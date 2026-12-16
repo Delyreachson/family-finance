@@ -2003,14 +2003,14 @@ let familyLoans=[],familyLoanInstallments=[],familyLoanSelectedId=null,familyLoa
 const familyLoanMoney=value=>new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(value)||0)+' ៛';
 function familyLoanDateLabel(value){
  if(!value)return '—';
- const match=String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+ const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
  if(!match)return '—';
  const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
  const date=new Date(Date.UTC(year,month-1,day));
  if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return '—';
  const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
  const khmerDigits='០១២៣៤៥៦៧៨៩';
- const toKhmerDigits=text=>String(text).replace(/\\d/g,digit=>khmerDigits[Number(digit)]);
+ const toKhmerDigits=text=>String(text).replace(/\d/g,digit=>khmerDigits[Number(digit)]);
  return toKhmerDigits(day)+' ខែ'+months[month-1]+' '+toKhmerDigits(year);
 }
 async function loadFamilyLoans(){
