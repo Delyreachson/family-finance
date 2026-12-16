@@ -16026,9 +16026,9 @@ html.data-loading .app-loading-screen{display:flex}
 }
 
 
-/* Add clear separation below the four Recent Activity summary cards on mobile. */
+/* Keep a compact, balanced gap below Recent Activity summary cards on mobile. */
 @media (max-width: 760px) {
   #transactionsView #transactionSummary {
-    margin-bottom: 32px !important;
+    margin-bottom: 12px !important;
   }
 }
