@@ -14964,3 +14964,69 @@ html.data-loading .app-loading-screen{display:flex}
   #transactionsView #transactionsPanel .table-wrap th:nth-child(7),
   #transactionsView #transactionsPanel .table-wrap td:nth-child(7) { width: 16%; }
 }
+
+
+/* Desktop Recent Activity: fit all seven columns inside the panel and keep row actions compact. */
+@media (min-width: 761px) {
+  #transactionsView #transactionsPanel .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  #transactionsView #transactionsPanel .table-wrap table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  #transactionsView #transactionsPanel .table-wrap th,
+  #transactionsView #transactionsPanel .table-wrap td {
+    box-sizing: border-box;
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+  }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(1),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(1) { width: 5%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(2),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(2) { width: 13%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(3),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(3) { width: 16%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(4),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(4) { width: 9%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(5),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(5) { width: 14%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(6),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(6) { width: 19%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(7),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(7) { width: 24%; }
+
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions button {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 4px 5px;
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  #transactionsView #transactionsPanel .table-wrap td .transaction-row-actions .delete-icon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+  }
+}
