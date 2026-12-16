@@ -16013,3 +16013,14 @@ html.data-loading .app-loading-screen{display:flex}
     box-shadow: none !important;
   }
 }
+
+/* Keep income type and amount clearly green on Dashboard mobile transaction cards. */
+@media (max-width: 760px) {
+  #dashboardView #dailyTransactionsPanel .table-wrap tbody td.amount-in {
+    color: #159574 !important;
+    font-weight: 700;
+  }
+  :root[data-theme="dark"] #dashboardView #dailyTransactionsPanel .table-wrap tbody td.amount-in {
+    color: #54d6ad !important;
+  }
+}
