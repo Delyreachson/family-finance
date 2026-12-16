@@ -16081,3 +16081,109 @@ html.data-loading .app-loading-screen{display:flex}
     text-align: center !important;
   }
 }
+
+
+/* Savings Goals: match Dashboard desktop table fit and centered alignment.
+   Keep all mobile card layouts, scrolling behavior, and pagination unchanged. */
+@media (min-width: 761px) {
+  /* SAVINGS TRANSACTIONS: fit all seven columns inside the panel. */
+  #savingsGoalsView .savings-transactions-panel .savings-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #savingsGoalsView .savings-transactions-table {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  #savingsGoalsView .savings-transactions-table th,
+  #savingsGoalsView .savings-transactions-table td {
+    box-sizing: border-box;
+    padding: 10px 6px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
+    text-align: center !important;
+  }
+
+  #savingsGoalsView .savings-transactions-table th:nth-child(1) { width: 6%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(2) { width: 11%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(3) { width: 13%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(4) { width: 16%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(5) { width: 15%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(6) { width: 13%; }
+  #savingsGoalsView .savings-transactions-table th:nth-child(7) { width: 26%; }
+
+  #savingsGoalsView .savings-transactions-table td.savings-contribution-actions {
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  #savingsGoalsView .savings-transactions-table .savings-contribution-actions .savings-action-edit,
+  #savingsGoalsView .savings-transactions-table .savings-contribution-actions .savings-action-delete,
+  #savingsGoalsView .savings-transactions-table .savings-contribution-actions .savings-action-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 31%;
+    min-width: 0;
+    max-width: 31%;
+    margin: 2px 1px;
+    padding: 6px 2px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  #savingsGoalsView .savings-transactions-table .savings-contribution-actions .delete-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+
+  /* SAVINGS PERIOD REPORT: use the same six-column proportions as Dashboard. */
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th,
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table td {
+    box-sizing: border-box;
+    padding: 11px 8px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    vertical-align: middle;
+    text-align: center !important;
+  }
+
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(1) { width: 6%; }
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(2) { width: 13%; }
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(3) { width: 15%; }
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(4) { width: 22%; }
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(5) { width: 20%; }
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table th:nth-child(6) { width: 24%; }
+
+  #savingsGoalsView > .dashboard-savings-report-panel .savings-report-table td.savings-amount {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
