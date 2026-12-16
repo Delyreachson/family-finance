@@ -15964,3 +15964,52 @@ html.data-loading .app-loading-screen{display:flex}
     border: 0 !important;
   }
 }
+
+
+/* Dashboard TOTAL EXPENSE TODAY mobile: match RECENT ACTIVITY card surface and typography. */
+@media (max-width: 760px) {
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody tr {
+    margin: 0 0 12px !important;
+    padding: 8px 10px !important;
+    border: 1px solid var(--border-main) !important;
+    border-radius: 12px !important;
+    background: var(--surface) !important;
+    box-shadow: none !important;
+  }
+
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td {
+    padding: 9px 2px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--border-main) !important;
+    color: var(--text-main) !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td::before {
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+  }
+
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td.transaction-number {
+    color: var(--text-muted) !important;
+    font-weight: 700 !important;
+  }
+
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td.amount-out {
+    color: #df6a61 !important;
+    font-weight: 700 !important;
+  }
+
+  #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  :root[data-theme="dark"] #dashboardView #dailyTransactionsPanel > .table-wrap > table tbody tr {
+    background: var(--surface) !important;
+    border-color: var(--border-main) !important;
+    box-shadow: none !important;
+  }
+}
