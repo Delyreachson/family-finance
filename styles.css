@@ -14696,54 +14696,118 @@ html.data-loading .app-loading-screen{display:flex}
 #debtManagementView #familyLoanView .family-loan-summary-grid strong{
   font-size:16px!important;
 }
-/* FAMILY LOAN: keep mobile installment cards fully inside the schedule panel. */
+/* FAMILY LOAN: use a padded, single-column mobile card stack like the proven savings cards. */
 @media(max-width:760px){
- #debtManagementView #familyLoanView .family-loan-schedule,
  #debtManagementView #familyLoanView .family-loan-table-wrap{
-  box-sizing:border-box;
-  width:100%;
-  max-width:100%;
-  min-width:0;
- }
- #debtManagementView #familyLoanView .family-loan-table{
-  box-sizing:border-box;
-  width:100%;
-  max-width:100%;
-  min-width:0;
- }
- #debtManagementView #familyLoanView .family-loan-table tbody{
-  box-sizing:border-box;
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  padding:0;
- }
- #debtManagementView #familyLoanView .family-loan-table tbody tr{
   box-sizing:border-box;
   display:block;
   width:100%;
   max-width:100%;
   min-width:0;
+  padding:12px;
+  margin:0;
+  overflow:hidden;
  }
- #debtManagementView #familyLoanView .family-loan-table tbody td,
- #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions{
+ #debtManagementView #familyLoanView .family-loan-table{
+  display:block;
   box-sizing:border-box;
   width:100%;
   max-width:100%;
   min-width:0;
+  margin:0;
+  border:0;
+  border-collapse:separate;
+  border-spacing:0;
  }
- #debtManagementView #familyLoanView .family-loan-table tbody td::before,
+ #debtManagementView #familyLoanView .family-loan-table tbody{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:0;
+  margin:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody tr{
+  box-sizing:border-box;
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:8px 10px;
+  overflow:hidden;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td,
+ #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:8px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:9px 2px;
+  border:0;
+  border-bottom:1px solid var(--border-main);
+  text-align:right;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td:last-child{
+  border-bottom:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td::before{
+  content:attr(data-label);
+  display:block;
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+  text-align:left;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+ }
  #debtManagementView #familyLoanView .family-loan-table tbody td>*{
   box-sizing:border-box;
   min-width:0;
   max-width:100%;
   overflow-wrap:anywhere;
+  word-break:break-word;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td.empty{
+  display:block;
+  padding:14px 4px;
+  text-align:center;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td.empty::before{
+  content:none;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions{
+  grid-template-columns:minmax(0,1fr) auto;
  }
  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions .category-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:6px;
   min-width:0;
   max-width:100%;
+ }
+ :root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-table tbody tr{
+  background:var(--surface);
  }
 }
 
