@@ -2068,11 +2068,11 @@ function renderFamilyLoanInstallments(){
  const successfulInterest=sumAmount(successfulInstallments,'interest_due');
  $('familyLoanSummary').innerHTML=[
   ['សរុបប្រាក់ត្រូវបង់',familyLoanMoney(totalDue)],
-  ['ទឹកប្រាក់ទូទាត់សងសរុប',familyLoanMoney(totalRepaid)],
+  ['ទឹកប្រាក់ទូទាត់សង',familyLoanMoney(totalRepaid)],
   ['ប្រាក់ដើមត្រូវបង់សរុប',familyLoanMoney(successfulPrincipal)],
   ['ការប្រាក់ត្រូវបង់សរុប',familyLoanMoney(successfulInterest)],
   ['ចំនួនជោគជ័យ',successfulInstallments.length+' លើក'],
-  ['ស្ថានភាពមិនទាន់បង់សរុប',pendingInstallments.length+' លើក']
+  ['ស្ថានភាពមិនទាន់បង់',pendingInstallments.length+' លើក']
  ].map(([label,value])=>'<article><span>'+label+'</span><strong>'+value+'</strong></article>').join('');
  $('familyLoanInstallmentRows').innerHTML=familyLoanInstallments.length?familyLoanInstallments.map((row,index)=>'<tr>'+
   '<td data-label="ល.រ">'+(index+1)+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+familyLoanDateLabel(row.payment_date)+'</td>'+
