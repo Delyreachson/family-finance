@@ -14938,35 +14938,29 @@ html.data-loading .app-loading-screen{display:flex}
 
 
 
-/* Desktop Recent Activity: tighten the gap between transaction details and amount.
-   Keep the five columns proportional and reduce excess horizontal cell padding. */
+/* Desktop Recent Activity: balance the seven columns after adding type and note. */
 @media (min-width: 761px) {
   #transactionsView #transactionsPanel .table-wrap table {
-    min-width: 900px;
+    min-width: 1100px;
   }
   #transactionsView #transactionsPanel .table-wrap th,
   #transactionsView #transactionsPanel .table-wrap td {
     padding-left: 10px;
     padding-right: 10px;
+    overflow-wrap: anywhere;
   }
   #transactionsView #transactionsPanel .table-wrap th:nth-child(1),
-  #transactionsView #transactionsPanel .table-wrap td:nth-child(1) {
-    width: 7%;
-  }
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(1) { width: 6%; }
   #transactionsView #transactionsPanel .table-wrap th:nth-child(2),
-  #transactionsView #transactionsPanel .table-wrap td:nth-child(2) {
-    width: 16%;
-  }
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(2) { width: 15%; }
   #transactionsView #transactionsPanel .table-wrap th:nth-child(3),
-  #transactionsView #transactionsPanel .table-wrap td:nth-child(3) {
-    width: 27%;
-  }
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(3) { width: 18%; }
   #transactionsView #transactionsPanel .table-wrap th:nth-child(4),
-  #transactionsView #transactionsPanel .table-wrap td:nth-child(4) {
-    width: 22%;
-  }
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(4) { width: 10%; }
   #transactionsView #transactionsPanel .table-wrap th:nth-child(5),
-  #transactionsView #transactionsPanel .table-wrap td:nth-child(5) {
-    width: 28%;
-  }
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(5) { width: 17%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(6),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(6) { width: 18%; }
+  #transactionsView #transactionsPanel .table-wrap th:nth-child(7),
+  #transactionsView #transactionsPanel .table-wrap td:nth-child(7) { width: 16%; }
 }
