@@ -14696,3 +14696,54 @@ html.data-loading .app-loading-screen{display:flex}
 #debtManagementView #familyLoanView .family-loan-summary-grid strong{
   font-size:16px!important;
 }
+/* FAMILY LOAN: keep mobile installment cards fully inside the schedule panel. */
+@media(max-width:760px){
+ #debtManagementView #familyLoanView .family-loan-schedule,
+ #debtManagementView #familyLoanView .family-loan-table-wrap{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  padding:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody tr{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td,
+ #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td::before,
+ #debtManagementView #familyLoanView .family-loan-table tbody td>*{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+ }
+ #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions .category-actions{
+  min-width:0;
+  max-width:100%;
+ }
+}
+
