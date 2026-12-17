@@ -16435,61 +16435,48 @@ html.data-loading .app-loading-screen{display:flex}
   }
 }
 
-
-/* FAMILY LOAN payment schedule: center all Desktop columns and fit the seven-column table.
-   Keep the existing Mobile label-left/value-right card layout unchanged. */
-@media (min-width: 761px) {
+/* FAMILY LOAN payment schedule: Mobile-only one-column cards with consistent 12px spacing. */
+@media (max-width: 760px) {
   #debtManagementView #familyLoanView .family-loan-table-wrap {
+    padding: 0;
+    overflow: visible;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
     width: 100%;
-    max-width: 100%;
+    padding: 12px;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table tbody tr {
+    width: 100%;
     min-width: 0;
+    padding: 12px;
     overflow: hidden;
   }
 
-  #debtManagementView #familyLoanView .family-loan-table {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0 !important;
-    table-layout: fixed;
-  }
-
-  #debtManagementView #familyLoanView .family-loan-table thead th,
-  #debtManagementView #familyLoanView .family-loan-table tbody td {
-    box-sizing: border-box;
-    padding: 11px 7px;
-    text-align: center !important;
-    vertical-align: middle;
-    white-space: normal !important;
+  #debtManagementView #familyLoanView .family-loan-table tbody td,
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 0;
+    line-height: 1.5;
+    white-space: normal;
     overflow-wrap: anywhere;
     word-break: normal;
   }
 
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(1),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(1) { width: 6%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(2),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(2) { width: 15%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(3),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(3) { width: 15%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(4),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(4) { width: 15%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(5),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(5) { width: 16%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(6),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(6) { width: 13%; }
-  #debtManagementView #familyLoanView .family-loan-table th:nth-child(7),
-  #debtManagementView #familyLoanView .family-loan-table td:nth-child(7) { width: 20%; }
-
-  #debtManagementView #familyLoanView .family-loan-table td.category-table-actions {
+  #debtManagementView #familyLoanView .family-loan-table tbody td::before {
     min-width: 0;
-    text-align: center !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: normal;
   }
 
-  #debtManagementView #familyLoanView .family-loan-table td.category-table-actions .category-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-width: 0;
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
