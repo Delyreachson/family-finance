@@ -2057,8 +2057,9 @@ async function openDebtUsdReceiptModal(row){
    let optimizedFile;
    try{
     const image=new Image();
+    const imageLoaded=new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('មិនអាចអានរូបភាពនេះបានទេ។'))});
     image.src=imageUrl;
-    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('មិនអាចអានរូបភាពនេះបានទេ។'))});
+    await imageLoaded;
     const maxDimension=1800,scale=Math.min(1,maxDimension/Math.max(image.naturalWidth,image.naturalHeight));
     const canvas=document.createElement('canvas');
     canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
