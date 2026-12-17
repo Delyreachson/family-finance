@@ -16697,3 +16697,68 @@ html.data-loading .app-loading-screen{display:flex}
     font-weight: 700 !important;
   }
 }
+
+
+/* CAR LOAN: match FAMILY LOAN mobile label-left / value-right alignment.
+   Keep existing buttons, theme colors, bold columns, Desktop layout, and loan data unchanged. */
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td:not(.empty) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%) !important;
+    align-items: start !important;
+    column-gap: 8px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td:not(.empty)::before {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td:not(.empty) > * {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td.category-table-actions {
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%) !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td.category-table-actions .category-actions {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td.empty {
+    display: block !important;
+    text-align: center !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td.empty::before {
+    content: none !important;
+  }
+}
