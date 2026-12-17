@@ -2022,30 +2022,18 @@ const debtUsdReceiptPreloadPromises=new Map();
 async function preloadDebtUsdReceiptImage(path){
  if(!path)return '';
  const cached=debtUsdReceiptSignedUrlCache.get(path);
- if(cached&&cached.expiresAt>Date.now()&&cached.loaded)return cached.url;
+ if(cached&&cached.expiresAt>Date.now())return cached.url;
  if(debtUsdReceiptPreloadPromises.has(path))return debtUsdReceiptPreloadPromises.get(path);
- const preload=(async()=>{
-  let imageUrl=cached&&cached.expiresAt>Date.now()?cached.url:'';
-  if(!imageUrl){
-   const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(path,3600);
-   if(signed.error)throw signed.error;
-   imageUrl=signed.data?.signedUrl||'';
-   if(!imageUrl)throw new Error('មិនទទួលបាន URL រូបភាពទេ។');
-   debtUsdReceiptSignedUrlCache.set(path,{url:imageUrl,expiresAt:Date.now()+50*60*1000,loaded:false});
-  }
-  await new Promise((resolve,reject)=>{
-   const image=new Image();
-   image.decoding='async';
-   image.onload=()=>resolve();
-   image.onerror=()=>reject(new Error('មិនអាចផ្ទុករូបភាពបានទេ។'));
-   image.src=imageUrl;
-   if(image.complete&&image.naturalWidth)resolve();
-  });
-  debtUsdReceiptSignedUrlCache.set(path,{url:imageUrl,expiresAt:Date.now()+50*60*1000,loaded:true});
+ const request=(async()=>{
+  const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(path,3600);
+  if(signed.error)throw signed.error;
+  const imageUrl=signed.data?.signedUrl||'';
+  if(!imageUrl)throw new Error('មិនទទួលបាន URL រូបភាពទេ។');
+  debtUsdReceiptSignedUrlCache.set(path,{url:imageUrl,expiresAt:Date.now()+50*60*1000});
   return imageUrl;
  })();
- debtUsdReceiptPreloadPromises.set(path,preload);
- try{return await preload}
+ debtUsdReceiptPreloadPromises.set(path,request);
+ try{return await request}
  finally{debtUsdReceiptPreloadPromises.delete(path)}
 }
 async function openDebtUsdReceiptModal(row){
@@ -2076,9 +2064,9 @@ async function openDebtUsdReceiptModal(row){
     if(!modal.isConnected||fileInput.files?.length)return;
     const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
     if(!loading)return;
-    loading.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(imageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់" decoding="async" fetchpriority="high"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>';
+    loading.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(imageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់" decoding="async" loading="eager" fetchpriority="high"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>';
     const image=form.querySelector('#debtUsdReceiptPreview');
-    if(image){image.addEventListener('load',repositionReceiptModal,{once:true});if(image.complete&&image.naturalWidth)repositionReceiptModal();else image.addEventListener('error',()=>setMessage('debtUsdReceiptMessage','មិនអាចផ្ទុករូបភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។',true),{once:true})}
+    if(image){image.addEventListener('load',repositionReceiptModal,{once:true});image.addEventListener('error',()=>setMessage('debtUsdReceiptMessage','មិនអាចផ្ទុករូបភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។',true),{once:true});if(image.complete&&image.naturalWidth)repositionReceiptModal()}
    }catch(error){
     const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
     if(loading)loading.textContent='មិនអាចផ្ទុករូបភាពបានទេ។';
