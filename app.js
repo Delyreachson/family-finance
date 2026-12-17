@@ -2050,11 +2050,29 @@ async function openDebtUsdReceiptModal(row){
   const file=fileInput.files?.[0];
   if(!file){setMessage('debtUsdReceiptMessage','សូមជ្រើសរើសរូបភាពជាមុនសិន។',true);return}
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setMessage('debtUsdReceiptMessage','សូមជ្រើសរើស JPEG, PNG ឬ WebP ដែលមានទំហំមិនលើស 5 MB។',true);return}
-  const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-  const path=row.loan_id+'/'+row.id+'/receipt-'+Date.now()+'.'+extension;
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
   try{
-   const uploaded=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
+   setMessage('debtUsdReceiptMessage','កំពុងបង្រួមរូបភាព ដើម្បីឱ្យបើកបានលឿន...');
+   const imageUrl=URL.createObjectURL(file);
+   let optimizedFile;
+   try{
+    const image=new Image();
+    image.src=imageUrl;
+    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('មិនអាចអានរូបភាពនេះបានទេ។'))});
+    const maxDimension=1800,scale=Math.min(1,maxDimension/Math.max(image.naturalWidth,image.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+    canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+    const context=canvas.getContext('2d');
+    if(!context)throw new Error('កម្មវិធីមិនអាចបង្រួមរូបភាពបានទេ។');
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    const toWebp=quality=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('មិនអាចបង្កើតរូបភាព WebP បានទេ។')),'image/webp',quality));
+    let optimizedBlob=await toWebp(0.84);
+    if(optimizedBlob.size>1800*1024)optimizedBlob=await toWebp(0.76);
+    optimizedFile=new File([optimizedBlob],'receipt.webp',{type:'image/webp',lastModified:Date.now()});
+   }finally{URL.revokeObjectURL(imageUrl)}
+   const path=row.loan_id+'/'+row.id+'/receipt-'+Date.now()+'.webp';
+   const uploaded=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).upload(path,optimizedFile,{upsert:false,contentType:'image/webp',cacheControl:'31536000'});
    if(uploaded.error)throw uploaded.error;
    const updated=await db.from('debt_type_one_installments').update({receipt_image_path:path}).eq('id',row.id);
    if(updated.error){await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([path]);throw updated.error}
