@@ -17390,19 +17390,47 @@ html.data-loading .app-loading-screen{display:flex}
     gap: 2px !important;
     max-width: 100% !important;
   }
+  /* Keep the pending label on one line without shrinking it. */
+  #debtManagementView .debt-usd-table tbody td:nth-child(9) {
+    overflow: visible !important;
+  }
+  #debtManagementView .debt-usd-table tbody td:nth-child(9) .debt-usd-status {
+    display: inline-flex !important;
+    width: max-content !important;
+    max-width: none !important;
+    padding: 4px 5px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+  }
+  /* Larger, easier-to-click Edit/Delete controls. */
+  #debtManagementView .debt-usd-table tbody td.category-table-actions {
+    overflow: visible !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-actions {
+    gap: 5px !important;
+  }
   #debtManagementView .debt-usd-table tbody td.category-table-actions .category-edit-btn,
-  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-delete-btn,
-  #debtManagementView .debt-usd-table tbody td .debt-usd-receipt-btn {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    padding: 4px 3px !important;
-    font-size: 9.5px !important;
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-delete-btn {
+    box-sizing: border-box !important;
+    min-width: 46px !important;
+    min-height: 34px !important;
+    padding: 5px 7px !important;
+    font-size: 11px !important;
     white-space: nowrap !important;
   }
-  #debtManagementView .debt-usd-table tbody td .debt-usd-status {
-    max-width: 100% !important;
-    font-size: 9px !important;
-    line-height: 1.2 !important;
-    white-space: normal !important;
+  /* Make the receipt upload/view control comfortably readable. */
+  #debtManagementView .debt-usd-table tbody td.debt-usd-receipt-cell {
+    overflow: visible !important;
+  }
+  #debtManagementView .debt-usd-table tbody td .debt-usd-receipt-btn {
+    box-sizing: border-box !important;
+    min-width: 92px !important;
+    min-height: 34px !important;
+    max-width: none !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
   }
 }
