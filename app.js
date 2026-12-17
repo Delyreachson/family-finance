@@ -715,6 +715,7 @@ function addCategory(){
 function openCategoryModal(title,content,options={}){
  const modal=ensureTransactionModal();
  modal.dataset.fixedTop='';
+ modal.dataset.receiptImageDialog='';
  modal.dataset.lockDismiss=options.lockDismiss?'true':'';
  modal.querySelector('#transactionModalTitle').textContent=title;
  modal.querySelector('#transactionModalBody').innerHTML=content;
@@ -1385,7 +1386,7 @@ function syncTransactionModalViewport(){
  const modalHeight=transactionModal.getBoundingClientRect().height;
  let top=Number.parseFloat(transactionModal.dataset.fixedTop);
  if(!Number.isFinite(top)){
-  top=viewportTop+Math.max(8,(viewportHeight-modalHeight)/2);
+  top=viewportTop+Math.max(8,(viewportHeight-modalHeight)/2-(transactionModal.dataset.receiptImageDialog==='true'?viewportHeight*0.10:0));
   transactionModal.dataset.fixedTop=String(top);
  }
  transactionModal.style.top=top+'px';
@@ -2025,6 +2026,17 @@ async function openDebtUsdReceiptModal(row){
  }
  const preview=currentImageUrl?'<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(currentImageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់"><a href="'+escapeHtml(currentImageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>':'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewEmpty">មិនទាន់មានរូបភាពភ្ជាប់ទេ។</div>';
  const modal=openCategoryModal('រូបភាពភ្ជាប់ — ការបង់ប្រាក់ #'+row.installment_number,'<form id="debtUsdReceiptForm" class="form-grid"><p class="muted full">អាច Upload រូបភាពបាន ១ សន្លឹក ទោះស្ថានភាពមិនទាន់បានបង់ក៏ដោយ។ ប្រភេទ JPEG, PNG ឬ WebP មិនលើស 5 MB។</p><div class="full">'+preview+'</div><label class="full">ជ្រើសរើសរូបភាព<input id="debtUsdReceiptFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-receipt-cancel>បិទ</button>'+(row.receipt_image_path?'<button type="button" class="btn btn-danger debt-usd-receipt-delete-btn" id="debtUsdReceiptDeleteBtn">លុបរូបភាព</button>':'')+'<button type="submit" class="btn btn-primary">រក្សាទុករូបភាព</button></div><p id="debtUsdReceiptMessage" class="message full" role="status"></p></form>',{lockDismiss:true});
+ modal.dataset.receiptImageDialog='true';
+ const previewImage=modal.querySelector('#debtUsdReceiptPreview');
+ const repositionReceiptModal=()=>{
+  if(!modal.open||window.innerWidth>760)return;
+  modal.dataset.fixedTop='';
+  requestAnimationFrame(syncTransactionModalViewport);
+ };
+ if(previewImage){
+  previewImage.addEventListener('load',repositionReceiptModal,{once:true});
+  if(previewImage.complete&&previewImage.naturalWidth)repositionReceiptModal();
+ }
  const form=modal.querySelector('#debtUsdReceiptForm'),fileInput=form.querySelector('#debtUsdReceiptFile');
  form.querySelector('[data-receipt-cancel]').addEventListener('click',()=>modal.close());
  fileInput.addEventListener('change',()=>{
