@@ -17479,3 +17479,34 @@ html.data-loading .app-loading-screen{display:flex}
   border-color: #d0646d;
   color: #fff;
 }
+
+
+/* CAR LOAN receipt popup: keep all three actions centered on one row
+   on desktop and mobile, without changing other modal action layouts. */
+dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100%;
+}
+dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions .btn {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 520px) {
+  dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions {
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+  dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions .btn {
+    padding: 7px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+}
