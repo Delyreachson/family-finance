@@ -16563,3 +16563,110 @@ html.data-loading .app-loading-screen{display:flex}
     border-bottom: 0 !important;
   }
 }
+
+
+/* FAMILY LOAN schedule actions: match CAR LOAN action buttons on desktop and mobile.
+   Keep this scoped to FAMILY LOAN; no data, status, or payment logic changes. */
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-actions{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:nowrap;
+  width:auto;
+  max-width:100%;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-edit-btn,
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-delete-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  flex:0 0 auto;
+  min-width:56px;
+  min-height:36px;
+  padding:7px 9px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-edit-btn{
+  background:#d5e9ff;
+  color:#1459a6;
+  border-color:#9bcaff;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-edit-btn:hover{
+  background:#b9dcff;
+  color:#0d4385;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-delete-btn{
+  background:#ffe0dd;
+  color:#b42318;
+  border-color:#ffb8b1;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-delete-btn:hover{
+  background:#ffc7c1;
+  color:#941b13;
+}
+#debtManagementView #familyLoanView .family-loan-table .category-table-actions .debt-usd-action-icon{
+  display:block;
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+}
+:root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-edit-btn{
+  background:#28598a;
+  color:#e2f1ff;
+  border-color:#477db0;
+}
+:root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-edit-btn:hover{
+  background:#3474ae;
+  color:#fff;
+}
+:root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-delete-btn{
+  background:#71343a;
+  color:#ffd9d6;
+  border-color:#99515a;
+}
+:root[data-theme="dark"] #debtManagementView #familyLoanView .family-loan-table .category-table-actions .category-delete-btn:hover{
+  background:#91434a;
+  color:#fff0ee;
+}
+@media(max-width:760px){
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    column-gap:8px !important;
+    text-align:right !important;
+  }
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions::before{
+    grid-column:1 !important;
+    grid-row:1 !important;
+    align-self:center !important;
+  }
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions .category-actions{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    flex-wrap:nowrap !important;
+    gap:6px !important;
+    width:auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    justify-self:end !important;
+  }
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions .category-edit-btn,
+  #debtManagementView #familyLoanView .family-loan-table tbody td.category-table-actions .category-delete-btn{
+    min-width:56px !important;
+    min-height:36px !important;
+    padding:7px 9px !important;
+  }
+}
