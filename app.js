@@ -421,7 +421,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   balanceByDate.set(date,totals);
  });
  const now=new Date();
- const currentParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(now);
+ const currentParts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
  const currentValues=Object.fromEntries(currentParts.map(part=>[part.type,part.value]));
  const todayKey=currentValues.year+'-'+currentValues.month+'-'+currentValues.day;
  const notificationTimeReached=Number(currentValues.hour)>=19;
