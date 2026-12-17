@@ -16191,3 +16191,14 @@ html.data-loading .app-loading-screen{display:flex}
 
 /* Remaining balance delivery history uses the same shared notification table layout. */
 #notificationsView .balance-notification-history>.panel-head .eyebrow{color:var(--text-success,#16834a)}
+
+
+/* Notifications: center every history-table column on Desktop only.
+   Mobile card alignment and layout remain unchanged. */
+@media (min-width: 761px) {
+  #notificationsView .notification-history-table thead th,
+  #notificationsView .notification-history-table tbody td {
+    text-align: center;
+    vertical-align: middle;
+  }
+}
