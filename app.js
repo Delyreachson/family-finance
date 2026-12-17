@@ -1942,9 +1942,9 @@ function renderDebtUsdLoans(){
 
 async function loadDebtUsdInstallments(){
  if(!debtUsdSelectedLoanId){debtUsdInstallments=[];renderDebtUsdInstallments();return}
- $('debtUsdInstallmentRows').innerHTML='<tr><td colspan="10" class="empty">កំពុងផ្ទុកតារាងបង់ប្រាក់...</td></tr>';
- const {data,error}=await db.from('debt_type_one_installments').select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,created_at,updated_at').eq('loan_id',debtUsdSelectedLoanId).order('payment_date',{ascending:false}).order('installment_number',{ascending:false});
- if(error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="10" class="empty">មិនអាចផ្ទុកតារាងបង់ប្រាក់បានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
+ $('debtUsdInstallmentRows').innerHTML='<tr><td colspan="11" class="empty">កំពុងផ្ទុកតារាងបង់ប្រាក់...</td></tr>';
+ const {data,error}=await db.from('debt_type_one_installments').select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,receipt_image_path,created_at,updated_at').eq('loan_id',debtUsdSelectedLoanId).order('payment_date',{ascending:false}).order('installment_number',{ascending:false});
+ if(error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="11" class="empty">មិនអាចផ្ទុកតារាងបង់ប្រាក់បានទេ៖ '+escapeHtml(error.message)+'</td></tr>';return}
  debtUsdInstallments=(data||[]).slice().sort((a,b)=>String(b.payment_date||'').localeCompare(String(a.payment_date||''))||(Number(b.installment_number)||0)-(Number(a.installment_number)||0));
  // Create the fixed 72-month schedule only when this loan has no installment rows yet.
  // Dates are the 2nd day of each month from 02-04-2022 through 02-03-2028.
@@ -1955,8 +1955,8 @@ async function loadDebtUsdInstallments(){
    payment_date:new Date(Date.UTC(2022,3+index,2)).toISOString().slice(0,10),
    total_due:DEBT_USD_FIXED_TOTAL_DUE,service_fee_due:0,interest_due:0,principal_due:0,principal_outstanding:0,payment_status:''
   }));
-  const seeded=await db.from('debt_type_one_installments').insert(schedule).select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,created_at,updated_at');
-  if(seeded.error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="10" class="empty">មិនអាចបង្កើតកាលបរិច្ឆេទ ៧២ ខែបានទេ៖ '+escapeHtml(seeded.error.message)+'</td></tr>';return}
+  const seeded=await db.from('debt_type_one_installments').insert(schedule).select('id,loan_id,installment_number,payment_date,total_due,service_fee_due,interest_due,principal_due,principal_outstanding,payment_status,receipt_image_path,created_at,updated_at');
+  if(seeded.error){$('debtUsdInstallmentRows').innerHTML='<tr><td colspan="11" class="empty">មិនអាចបង្កើតកាលបរិច្ឆេទ ៧២ ខែបានទេ៖ '+escapeHtml(seeded.error.message)+'</td></tr>';return}
   debtUsdInstallments=(seeded.data||[]).slice().sort((a,b)=>String(b.payment_date||'').localeCompare(String(a.payment_date||''))||(Number(b.installment_number)||0)-(Number(a.installment_number)||0));
  }
  // Preserve each installment's total exactly as stored in the repayment schedule.
@@ -2000,7 +2000,7 @@ function renderDebtUsdInstallments(){
  renderDebtUsdSummary();
  const pageSize=10,pages=Math.max(1,Math.ceil(debtUsdInstallments.length/pageSize));debtUsdPage=Math.min(debtUsdPage,pages);
  const start=(debtUsdPage-1)*pageSize,rows=debtUsdInstallments.slice(start,start+pageSize);
- $('debtUsdInstallmentRows').innerHTML=rows.length?rows.map(row=>'<tr><td data-label="លេខរៀង">'+row.installment_number+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+debtUsdDateLabel(row.payment_date)+'</td><td data-label="ប្រាក់សរុបត្រូវបង់">'+debtUsdMoney(row.total_due)+'</td><td data-label="ថ្លៃសេវាត្រូវបង់">'+debtUsdMoney(row.service_fee_due)+'</td><td data-label="ការប្រាក់ត្រូវបង់">'+debtUsdMoney(row.interest_due)+'</td><td data-label="ប្រាក់ដើមត្រូវបង់">'+debtUsdMoney(row.principal_due)+'</td><td data-label="សេវាវីង">'+debtUsdMoney(DEBT_USD_WING_FEE)+'</td><td data-label="ប្រាក់ដើមនៅជំពាក់">'+debtUsdMoney(row.principal_outstanding)+'</td><td data-label="ស្ថានភាព">'+(row.payment_status==='success'?'<span class="debt-usd-status success">ជោគជ័យ</span>':'<span class="debt-usd-status pending">មិនទាន់បានបង់</span>')+'</td><td data-label="សកម្មភាព" class="debt-actions category-table-actions">'+(row.payment_status==='success'?'<span class="debt-usd-status success">បានបង់រួចរាល់</span>':'<div class="category-actions"><button type="button" class="category-edit-btn" data-debt-usd-installment-edit="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>កែ</span></button><button type="button" class="category-delete-btn" data-debt-usd-installment-delete="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>លុប</span></button></div>')+'</td></tr>').join(''):'<tr><td colspan="10" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូលដោយដៃ។</td></tr>';
+ $('debtUsdInstallmentRows').innerHTML=rows.length?rows.map(row=>'<tr><td data-label="ល.រ">'+row.installment_number+'</td><td data-label="កាលបរិច្ឆេទ">'+debtUsdDateLabel(row.payment_date)+'</td><td data-label="ប្រាក់សរុបត្រូវបង់">'+debtUsdMoney(row.total_due)+'</td><td data-label="ថ្លៃសេវា">'+debtUsdMoney(row.service_fee_due)+'</td><td data-label="ការប្រាក់">'+debtUsdMoney(row.interest_due)+'</td><td data-label="ប្រាក់ដើម">'+debtUsdMoney(row.principal_due)+'</td><td data-label="សេវាវីង">'+debtUsdMoney(DEBT_USD_WING_FEE)+'</td><td data-label="ប្រាក់ដើមនៅជំពាក់">'+debtUsdMoney(row.principal_outstanding)+'</td><td data-label="ស្ថានភាព">'+(row.payment_status==='success'?'<span class="debt-usd-status success">ជោគជ័យ</span>':'<span class="debt-usd-status pending">មិនទាន់បានបង់</span>')+'</td><td data-label="សកម្មភាព" class="debt-actions category-table-actions">'+(row.payment_status==='success'?'<span class="debt-usd-status success">បានបង់រួចរាល់</span>':'<div class="category-actions"><button type="button" class="category-edit-btn" data-debt-usd-installment-edit="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>កែ</span></button><button type="button" class="category-delete-btn" data-debt-usd-installment-delete="'+row.id+'"><svg class="debt-usd-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>លុប</span></button></div>')+'</td><td data-label="រូបភាពភ្ជាប់" class="debt-usd-receipt-cell"><button type="button" class="debt-usd-receipt-btn" data-debt-usd-receipt="'+row.id+'">'+(row.receipt_image_path?'មើល / កែ':'＋ Upload')+'</button></td></tr>').join(''):'<tr><td colspan="11" class="empty">មិនទាន់មានជួរបង់ប្រាក់ទេ។ ចុច «បន្ថែមជួរបង់ប្រាក់» ដើម្បីបញ្ចូលដោយដៃ។</td></tr>';
  const pager=$('debtUsdInstallmentPagination');
  if(debtUsdInstallments.length>pageSize){const info='<span class="pagination-info">បង្ហាញ '+(start+1)+'–'+Math.min(start+pageSize,debtUsdInstallments.length)+' ក្នុង '+debtUsdInstallments.length+' ជួរ</span>';if(window.matchMedia('(max-width: 760px)').matches){pager.innerHTML=info+'<div class="pagination-controls debt-usd-compact-pagination"><button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage-1)+'" '+(debtUsdPage===1?'disabled':'')+'>មុន</button><span class="debt-usd-page-indicator">ទំព័រ '+debtUsdPage+' / '+pages+'</span><button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage+1)+'" '+(debtUsdPage===pages?'disabled':'')+'>បន្ទាប់</button></div>'}else{const buttons=Array.from({length:pages},(_,i)=>'<button type="button" class="pagination-page'+(i+1===debtUsdPage?' active':'')+'" data-debt-usd-page="'+(i+1)+'">'+(i+1)+'</button>').join('');pager.innerHTML=info+'<div class="pagination-controls"><button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage-1)+'" '+(debtUsdPage===1?'disabled':'')+'>មុន</button>'+buttons+'<button type="button" class="pagination-nav" data-debt-usd-page="'+(debtUsdPage+1)+'" '+(debtUsdPage===pages?'disabled':'')+'>បន្ទាប់</button></div>'}}else pager.innerHTML='';
 }
@@ -2013,6 +2013,57 @@ function openDebtUsdLoanForm(loan=null){
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
   try{const result=loan?await db.from('debt_type_one_loans').update(payload).eq('id',loan.id):await db.from('debt_type_one_loans').insert(payload).select('id').single();if(result.error)throw result.error;modal.close();showToast(loan?'បានកែប្រែព័ត៌មានកម្ចី USD រួចរាល់។':'បានបន្ថែមព័ត៌មានកម្ចី USD រួចរាល់។');debtUsdLastLoadedAt=0;if(!loan&&result.data?.id)debtUsdSelectedLoanId=result.data.id;await loadDebtUsd(true)}
   catch(error){setMessage('debtUsdLoanMessage','មិនអាចរក្សាទុកព័ត៌មានកម្ចីបានទេ៖ '+error.message,true);submit.disabled=false}
+ });
+}
+const DEBT_USD_RECEIPT_BUCKET='car-loan-receipts';
+async function openDebtUsdReceiptModal(row){
+ let currentImageUrl='';
+ if(row.receipt_image_path){
+  const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(row.receipt_image_path,3600);
+  if(signed.error){showToast('មិនអាចបើករូបភាពបានទេ៖ '+signed.error.message,true);return}
+  currentImageUrl=signed.data?.signedUrl||'';
+ }
+ const preview=currentImageUrl?'<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(currentImageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់"><a href="'+escapeHtml(currentImageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>':'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewEmpty">មិនទាន់មានរូបភាពភ្ជាប់ទេ។</div>';
+ const modal=openCategoryModal('រូបភាពភ្ជាប់ — ការបង់ប្រាក់ #'+row.installment_number,'<form id="debtUsdReceiptForm" class="form-grid"><p class="muted full">អាច Upload រូបភាពបាន ១ សន្លឹក ទោះស្ថានភាពមិនទាន់បានបង់ក៏ដោយ។ ប្រភេទ JPEG, PNG ឬ WebP មិនលើស 5 MB។</p><div class="full">'+preview+'</div><label class="full">ជ្រើសរើសរូបភាព<input id="debtUsdReceiptFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-receipt-cancel>បិទ</button>'+(row.receipt_image_path?'<button type="button" class="category-delete-btn" id="debtUsdReceiptDeleteBtn">លុបរូបភាព</button>':'')+'<button type="submit" class="btn btn-primary">រក្សាទុករូបភាព</button></div><p id="debtUsdReceiptMessage" class="message full" role="status"></p></form>',{lockDismiss:true});
+ const form=modal.querySelector('#debtUsdReceiptForm'),fileInput=form.querySelector('#debtUsdReceiptFile');
+ form.querySelector('[data-receipt-cancel]').addEventListener('click',()=>modal.close());
+ fileInput.addEventListener('change',()=>{
+  const file=fileInput.files?.[0];if(!file)return;
+  const previewImage=form.querySelector('#debtUsdReceiptPreview'),empty=form.querySelector('#debtUsdReceiptPreviewEmpty');
+  const localUrl=URL.createObjectURL(file);
+  if(previewImage){previewImage.src=localUrl}else if(empty){empty.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+localUrl+'" alt="រូបភាពដែលបានជ្រើសរើស"></div>'}
+ });
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const file=fileInput.files?.[0];
+  if(!file){setMessage('debtUsdReceiptMessage','សូមជ្រើសរើសរូបភាពជាមុនសិន។',true);return}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setMessage('debtUsdReceiptMessage','សូមជ្រើសរើស JPEG, PNG ឬ WebP ដែលមានទំហំមិនលើស 5 MB។',true);return}
+  const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=row.loan_id+'/'+row.id+'/receipt-'+Date.now()+'.'+extension;
+  const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
+  try{
+   const uploaded=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
+   if(uploaded.error)throw uploaded.error;
+   const updated=await db.from('debt_type_one_installments').update({receipt_image_path:path}).eq('id',row.id);
+   if(updated.error){await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([path]);throw updated.error}
+   if(row.receipt_image_path&&row.receipt_image_path!==path){
+    const removed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([row.receipt_image_path]);
+    if(removed.error)console.warn('Previous CAR LOAN receipt cleanup failed:',removed.error);
+   }
+   modal.close();showToast('បានរក្សាទុករូបភាពបង្កាន់ដៃរួចរាល់។');await loadDebtUsdInstallments();
+  }catch(error){setMessage('debtUsdReceiptMessage','មិនអាច Upload រូបភាពបានទេ៖ '+error.message,true);submit.disabled=false}
+ });
+ const deleteButton=form.querySelector('#debtUsdReceiptDeleteBtn');
+ if(deleteButton)deleteButton.addEventListener('click',async()=>{
+  if(!await showSimpleConfirmation('បញ្ជាក់ការលុបរូបភាព','តើអ្នកប្រាកដថាចង់លុបរូបភាពបង្កាន់ដៃនេះមែនទេ?'))return;
+  deleteButton.disabled=true;
+  try{
+   const removed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([row.receipt_image_path]);
+   if(removed.error)throw removed.error;
+   const updated=await db.from('debt_type_one_installments').update({receipt_image_path:null}).eq('id',row.id);
+   if(updated.error)throw updated.error;
+   modal.close();showToast('បានលុបរូបភាពភ្ជាប់រួចរាល់។');await loadDebtUsdInstallments();
+  }catch(error){setMessage('debtUsdReceiptMessage','មិនអាចលុបរូបភាពបានទេ៖ '+error.message,true);deleteButton.disabled=false}
  });
 }
 function openDebtUsdInstallmentForm(row=null){
@@ -2041,9 +2092,12 @@ $('debtUsdLoanRows').addEventListener('click',async event=>{
 });
 $('debtUsdAddInstallmentBtn').addEventListener('click',()=>openDebtUsdInstallmentForm());
 $('debtUsdInstallmentRows').addEventListener('click',async event=>{
+ const receipt=event.target.closest('[data-debt-usd-receipt]');
+ if(receipt){const row=debtUsdInstallments.find(item=>item.id===receipt.dataset.debtUsdReceipt);if(row)await openDebtUsdReceiptModal(row);return}
  const edit=event.target.closest('[data-debt-usd-installment-edit]'),remove=event.target.closest('[data-debt-usd-installment-delete]'),id=edit?.dataset.debtUsdInstallmentEdit||remove?.dataset.debtUsdInstallmentDelete;if(!id)return;
  const row=debtUsdInstallments.find(item=>item.id===id);if(!row)return;if(edit){openDebtUsdInstallmentForm(row);return}
  if(!await showSimpleConfirmation('បញ្ជាក់ការលុបជួរបង់ប្រាក់','តើអ្នកប្រាកដថាចង់លុបជួរបង់ប្រាក់លេខ '+row.installment_number+' មែនទេ?'))return;
+ if(row.receipt_image_path){const removed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([row.receipt_image_path]);if(removed.error){showToast('មិនអាចលុបរូបភាពបង្កាន់ដៃបានទេ៖ '+removed.error.message,true);return}}
  const {error}=await db.from('debt_type_one_installments').delete().eq('id',id);if(error){showToast('មិនអាចលុបជួរបង់ប្រាក់បានទេ៖ '+error.message,true);return}showToast('បានលុបជួរបង់ប្រាក់រួចរាល់។');await loadDebtUsdInstallments();
 });
 $('debtUsdInstallmentPagination').addEventListener('click',event=>{const button=event.target.closest('[data-debt-usd-page]');if(!button||button.disabled)return;const page=Number(button.dataset.debtUsdPage);if(Number.isInteger(page)&&page>=1){debtUsdPage=page;renderDebtUsdInstallments()}});
