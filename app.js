@@ -2017,34 +2017,53 @@ function openDebtUsdLoanForm(loan=null){
  });
 }
 const DEBT_USD_RECEIPT_BUCKET='car-loan-receipts';
+const debtUsdReceiptSignedUrlCache=new Map();
 async function openDebtUsdReceiptModal(row){
- let currentImageUrl='';
- if(row.receipt_image_path){
-  const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(row.receipt_image_path,3600);
-  if(signed.error){showToast('មិនអាចបើករូបភាពបានទេ៖ '+signed.error.message,true);return}
-  currentImageUrl=signed.data?.signedUrl||'';
- }
- const preview=currentImageUrl?'<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(currentImageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់"><a href="'+escapeHtml(currentImageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>':'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewEmpty">មិនទាន់មានរូបភាពភ្ជាប់ទេ។</div>';
+ const preview=row.receipt_image_path
+  ?'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewLoading">កំពុងផ្ទុករូបភាព...</div>'
+  :'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewEmpty">មិនទាន់មានរូបភាពភ្ជាប់ទេ។</div>';
  const modal=openCategoryModal('រូបភាពភ្ជាប់ — ការបង់ប្រាក់ #'+row.installment_number,'<form id="debtUsdReceiptForm" class="form-grid"><p class="muted full">អាច Upload រូបភាពបាន ១ សន្លឹក ទោះស្ថានភាពមិនទាន់បានបង់ក៏ដោយ។ ប្រភេទ JPEG, PNG ឬ WebP មិនលើស 5 MB។</p><div class="full">'+preview+'</div><label class="full">ជ្រើសរើសរូបភាព<input id="debtUsdReceiptFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-receipt-cancel>បិទ</button>'+(row.receipt_image_path?'<button type="button" class="btn btn-danger debt-usd-receipt-delete-btn" id="debtUsdReceiptDeleteBtn">លុបរូបភាព</button>':'')+'<button type="submit" class="btn btn-primary">រក្សាទុករូបភាព</button></div><p id="debtUsdReceiptMessage" class="message full" role="status"></p></form>',{lockDismiss:true});
  modal.dataset.receiptImageDialog='true';
- const previewImage=modal.querySelector('#debtUsdReceiptPreview');
  const repositionReceiptModal=()=>{
   if(!modal.open||window.innerWidth>760)return;
   modal.dataset.fixedTop='';
   requestAnimationFrame(syncTransactionModalViewport);
  };
- if(previewImage){
-  previewImage.addEventListener('load',repositionReceiptModal,{once:true});
-  if(previewImage.complete&&previewImage.naturalWidth)repositionReceiptModal();
- }
  const form=modal.querySelector('#debtUsdReceiptForm'),fileInput=form.querySelector('#debtUsdReceiptFile');
  form.querySelector('[data-receipt-cancel]').addEventListener('click',()=>modal.close());
  fileInput.addEventListener('change',()=>{
   const file=fileInput.files?.[0];if(!file)return;
-  const previewImage=form.querySelector('#debtUsdReceiptPreview'),empty=form.querySelector('#debtUsdReceiptPreviewEmpty');
   const localUrl=URL.createObjectURL(file);
-  if(previewImage){previewImage.src=localUrl}else if(empty){empty.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+localUrl+'" alt="រូបភាពដែលបានជ្រើសរើស"></div>'}
+  const existingImage=form.querySelector('#debtUsdReceiptPreview');
+  const placeholder=form.querySelector('#debtUsdReceiptPreviewLoading, #debtUsdReceiptPreviewEmpty');
+  if(existingImage){existingImage.src=localUrl;existingImage.addEventListener('load',repositionReceiptModal,{once:true})}
+  else if(placeholder){placeholder.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+localUrl+'" alt="រូបភាពដែលបានជ្រើសរើស"></div>';const image=form.querySelector('#debtUsdReceiptPreview');if(image)image.addEventListener('load',repositionReceiptModal,{once:true})}
  });
+ if(row.receipt_image_path){
+  void (async()=>{
+   try{
+    const cached=debtUsdReceiptSignedUrlCache.get(row.receipt_image_path);
+    let imageUrl=cached&&cached.expiresAt>Date.now()?cached.url:'';
+    if(!imageUrl){
+     const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(row.receipt_image_path,3600);
+     if(signed.error)throw signed.error;
+     imageUrl=signed.data?.signedUrl||'';
+     if(!imageUrl)throw new Error('មិនទទួលបាន URL រូបភាពទេ។');
+     debtUsdReceiptSignedUrlCache.set(row.receipt_image_path,{url:imageUrl,expiresAt:Date.now()+50*60*1000});
+    }
+    if(!modal.isConnected||fileInput.files?.length)return;
+    const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
+    if(!loading)return;
+    loading.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(imageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់" decoding="async" fetchpriority="high"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>';
+    const image=form.querySelector('#debtUsdReceiptPreview');
+    if(image){image.addEventListener('load',repositionReceiptModal,{once:true});image.addEventListener('error',()=>setMessage('debtUsdReceiptMessage','មិនអាចផ្ទុករូបភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។',true),{once:true})}
+   }catch(error){
+    const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
+    if(loading)loading.textContent='មិនអាចផ្ទុករូបភាពបានទេ។';
+    if(modal.isConnected)setMessage('debtUsdReceiptMessage','មិនអាចបើករូបភាពបានទេ៖ '+error.message,true);
+   }
+  })();
+ }
  form.addEventListener('submit',async event=>{
   event.preventDefault();
   const file=fileInput.files?.[0];
@@ -2078,6 +2097,7 @@ async function openDebtUsdReceiptModal(row){
    const updated=await db.from('debt_type_one_installments').update({receipt_image_path:path}).eq('id',row.id);
    if(updated.error){await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([path]);throw updated.error}
    if(row.receipt_image_path&&row.receipt_image_path!==path){
+    debtUsdReceiptSignedUrlCache.delete(row.receipt_image_path);
     const removed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([row.receipt_image_path]);
     if(removed.error)console.warn('Previous CAR LOAN receipt cleanup failed:',removed.error);
    }
@@ -2091,6 +2111,7 @@ async function openDebtUsdReceiptModal(row){
   try{
    const removed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).remove([row.receipt_image_path]);
    if(removed.error)throw removed.error;
+   debtUsdReceiptSignedUrlCache.delete(row.receipt_image_path);
    const updated=await db.from('debt_type_one_installments').update({receipt_image_path:null}).eq('id',row.id);
    if(updated.error)throw updated.error;
    modal.close();showToast('បានលុបរូបភាពភ្ជាប់រួចរាល់។');await loadDebtUsdInstallments();
