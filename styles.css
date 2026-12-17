@@ -16818,3 +16818,78 @@ html.data-loading .app-loading-screen{display:flex}
     white-space: normal !important;
   }
 }
+
+
+/* CAR LOAN receipt image column: compact controls consistent with the loan schedule. */
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-cell {
+  min-width: 112px;
+  text-align: center;
+}
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #9bcaff;
+  border-radius: 8px;
+  background: #d5e9ff;
+  color: #1459a6;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn:hover {
+  background: #b9dcff;
+  color: #0d4385;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-schedule .debt-usd-receipt-btn {
+  background: #28598a;
+  border-color: #477db0;
+  color: #e2f1ff;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-schedule .debt-usd-receipt-btn:hover {
+  background: #3474ae;
+  color: #fff;
+}
+.debt-usd-receipt-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+.debt-usd-receipt-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border: 1px solid var(--border-main);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.debt-usd-receipt-preview a {
+  color: var(--accent, #23835b);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="រូបភាពភ្ជាប់"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%) !important;
+    align-items: center !important;
+  }
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="រូបភាពភ្ជាប់"]::before {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    text-align: left !important;
+  }
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="រូបភាពភ្ជាប់"] .debt-usd-receipt-btn {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+  }
+}
