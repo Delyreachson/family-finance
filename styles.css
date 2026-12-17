@@ -17516,3 +17516,34 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     white-space: nowrap !important;
   }
 }
+
+
+/* CAR LOAN receipt button state: distinguish an empty upload slot from an attached image. */
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.needs-upload {
+  background: #d5e9ff !important;
+  border-color: #78b5f2 !important;
+  color: #1459a6 !important;
+}
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.needs-upload:hover {
+  background: #b9dcff !important;
+  color: #0d4385 !important;
+}
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.has-image {
+  background: #d9f5e5 !important;
+  border-color: #72c795 !important;
+  color: #176b3a !important;
+}
+#debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.has-image:hover {
+  background: #bcebd0 !important;
+  color: #10552d !important;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.needs-upload {
+  background: #28598a !important;
+  border-color: #477db0 !important;
+  color: #e2f1ff !important;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-schedule .debt-usd-receipt-btn.has-image {
+  background: #185b3b !important;
+  border-color: #3b9a69 !important;
+  color: #e2ffed !important;
+}
