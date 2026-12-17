@@ -17435,3 +17435,38 @@ html.data-loading .app-loading-screen{display:flex}
     white-space: nowrap !important;
   }
 }
+
+
+/* CAR LOAN receipt modal: make the destructive image action clearly red. */
+#debtManagementView .debt-usd-receipt-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #c83f3f;
+  border-radius: 8px;
+  background: #d94d4d;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#debtManagementView .debt-usd-receipt-delete-btn:hover {
+  background: #bd3434;
+  border-color: #a92b2b;
+  color: #fff;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-receipt-delete-btn {
+  background: #8f3038;
+  border-color: #b94b55;
+  color: #fff0f0;
+}
+:root[data-theme="dark"] #debtManagementView .debt-usd-receipt-delete-btn:hover {
+  background: #aa3b45;
+  border-color: #d0646d;
+  color: #fff;
+}
