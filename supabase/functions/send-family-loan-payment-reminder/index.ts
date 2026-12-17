@@ -97,7 +97,16 @@ Deno.serve(async (request) => {
       return json({ ok: true, reminderDate, paymentDate, dueCount: 0, reason: "Target family loans not found." });
     }
 
-    const loanIds = loans.map((loan) => loan.id);
+    // Match exactly one database record for each of the three requested principal amounts.
+    // If a duplicate or missing target is found, stop rather than reminding an unintended loan.
+    const matchedLoans = LOAN_PRINCIPALS.map((principal) =>
+      loans.filter((loan) => Number(loan.principal_amount) === principal)
+    );
+    if (matchedLoans.some((matches) => matches.length !== 1)) {
+      return json({ ok: false, reminderDate, paymentDate, dueCount: 0, reason: "The three target family loans could not be matched uniquely." }, 409);
+    }
+    const targetLoans = matchedLoans.map((matches) => matches[0]);
+    const loanIds = targetLoans.map((loan) => loan.id);
     const { data: installments, error: installmentError } = await supabase
       .from("family_loan_installments")
       .select("id,loan_id,installment_number,payment_date,principal_due,interest_due,payment_status")
@@ -123,7 +132,7 @@ Deno.serve(async (request) => {
       return json({ ok: true, reminderDate, paymentDate, dueCount: installments.length, sent: 0, reason: "Reminder already recorded for these installments." });
     }
 
-    const loansById = new Map(loans.map((loan) => [loan.id, loan]));
+    const loansById = new Map(targetLoans.map((loan) => [loan.id, loan]));
     const reminderItems = pendingInstallments.map((row) => {
       const loan = loansById.get(row.loan_id);
       return {
