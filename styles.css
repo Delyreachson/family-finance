@@ -17079,3 +17079,107 @@ html.data-loading .app-loading-screen{display:flex}
     font-size: 9px !important;
   }
 }
+
+
+/* CAR LOAN desktop schedule: readable FAMILY LOAN typography with compact,
+   content-proportional columns. Horizontal scrolling is preferred to shrinking
+   text or spreading values across artificially wide fixed columns. */
+@media (min-width: 761px) {
+  #debtManagementView .debt-usd-schedule {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #debtManagementView .debt-usd-table-wrap {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-gutter: stable;
+  }
+  #debtManagementView .debt-usd-table {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 1450px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 12px !important;
+  }
+  #debtManagementView .debt-usd-table th,
+  #debtManagementView .debt-usd-table td {
+    box-sizing: border-box !important;
+    padding: 11px 8px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+  #debtManagementView .debt-usd-table th {
+    text-align: center !important;
+    font-weight: 750 !important;
+  }
+  #debtManagementView .debt-usd-table tbody td {
+    text-align: center !important;
+  }
+  #debtManagementView .debt-usd-table th:nth-child(1),
+  #debtManagementView .debt-usd-table td:nth-child(1) { width: 5% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(2),
+  #debtManagementView .debt-usd-table td:nth-child(2) { width: 11% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(3),
+  #debtManagementView .debt-usd-table td:nth-child(3) { width: 12% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(4),
+  #debtManagementView .debt-usd-table td:nth-child(4),
+  #debtManagementView .debt-usd-table th:nth-child(5),
+  #debtManagementView .debt-usd-table td:nth-child(5),
+  #debtManagementView .debt-usd-table th:nth-child(6),
+  #debtManagementView .debt-usd-table td:nth-child(6) { width: 9% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(7),
+  #debtManagementView .debt-usd-table td:nth-child(7) { width: 8% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(8),
+  #debtManagementView .debt-usd-table td:nth-child(8) { width: 12% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(9),
+  #debtManagementView .debt-usd-table td:nth-child(9) { width: 8% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(10),
+  #debtManagementView .debt-usd-table td:nth-child(10) { width: 12% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(11),
+  #debtManagementView .debt-usd-table td:nth-child(11) { width: 13% !important; }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions {
+    min-width: 0 !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-edit-btn,
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-delete-btn {
+    min-width: 56px !important;
+    min-height: 36px !important;
+    padding: 7px 9px !important;
+    font-size: 12px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td[data-label="ស្ថានភាព"] .debt-usd-status,
+  #debtManagementView .debt-usd-table tbody td[data-label="សកម្មភាព"] .debt-usd-status {
+    display: inline-block !important;
+    font-size: 12px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.debt-usd-receipt-cell {
+    min-width: 0 !important;
+  }
+  #debtManagementView .debt-usd-table tbody td .debt-usd-receipt-btn {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+  }
+}
