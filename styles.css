@@ -17501,12 +17501,18 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions {
     display: flex !important;
     justify-content: center !important;
+    align-items: stretch !important;
     flex-wrap: nowrap !important;
-    gap: 5px !important;
+    gap: 6px !important;
   }
   dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actions .btn {
-    padding: 7px 6px !important;
-    font-size: 11px !important;
-    line-height: 1.2 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    width: auto !important;
+    padding: 9px 5px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
   }
 }
