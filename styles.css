@@ -16762,3 +16762,21 @@ html.data-loading .app-loading-screen{display:flex}
     content: none !important;
   }
 }
+
+
+/* CAR LOAN: make the mobile payment-status badge match FAMILY LOAN.
+   Keep the label on the left and the compact status badge right-aligned. */
+@media(max-width:760px){
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="ស្ថានភាព"] > .debt-usd-status{
+    grid-column:2 !important;
+    grid-row:1 !important;
+    justify-self:end !important;
+    align-self:center !important;
+    width:max-content !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    text-align:right !important;
+    white-space:normal !important;
+  }
+}
