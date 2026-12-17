@@ -17363,10 +17363,11 @@ html.data-loading .app-loading-screen{display:flex}
   #debtManagementView .debt-usd-table td:nth-child(6) { width: 8% !important; }
   #debtManagementView .debt-usd-table th:nth-child(7),
   #debtManagementView .debt-usd-table td:nth-child(7) { width: 6% !important; }
+  /* Move STATUS slightly left toward OUTSTANDING PRINCIPAL; keep the pair's total width unchanged. */
   #debtManagementView .debt-usd-table th:nth-child(8),
-  #debtManagementView .debt-usd-table td:nth-child(8) { width: 12% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(8) { width: 11% !important; }
   #debtManagementView .debt-usd-table th:nth-child(9),
-  #debtManagementView .debt-usd-table td:nth-child(9) { width: 8% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(9) { width: 9% !important; }
   #debtManagementView .debt-usd-table th:nth-child(10),
   #debtManagementView .debt-usd-table td:nth-child(10) { width: 10% !important; }
   #debtManagementView .debt-usd-table th:nth-child(11),
