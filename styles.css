@@ -16780,3 +16780,41 @@ html.data-loading .app-loading-screen{display:flex}
     white-space:normal !important;
   }
 }
+
+
+/* CAR LOAN: align the mobile action controls and completed label like FAMILY LOAN.
+   Keep the action label on the left and the controls/status compact on the right. */
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="សកម្មភាព"] {
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%) !important;
+    align-items: center !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="សកម្មភាព"] > .category-actions {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody td[data-label="សកម្មភាព"] > .debt-usd-status {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
+    white-space: normal !important;
+  }
+}
