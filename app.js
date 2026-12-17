@@ -306,8 +306,8 @@ const NOTIFICATION_HISTORY_MONTHS=[
  ['09','កញ្ញា'],['10','តុលា'],['11','វិច្ឆិកា'],['12','ធ្នូ']
 ];
 let notificationHistoryFiltersInitialized=false;
-const notificationHistoryPages={expense:1,income:1,balance:1,carLoan:1};
-const notificationHistoryRowsByType={expense:[],income:[],balance:[],carLoan:[]};
+const notificationHistoryPages={expense:1,income:1,balance:1,carLoan:1,familyLoan:1};
+const notificationHistoryRowsByType={expense:[],income:[],balance:[],carLoan:[],familyLoan:[]};
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
  return {year:parts.find(part=>part.type==='year')?.value||String(new Date().getFullYear()),month:parts.find(part=>part.type==='month')?.value||'01'};
@@ -333,7 +333,8 @@ function renderNotificationHistoryTable(type){
   expense:{body:'expenseNotificationHistoryRows',pagination:'expenseNotificationHistoryPagination',summary:'expenseNotificationHistorySummary',columns:6},
   income:{body:'incomeNotificationHistoryRows',pagination:'incomeNotificationHistoryPagination',summary:'incomeNotificationHistorySummary',columns:6},
   balance:{body:'balanceNotificationHistoryRows',pagination:'balanceNotificationHistoryPagination',summary:'balanceNotificationHistorySummary',columns:5},
-  carLoan:{body:'carLoanPaymentReminderHistoryRows',pagination:'carLoanPaymentReminderHistoryPagination',summary:'carLoanPaymentReminderHistorySummary',columns:6}
+  carLoan:{body:'carLoanPaymentReminderHistoryRows',pagination:'carLoanPaymentReminderHistoryPagination',summary:'carLoanPaymentReminderHistorySummary',columns:6},
+  familyLoan:{body:'familyLoanPaymentReminderHistoryRows',pagination:'familyLoanPaymentReminderHistoryPagination',summary:'familyLoanPaymentReminderHistorySummary',columns:7}
  }[type];
  if(!config)return;
  const body=$(config.body),pagination=$(config.pagination),summary=$(config.summary);
@@ -353,6 +354,12 @@ function renderNotificationHistoryTable(type){
    const paymentDate=debtUsdDateLabel(row.payment_date);
    const amount=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(row.amount_due)||0);
    return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោងផ្ញើ">'+escapeHtml(sentAt)+'</td><td data-label="ថ្ងៃត្រូវបង់">'+escapeHtml(paymentDate)+'</td><td data-label="ប្រាក់ត្រូវបង់">'+escapeHtml(amount)+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
+  }
+  if(type==='familyLoan'){
+   const sentAt=row.created_at?new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE}).format(new Date(row.created_at)):'—';
+   const loanAmount=money(row.loan_principal||0),amount=money(row.amount_due||0);
+   const paymentDate=formatNotificationHistoryDate(row.payment_date);
+   return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោងផ្ញើ">'+escapeHtml(sentAt)+'</td><td data-label="ចំនួនកម្ចី">'+escapeHtml(loanAmount)+'</td><td data-label="ថ្ងៃត្រូវបង់">'+escapeHtml(paymentDate)+'</td><td data-label="ប្រាក់ត្រូវបង់">'+escapeHtml(amount)+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   }
   return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
  }).join(''):'<tr><td colspan="'+config.columns+'" class="muted">មិនទាន់មានប្រវត្តិការជូនដំណឹងទេ។</td></tr>';
@@ -375,7 +382,9 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   if(dateError)throw dateError;
   const {data:carLoanDateRows,error:carLoanDateError}=await db.from('car_loan_payment_reminder_history').select('reminder_date').order('reminder_date',{ascending:false}).limit(1000);
   if(carLoanDateError)throw carLoanDateError;
-  const availableDates=[...(dateRows||[]).map(row=>String(row.notification_date||'')),...(carLoanDateRows||[]).map(row=>String(row.reminder_date||''))].filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value));
+  const {data:familyLoanDateRows,error:familyLoanDateError}=await db.from('family_loan_payment_reminder_history').select('reminder_date').order('reminder_date',{ascending:false}).limit(1000);
+  if(familyLoanDateError)throw familyLoanDateError;
+  const availableDates=[...(dateRows||[]).map(row=>String(row.notification_date||'')),...(carLoanDateRows||[]).map(row=>String(row.reminder_date||'')),...(familyLoanDateRows||[]).map(row=>String(row.reminder_date||''))].filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(value));
   const years=[...new Set(availableDates.map(value=>value.slice(0,4)))].sort((a,b)=>b.localeCompare(a)),current=getCambodiaYearMonth(),latestDate=availableDates[0]||'';
   const defaultYear=years.includes(current.year)?current.year:(latestDate.slice(0,4)||current.year);
   const defaultMonth=availableDates.some(value=>value.startsWith(defaultYear+'-'+current.month))?current.month:(latestDate.startsWith(defaultYear+'-')?latestDate.slice(5,7):current.month);
@@ -398,6 +407,11 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   .gte('reminder_date',startDate).lt('reminder_date',nextMonth)
   .order('reminder_date',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
  if(carLoanHistoryError)throw carLoanHistoryError;
+ const {data:familyLoanRows,error:familyLoanHistoryError}=await db.from('family_loan_payment_reminder_history')
+  .select('id,loan_id,installment_id,installment_number,loan_principal,reminder_date,payment_date,amount_due,status,device_count,sent_count,failed_count,created_at')
+  .gte('reminder_date',startDate).lt('reminder_date',nextMonth)
+  .order('reminder_date',{ascending:false}).order('created_at',{ascending:false}).order('loan_principal',{ascending:false}).limit(1000);
+ if(familyLoanHistoryError)throw familyLoanHistoryError;
  const expenseRows=allRows.filter(row=>row.notification_type==='expense');
  const expenseByDate=new Map();expenseRows.forEach(row=>{if(!expenseByDate.has(row.notification_date))expenseByDate.set(row.notification_date,row)});
  // Use actual transaction data for each calendar day, independently of whether a push was delivered.
@@ -450,6 +464,7 @@ async function loadNotificationHistory({initializeFilters=false}={}){
  const balanceByDateHistory=new Map();allRows.filter(row=>row.notification_type==='balance').forEach(row=>{if(!balanceByDateHistory.has(row.notification_date))balanceByDateHistory.set(row.notification_date,row)});
  notificationHistoryRowsByType.balance=[];
  notificationHistoryRowsByType.carLoan=carLoanRows||[];
+ notificationHistoryRowsByType.familyLoan=familyLoanRows||[];
  let runningBalance=0;
  const dailyBalanceChanges=new Map();balanceByDate.forEach((totals,date)=>dailyBalanceChanges.set(date,totals.income-totals.expense));
  for(let day=1;day<=balanceLastDayToShow;day++){
@@ -458,13 +473,13 @@ async function loadNotificationHistory({initializeFilters=false}={}){
   const delivery=balanceByDateHistory.get(dateKey)||{};
   notificationHistoryRowsByType.balance.unshift({...delivery,id:delivery.id||'no-balance-notification-'+dateKey,notification_date:dateKey,status:delivery.status||'no_notification',device_count:delivery.device_count||0,sent_count:delivery.sent_count||0,failed_count:delivery.failed_count||0,balance_total:delivery.balance_total===undefined?runningBalance:delivery.balance_total});
  }
- ['expense','income','balance','carLoan'].forEach(renderNotificationHistoryTable);
+ ['expense','income','balance','carLoan','familyLoan'].forEach(renderNotificationHistoryTable);
 }
 function handleNotificationHistoryError(error){
  console.warn('Notification history could not be loaded:',error);
- [['expenseNotificationHistoryRows',6],['incomeNotificationHistoryRows',6],['balanceNotificationHistoryRows',5],['carLoanPaymentReminderHistoryRows',6]].forEach(([id,columns])=>{const body=$(id);if(body)body.innerHTML='<tr><td colspan="'+columns+'" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>'});
- ['expenseNotificationHistoryPagination','incomeNotificationHistoryPagination','balanceNotificationHistoryPagination','carLoanPaymentReminderHistoryPagination'].forEach(id=>{if($(id))$(id).innerHTML=''});
- ['expenseNotificationHistorySummary','incomeNotificationHistorySummary','balanceNotificationHistorySummary','carLoanPaymentReminderHistorySummary'].forEach(id=>{if($(id))$(id).textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ'});
+ [['expenseNotificationHistoryRows',6],['incomeNotificationHistoryRows',6],['balanceNotificationHistoryRows',5],['carLoanPaymentReminderHistoryRows',6],['familyLoanPaymentReminderHistoryRows',7]].forEach(([id,columns])=>{const body=$(id);if(body)body.innerHTML='<tr><td colspan="'+columns+'" class="muted">មិនអាចផ្ទុកប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់។</td></tr>'});
+ ['expenseNotificationHistoryPagination','incomeNotificationHistoryPagination','balanceNotificationHistoryPagination','carLoanPaymentReminderHistoryPagination','familyLoanPaymentReminderHistoryPagination'].forEach(id=>{if($(id))$(id).innerHTML=''});
+ ['expenseNotificationHistorySummary','incomeNotificationHistorySummary','balanceNotificationHistorySummary','carLoanPaymentReminderHistorySummary','familyLoanPaymentReminderHistorySummary'].forEach(id=>{if($(id))$(id).textContent='មានបញ្ហាក្នុងការផ្ទុកទិន្នន័យ'});
 }
 async function loadNotificationDashboard(){
  if(!db||!$('notificationPermissionValue'))return;
