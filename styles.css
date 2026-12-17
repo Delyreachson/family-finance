@@ -16934,7 +16934,7 @@ html.data-loading .app-loading-screen{display:flex}
   #debtManagementView .debt-usd-table th:nth-child(1),
   #debtManagementView .debt-usd-table td:nth-child(1) { width: 4% !important; }
   #debtManagementView .debt-usd-table th:nth-child(2),
-  #debtManagementView .debt-usd-table td:nth-child(2) { width: 11% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(2) { width: 10% !important; }
   #debtManagementView .debt-usd-table th:nth-child(3),
   #debtManagementView .debt-usd-table td:nth-child(3) { width: 10% !important; }
   #debtManagementView .debt-usd-table th:nth-child(4),
@@ -17044,7 +17044,7 @@ html.data-loading .app-loading-screen{display:flex}
   #debtManagementView .debt-usd-table th:nth-child(10),
   #debtManagementView .debt-usd-table td:nth-child(10) { width: 13% !important; }
   #debtManagementView .debt-usd-table th:nth-child(11),
-  #debtManagementView .debt-usd-table td:nth-child(11) { width: 13% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(11) { width: 12% !important; }
   #debtManagementView .debt-usd-table tbody td .debt-usd-status,
   #debtManagementView .debt-usd-table tbody td .category-actions,
   #debtManagementView .debt-usd-table tbody td .category-actions button,
@@ -17129,7 +17129,7 @@ html.data-loading .app-loading-screen{display:flex}
     text-align: center !important;
   }
   #debtManagementView .debt-usd-table th:nth-child(1),
-  #debtManagementView .debt-usd-table td:nth-child(1) { width: 5% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(1) { width: 4% !important; }
   #debtManagementView .debt-usd-table th:nth-child(2),
   #debtManagementView .debt-usd-table td:nth-child(2) { width: 11% !important; }
   #debtManagementView .debt-usd-table th:nth-child(3),
@@ -17139,11 +17139,11 @@ html.data-loading .app-loading-screen{display:flex}
   #debtManagementView .debt-usd-table th:nth-child(5),
   #debtManagementView .debt-usd-table td:nth-child(5),
   #debtManagementView .debt-usd-table th:nth-child(6),
-  #debtManagementView .debt-usd-table td:nth-child(6) { width: 9% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(6) { width: 8% !important; }
   #debtManagementView .debt-usd-table th:nth-child(7),
-  #debtManagementView .debt-usd-table td:nth-child(7) { width: 8% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(7) { width: 7% !important; }
   #debtManagementView .debt-usd-table th:nth-child(8),
-  #debtManagementView .debt-usd-table td:nth-child(8) { width: 12% !important; }
+  #debtManagementView .debt-usd-table td:nth-child(8) { width: 11% !important; }
   #debtManagementView .debt-usd-table th:nth-child(9),
   #debtManagementView .debt-usd-table td:nth-child(9) { width: 8% !important; }
   #debtManagementView .debt-usd-table th:nth-child(10),
