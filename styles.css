@@ -16187,3 +16187,7 @@ html.data-loading .app-loading-screen{display:flex}
     font-variant-numeric: tabular-nums;
   }
 }
+
+
+/* Remaining balance delivery history uses the same shared notification table layout. */
+#notificationsView .balance-notification-history>.panel-head .eyebrow{color:var(--text-success,#16834a)}
