@@ -16857,7 +16857,7 @@ html.data-loading .app-loading-screen{display:flex}
 .debt-usd-receipt-preview {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   max-width: 100%;
 }
@@ -16891,6 +16891,15 @@ html.data-loading .app-loading-screen{display:flex}
     justify-self: end !important;
     width: max-content !important;
     max-width: 100% !important;
+  }
+}
+
+@media (max-width: 760px) {
+  dialog.transaction-modal[data-receipt-image-dialog="true"] .debt-usd-receipt-preview img {
+    max-height: 44dvh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 }
 
