@@ -16434,3 +16434,62 @@ html.data-loading .app-loading-screen{display:flex}
     box-shadow: none !important;
   }
 }
+
+
+/* FAMILY LOAN payment schedule: center all Desktop columns and fit the seven-column table.
+   Keep the existing Mobile label-left/value-right card layout unchanged. */
+@media (min-width: 761px) {
+  #debtManagementView #familyLoanView .family-loan-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table thead th,
+  #debtManagementView #familyLoanView .family-loan-table tbody td {
+    box-sizing: border-box;
+    padding: 11px 7px;
+    text-align: center !important;
+    vertical-align: middle;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(1),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(1) { width: 6%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(2),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(2) { width: 15%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(3),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(3) { width: 15%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(4),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(4) { width: 15%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(5),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(5) { width: 16%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(6),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(6) { width: 13%; }
+  #debtManagementView #familyLoanView .family-loan-table th:nth-child(7),
+  #debtManagementView #familyLoanView .family-loan-table td:nth-child(7) { width: 20%; }
+
+  #debtManagementView #familyLoanView .family-loan-table td.category-table-actions {
+    min-width: 0;
+    text-align: center !important;
+  }
+
+  #debtManagementView #familyLoanView .family-loan-table td.category-table-actions .category-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+}
