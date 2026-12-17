@@ -16563,14 +16563,3 @@ html.data-loading .app-loading-screen{display:flex}
     border-bottom: 0 !important;
   }
 }
-
-
-/* FAMILY LOAN: keep mobile status badge backgrounds, but left-align their text. */
-@media (max-width: 760px) {
-  #debtManagementView #familyLoanView .family-loan-table tbody td > .debt-usd-status {
-    justify-self: start !important;
-    width: max-content !important;
-    max-width: 100% !important;
-    text-align: left !important;
-  }
-}
