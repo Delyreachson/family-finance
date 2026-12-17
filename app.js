@@ -2018,6 +2018,36 @@ function openDebtUsdLoanForm(loan=null){
 }
 const DEBT_USD_RECEIPT_BUCKET='car-loan-receipts';
 const debtUsdReceiptSignedUrlCache=new Map();
+const debtUsdReceiptPreloadPromises=new Map();
+async function preloadDebtUsdReceiptImage(path){
+ if(!path)return '';
+ const cached=debtUsdReceiptSignedUrlCache.get(path);
+ if(cached&&cached.expiresAt>Date.now()&&cached.loaded)return cached.url;
+ if(debtUsdReceiptPreloadPromises.has(path))return debtUsdReceiptPreloadPromises.get(path);
+ const preload=(async()=>{
+  let imageUrl=cached&&cached.expiresAt>Date.now()?cached.url:'';
+  if(!imageUrl){
+   const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(path,3600);
+   if(signed.error)throw signed.error;
+   imageUrl=signed.data?.signedUrl||'';
+   if(!imageUrl)throw new Error('មិនទទួលបាន URL រូបភាពទេ។');
+   debtUsdReceiptSignedUrlCache.set(path,{url:imageUrl,expiresAt:Date.now()+50*60*1000,loaded:false});
+  }
+  await new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.decoding='async';
+   image.onload=()=>resolve();
+   image.onerror=()=>reject(new Error('មិនអាចផ្ទុករូបភាពបានទេ។'));
+   image.src=imageUrl;
+   if(image.complete&&image.naturalWidth)resolve();
+  });
+  debtUsdReceiptSignedUrlCache.set(path,{url:imageUrl,expiresAt:Date.now()+50*60*1000,loaded:true});
+  return imageUrl;
+ })();
+ debtUsdReceiptPreloadPromises.set(path,preload);
+ try{return await preload}
+ finally{debtUsdReceiptPreloadPromises.delete(path)}
+}
 async function openDebtUsdReceiptModal(row){
  const preview=row.receipt_image_path
   ?'<div class="debt-usd-receipt-preview muted" id="debtUsdReceiptPreviewLoading">កំពុងផ្ទុករូបភាព...</div>'
@@ -2042,21 +2072,13 @@ async function openDebtUsdReceiptModal(row){
  if(row.receipt_image_path){
   void (async()=>{
    try{
-    const cached=debtUsdReceiptSignedUrlCache.get(row.receipt_image_path);
-    let imageUrl=cached&&cached.expiresAt>Date.now()?cached.url:'';
-    if(!imageUrl){
-     const signed=await db.storage.from(DEBT_USD_RECEIPT_BUCKET).createSignedUrl(row.receipt_image_path,3600);
-     if(signed.error)throw signed.error;
-     imageUrl=signed.data?.signedUrl||'';
-     if(!imageUrl)throw new Error('មិនទទួលបាន URL រូបភាពទេ។');
-     debtUsdReceiptSignedUrlCache.set(row.receipt_image_path,{url:imageUrl,expiresAt:Date.now()+50*60*1000});
-    }
+    const imageUrl=await preloadDebtUsdReceiptImage(row.receipt_image_path);
     if(!modal.isConnected||fileInput.files?.length)return;
     const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
     if(!loading)return;
     loading.outerHTML='<div class="debt-usd-receipt-preview"><img id="debtUsdReceiptPreview" src="'+escapeHtml(imageUrl)+'" alt="រូបភាពបង្កាន់ដៃបង់ប្រាក់" decoding="async" fetchpriority="high"><a href="'+escapeHtml(imageUrl)+'" target="_blank" rel="noopener">បើករូបភាពទំហំធំ</a></div>';
     const image=form.querySelector('#debtUsdReceiptPreview');
-    if(image){image.addEventListener('load',repositionReceiptModal,{once:true});image.addEventListener('error',()=>setMessage('debtUsdReceiptMessage','មិនអាចផ្ទុករូបភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។',true),{once:true})}
+    if(image){image.addEventListener('load',repositionReceiptModal,{once:true});if(image.complete&&image.naturalWidth)repositionReceiptModal();else image.addEventListener('error',()=>setMessage('debtUsdReceiptMessage','មិនអាចផ្ទុករូបភាពបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។',true),{once:true})}
    }catch(error){
     const loading=form.querySelector('#debtUsdReceiptPreviewLoading');
     if(loading)loading.textContent='មិនអាចផ្ទុករូបភាពបានទេ។';
@@ -2143,6 +2165,24 @@ $('debtUsdLoanRows').addEventListener('click',async event=>{
  const {error}=await db.from('debt_type_one_loans').delete().eq('id',id);if(error){showToast('មិនអាចលុបព័ត៌មានកម្ចីបានទេ៖ '+error.message,true);return}if(debtUsdSelectedLoanId===id)debtUsdSelectedLoanId=null;debtUsdLastLoadedAt=0;showToast('បានលុបព័ត៌មានកម្ចីរួចរាល់។');await loadDebtUsd(true);
 });
 $('debtUsdAddInstallmentBtn').addEventListener('click',()=>openDebtUsdInstallmentForm());
+const debtUsdInstallmentTable=$('debtUsdInstallmentRows');
+const startDebtUsdReceiptPreload=button=>{
+ const row=debtUsdInstallments.find(item=>item.id===button?.dataset.debtUsdReceipt);
+ if(row?.receipt_image_path)void preloadDebtUsdReceiptImage(row.receipt_image_path).catch(()=>{});
+};
+debtUsdInstallmentTable.addEventListener('pointerover',event=>{
+ const button=event.target.closest('[data-debt-usd-receipt]');
+ if(!button||button.contains(event.relatedTarget))return;
+ startDebtUsdReceiptPreload(button);
+});
+debtUsdInstallmentTable.addEventListener('pointerdown',event=>{
+ const button=event.target.closest('[data-debt-usd-receipt]');
+ if(button)startDebtUsdReceiptPreload(button);
+},{passive:true});
+debtUsdInstallmentTable.addEventListener('focusin',event=>{
+ const button=event.target.closest('[data-debt-usd-receipt]');
+ if(button)startDebtUsdReceiptPreload(button);
+});
 $('debtUsdInstallmentRows').addEventListener('click',async event=>{
  const receipt=event.target.closest('[data-debt-usd-receipt]');
  if(receipt){const row=debtUsdInstallments.find(item=>item.id===receipt.dataset.debtUsdReceipt);if(row)await openDebtUsdReceiptModal(row);return}
