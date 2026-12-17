@@ -16687,3 +16687,13 @@ html.data-loading .app-loading-screen{display:flex}
     white-space:normal !important;
   }
 }
+
+
+/* FAMILY LOAN: bold only the first five payment-schedule columns on mobile.
+   Keep all remaining columns and the desktop table typography unchanged. */
+@media (max-width: 760px) {
+  #debtManagementView #familyLoanView .family-loan-table tbody td:nth-child(-n+5),
+  #debtManagementView #familyLoanView .family-loan-table tbody td:nth-child(-n+5) > * {
+    font-weight: 700 !important;
+  }
+}
