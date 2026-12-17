@@ -16893,3 +16893,96 @@ html.data-loading .app-loading-screen{display:flex}
     max-width: 100% !important;
   }
 }
+
+
+/* CAR LOAN: fit all 11 schedule columns evenly within the desktop panel.
+   Keep each heading directly aligned with its own values after adding receipts. */
+@media (min-width: 761px) {
+  #debtManagementView .debt-usd-schedule {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #debtManagementView .debt-usd-table-wrap {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #debtManagementView .debt-usd-table {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+  }
+  #debtManagementView .debt-usd-table th,
+  #debtManagementView .debt-usd-table td {
+    box-sizing: border-box !important;
+    padding: 6px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    vertical-align: middle !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+  #debtManagementView .debt-usd-table th:nth-child(1),
+  #debtManagementView .debt-usd-table td:nth-child(1) { width: 4% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(2),
+  #debtManagementView .debt-usd-table td:nth-child(2) { width: 11% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(3),
+  #debtManagementView .debt-usd-table td:nth-child(3) { width: 10% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(4),
+  #debtManagementView .debt-usd-table td:nth-child(4),
+  #debtManagementView .debt-usd-table th:nth-child(5),
+  #debtManagementView .debt-usd-table td:nth-child(5),
+  #debtManagementView .debt-usd-table th:nth-child(6),
+  #debtManagementView .debt-usd-table td:nth-child(6) { width: 8% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(7),
+  #debtManagementView .debt-usd-table td:nth-child(7) { width: 7% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(8),
+  #debtManagementView .debt-usd-table td:nth-child(8) { width: 10% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(9),
+  #debtManagementView .debt-usd-table td:nth-child(9) { width: 8% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(10),
+  #debtManagementView .debt-usd-table td:nth-child(10) { width: 14% !important; }
+  #debtManagementView .debt-usd-table th:nth-child(11),
+  #debtManagementView .debt-usd-table td:nth-child(11) { width: 12% !important; }
+  #debtManagementView .debt-usd-table tbody td:nth-child(3) {
+    white-space: nowrap !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions > .category-actions {
+    gap: 3px !important;
+  }
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-edit-btn,
+  #debtManagementView .debt-usd-table tbody td.category-table-actions .category-delete-btn {
+    min-width: 0 !important;
+    padding: 4px 4px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* CAR LOAN mobile cards: use the full available width without side overflow. */
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-schedule .debt-usd-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px !important;
+    overflow: hidden !important;
+  }
+  #debtManagementView .debt-usd-schedule .debt-usd-table tbody tr {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
