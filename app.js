@@ -940,7 +940,7 @@ function loadXlsxLibrary(){
 
 async function exportAnnualExcel(){
  const year=String($('exportYearFilter').value||'').trim();
- if(!/^\\d{4}$/.test(year)||Number(year)<2000||Number(year)>2100){setMessage('exportMessage','សូមជ្រើសរើសឆ្នាំត្រឹមត្រូវសម្រាប់ Export។',true);return}
+ if(!/^\d{4}$/.test(year)||Number(year)<2000||Number(year)>2100){setMessage('exportMessage','សូមជ្រើសរើសឆ្នាំត្រឹមត្រូវសម្រាប់ Export។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(year));
  const savingsRows=getSavingsReportRows(year);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងឆ្នាំ '+year+' សម្រាប់ Export ទេ។',true);return}
