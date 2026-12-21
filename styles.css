@@ -17590,3 +17590,25 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  .security-monitor-section{margin-top:18px}
  .security-monitor-table{min-width:650px}
 }
+
+/* Receipt Scanner */
+.receipt-scanner{margin:18px 0 4px;padding:16px;border:1px solid #dce9ee;border-radius:14px;background:#f8fbfc;min-width:0}
+.receipt-scanner-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.receipt-scanner-heading h4{margin:5px 0;font-size:15px;color:#1d4059}
+.receipt-scanner-heading .muted{font-size:12px;line-height:1.6}
+.receipt-scanner-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#e2f2ee;color:#168e7a;font-size:22px;flex:none}
+.receipt-scanner-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.receipt-scanner-actions .btn{flex:1 1 170px;min-height:42px}
+.receipt-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.receipt-preview-wrap{display:flex;align-items:flex-start;gap:12px;margin-top:14px;flex-wrap:wrap}
+.receipt-preview-wrap img{display:block;width:min(100%,280px);max-height:280px;object-fit:contain;border:1px solid #dce5ec;border-radius:10px;background:#fff}
+.receipt-preview-wrap .btn{align-self:flex-start}
+.receipt-scan-progress{display:grid;gap:7px;margin-top:12px;font-size:12px;color:#536b7d}
+.receipt-scan-progress progress{width:100%;height:8px;accent-color:#168e7a}
+.receipt-scanner-message{margin-top:11px;line-height:1.65}
+.receipt-scanner .btn:disabled{opacity:.6;cursor:wait}
+[data-theme="dark"] .receipt-scanner{background:#111f2c;border-color:#294052}
+[data-theme="dark"] .receipt-scanner-heading h4{color:#d9e7f2}
+[data-theme="dark"] .receipt-scanner-icon{background:#173d39;color:#67d5b2}
+[data-theme="dark"] .receipt-preview-wrap img{background:#0c1422;border-color:#34485b}
+@media(max-width:760px){.receipt-scanner{padding:13px;margin-top:15px}.receipt-scanner-actions{display:grid;grid-template-columns:1fr 1fr}.receipt-scanner-actions .btn{min-width:0;padding:10px 8px;font-size:12px}.receipt-preview-wrap img{width:100%;max-height:240px}}
