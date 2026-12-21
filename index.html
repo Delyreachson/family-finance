@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=advanced-security-monitor-20261221">
+  <link rel="stylesheet" href="styles.css?v=receipt-scanner-20261221">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -271,6 +271,15 @@
       </section>
       <section id="transactionsView" class="app-view hidden" data-feature-name="Transactions" data-feature-created="2026-11-10">
       <div class="content-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3>បញ្ចូលប្រតិបត្តិការ</h3></div></div>
+        <section id="receiptScanner" class="receipt-scanner" data-feature-name="Receipt Scanner" data-feature-created="2026-12-21" aria-labelledby="receiptScannerTitle">
+          <div class="receipt-scanner-heading"><div><div class="eyebrow">RECEIPT SCANNER</div><h4 id="receiptScannerTitle">ស្កេនវិក្កយបត្រ</h4><p class="muted">ថតរូប ឬជ្រើសរើសរូបភាព ដើម្បីអានព័ត៌មាន និងបំពេញប្រតិបត្តិការ។</p></div><span class="receipt-scanner-icon" aria-hidden="true">▧</span></div>
+          <div class="receipt-scanner-actions"><button id="receiptCameraBtn" class="btn btn-primary" type="button">▣ ថតរូបវិក្កយបត្រ</button><button id="receiptGalleryBtn" class="btn btn-light" type="button">▧ ជ្រើសរើសពី Gallery</button></div>
+          <input id="receiptCameraInput" class="receipt-file-input" type="file" accept="image/*" capture="environment" aria-label="ថតរូបវិក្កយបត្រ">
+          <input id="receiptGalleryInput" class="receipt-file-input" type="file" accept="image/*" aria-label="ជ្រើសរើសរូបភាពវិក្កយបត្រ">
+          <div id="receiptPreviewWrap" class="receipt-preview-wrap hidden"><img id="receiptPreview" alt="រូបភាពវិក្កយបត្រដែលបានជ្រើសរើស"><button id="receiptClearBtn" class="btn btn-light" type="button">ដករូបភាពចេញ</button></div>
+          <div id="receiptScanProgress" class="receipt-scan-progress hidden" role="status" aria-live="polite"><span id="receiptScanProgressText">កំពុងអានវិក្កយបត្រ...</span><progress id="receiptScanProgressBar" max="1" value="0"></progress></div>
+          <p id="receiptScannerMessage" class="message receipt-scanner-message" role="status" aria-live="polite">រូបភាពនឹងត្រូវបានអាននៅលើឧបករណ៍នេះ។ សូមពិនិត្យព័ត៌មានដែលបានស្គេន មុនរក្សាទុក។</p>
+        </section>
         <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense" selected>ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><button id="cancelEditBtn" class="btn btn-light full hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary full" type="submit">＋ រក្សាទុកទិន្នន័យ</button><p id="formMessage" class="message full" role="status"></p></form>
       </section><section id="transactionsPanel" class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>ប្រវត្តិប្រតិបត្តិការ</h3></div></div>
         <section class="transaction-calendar" aria-labelledby="transactionCalendarTitle">
@@ -494,7 +503,8 @@
         <button id="scrollToBottom" class="scroll-control" type="button" aria-label="រំកិលទៅខាងក្រោម" title="ទៅខាងក្រោម">↓</button>
       </div>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
-  </main><script defer src="app.js?v=advanced-security-monitor-20261221"></script>
+  </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script defer src="app.js?v=receipt-scanner-20261221"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
