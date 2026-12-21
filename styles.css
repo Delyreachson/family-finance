@@ -17556,7 +17556,7 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 
 
 /* Advanced Security Monitor */
-.security-monitor-panel{margin-top:20px}
+.security-monitor-panel{margin-top:12px}
 .security-monitor-heading{align-items:flex-start;gap:14px}
 .security-monitor-heading .btn{flex:0 0 auto;white-space:nowrap}
 .security-monitor-heading h3{margin:5px 0}
