@@ -749,22 +749,84 @@ function securityActionLabel(action){
  const labels={login:'Login',logout:'Logout',user_updated_password:'បានប្តូរ Password',user_recovery_requested:'ស្នើសុំកំណត់ Password',token_revoked:'បានបញ្ចប់ Session'};
  return labels[action]||action||'សកម្មភាពផ្សេងទៀត';
 }
+const SECURITY_DEVICE_ID_STORAGE_KEY='familyFinanceSecurityDeviceId';
+const SECURITY_DEVICE_LABEL_STORAGE_KEY='familyFinanceSecurityDeviceLabel';
+let securityDeviceIdFallback='';
+function createSecurityDeviceId(){
+ if(window.crypto?.randomUUID)return window.crypto.randomUUID();
+ const bytes=new Uint8Array(16);
+ if(window.crypto?.getRandomValues)window.crypto.getRandomValues(bytes);
+ else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+ bytes[6]=(bytes[6]&0x0f)|0x40;bytes[8]=(bytes[8]&0x3f)|0x80;
+ return [...bytes].map((b,i)=>([4,6,8,10].includes(i)?'-':'')+b.toString(16).padStart(2,'0')).join('');
+}
+function getSecurityDeviceId(){
+ try{let id=localStorage.getItem(SECURITY_DEVICE_ID_STORAGE_KEY);if(!id){id=createSecurityDeviceId();localStorage.setItem(SECURITY_DEVICE_ID_STORAGE_KEY,id)}return id}
+ catch(error){if(!securityDeviceIdFallback)securityDeviceIdFallback=createSecurityDeviceId();return securityDeviceIdFallback}
+}
+function defaultSecurityDeviceLabel(){
+ const ua=navigator.userAgent||'';
+ if(/iPhone/i.test(ua))return 'iPhone';
+ if(/iPad/i.test(ua))return 'iPad';
+ if(/Android/i.test(ua))return 'Android';
+ if(/Windows/i.test(ua))return 'Windows PC';
+ if(/Macintosh|Mac OS/i.test(ua))return 'Mac';
+ return 'ឧបករណ៍របស់ខ្ញុំ';
+}
+function getSecurityDeviceLabel(){
+ try{return (localStorage.getItem(SECURITY_DEVICE_LABEL_STORAGE_KEY)||defaultSecurityDeviceLabel()).slice(0,60)}
+ catch(error){return defaultSecurityDeviceLabel()}
+}
+async function registerCurrentSecurityDevice(label=getSecurityDeviceLabel()){
+ if(!db)return;
+ const deviceId=getSecurityDeviceId();
+ const cleanLabel=String(label||'').trim().slice(0,60)||defaultSecurityDeviceLabel();
+ const {error}=await db.rpc('register_security_device',{p_device_id:deviceId,p_device_label:cleanLabel});
+ if(error)throw error;
+ try{localStorage.setItem(SECURITY_DEVICE_LABEL_STORAGE_KEY,cleanLabel)}catch(error){}
+ const input=$('securityMonitorDeviceLabelInput');
+ if(input&&input.value!==cleanLabel)input.value=cleanLabel;
+}
+async function saveSecurityDeviceLabel(){
+ const input=$('securityMonitorDeviceLabelInput');
+ const label=String(input?.value||'').trim();
+ if(!label){setMessage('securityMonitorMessage','សូមបញ្ចូលឈ្មោះឧបករណ៍ជាមុនសិន។',true);return}
+ const button=$('securityMonitorSaveDeviceLabelBtn');
+ if(button){button.disabled=true;button.textContent='កំពុងរក្សាទុក...'}
+ try{
+  await registerCurrentSecurityDevice(label);
+  setMessage('securityMonitorMessage','បានរក្សាទុកឈ្មោះឧបករណ៍នេះរួចរាល់។');
+  await loadAdvancedSecurityMonitor(true);
+ }catch(error){setMessage('securityMonitorMessage','មិនអាចរក្សាទុកឈ្មោះឧបករណ៍បានទេ៖ '+(error.message||'Unknown error'),true)}
+ finally{if(button){button.disabled=false;button.textContent='រក្សាទុកឈ្មោះ'}}
+}
 function renderAdvancedSecurityMonitor(data){
  const sessions=Array.isArray(data?.sessions)?data.sessions:[];
  const events=Array.isArray(data?.auth_events)?data.auth_events:[];
- const devices=[...new Set(sessions.map(s=>describeSecurityDevice(s.user_agent)).filter(Boolean))];
- const ips=[...new Set(sessions.map(s=>s.ip_address).filter(Boolean))];
+ const deviceMap=new Map();
+ sessions.forEach(s=>{
+  const key=s.device_id||('session:'+s.id);
+  const existing=deviceMap.get(key);
+  if(!existing)deviceMap.set(key,{...s,is_current:!!s.is_current});
+  else existing.is_current=existing.is_current||!!s.is_current;
+ });
+ const devices=[...deviceMap.values()];
+ const ips=[...new Set(devices.map(s=>s.ip_address).filter(Boolean))];
  $('securityMonitorSessionCount').textContent=String(sessions.length);
  $('securityMonitorDeviceCount').textContent=String(devices.length);
  $('securityMonitorEventCount').textContent=String(events.length);
  const signals=[];
- if(devices.length>1)signals.push('រកឃើញ Browser ឬប្រព័ន្ធប្រតិបត្តិការច្រើនប្រភេទ។');
  if(ips.length>1)signals.push('រកឃើញ IP Address ច្រើន។ ប្រសិនបើអ្នកប្រើបណ្តាញផ្សេងៗ សូមពិនិត្យថាតើសកម្មភាពទាំងនេះជារបស់អ្នកឬអត់។');
  const alert=$('securityMonitorAlert');
  alert.classList.toggle('is-attention',signals.length>0);
  alert.classList.toggle('is-normal',signals.length===0);
- alert.textContent=signals.length?'សូមពិនិត្យ៖ '+signals.join(' '):'មិនឃើញភាពខុសគ្នារវាងឧបករណ៍ និង IP ក្នុង Session ដែលមានទិន្នន័យទេ។ នេះមិនមែនជាការធានាថាគ្មានហានិភ័យឡើយ។';
- $('securityMonitorSessionRows').innerHTML=sessions.length?sessions.map((s,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(describeSecurityDevice(s.user_agent))+'</td><td>'+escapeHtml(s.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(s.refreshed_at||s.updated_at||s.created_at))+'</td><td>'+(s.is_current?'<span class="security-current-session">ឧបករណ៍បច្ចុប្បន្ន</span>':'<span class="security-session-label">Session</span>')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">មិនមាន Session កំពុងប្រើទេ។</td></tr>';
+ alert.textContent=signals.length?'សូមពិនិត្យ៖ '+signals.join(' '):'បានស្គាល់ឧបករណ៍ចំនួន '+devices.length+'។ នេះមិនមែនជាការធានាថាគ្មានហានិភ័យឡើយ។';
+ $('securityMonitorSessionRows').innerHTML=devices.length?devices.map((s,i)=>{
+  const fallback=describeSecurityDevice(s.user_agent);
+  const suffix=s.device_id?' · '+String(s.device_id).slice(0,6).toUpperCase():'';
+  const label=s.device_label||fallback+suffix;
+  return '<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(label)+(s.device_label?'<span class="security-device-browser">'+escapeHtml(fallback)+'</span>':'')+'</td><td>'+escapeHtml(s.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(s.refreshed_at||s.updated_at||s.created_at))+'</td><td>'+(s.is_current?'<span class="security-current-session">ឧបករណ៍បច្ចុប្បន្ន</span>':'<span class="security-session-label">Session</span>')+'</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">មិនមាន Session កំពុងប្រើទេ។</td></tr>';
  $('securityMonitorEventRows').innerHTML=events.length?events.map((e,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(securityActionLabel(e.action))+'</td><td>'+escapeHtml(e.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(e.created_at))+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">មិនទាន់មានកំណត់ត្រា Auth Audit Logs ក្នុង Database ទេ។</td></tr>';
  setMessage('securityMonitorMessage','បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ '+formatSecurityMonitorDate(data?.generated_at));
 }
@@ -775,6 +837,7 @@ async function loadAdvancedSecurityMonitor(silent=false){
  securityMonitorLoadPromise=(async()=>{
   if(!silent){$('securityMonitorRefreshBtn').disabled=true;$('securityMonitorRefreshBtn').textContent='កំពុងផ្ទុក...';}
   try{
+   await registerCurrentSecurityDevice();
    const {data,error}=await db.rpc('get_security_monitor_data');
    if(error)throw error;
    renderAdvancedSecurityMonitor(data||{});
@@ -791,6 +854,7 @@ async function loadAdvancedSecurityMonitor(silent=false){
  return securityMonitorLoadPromise;
 }
 $('securityMonitorRefreshBtn').addEventListener('click',()=>void loadAdvancedSecurityMonitor());
+$('securityMonitorSaveDeviceLabelBtn').addEventListener('click',()=>void saveSecurityDeviceLabel());
 
 
 let categoriesLoadPromise=null,categoriesRealtimeRefreshPending=false;
