@@ -1265,6 +1265,47 @@ function syncTopCategoryFilters(){
   panel.querySelector('.top-category-year-control')?.classList.toggle('hidden',!yearly);
  });
 }
+function renderSmartFinancialInsights(){
+ const select=$('smartInsightsMonth');
+ if(!select)return;
+ const monthOptions=$('monthFilter')?.innerHTML||'';
+ const previousMonth=select.value;
+ select.innerHTML=monthOptions;
+ const month=[...select.options].some(option=>option.value===previousMonth)?previousMonth:($('monthFilter')?.value||localDate(new Date()).slice(0,7));
+ select.value=month;
+ if(!month)return;
+ const [year,monthNumber]=month.split('-').map(Number);
+ const previousDate=new Date(year,monthNumber-2,1);
+ const previousMonthKey=previousDate.getFullYear()+'-'+String(previousDate.getMonth()+1).padStart(2,'0');
+ const currentRows=allTransactions.filter(item=>(item.transaction_date||'').startsWith(month));
+ const previousRows=allTransactions.filter(item=>(item.transaction_date||'').startsWith(previousMonthKey));
+ const total=(rows,type)=>rows.filter(item=>item.transaction_type===type).reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+ const income=total(currentRows,'income'),expense=total(currentRows,'expense'),balance=income-expense;
+ const previousIncome=total(previousRows,'income'),previousExpense=total(previousRows,'expense');
+ const savings=savingsGoalContributionsData.filter(item=>(item.contribution_date||'').startsWith(month)&&(item.currency||'KHR').toUpperCase()==='KHR').reduce((sum,item)=>sum+(Number(item.amount)||0),0);
+ const groups={};
+ currentRows.filter(item=>item.transaction_type==='expense').forEach(item=>{const name=(item.category||'មិនបានកំណត់').trim()||'មិនបានកំណត់';groups[name]=(groups[name]||0)+(Number(item.amount)||0)});
+ const top=Object.entries(groups).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+ const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+ const periodLabel=monthNames[monthNumber-1]+' '+year;
+ $('smartInsightsMetrics').innerHTML='<article class="smart-insight-card is-income"><span>ចំណូលសរុប · '+periodLabel+'</span><strong>'+money(income)+'</strong><small>'+currentRows.filter(item=>item.transaction_type==='income').length+' ប្រតិបត្តិការ</small></article><article class="smart-insight-card is-expense"><span>ចំណាយសរុប · '+periodLabel+'</span><strong>'+money(expense)+'</strong><small>'+currentRows.filter(item=>item.transaction_type==='expense').length+' ប្រតិបត្តិការ</small></article><article class="smart-insight-card is-balance"><span>ទឹកប្រាក់នៅសល់</span><strong>'+money(balance)+'</strong><small>'+(balance>=0?'ចំណូលលើសចំណាយ':'ចំណាយលើសចំណូល')+'</small></article><article class="smart-insight-card is-savings"><span>ប្រាក់សន្សំបានដាក់</span><strong>'+money(savings)+'</strong><small>'+(income>0?'ស្មើ '+(savings/income*100).toFixed(1)+'% នៃចំណូល':'មិនទាន់មានចំណូលសម្រាប់គណនា')+'</small></article>';
+ const comparison=(label,current,previous)=>{if(previous===0)return '<p><strong>'+label+':</strong> '+money(current)+(current>0?' · មានទិន្នន័យថ្មីក្នុងខែនេះ':' · មិនមានទិន្នន័យក្នុងខែមុន និងខែនេះ')+'</p>';const change=((current-previous)/previous)*100;const direction=change>0?'កើនឡើង':change<0?'ថយចុះ':'មិនប្រែប្រួល';return '<p><strong>'+label+':</strong> '+direction+' '+Math.abs(change).toFixed(1)+'% <span class="muted">('+money(previous)+' → '+money(current)+')</span></p>'};
+ $('smartInsightsComparison').innerHTML='<p class="muted">'+periodLabel+' ប្រៀបធៀបនឹង '+monthNames[previousDate.getMonth()]+' '+previousDate.getFullYear()+'</p>'+comparison('ចំណូល',income,previousIncome)+comparison('ចំណាយ',expense,previousExpense);
+ $('smartInsightsTopCategory').innerHTML=top?'<strong>'+escapeHtml(top[0])+'</strong><p>'+money(top[1])+' · '+(expense>0?(top[1]/expense*100).toFixed(1):'0.0')+'% នៃចំណាយសរុប</p>':'មិនមានប្រតិបត្តិការចំណាយក្នុងខែនេះទេ។';
+ let advice='សូមបន្តកត់ត្រាចំណូល និងចំណាយ ដើម្បីឱ្យការវិភាគកាន់តែមានប្រយោជន៍។';
+ if(income===0&&expense===0)advice='មិនទាន់មានប្រតិបត្តិការក្នុងខែនេះទេ។ សូមបញ្ចូលទិន្នន័យ ដើម្បីទទួលបានអនុសាសន៍។';
+ else if(expense>income)advice='ចំណាយលើសចំណូល '+money(expense-income)+'។ សូមពិនិត្យចំណាយមិនចាំបាច់ និងកំណត់ដែនកំណត់សម្រាប់ខែបន្ទាប់។';
+ else if(top&&top[1]>0)advice='ពិនិត្យចំណាយប្រភេទ «'+escapeHtml(top[0])+'» ដែលមានចំនួនខ្ពស់ជាងគេ។ ប្រសិនបើកាត់បន្ថយ 5% អាចសន្សំបានប្រហែល '+money(top[1]*0.05)+'។';
+ else if(savings===0)advice='ខែនេះមិនទាន់មានកំណត់ត្រាដាក់ប្រាក់សន្សំទេ។ អាចកំណត់ចំនួនសន្សំតូចមួយក្រោយទទួលចំណូល។';
+ else advice='ល្អណាស់! មានកំណត់ត្រាដាក់ប្រាក់សន្សំ។ បន្តតាមដានចំណាយ ដើម្បីរក្សាសមតុល្យវិជ្ជមាន។';
+ $('smartInsightsAdvice').textContent=advice;
+ const health=$('smartInsightsHealth');
+ if(!currentRows.length){health.textContent='ស្ថានភាពហិរញ្ញវត្ថុ៖ មិនទាន់មានទិន្នន័យប្រតិបត្តិការសម្រាប់ខែនេះ។';health.className='smart-insights-health is-neutral'}
+ else if(balance<0){health.textContent='ស្ថានភាពហិរញ្ញវត្ថុ៖ ត្រូវប្រុងប្រយ័ត្ន · ចំណាយលើសចំណូល។';health.className='smart-insights-health is-warning'}
+ else{health.textContent='ស្ថានភាពហិរញ្ញវត្ថុ៖ សមតុល្យវិជ្ជមាន · ចំណូលស្មើ ឬលើសចំណាយ។';health.className='smart-insights-health is-positive'}
+}
+$('smartInsightsMonth')?.addEventListener('change',renderSmartFinancialInsights);
+
 function renderDashboard(){
  const month=$('monthFilter').value;
  const year=$('yearFilter').value||String(new Date().getFullYear());
@@ -1300,6 +1341,7 @@ function renderDashboard(){
  }else if(activeView==='summaryView'){
   $('yearIncome').textContent=money(yearIncome);$('yearExpense').textContent=money(yearExpense);$('yearBalance').textContent=money(yearIncome-yearExpense);
   $('yearRecordCount').textContent=yearRows.length+' ប្រតិបត្តិការ';
+  renderSmartFinancialInsights();
   renderChart('financeChart');
  }else if(activeView==='transactionsView'){
   renderTransactionCalendar();
@@ -2544,6 +2586,7 @@ async function loadSavingsGoals(){
     renderSavingsGoals();
     renderChart('financeChart');
     renderChart('dashboardFinanceChart');
+    if(document.querySelector('#summaryView:not(.hidden)'))renderSmartFinancialInsights();
     savingsGoalsLastLoadedAt=Date.now();
     loaded=true;
    }catch(error){

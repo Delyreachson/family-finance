@@ -17,7 +17,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
-  <link rel="stylesheet" href="styles.css?v=receipt-scanner-20261221">
+  <link rel="stylesheet" href="styles.css?v=smart-financial-insights-20261221">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -268,6 +268,14 @@
           <section class="panel top-expense-panel top-income-panel" data-category-type="income"><div class="panel-head"><div><div class="eyebrow">TOP INCOME CATEGORIES</div><h3>ប្រភេទចំណូលច្រើនជាងគេ</h3></div></div><div class="top-category-controls"><label>រយៈពេល<select id="summaryTopIncomeCategoriesMode" class="top-category-filter top-category-mode" aria-label="ជ្រើសរើសប្រភេទរយៈពេល"><option value="monthly">ប្រចាំខែ</option><option value="yearly">ប្រចាំឆ្នាំ</option></select></label><label class="top-category-month-control">ជ្រើសរើសខែ<select id="summaryTopIncomeCategoriesMonthFilter" class="top-category-filter top-category-month" aria-label="ជ្រើសរើសខែ"><option value="">កំពុងផ្ទុក...</option></select></label><label class="top-category-year-control hidden">ជ្រើសរើសឆ្នាំ<select id="summaryTopIncomeCategoriesYearFilter" class="top-category-filter top-category-year" aria-label="ជ្រើសរើសឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></label></div><div id="summaryTopIncomeCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
           <section class="panel top-expense-panel" data-category-type="expense"><div class="panel-head"><div><div class="eyebrow">TOP EXPENSE CATEGORIES</div><h3>ប្រភេទចំណាយច្រើនជាងគេ</h3></div></div><div class="top-category-controls"><label>រយៈពេល<select id="summaryTopExpenseCategoriesMode" class="top-category-filter top-category-mode" aria-label="ជ្រើសរើសប្រភេទរយៈពេល"><option value="monthly">ប្រចាំខែ</option><option value="yearly">ប្រចាំឆ្នាំ</option></select></label><label class="top-category-month-control">ជ្រើសរើសខែ<select id="summaryTopExpenseCategoriesMonthFilter" class="top-category-filter top-category-month" aria-label="ជ្រើសរើសខែ"><option value="">កំពុងផ្ទុក...</option></select></label><label class="top-category-year-control hidden">ជ្រើសរើសឆ្នាំ<select id="summaryTopExpenseCategoriesYearFilter" class="top-category-filter top-category-year" aria-label="ជ្រើសរើសឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select></label></div><div id="summaryTopExpenseCategories" class="top-category-list"><p class="muted">កំពុងផ្ទុក...</p></div></section>
         </section>
+        <section id="smartFinancialInsights" class="panel smart-insights-panel" data-feature-name="Smart Financial Insights" data-feature-created="2026-12-21" aria-labelledby="smartFinancialInsightsTitle">
+          <div class="panel-head smart-insights-heading"><div><div class="eyebrow">SMART FINANCIAL INSIGHTS</div><h3 id="smartFinancialInsightsTitle">ការវិភាគ និងអនុសាសន៍ហិរញ្ញវត្ថុឆ្លាតវៃ</h3><p class="muted">វិភាគពីប្រតិបត្តិការ និងប្រាក់សន្សំដែលមានស្រាប់ ដោយមិនកែប្រែទិន្នន័យ។</p></div><label class="smart-insights-period">ជ្រើសរើសខែ<select id="smartInsightsMonth" aria-label="ជ្រើសរើសខែសម្រាប់ Smart Financial Insights"><option value="">កំពុងផ្ទុក...</option></select></label></div>
+          <div id="smartInsightsMetrics" class="smart-insights-grid" aria-live="polite">
+            <article class="smart-insight-card is-income"><span>ចំណូលសរុប</span><strong>0 ៛</strong></article><article class="smart-insight-card is-expense"><span>ចំណាយសរុប</span><strong>0 ៛</strong></article><article class="smart-insight-card is-balance"><span>ទឹកប្រាក់នៅសល់</span><strong>0 ៛</strong></article><article class="smart-insight-card is-savings"><span>ប្រាក់សន្សំបានដាក់</span><strong>0 ៛</strong></article>
+          </div>
+          <div class="smart-insights-detail-grid"><section class="smart-insight-detail"><div class="eyebrow">MONTH-TO-MONTH COMPARISON</div><h4>ប្រៀបធៀបនឹងខែមុន</h4><div id="smartInsightsComparison" class="smart-insight-copy">កំពុងវិភាគ...</div></section><section class="smart-insight-detail"><div class="eyebrow">TOP EXPENSE CATEGORY</div><h4>ប្រភេទចំណាយច្រើនជាងគេ</h4><div id="smartInsightsTopCategory" class="smart-insight-copy">កំពុងវិភាគ...</div></section><section class="smart-insight-detail smart-insight-advice"><div class="eyebrow">SMART RECOMMENDATION</div><h4>អនុសាសន៍សម្រាប់គ្រួសារ</h4><div id="smartInsightsAdvice" class="smart-insight-copy">កំពុងវិភាគ...</div></section></div>
+          <p id="smartInsightsHealth" class="smart-insights-health" role="status" aria-live="polite">កំពុងវិភាគស្ថានភាពហិរញ្ញវត្ថុ...</p>
+        </section>
       </section>
       <section id="transactionsView" class="app-view hidden" data-feature-name="Transactions" data-feature-created="2026-11-10">
       <div class="content-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3>បញ្ចូលប្រតិបត្តិការ</h3></div></div>
@@ -504,7 +512,7 @@
       </div>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
   </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script defer src="app.js?v=receipt-scanner-20261221"></script>
+<script defer src="app.js?v=smart-financial-insights-20261221"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
