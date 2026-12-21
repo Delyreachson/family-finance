@@ -263,9 +263,9 @@ function extractReceiptDate(text){
  return '';
 }
 function extractReceiptAmount(text){
- const normalized=normalizeReceiptDigits(text),lines=normalized.split(/\r?\n/).map(line=>line.trim()).filter(Boolean),totalPattern=/(?:grand\s*total|total\s*due|amount\s*due|net\s*total|total|សរុប|ទឹកប្រាក់សរុប|ត្រូវបង់)/i;
- for(let i=lines.length-1;i>=0;i--){if(!totalPattern.test(lines[i]))continue;const match=lines[i].match(/(?:៛|KHR\s*)?([0-9][0-9,]*(?:\.\d{1,2})?)(?:\s*(?:៛|KHR|RIEL))?/i);if(match){const amount=Number(match[1].replace(/,/g,''));if(Number.isFinite(amount)&&amount>0&&!/\$|USD/i.test(lines[i]))return Math.round(amount)}}
- if(/\bUSD\b|\$/.test(normalized))return null;
+ const normalized=normalizeReceiptDigits(text),lines=normalized.split(/\r?\n/).map(line=>line.trim()).filter(Boolean),totalPattern=/(?:grand\s*total|total\s*due|amount\s*due|net\s*total|total|សរុប|ទឹកប្រាក់សរុប|ត្រូវបង់)/i,hasUsd=/\bUSD\b|\$/.test(normalized);
+ for(let i=lines.length-1;i>=0;i--){if(!totalPattern.test(lines[i]))continue;const match=lines[i].match(/(?:៛|KHR\s*)?([0-9][0-9,]*(?:\.\d{1,2})?)(?:\s*(?:៛|KHR|RIEL))?/i);if(match){const amount=Number(match[1].replace(/,/g,''));if(Number.isFinite(amount)&&amount>0&&(!hasUsd||/៛|KHR|RIEL/i.test(lines[i])))return Math.round(amount)}}
+ if(hasUsd)return null;
  const candidates=[...normalized.matchAll(/(?:^|[^\d])([0-9][0-9,]{2,})(?:\s*(?:៛|KHR|RIEL))?(?=$|[^\d])/g)].map(match=>Number(match[1].replace(/,/g,''))).filter(value=>Number.isFinite(value)&&value>0&&value<=100000000);
  return candidates.length?Math.round(Math.max(...candidates)):null;
 }
