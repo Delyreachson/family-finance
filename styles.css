@@ -17618,3 +17618,31 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 
 /* Smart Financial Insights: responsive, theme-aware analytics cards. */
 .smart-insights-panel{margin:0 0 18px}.smart-insights-heading{align-items:flex-start}.smart-insights-heading>div{min-width:0}.smart-insights-period{width:min(240px,100%);flex:0 0 auto}.smart-insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.smart-insight-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;border:1px solid var(--border-main,#e5edf5);border-radius:13px;background:var(--surface-soft,#f7fafc)}.smart-insight-card span{font-size:12px;color:var(--text-muted,#718096)}.smart-insight-card strong{font-size:clamp(16px,2vw,22px);line-height:1.35;overflow-wrap:anywhere}.smart-insight-card small{font-size:11px;color:var(--text-muted,#718096)}.smart-insight-card.is-income strong{color:#159574}.smart-insight-card.is-expense strong{color:#df6a61}.smart-insight-card.is-balance strong{color:#236eae}.smart-insight-card.is-savings strong{color:#8b5cf6}.smart-insights-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.smart-insight-detail{min-width:0;padding:15px;border:1px solid var(--border-main,#e5edf5);border-radius:13px;background:var(--surface)}.smart-insight-detail h4{margin:5px 0 10px;font-size:14px}.smart-insight-copy{font-size:13px;line-height:1.8;overflow-wrap:anywhere}.smart-insight-copy p{margin:6px 0}.smart-insight-copy strong{color:var(--text-main)}.smart-insight-advice{grid-column:1/-1}.smart-insights-health{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:13px;font-weight:700;background:#e8f5ef;color:#16734f}.smart-insights-health.is-warning{background:#fff1e6;color:#b45309}.smart-insights-health.is-neutral{background:var(--surface-soft);color:var(--text-muted)}:root[data-theme="dark"] .smart-insights-health.is-positive{background:#173b32;color:#8ce0bd}:root[data-theme="dark"] .smart-insights-health.is-warning{background:#49301e;color:#ffd09a}:root[data-theme="dark"] .smart-insight-card,:root[data-theme="dark"] .smart-insight-detail{background:var(--surface-soft,#172235);border-color:var(--border-main,#304158)}@media(max-width:760px){.smart-insights-heading{flex-direction:column;align-items:stretch}.smart-insights-period{width:100%}.smart-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.smart-insight-card{padding:12px}.smart-insights-detail-grid{grid-template-columns:1fr}.smart-insight-advice{grid-column:auto}}
+
+
+/* Distinct action colors for Security Monitor refresh and Receipt Scanner Gallery. */
+#backupView #securityMonitorRefreshBtn{
+  background:#168b68 !important;
+  border-color:#168b68 !important;
+  color:#fff !important;
+}
+#backupView #securityMonitorRefreshBtn:hover{
+  background:#117653 !important;
+  border-color:#117653 !important;
+  color:#fff !important;
+}
+#transactionsView #receiptGalleryBtn{
+  background:#2563eb !important;
+  border-color:#2563eb !important;
+  color:#fff !important;
+}
+#transactionsView #receiptGalleryBtn:hover{
+  background:#1d4ed8 !important;
+  border-color:#1d4ed8 !important;
+  color:#fff !important;
+}
+#backupView #securityMonitorRefreshBtn:focus-visible,
+#transactionsView #receiptGalleryBtn:focus-visible{
+  outline:3px solid currentColor;
+  outline-offset:2px;
+}
