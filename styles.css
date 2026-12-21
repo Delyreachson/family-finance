@@ -17632,14 +17632,14 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   color:#fff !important;
 }
 #transactionsView #receiptGalleryBtn{
-  background:#2563eb !important;
-  border-color:#2563eb !important;
-  color:#fff !important;
+  background:#dbeafe !important;
+  border-color:#bfdbfe !important;
+  color:#1e40af !important;
 }
 #transactionsView #receiptGalleryBtn:hover{
-  background:#1d4ed8 !important;
-  border-color:#1d4ed8 !important;
-  color:#fff !important;
+  background:#bfdbfe !important;
+  border-color:#93c5fd !important;
+  color:#1e3a8a !important;
 }
 #backupView #securityMonitorRefreshBtn:focus-visible,
 #transactionsView #receiptGalleryBtn:focus-visible{
