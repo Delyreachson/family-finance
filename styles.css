@@ -17671,3 +17671,19 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #dashboardView .month-tools-heading h3 *{
   color:#2468a8 !important;
 }
+
+
+/* Security Monitor: stable per-browser device identity and editable friendly names. */
+.security-monitor-device-identity{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0;padding:13px 15px;border:1px solid var(--border-main);border-radius:11px;background:var(--surface-soft)}
+.security-monitor-device-identity>div:first-child{min-width:0}
+.security-monitor-device-identity strong{display:block;color:var(--text-main);font-size:13px}
+.security-monitor-device-identity p{margin:4px 0 0;font-size:12px}
+.security-monitor-device-identity-controls{display:flex;align-items:center;gap:8px;flex:0 1 430px;min-width:0}
+.security-monitor-device-identity-controls input{min-width:0;flex:1;height:42px}
+.security-monitor-device-identity-controls .btn{white-space:nowrap;min-height:42px}
+.security-device-browser{display:block;margin-top:3px;color:var(--text-muted);font-size:11px}
+@media(max-width:760px){
+ .security-monitor-device-identity{align-items:stretch;flex-direction:column;gap:10px;padding:11px 12px}
+ .security-monitor-device-identity-controls{flex-direction:column;align-items:stretch;flex-basis:auto}
+ .security-monitor-device-identity-controls input,.security-monitor-device-identity-controls .btn{width:100%;min-height:44px}
+}
