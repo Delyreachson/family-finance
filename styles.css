@@ -17553,3 +17553,93 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 .export-period-controls label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}
 .export-period-controls input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit}
 @media(max-width:600px){.export-period-controls{grid-template-columns:1fr;gap:10px}}
+
+
+/* GLOBAL RESPONSIVE TABLE STANDARD — 2026-12-21
+   All regular data tables scroll within their own panel instead of clipping
+   columns or expanding the page. Loan schedules retain their mobile card views. */
+#appPanel .table-wrap {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) var(--surface-soft);
+}
+#appPanel .table-wrap > table:not(.debt-usd-table):not(.family-loan-table) {
+  box-sizing: border-box !important;
+  width: max-content !important;
+  min-width: max(560px, 100%) !important;
+  max-width: none !important;
+  table-layout: auto !important;
+  margin: 0 !important;
+}
+#appPanel .table-wrap > table:not(.debt-usd-table):not(.family-loan-table) th,
+#appPanel .table-wrap > table:not(.debt-usd-table):not(.family-loan-table) td {
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+#appPanel .table-wrap > table:not(.debt-usd-table):not(.family-loan-table) td.empty {
+  white-space: normal;
+}
+
+/* Desktop loan schedules: preserve readable column widths and scroll inside
+   the table panel rather than shrinking values or hiding the final columns. */
+@media (min-width: 761px) {
+  #debtManagementView .debt-usd-table-wrap,
+  #debtManagementView .family-loan-table-wrap {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) var(--surface-soft);
+  }
+  #debtManagementView .debt-usd-table {
+    display: table !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 1320px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+  }
+  #debtManagementView .family-loan-table {
+    display: table !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 920px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+  }
+}
+
+/* Mobile loan schedules intentionally remain stacked data cards. */
+@media (max-width: 760px) {
+  #debtManagementView .debt-usd-table-wrap,
+  #debtManagementView .family-loan-table-wrap {
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  #debtManagementView .debt-usd-table,
+  #debtManagementView .family-loan-table {
+    max-width: 100% !important;
+  }
+}
+
+/* Make the scrollable table area visually discoverable without changing
+   the existing light/dark table colors or card layouts. */
+#appPanel .table-wrap:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--accent, #168e7a) 32%, transparent);
+  outline-offset: 2px;
+}
