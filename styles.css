@@ -17664,3 +17664,10 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 .app-view .panel-head :is(.eyebrow,h1,h2,h3,h4,h5,h6) *{
   color:#2468a8 !important;
 }
+
+
+/* REPORT PERIOD: use the shared blue for the Khmer section heading. */
+#dashboardView .month-tools-heading h3,
+#dashboardView .month-tools-heading h3 *{
+  color:#2468a8 !important;
+}
