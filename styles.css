@@ -17646,3 +17646,14 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   outline:3px solid currentColor;
   outline-offset:2px;
 }
+
+
+/* Unified panel title color: #2468a8 across all app views and themes. */
+.app-view .panel .panel-head h1,
+.app-view .panel .panel-head h2,
+.app-view .panel .panel-head h3,
+.app-view .panel .panel-head h4,
+.app-view .panel .panel-head h5,
+.app-view .panel .panel-head h6{
+  color:#2468a8 !important;
+}
