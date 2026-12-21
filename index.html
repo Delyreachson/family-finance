@@ -81,7 +81,6 @@
           <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span><span class="sidebar-link-label">Export &amp; Backup</span></a>
           <a href="#notificationsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span><span class="sidebar-link-label">ការជូនដំណឹង</span></a>
           <button id="themeToggle" class="sidebar-action-btn sidebar-theme-btn hidden" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌"><span class="sidebar-link-icon theme-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="sidebar-link-label theme-label">Dark Mode</span></button>
-          <a href="#systemFeaturesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span><span class="sidebar-link-label">System Features</span></a>
           <button id="changePasswordBtn" class="sidebar-action-btn sidebar-password-btn hidden" type="button" aria-label="ប្តូរ Password" title="ប្តូរ Password"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span class="sidebar-link-label">ប្តូរ Password</span></button>
 
 
@@ -101,7 +100,6 @@
         <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
         <a href="#notificationsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span> ការជូនដំណឹង</a>
         <button id="mobileThemeToggleBtn" type="button" aria-label="Dark Mode" aria-pressed="false"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span class="mobile-utility-label">Dark Mode</span></button>
-        <a href="#systemFeaturesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span> System Features</a>
         <button id="mobileChangePasswordBtn" type="button" aria-label="ប្តូរ Password"><span class="mobile-utility-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
 
 
@@ -216,21 +214,7 @@
           </div>
         </section>
       </section>
-      <section id="systemFeaturesView" class="app-view hidden" data-feature-name="System Features" data-feature-created="2026-12-09">
-        <section class="panel system-features-panel" aria-labelledby="systemFeaturesHeading">
-          <div class="panel-head system-features-heading">
-            <div><div class="eyebrow">SYSTEM FEATURES</div><h3 id="systemFeaturesHeading">មុខងាររបស់ប្រព័ន្ធ</h3><p class="muted">បញ្ជីមុខងារទាំងអស់ដែលមាននៅក្នុង Family Finance។ មុខងារថ្មីនឹងបង្ហាញនៅទីនេះដោយស្វ័យប្រវត្តិ។</p></div>
-            <span id="systemFeaturesTotal" class="system-features-total">0 មុខងារ</span>
-          </div>
-          <div class="table-wrap system-features-table-wrap">
-            <table class="system-features-table">
-              <thead><tr><th class="system-feature-number">ល</th><th>មុខងារប្រព័ន្ធ</th><th class="system-feature-date">កាលបរិច្ឆេទបង្កើត</th><th class="system-feature-status-cell">ស្ថានភាព</th></tr></thead>
-              <tbody id="systemFeaturesRows"><tr><td colspan="4" class="empty">កំពុងផ្ទុកបញ្ជីមុខងារ...</td></tr></tbody>
-            </table>
-          </div>
-          <nav id="systemFeaturesPagination" class="system-features-pagination" aria-label="ទំព័របញ្ជីមុខងារប្រព័ន្ធ"></nav>
-        </section>
-      </section>
+
 
       <section id="debtManagementView" class="app-view hidden" data-feature-name="Debt Type 1 (USD)" data-feature-created="2026-12-14">
         <section class="panel debt-usd-panel" aria-labelledby="debtUsdTitle">
@@ -382,6 +366,20 @@
           <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
         </div>
       </section>
+      <section id="systemFeaturesView" class="system-features-section" data-feature-name="System Features" data-feature-created="2026-12-09">
+        <section class="panel system-features-panel" aria-labelledby="systemFeaturesHeading">
+          <div class="panel-head system-features-heading">
+            <div><div class="eyebrow">SYSTEM FEATURES</div><h3 id="systemFeaturesHeading">មុខងាររបស់ប្រព័ន្ធ</h3><p class="muted">បញ្ជីមុខងារទាំងអស់ដែលមាននៅក្នុង Family Finance។ មុខងារថ្មីនឹងបង្ហាញនៅទីនេះដោយស្វ័យប្រវត្តិ។</p></div>
+            <span id="systemFeaturesTotal" class="system-features-total">0 មុខងារ</span>
+          </div>
+          <div class="table-wrap system-features-table-wrap">
+            <table class="system-features-table">
+              <thead><tr><th class="system-feature-number">ល</th><th>មុខងារប្រព័ន្ធ</th><th class="system-feature-date">កាលបរិច្ឆេទបង្កើត</th><th class="system-feature-status-cell">ស្ថានភាព</th></tr></thead>
+              <tbody id="systemFeaturesRows"><tr><td colspan="4" class="empty">កំពុងផ្ទុកបញ្ជីមុខងារ...</td></tr></tbody>
+            </table>
+          </div>
+          <nav id="systemFeaturesPagination" class="system-features-pagination" aria-label="ទំព័របញ្ជីមុខងារប្រព័ន្ធ"></nav>
+        </section>
       </section>
       </section>
       </section>
@@ -738,7 +736,7 @@
   });
   renderSystemFeatures();
   window.addEventListener('resize',()=>{
-    if(!document.getElementById('systemFeaturesView')?.classList.contains('hidden'))renderSystemFeatures();
+    if(!document.getElementById('exportBackupView')?.classList.contains('hidden'))renderSystemFeatures();
   });
 
   // Delegate navigation clicks from each menu so taps on nested icons/text
