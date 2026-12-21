@@ -17556,7 +17556,9 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 
 
 /* Advanced Security Monitor */
-#backupView #advancedSecurityMonitor.security-monitor-panel{margin-top:12px !important}
+/* Use the parent stack's 12px gap only; do not add a second margin. */
+#backupView{row-gap:12px !important}
+#backupView #advancedSecurityMonitor.security-monitor-panel{margin-top:0 !important}
 .security-monitor-heading{align-items:flex-start;gap:14px}
 .security-monitor-heading .btn{flex:0 0 auto;white-space:nowrap}
 .security-monitor-heading h3{margin:5px 0}
