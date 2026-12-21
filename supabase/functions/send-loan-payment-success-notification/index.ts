@@ -58,7 +58,7 @@ Deno.serve(async (request) => {
   if (!SUPABASE_URL || !SERVICE_KEY || !VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
     return json({ error: "Notification service is not configured." }, 503);
   }
-  const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\\s+/i, "").trim();
+  const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
   if (!token) return json({ error: "Unauthorized" }, 401);
 
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
