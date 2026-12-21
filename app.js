@@ -2128,6 +2128,26 @@ async function openDebtUsdReceiptModal(row){
   }catch(error){setMessage('debtUsdReceiptMessage','មិនអាចលុបរូបភាពបានទេ៖ '+error.message,true);deleteButton.disabled=false}
  });
 }
+async function sendLoanPaymentSuccessNotification(loanType,installmentId){
+ try{
+  const {data,error}=await db.functions.invoke('send-loan-payment-success-notification',{body:{loanType,installmentId}});
+  if(error)throw error;
+  if(data?.deliveryStatus==='sent'||data?.deliveryStatus==='partial'||data?.alreadyProcessed){
+   if(!data?.alreadyProcessed)showToast('បានផ្ញើ PAYMENT SUCCESS NOTIFICATION រួចរាល់។');
+   return true;
+  }
+  if(data?.deliveryStatus==='no_devices'){
+   showToast('បានរក្សាទុកស្ថានភាពជោគជ័យ ប៉ុន្តែមិនមានឧបករណ៍ទទួល Notification ទេ។',true);
+   return false;
+  }
+  showToast('បានរក្សាទុកស្ថានភាពជោគជ័យ ប៉ុន្តែការផ្ញើ Notification មិនជោគជ័យទេ។',true);
+  return false;
+ }catch(error){
+  console.error('Loan payment success notification failed:',error);
+  showToast('បានរក្សាទុកស្ថានភាពជោគជ័យ ប៉ុន្តែមិនអាចផ្ញើ Notification បានទេ។',true);
+  return false;
+ }
+}
 function openDebtUsdInstallmentForm(row=null){
  if(!debtUsdSelectedLoanId)return;
  const nextNumber=row?.installment_number??(Math.max(0,...debtUsdInstallments.map(item=>Number(item.installment_number)||0))+1);
@@ -2137,7 +2157,7 @@ function openDebtUsdInstallmentForm(row=null){
   if(!Number.isInteger(number)||number<1||values.some(value=>!Number.isFinite(value)||value<0)){setMessage('debtUsdInstallmentMessage','សូមបញ្ចូលលេខរៀង និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
   const payload={loan_id:debtUsdSelectedLoanId,installment_number:number,payment_date:form.querySelector('#debtUsdPaymentDate').value,total_due:values[0],service_fee_due:values[1],interest_due:values[2],principal_due:values[3],principal_outstanding:values[4],payment_status:form.querySelector('#debtUsdPaymentStatus').value};
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
-  try{const result=row?await db.from('debt_type_one_installments').update(payload).eq('id',row.id):await db.from('debt_type_one_installments').insert(payload);if(result.error)throw result.error;modal.close();showToast(row?'បានកែប្រែជួរបង់ប្រាក់រួចរាល់។':'បានបន្ថែមជួរបង់ប្រាក់រួចរាល់។');await loadDebtUsdInstallments()}
+  try{const result=row?await db.from('debt_type_one_installments').update(payload).eq('id',row.id):await db.from('debt_type_one_installments').insert(payload).select('id').single();if(result.error)throw result.error;const installmentId=row?.id||result.data?.id;const becameSuccessful=payload.payment_status==='success'&&row?.payment_status!=='success';modal.close();showToast(row?'បានកែប្រែជួរបង់ប្រាក់រួចរាល់។':'បានបន្ថែមជួរបង់ប្រាក់រួចរាល់។');if(becameSuccessful&&installmentId)await sendLoanPaymentSuccessNotification('car',installmentId);await loadDebtUsdInstallments()}
   catch(error){setMessage('debtUsdInstallmentMessage','មិនអាចរក្សាទុកជួរបង់ប្រាក់បានទេ៖ '+error.message,true);submit.disabled=false}
  });
 }
@@ -2316,7 +2336,7 @@ function openFamilyInstallmentForm(row=null){
   if(!Number.isInteger(number)||number<1||!Number.isFinite(principal)||principal<0||!Number.isFinite(interest)||interest<0){setMessage('familyInstallmentMessage','សូមបញ្ចូលលេខរៀង និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
   const payload={loan_id:familyLoanSelectedId,installment_number:number,payment_date:form.querySelector('#familyInstallmentDate').value,principal_due:principal,interest_due:interest,payment_status:form.querySelector('#familyInstallmentStatus').value};
   const submit=form.querySelector('button[type="submit"]');submit.disabled=true;
-  try{const result=row?await db.from('family_loan_installments').update(payload).eq('id',row.id):await db.from('family_loan_installments').insert(payload);if(result.error)throw result.error;modal.close();showToast('បានរក្សាទុកជួរបង់ប្រាក់ FAMILY LOAN រួចរាល់។');await loadFamilyLoanInstallments()}
+  try{const result=row?await db.from('family_loan_installments').update(payload).eq('id',row.id):await db.from('family_loan_installments').insert(payload).select('id').single();if(result.error)throw result.error;const installmentId=row?.id||result.data?.id;const becameSuccessful=payload.payment_status==='success'&&row?.payment_status!=='success';modal.close();showToast('បានរក្សាទុកជួរបង់ប្រាក់ FAMILY LOAN រួចរាល់។');if(becameSuccessful&&installmentId)await sendLoanPaymentSuccessNotification('family',installmentId);await loadFamilyLoanInstallments()}
   catch(error){setMessage('familyInstallmentMessage','មិនអាចរក្សាទុកជួរបង់ប្រាក់បានទេ៖ '+error.message,true);submit.disabled=false}
  });
 }
