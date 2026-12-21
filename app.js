@@ -683,7 +683,7 @@ function describeSecurityDevice(userAgent){
  else if(/iPhone|iPad|iPod/i.test(ua))os='iOS';
  else if(/Mac OS|Macintosh/i.test(ua))os='macOS';
  else if(/Linux/i.test(ua))os='Linux';
- return ua?[browser+' · '+os]:'ឧបករណ៍មិនស្គាល់';
+ return ua?browser+' · '+os:'ឧបករណ៍មិនស្គាល់';
 }
 function securityActionLabel(action){
  const labels={login:'Login',logout:'Logout',user_updated_password:'បានប្តូរ Password',user_recovery_requested:'ស្នើសុំកំណត់ Password',token_revoked:'បានបញ្ចប់ Session'};
