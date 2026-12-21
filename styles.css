@@ -17553,3 +17553,40 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 .export-period-controls label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}
 .export-period-controls input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit}
 @media(max-width:600px){.export-period-controls{grid-template-columns:1fr;gap:10px}}
+
+
+/* Advanced Security Monitor */
+.security-monitor-panel{margin-top:20px}
+.security-monitor-heading{align-items:flex-start;gap:14px}
+.security-monitor-heading .btn{flex:0 0 auto;white-space:nowrap}
+.security-monitor-heading h3{margin:5px 0}
+.security-monitor-heading p{margin:7px 0 0}
+.security-monitor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.security-monitor-stat{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 16px;border:1px solid var(--border-main);border-radius:12px;background:var(--surface-soft)}
+.security-monitor-stat span{font-size:12px;color:var(--text-muted)}
+.security-monitor-stat strong{font-size:22px;color:var(--text-main);overflow-wrap:anywhere}
+.security-monitor-alert{padding:13px 15px;border:1px solid var(--border-main);border-radius:11px;background:var(--surface-soft);color:var(--text-main);font-size:13px;line-height:1.7}
+.security-monitor-alert.is-normal{border-color:#b8e3d2;background:#effaf5;color:#176b50}
+.security-monitor-alert.is-attention{border-color:#f1d49b;background:#fff8e9;color:#805414}
+:root[data-theme="dark"] .security-monitor-alert.is-normal{border-color:#28644f;background:#17372f;color:#a9efd4}
+:root[data-theme="dark"] .security-monitor-alert.is-attention{border-color:#735c32;background:#3b301e;color:#ffdfa0}
+.security-monitor-section{margin-top:22px;min-width:0}
+.security-monitor-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.security-monitor-section-heading h4{margin:5px 0 0;font-size:15px}
+.security-monitor-table-wrap{margin-top:10px}
+.security-monitor-table{min-width:680px}
+.security-monitor-table th,.security-monitor-table td{white-space:normal;vertical-align:middle}
+.security-current-session{display:inline-block;padding:4px 8px;border-radius:7px;background:#e4f5ec;color:#16734d;font-size:11px;font-weight:700}
+.security-session-label{color:var(--text-muted);font-size:11px}
+:root[data-theme="dark"] .security-current-session{background:#1d4938;color:#a9efd4}
+.security-monitor-message{margin-top:12px}
+.security-monitor-note{margin:12px 0 0;padding:11px 13px;border:1px solid var(--border-main);border-radius:10px;background:var(--surface-soft);color:var(--text-muted);font-size:12px;line-height:1.8}
+@media(max-width:760px){
+ .security-monitor-heading{flex-direction:column;align-items:stretch}
+ .security-monitor-heading .btn{width:100%}
+ .security-monitor-stats{grid-template-columns:1fr;gap:8px}
+ .security-monitor-stat{padding:11px 13px}
+ .security-monitor-stat strong{font-size:19px}
+ .security-monitor-section{margin-top:18px}
+ .security-monitor-table{min-width:650px}
+}
