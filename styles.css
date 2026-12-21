@@ -17657,3 +17657,10 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 .app-view .panel .panel-head h6{
   color:#2468a8 !important;
 }
+
+
+/* Ensure every visible panel heading uses the same blue, including English eyebrow labels and nested title text. */
+.app-view .panel-head :is(.eyebrow,h1,h2,h3,h4,h5,h6),
+.app-view .panel-head :is(.eyebrow,h1,h2,h3,h4,h5,h6) *{
+  color:#2468a8 !important;
+}
