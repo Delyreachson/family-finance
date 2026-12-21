@@ -1032,7 +1032,7 @@ async function exportMonthlyExcel(){
 
 
 function exportMonthlyPdf(){
- const month=$('monthFilter').value;
+ const month=$('exportMonthFilter').value;
  if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
  const savingsRows=getSavingsReportRows(month);
