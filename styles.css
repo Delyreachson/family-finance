@@ -17674,3 +17674,51 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     table-layout:fixed !important;
   }
 }
+
+/* On mobile, simple tables keep their real header/column structure; only
+   rows with explicit data-label metadata are converted into stacked cards.
+   This prevents generic placeholder labels from replacing real headings. */
+@media(max-width:760px) {
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) {
+    display:table !important;
+    width:100% !important;
+    min-width:0 !important;
+    table-layout:fixed !important;
+  }
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) thead {
+    display:table-header-group !important;
+    position:static !important;
+    width:auto !important;
+    height:auto !important;
+    margin:0 !important;
+    overflow:visible !important;
+    clip:auto !important;
+    white-space:normal !important;
+  }
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) tbody {
+    display:table-row-group !important;
+    width:auto !important;
+  }
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) tbody tr {
+    display:table-row !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+  }
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) th,
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) td {
+    display:table-cell !important;
+    padding:7px 4px !important;
+    border-bottom:1px solid var(--table-line) !important;
+    font-size:10px !important;
+    text-align:left !important;
+    overflow-wrap:anywhere !important;
+  }
+  #appPanel .table-wrap > table:not(.transactions-table):not(.debt-usd-table):not(.family-loan-table):not(.savings-transactions-table):not(.savings-goals-table):not(.savings-report-table):not(:has(tbody td[data-label])) tbody td::before {
+    content:none !important;
+    display:none !important;
+  }
+}
