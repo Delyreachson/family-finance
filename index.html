@@ -382,6 +382,16 @@
         <button id="restoreNowBtn" class="btn btn-primary hidden" type="button" disabled>ស្ដារទិន្នន័យ (Restore)</button>
       </section>
 
+      
+      <section class="panel backup-reminder-panel" aria-labelledby="backupReminderTitle">
+        <div class="panel-head"><div><div class="eyebrow">SMART BACKUP REMINDER</div><h3 id="backupReminderTitle">ការរំលឹកបម្រុងទុកទិន្នន័យ</h3><p class="muted">រំលឹករៀងរាល់ 7 ថ្ងៃ បន្ទាប់ពី Backup បានបង្កើតជោគជ័យ។</p></div></div>
+        <div class="backup-reminder-grid">
+          <article class="notification-info-card"><span>ស្ថានភាព</span><strong id="backupReminderStatus">កំពុងពិនិត្យ...</strong></article>
+          <article class="notification-info-card"><span>Backup ជោគជ័យចុងក្រោយ</span><strong id="backupReminderLast">កំពុងផ្ទុក...</strong></article>
+          <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
+        </div>
+      </section>
+
       <section id="advancedSecurityMonitor" class="panel security-monitor-panel" data-feature-name="Advanced Security Monitor" data-feature-created="2026-12-21" aria-labelledby="advancedSecurityMonitorTitle">
         <div class="panel-head security-monitor-heading">
           <div><div class="eyebrow">ADVANCED SECURITY MONITOR</div><h3 id="advancedSecurityMonitorTitle">ត្រួតពិនិត្យសុវត្ថិភាពកម្រិតខ្ពស់</h3><p class="muted">ពិនិត្យ Session ឧបករណ៍ និងប្រវត្តិសកម្មភាពគណនីគ្រួសារ។</p></div>
@@ -411,14 +421,6 @@
         </section>
         <p id="securityMonitorMessage" class="message security-monitor-message" role="status" aria-live="polite"></p>
         <p class="security-monitor-note">ចំណាំ៖ ប្រវត្តិ Login បរាជ័យ និងការជូនដំណឹងអំពីការប៉ុនប៉ងចូលគណនី ត្រូវការកំណត់ត្រាពី Auth Audit Logs របស់ Supabase។ បច្ចុប្បន្នមិនទាន់មានកំណត់ត្រាទាំងនោះក្នុង Database ទេ។ IP និងឧបករណ៍ខុសគ្នា គឺជាសញ្ញាសម្រាប់ពិនិត្យបន្ថែម មិនមែនជាភស្តុតាងថាមានការលួចចូលឡើយ។</p>
-      </section>
-      <section class="panel backup-reminder-panel" aria-labelledby="backupReminderTitle">
-        <div class="panel-head"><div><div class="eyebrow">SMART BACKUP REMINDER</div><h3 id="backupReminderTitle">ការរំលឹកបម្រុងទុកទិន្នន័យ</h3><p class="muted">រំលឹករៀងរាល់ 7 ថ្ងៃ បន្ទាប់ពី Backup បានបង្កើតជោគជ័យ។</p></div></div>
-        <div class="backup-reminder-grid">
-          <article class="notification-info-card"><span>ស្ថានភាព</span><strong id="backupReminderStatus">កំពុងពិនិត្យ...</strong></article>
-          <article class="notification-info-card"><span>Backup ជោគជ័យចុងក្រោយ</span><strong id="backupReminderLast">កំពុងផ្ទុក...</strong></article>
-          <article class="notification-info-card"><span>ការរំលឹកបន្ទាប់</span><strong id="backupReminderNext">កំពុងគណនា...</strong></article>
-        </div>
       </section>
 
       </section>
