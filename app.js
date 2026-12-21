@@ -242,7 +242,7 @@ $('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
 $('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard();syncReportPeriodStepButtons()});$('yearFilter').addEventListener('change',()=>{renderDashboard();syncReportPeriodStepButtons()});
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',()=>{renderDashboard();syncAnnualYearStepButtons()});
 document.querySelectorAll('.annual-year-segmented [data-annual-year-step]').forEach(button=>button.addEventListener('click',()=>stepAnnualYear(Number(button.dataset.annualYearStep))));
-$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
+$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });const exportNow=new Date();$('exportMonthFilter').value=exportNow.getFullYear()+'-'+String(exportNow.getMonth()+1).padStart(2,'0');$('exportYearFilter').value=String(exportNow.getFullYear());$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
 $('transactionForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;setMessage('formMessage','កំពុងរក្សាទុក...');const payload={transaction_type:$('type').value,amount:Number($('amount').value),currency:'KHR',category:$('category').value.trim(),description:$('description').value.trim()||null,transaction_date:$('date').value};const wasEditing=Boolean(editingTransactionId);try{const query=editingTransactionId?db.from('transactions').update(payload).eq('id',editingTransactionId):db.from('transactions').insert(payload);const {error}=await query;if(error){setMessage('formMessage','មិនអាចរក្សាទុកបានទេ៖ '+error.message,true);showToast('មិនអាចរក្សាទុកប្រតិបត្តិការបានទេ។',true);return}resetTransactionForm();closeTransactionModal();const successMessage=wasEditing?'បានកែប្រែប្រតិបត្តិការដោយជោគជ័យ។':'បានរក្សាទុកប្រតិបត្តិការដោយជោគជ័យ។';setMessage('formMessage',successMessage);showToast(successMessage);await loadTransactions()}catch(error){setMessage('formMessage','មានបញ្ហា៖ '+error.message,true);showToast('មានបញ្ហាក្នុងការរក្សាទុកទិន្នន័យ។',true)}});
 $('cancelEditBtn').addEventListener('click',()=>{resetTransactionForm();closeTransactionModal()});
 
@@ -939,8 +939,8 @@ function loadXlsxLibrary(){
 }
 
 async function exportAnnualExcel(){
- const year=$('yearFilter').value||String(new Date().getFullYear());
- const annualYear=$('annualYearFilter')?.value||year;
+ const year=String($('exportYearFilter').value||'').trim();
+ if(!/^\d{4}$/.test(year)||Number(year)<2000||Number(year)>2100){setMessage('exportMessage','សូមជ្រើសរើសឆ្នាំត្រឹមត្រូវសម្រាប់ Export។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(year));
  const savingsRows=getSavingsReportRows(year);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងឆ្នាំ '+year+' សម្រាប់ Export ទេ។',true);return}
@@ -965,7 +965,7 @@ async function exportAnnualExcel(){
 }
 
 async function exportMonthlyExcel(){
- const month=$('monthFilter').value;
+ const month=$('exportMonthFilter').value;
  if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
  const savingsRows=getSavingsReportRows(month);
@@ -1032,7 +1032,7 @@ async function exportMonthlyExcel(){
 
 
 function exportMonthlyPdf(){
- const month=$('monthFilter').value;
+ const month=$('exportMonthFilter').value;
  if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
  const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
  const savingsRows=getSavingsReportRows(month);
