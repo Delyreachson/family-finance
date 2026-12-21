@@ -17547,3 +17547,9 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   border-color: #3b9a69 !important;
   color: #e2ffed !important;
 }
+
+/* DATA MANAGEMENT report period selectors */
+.export-period-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.export-period-controls label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}
+.export-period-controls input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit}
+@media(max-width:600px){.export-period-controls{grid-template-columns:1fr;gap:10px}}
