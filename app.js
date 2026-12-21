@@ -243,6 +243,66 @@ $('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboar
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',()=>{renderDashboard();syncAnnualYearStepButtons()});
 document.querySelectorAll('.annual-year-segmented [data-annual-year-step]').forEach(button=>button.addEventListener('click',()=>stepAnnualYear(Number(button.dataset.annualYearStep))));
 $('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });const exportNow=new Date();$('exportMonthFilter').value=exportNow.getFullYear()+'-'+String(exportNow.getMonth()+1).padStart(2,'0');$('exportYearFilter').value=String(exportNow.getFullYear());$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
+
+// Receipt Scanner: OCR runs in this browser tab; receipt images are not uploaded or saved.
+let receiptImageUrl=null,receiptOcrWorker=null;
+function setReceiptScannerMessage(message,error=false){const el=$('receiptScannerMessage');if(!el)return;el.textContent=message;el.classList.toggle('error',error)}
+function clearReceiptScanner(){
+ const camera=$('receiptCameraInput'),gallery=$('receiptGalleryInput'),preview=$('receiptPreview'),wrap=$('receiptPreviewWrap'),progress=$('receiptScanProgress');
+ if(camera)camera.value='';if(gallery)gallery.value='';
+ if(receiptImageUrl){URL.revokeObjectURL(receiptImageUrl);receiptImageUrl=null}
+ if(preview)preview.removeAttribute('src');wrap?.classList.add('hidden');progress?.classList.add('hidden');$('receiptScanProgressBar').value=0;
+ setReceiptScannerMessage('រូបភាពនឹងត្រូវបានអាននៅលើឧបករណ៍នេះ។ សូមពិនិត្យព័ត៌មានដែលបានស្គេន មុនរក្សាទុក។');
+}
+function normalizeReceiptDigits(value){const khmer='០១២៣៤៥៦៧៨៩',latin='0123456789';return String(value||'').replace(/[០-៩]/g,d=>latin[khmer.indexOf(d)])}
+function extractReceiptDate(text){
+ const normalized=normalizeReceiptDigits(text);let match=normalized.match(/\b(20\d{2})[./-](\d{1,2})[./-](\d{1,2})\b/);
+ if(match){const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]),date=new Date(y,m-1,d);if(date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d)return String(y)+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+ match=normalized.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/);
+ if(match){let a=Number(match[1]),b=Number(match[2]),y=Number(match[3]),d=a,m=b;if(a<=12&&b>12){m=a;d=b}const date=new Date(y,m-1,d);if(date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d)return String(y)+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+ return '';
+}
+function extractReceiptAmount(text){
+ const normalized=normalizeReceiptDigits(text),lines=normalized.split(/\r?\n/).map(line=>line.trim()).filter(Boolean),totalPattern=/(?:grand\s*total|total\s*due|amount\s*due|net\s*total|total|សរុប|ទឹកប្រាក់សរុប|ត្រូវបង់)/i;
+ for(let i=lines.length-1;i>=0;i--){if(!totalPattern.test(lines[i]))continue;const match=lines[i].match(/(?:៛|KHR\s*)?([0-9][0-9,]*(?:\.\d{1,2})?)(?:\s*(?:៛|KHR|RIEL))?/i);if(match){const amount=Number(match[1].replace(/,/g,''));if(Number.isFinite(amount)&&amount>0&&!/\$|USD/i.test(lines[i]))return Math.round(amount)}}
+ if(/\bUSD\b|\$/.test(normalized))return null;
+ const candidates=[...normalized.matchAll(/(?:^|[^\d])([0-9][0-9,]{2,})(?:\s*(?:៛|KHR|RIEL))?(?=$|[^\d])/g)].map(match=>Number(match[1].replace(/,/g,''))).filter(value=>Number.isFinite(value)&&value>0&&value<=100000000);
+ return candidates.length?Math.round(Math.max(...candidates)):null;
+}
+function suggestReceiptCategory(text){
+ const normalized=String(text||'').toLocaleLowerCase(),match=allCategories.filter(category=>category.transaction_type==='expense').find(category=>normalized.includes(category.name.toLocaleLowerCase()));
+ if(match)return match.name;
+ const words=['food','restaurant','cafe','market','supermarket','grocery','fuel','gasoline','petrol','electric','water','internet','phone','medicine','pharmacy','សាំង','អាហារ','ផ្សារ','ទឹក','ភ្លើង','ថ្នាំ','ទូរស័ព្ទ'];
+ const keyword=words.find(word=>normalized.includes(word));if(keyword){const category=allCategories.find(item=>item.transaction_type==='expense'&&item.name.toLocaleLowerCase().includes(keyword));if(category)return category.name}
+ return '';
+}
+function suggestReceiptDescription(text){
+ const lines=String(text||'').split(/\r?\n/).map(line=>line.trim()).filter(line=>line.length>=3&&line.length<=70),skip=/(total|subtotal|tax|vat|change|cash|visa|mastercard|receipt|invoice|date|phone|tel|៛|KHR|USD|សរុប|អាករ)/i;
+ const useful=lines.filter(line=>!skip.test(line)&&!/[0-9]{7,}/.test(line));return (useful.slice(0,2).join(' · ')||'វិក្កយបត្រ').slice(0,250);
+}
+async function scanReceiptFile(file){
+ if(!file)return;if(!file.type.startsWith('image/')){setReceiptScannerMessage('សូមជ្រើសរើសឯកសាររូបភាពប៉ុណ្ណោះ។',true);return}
+ if(file.size>12*1024*1024){setReceiptScannerMessage('រូបភាពធំពេក។ សូមជ្រើសរើសរូបភាពក្រោម 12 MB។',true);return}
+ if(receiptImageUrl)URL.revokeObjectURL(receiptImageUrl);receiptImageUrl=URL.createObjectURL(file);$('receiptPreview').src=receiptImageUrl;$('receiptPreviewWrap').classList.remove('hidden');
+ $('receiptScanProgress').classList.remove('hidden');$('receiptScanProgressBar').value=0;$('receiptCameraBtn').disabled=true;$('receiptGalleryBtn').disabled=true;setReceiptScannerMessage('កំពុងរៀបចំ OCR... សូមរង់ចាំ។');
+ try{
+  if(!window.Tesseract?.createWorker)throw new Error('មិនអាចផ្ទុក OCR Engine បានទេ។ សូមពិនិត្យ Internet ហើយ Refresh កម្មវិធី។');
+  receiptOcrWorker=await window.Tesseract.createWorker('eng+khm',1,{logger:message=>{if(message.status)$('receiptScanProgressText').textContent=message.status==='recognizing text'?'កំពុងអានអក្សរ...':'កំពុងរៀបចំ OCR...';if(Number.isFinite(message.progress))$('receiptScanProgressBar').value=message.progress}});
+  const result=await receiptOcrWorker.recognize(file),text=String(result?.data?.text||'').trim();if(!text)throw new Error('មិនអាចអានអក្សរពីរូបភាពនេះបានទេ។ សូមថតរូបឱ្យច្បាស់ និងមានពន្លឺល្អ។');
+  const amount=extractReceiptAmount(text),date=extractReceiptDate(text),category=suggestReceiptCategory(text);
+  $('type').value='expense';renderCategoryOptions();if(amount!==null)$('amount').value=String(amount);if(date)$('date').value=date;if(category)$('category').value=category;$('description').value=suggestReceiptDescription(text);
+  $('receiptScanProgressBar').value=1;const found=[amount!==null?'ចំនួនទឹកប្រាក់':'',date?'កាលបរិច្ឆេទ':'',category?'ប្រភេទ':''].filter(Boolean);
+  setReceiptScannerMessage(found.length?'បានអានរួច៖ '+found.join(' · ')+'. សូមពិនិត្យ និងកែសម្រួលព័ត៌មាន មុនរក្សាទុក។':'បានអានអក្សររួច ប៉ុន្តែមិនអាចកំណត់ចំនួនទឹកប្រាក់/កាលបរិច្ឆេទបានច្បាស់ទេ។ សូមបំពេញដោយដៃ។');
+  openTransactionModal('ពិនិត្យព័ត៌មានវិក្កយបត្រ');
+ }catch(error){console.error('Receipt OCR failed:',error);setReceiptScannerMessage(error.message||'មានបញ្ហាក្នុងការអានវិក្កយបត្រ។',true)}
+ finally{if(receiptOcrWorker){try{await receiptOcrWorker.terminate()}catch(error){}receiptOcrWorker=null}$('receiptCameraBtn').disabled=false;$('receiptGalleryBtn').disabled=false;$('receiptScanProgress').classList.add('hidden')}
+}
+$('receiptCameraBtn').addEventListener('click',()=>$('receiptCameraInput').click());
+$('receiptGalleryBtn').addEventListener('click',()=>$('receiptGalleryInput').click());
+$('receiptCameraInput').addEventListener('change',event=>{const file=event.target.files?.[0];if(file)void scanReceiptFile(file)});
+$('receiptGalleryInput').addEventListener('change',event=>{const file=event.target.files?.[0];if(file)void scanReceiptFile(file)});
+$('receiptClearBtn').addEventListener('click',clearReceiptScanner);
+
 $('transactionForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;setMessage('formMessage','កំពុងរក្សាទុក...');const payload={transaction_type:$('type').value,amount:Number($('amount').value),currency:'KHR',category:$('category').value.trim(),description:$('description').value.trim()||null,transaction_date:$('date').value};const wasEditing=Boolean(editingTransactionId);try{const query=editingTransactionId?db.from('transactions').update(payload).eq('id',editingTransactionId):db.from('transactions').insert(payload);const {error}=await query;if(error){setMessage('formMessage','មិនអាចរក្សាទុកបានទេ៖ '+error.message,true);showToast('មិនអាចរក្សាទុកប្រតិបត្តិការបានទេ។',true);return}resetTransactionForm();closeTransactionModal();const successMessage=wasEditing?'បានកែប្រែប្រតិបត្តិការដោយជោគជ័យ។':'បានរក្សាទុកប្រតិបត្តិការដោយជោគជ័យ។';setMessage('formMessage',successMessage);showToast(successMessage);await loadTransactions()}catch(error){setMessage('formMessage','មានបញ្ហា៖ '+error.message,true);showToast('មានបញ្ហាក្នុងការរក្សាទុកទិន្នន័យ។',true)}});
 $('cancelEditBtn').addEventListener('click',()=>{resetTransactionForm();closeTransactionModal()});
 
@@ -1543,7 +1603,7 @@ function showDeleteConfirmation(item){
 }
 function startDuplicateTransaction(id){const item=allTransactions.find(x=>x.id===id);if(!item)return;editingTransactionId=null;$('type').value=item.transaction_type;renderCategoryOptions();$('category').value=item.category;$('amount').value=item.amount;$('date').value=localDate(new Date());$('description').value=item.description||'';$('transactionForm').querySelector('button[type="submit"]').textContent='＋ រក្សាទុកប្រតិបត្តិការថ្មី';$('cancelEditBtn').classList.remove('hidden');setMessage('formMessage','បានចម្លងព័ត៌មានរួចរាល់។ សូមពិនិត្យព័ត៌មាន មុនចុចរក្សាទុក។');openTransactionModal('ចម្លងប្រតិបត្តិការ')}
 function startEditTransaction(id){const item=allTransactions.find(x=>x.id===id);if(!item)return;editingTransactionId=id;$('type').value=item.transaction_type;renderCategoryOptions();$('category').value=item.category;$('amount').value=item.amount;$('date').value=item.transaction_date||localDate(new Date());$('description').value=item.description||'';$('transactionForm').querySelector('button[type="submit"]').textContent='រក្សាទុកការកែប្រែ';$('cancelEditBtn').classList.remove('hidden');setMessage('formMessage','កំពុងកែប្រែប្រតិបត្តិការ...');openTransactionModal('កែប្រែប្រតិបត្តិការ')}
-function resetTransactionForm(){editingTransactionId=null;$('transactionForm').reset();$('type').value='expense';$('date').value=localDate(new Date());renderCategoryOptions();$('transactionForm').querySelector('button[type="submit"]').textContent='＋ រក្សាទុកទិន្នន័យ';$('cancelEditBtn').classList.add('hidden');setMessage('formMessage','')}
+function resetTransactionForm(){editingTransactionId=null;$('transactionForm').reset();$('type').value='expense';$('date').value=localDate(new Date());renderCategoryOptions();$('transactionForm').querySelector('button[type="submit"]').textContent='＋ រក្សាទុកទិន្នន័យ';$('cancelEditBtn').classList.add('hidden');setMessage('formMessage','');clearReceiptScanner()}
 const transactionSearchInput=$('transactionSearch');
 if(transactionSearchInput){
  // Prevent Chrome from treating this search box as a saved email/login field.
