@@ -310,7 +310,7 @@
         <div id="transactionSummary" class="transaction-summary" aria-live="polite"><article class="search-total income"><span>ចំណូលសរុប</span><strong>0 ៛</strong></article><article class="search-total expense"><span>ចំណាយសរុប</span><strong>0 ៛</strong></article><article class="search-total balance"><span>សមតុល្យសុទ្ធ</span><strong>0 ៛</strong></article><article class="search-total count"><span>ចំនួនប្រតិបត្តិការ</span><strong>0 ប្រតិបត្តិការ</strong></article></div>
         <div class="table-wrap"><table><thead><tr><th class="transaction-number">ល.រ</th><th>កាលបរិច្ឆេទ</th><th>ព័ត៌មាន</th><th>ប្រភេទ</th><th>ចំនួន</th><th>កំណត់ចំណាំ</th><th>សកម្មភាព</th></tr></thead><tbody id="transactionRows"><tr><td colspan="7" class="empty">មិនទាន់មានទិន្នន័យ</td></tr></tbody></table></div><nav id="transactionPagination" class="transaction-pagination" aria-label="ទំព័រប្រវត្តិប្រតិបត្តិការ"></nav></section></div>
       </section>
-      <section id="categoryManager" class="category-manager panel" aria-labelledby="categoryManagerTitle"><div class="panel-head"><div><div class="eyebrow">CATEGORY SETTINGS</div><h3 id="categoryManagerTitle">បញ្ជីប្រភេទចំណូល និងចំណាយ</h3></div><button id="addCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div><div id="categoryRows" class="category-rows"><span class="muted">កំពុងផ្ទុក...</span></div><p id="categoryMessage" class="message" role="status"></p></section>
+      <section id="categoryManager" class="category-manager" aria-labelledby="categoryManagerTitle"><div class="panel-head"><div><div class="eyebrow">CATEGORY SETTINGS</div><h3 id="categoryManagerTitle">បញ្ជីប្រភេទចំណូល និងចំណាយ</h3></div><button id="addCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div><div id="categoryRows" class="category-rows"><span class="muted">កំពុងផ្ទុក...</span></div><p id="categoryMessage" class="message" role="status"></p></section>
       </section>
       <section id="exportBackupView" class="app-view hidden" data-feature-name="Export &amp; Backup" data-feature-created="2026-11-11">
       <section id="exportBackupPanel" class="export-backup-shared-panel">
@@ -693,7 +693,7 @@
     const pagination=document.getElementById('systemFeaturesPagination');
     if(!rows||!pagination)return;
     const features=builtInSystemFeatures.map((feature,index)=>({...feature,...firstFeatureHistory[index]}));
-    const knownViewIds=new Set(['dashboardView','notificationsView','summaryView','transactionsView','categoriesView','exportBackupView','savingsGoalsView','systemFeaturesView']);
+    const knownViewIds=new Set(['dashboardView','notificationsView','summaryView','transactionsView','exportBackupView','savingsGoalsView','systemFeaturesView']);
     document.querySelectorAll('.app-view').forEach(view=>{
       if(knownViewIds.has(view.id))return;
       const name=view.dataset.featureName||view.querySelector('h3')?.textContent?.trim()||view.id;
