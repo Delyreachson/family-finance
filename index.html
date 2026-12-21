@@ -399,8 +399,15 @@
         </div>
         <div class="security-monitor-stats">
           <article class="security-monitor-stat"><span>Session កំពុងប្រើ</span><strong id="securityMonitorSessionCount">—</strong></article>
-          <article class="security-monitor-stat"><span>ប្រភេទឧបករណ៍ / Browser</span><strong id="securityMonitorDeviceCount">—</strong></article>
+          <article class="security-monitor-stat"><span>ចំនួនឧបករណ៍</span><strong id="securityMonitorDeviceCount">—</strong></article>
           <article class="security-monitor-stat"><span>ប្រវត្តិ Auth Events</span><strong id="securityMonitorEventCount">—</strong></article>
+        </div>
+        <div class="security-monitor-device-identity">
+          <div><strong>ដាក់ឈ្មោះឧបករណ៍នេះ</strong><p class="muted">ឧទាហរណ៍៖ Windows, iPhone XS Max ឬ iPhone 8 Plus។ កំណត់ម្តងលើឧបករណ៍នីមួយៗ។</p></div>
+          <div class="security-monitor-device-identity-controls">
+            <input id="securityMonitorDeviceLabelInput" type="text" maxlength="60" aria-label="ឈ្មោះឧបករណ៍នេះ" placeholder="បញ្ចូលឈ្មោះឧបករណ៍">
+            <button id="securityMonitorSaveDeviceLabelBtn" class="btn btn-primary" type="button">រក្សាទុកឈ្មោះ</button>
+          </div>
         </div>
         <div id="securityMonitorAlert" class="security-monitor-alert" role="status" aria-live="polite">កំពុងពិនិត្យសុវត្ថិភាព...</div>
         <section class="security-monitor-section" aria-labelledby="securityMonitorDevicesTitle">
