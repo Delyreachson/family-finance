@@ -653,6 +653,7 @@ async function showApp(){
    void loadDailyExpenseNotificationSettings();
   void loadNotificationDashboard();
   void loadBackupReminderStatus();
+  void loadAdvancedSecurityMonitor(true);
   subscribeCategories();appVisible=true;
  })();
  try{return await appLoadingPromise}
@@ -662,6 +663,75 @@ async function showApp(){
  }
 }
 function showLogin(){appVisible=false;if(categoryChannel&&db){db.removeChannel(categoryChannel);categoryChannel=null}document.body.classList.remove('app-authenticated');$('appPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('themeToggle').classList.add('hidden');$('changePasswordBtn').classList.add('hidden')}
+
+function formatSecurityMonitorDate(value){
+ if(!value)return 'មិនមានទិន្នន័យ';
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return 'មិនមានទិន្នន័យ';
+ return new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Phnom_Penh'}).format(date);
+}
+function describeSecurityDevice(userAgent){
+ const ua=String(userAgent||'');
+ let browser='Browser មិនស្គាល់';
+ if(/Edg\//i.test(ua))browser='Microsoft Edge';
+ else if(/Chrome\//i.test(ua)&&!/Edg\//i.test(ua))browser='Google Chrome';
+ else if(/Firefox\//i.test(ua))browser='Mozilla Firefox';
+ else if(/Safari\//i.test(ua)&&!/Chrome\//i.test(ua))browser='Safari';
+ let os='ប្រព័ន្ធប្រតិបត្តិការមិនស្គាល់';
+ if(/Windows/i.test(ua))os='Windows';
+ else if(/Android/i.test(ua))os='Android';
+ else if(/iPhone|iPad|iPod/i.test(ua))os='iOS';
+ else if(/Mac OS|Macintosh/i.test(ua))os='macOS';
+ else if(/Linux/i.test(ua))os='Linux';
+ return ua?browser+' · '+os:'ឧបករណ៍មិនស្គាល់';
+}
+function securityActionLabel(action){
+ const labels={login:'Login',logout:'Logout',user_updated_password:'បានប្តូរ Password',user_recovery_requested:'ស្នើសុំកំណត់ Password',token_revoked:'បានបញ្ចប់ Session'};
+ return labels[action]||action||'សកម្មភាពផ្សេងទៀត';
+}
+function renderAdvancedSecurityMonitor(data){
+ const sessions=Array.isArray(data?.sessions)?data.sessions:[];
+ const events=Array.isArray(data?.auth_events)?data.auth_events:[];
+ const devices=[...new Set(sessions.map(s=>describeSecurityDevice(s.user_agent)).filter(Boolean))];
+ const ips=[...new Set(sessions.map(s=>s.ip_address).filter(Boolean))];
+ $('securityMonitorSessionCount').textContent=String(sessions.length);
+ $('securityMonitorDeviceCount').textContent=String(devices.length);
+ $('securityMonitorEventCount').textContent=String(events.length);
+ const signals=[];
+ if(devices.length>1)signals.push('រកឃើញ Browser ឬប្រព័ន្ធប្រតិបត្តិការច្រើនប្រភេទ។');
+ if(ips.length>1)signals.push('រកឃើញ IP Address ច្រើន។ ប្រសិនបើអ្នកប្រើបណ្តាញផ្សេងៗ សូមពិនិត្យថាតើសកម្មភាពទាំងនេះជារបស់អ្នកឬអត់។');
+ const alert=$('securityMonitorAlert');
+ alert.classList.toggle('is-attention',signals.length>0);
+ alert.classList.toggle('is-normal',signals.length===0);
+ alert.textContent=signals.length?'សូមពិនិត្យ៖ '+signals.join(' '):'មិនឃើញភាពខុសគ្នារវាងឧបករណ៍ និង IP ក្នុង Session ដែលមានទិន្នន័យទេ។ នេះមិនមែនជាការធានាថាគ្មានហានិភ័យឡើយ។';
+ $('securityMonitorSessionRows').innerHTML=sessions.length?sessions.map((s,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(describeSecurityDevice(s.user_agent))+'</td><td>'+escapeHtml(s.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(s.refreshed_at||s.updated_at||s.created_at))+'</td><td>'+(s.is_current?'<span class="security-current-session">ឧបករណ៍បច្ចុប្បន្ន</span>':'<span class="security-session-label">Session</span>')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">មិនមាន Session កំពុងប្រើទេ។</td></tr>';
+ $('securityMonitorEventRows').innerHTML=events.length?events.map((e,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(securityActionLabel(e.action))+'</td><td>'+escapeHtml(e.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(e.created_at))+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">មិនទាន់មានកំណត់ត្រា Auth Audit Logs ក្នុង Database ទេ។</td></tr>';
+ setMessage('securityMonitorMessage','បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ '+formatSecurityMonitorDate(data?.generated_at));
+}
+let securityMonitorLoadPromise=null;
+async function loadAdvancedSecurityMonitor(silent=false){
+ if(!db||!$('securityMonitorSessionRows'))return;
+ if(securityMonitorLoadPromise)return securityMonitorLoadPromise;
+ securityMonitorLoadPromise=(async()=>{
+  if(!silent){$('securityMonitorRefreshBtn').disabled=true;$('securityMonitorRefreshBtn').textContent='កំពុងផ្ទុក...';}
+  try{
+   const {data,error}=await db.rpc('get_security_monitor_data');
+   if(error)throw error;
+   renderAdvancedSecurityMonitor(data||{});
+  }catch(error){
+   $('securityMonitorAlert').classList.remove('is-normal');
+   $('securityMonitorAlert').classList.add('is-attention');
+   $('securityMonitorAlert').textContent='មិនអាចទាញយកទិន្នន័យសុវត្ថិភាពបានទេ។ សូមព្យាយាមម្តងទៀត។';
+   setMessage('securityMonitorMessage','មានបញ្ហាក្នុងការផ្ទុក៖ '+(error.message||'Unknown error'),true);
+  }finally{
+   if($('securityMonitorRefreshBtn')){$('securityMonitorRefreshBtn').disabled=false;$('securityMonitorRefreshBtn').textContent='↻ ធ្វើបច្ចុប្បន្នភាព';}
+   securityMonitorLoadPromise=null;
+  }
+ })();
+ return securityMonitorLoadPromise;
+}
+$('securityMonitorRefreshBtn').addEventListener('click',()=>void loadAdvancedSecurityMonitor());
+
 
 let categoriesLoadPromise=null,categoriesRealtimeRefreshPending=false;
 async function loadCategories(){
