@@ -417,7 +417,7 @@ function renderNotificationHistoryTable(type){
   if(row.status!=='no_notification'){
    displayedStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
   }
-  const status=escapeHtml(statusNames[displayedStatus]||displayedStatus||'—');
+  const status='<span class="notification-status notification-status--'+(displayedStatus==='sent'?'sent':displayedStatus==='partial'?'partial':displayedStatus==='no_notification'?'no-notification':'failed')+'">'+escapeHtml(statusNames[displayedStatus]||displayedStatus||'—')+'</span>';
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(displayedSentCount)+'/'+String(displayedDeviceCount));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
   if(type==='balance')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់នៅសល់">'+escapeHtml(money(row.balance_total||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
@@ -441,7 +441,7 @@ function renderNotificationHistoryTable(type){
    const loanType=isCar?'CAR LOAN':'FAMILY LOAN';
    const deliveryNames={sent:'បានផ្ញើ',partial:'បានផ្ញើមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
    const deliveryStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
-   const delivery=escapeHtml(deliveryNames[deliveryStatus]||deliveryStatus);
+   const delivery='<span class="notification-status notification-status--'+(deliveryStatus==='sent'?'sent':deliveryStatus==='partial'?'partial':deliveryStatus==='no_devices'?'failed':'failed')+'">'+escapeHtml(deliveryNames[deliveryStatus]||deliveryStatus)+'</span>';
    return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(sentAt)+'</td><td data-label="ប្រភេទកម្ចី">'+loanType+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+escapeHtml(paymentDate)+'</td><td data-label="ទឹកប្រាក់ត្រូវបង់">'+escapeHtml(amount)+'</td><td data-label="ស្ថានភាព">ជោគជ័យ</td><td data-label="លទ្ធផលផ្ញើ">'+delivery+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   }
   return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
