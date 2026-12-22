@@ -242,7 +242,7 @@ $('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
 $('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard();syncReportPeriodStepButtons()});$('yearFilter').addEventListener('change',()=>{renderDashboard();syncReportPeriodStepButtons()});
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',()=>{renderDashboard();syncAnnualYearStepButtons()});
 document.querySelectorAll('.annual-year-segmented [data-annual-year-step]').forEach(button=>button.addEventListener('click',()=>stepAnnualYear(Number(button.dataset.annualYearStep))));
-$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });const exportNow=new Date();$('exportMonthFilter').value=exportNow.getFullYear()+'-'+String(exportNow.getMonth()+1).padStart(2,'0');$('exportYearFilter').value=String(exportNow.getFullYear());$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
+$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });const exportNow=new Date();$('exportMonthFilter').value=exportNow.getFullYear()+'-'+String(exportNow.getMonth()+1).padStart(2,'0');$('exportYearFilter').value=String(exportNow.getFullYear());$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('exportRangeExcelBtn').addEventListener('click',()=>{const range=getCustomExportDateRange();if(range)exportMonthlyExcel(range)});$('exportRangePdfBtn').addEventListener('click',()=>{const range=getCustomExportDateRange();if(range)exportMonthlyPdf(range)});$('exportStartDate').addEventListener('change',()=>{$('exportEndDate').min=$('exportStartDate').value||'';if($('exportEndDate').value&&$('exportEndDate').value<$('exportStartDate').value)$('exportEndDate').value=''});$('exportEndDate').addEventListener('change',()=>{$('exportStartDate').max=$('exportEndDate').value||'';if($('exportStartDate').value&&$('exportStartDate').value>$('exportEndDate').value)$('exportStartDate').value='' });$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
 
 // Receipt Scanner: OCR runs in this browser tab; receipt images are not uploaded or saved.
 let receiptImageUrl=null,receiptOcrWorker=null;
@@ -1120,6 +1120,19 @@ function getSavingsReportRows(period){
   .map(item=>({title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',amount:Number(item.amount)||0,date:item.contribution_date||'',note:item.note||''}))
   .sort((a,b)=>a.date.localeCompare(b.date));
 }
+function getCustomExportDateRange(){
+ const start=$('exportStartDate')?.value||'',end=$('exportEndDate')?.value||'';
+ if(!start||!end){setMessage('exportMessage','សូមជ្រើសរើស Start Date និង End Date ជាមុនសិន។',true);return null}
+ if(start>end){setMessage('exportMessage','End Date មិនអាចតូចជាង Start Date បានទេ។',true);return null}
+ return {start,end,label:start+' ដល់ '+end};
+}
+function getSavingsReportRowsByDateRange(start,end){
+ const goalNames=new Map(savingsGoalsData.map(goal=>[goal.id,goal.title]));
+ return savingsGoalContributionsData
+  .filter(item=>{const date=item.contribution_date||'';return (item.currency||'KHR').toUpperCase()==='KHR'&&date>=start&&date<=end})
+  .map(item=>({title:goalNames.get(item.goal_id)||'សន្សំសម្រាប់គ្រួសារ',amount:Number(item.amount)||0,date:item.contribution_date||'',note:item.note||''}))
+  .sort((a,b)=>a.date.localeCompare(b.date));
+}
 function savingsReportRowsForExcel(items){
  return [
   ['ល.រ','ឈ្មោះគោលដៅសន្សំ','ចំនួនទឹកប្រាក់សន្សំ (KHR)','កាលបរិច្ឆេទដាក់ប្រាក់','កំណត់ចំណាំ (Note)'],
@@ -1178,11 +1191,11 @@ async function exportAnnualExcel(){
  setMessage('exportMessage','បានបង្កើតរបាយការណ៍ Excel ប្រចាំឆ្នាំ '+year+' ដោយជោគជ័យ។');
 }
 
-async function exportMonthlyExcel(){
- const month=$('exportMonthFilter').value;
- if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
- const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
- const savingsRows=getSavingsReportRows(month);
+async function exportMonthlyExcel(range=null){
+ const month=range?range.label:$('exportMonthFilter').value;
+ if(!range&&!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
+ const rows=allTransactions.filter(x=>range?((x.transaction_date||'')>=range.start&&(x.transaction_date||'')<=range.end):(x.transaction_date||'').startsWith(month));
+ const savingsRows=range?getSavingsReportRowsByDateRange(range.start,range.end):getSavingsReportRows(month);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងខែនេះសម្រាប់ Export ទេ។',true);return}
  let XLSX;
  try{XLSX=await loadXlsxLibrary()}
@@ -1191,7 +1204,7 @@ async function exportMonthlyExcel(){
  const expense=rows.filter(x=>x.transaction_type==='expense').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
  const summaryData=[
   ['FAMILY FINANCE - MONTHLY REPORT'],
-  ['ខែរបាយការណ៍',month],
+  [range?'ចន្លោះកាលបរិច្ឆេទរបាយការណ៍':'ខែរបាយការណ៍',month],
   ['រូបិយប័ណ្ណ','KHR (៛)'],
   [],
   ['សូចនាករ','ចំនួនទឹកប្រាក់'],
@@ -1239,17 +1252,17 @@ async function exportMonthlyExcel(){
  XLSX.utils.book_append_sheet(wb,detailSheet,'Transactions');
  XLSX.utils.book_append_sheet(wb,categorySheet,'By Category');
  XLSX.utils.book_append_sheet(wb,savingsSheet,'Savings');
- wb.Props={Title:'Family Finance Monthly Report '+month,Subject:'Monthly income and expense report',Author:'Family Finance'};
- XLSX.writeFile(wb,'Family-Finance-'+month+'.xlsx',{compression:true});
- setMessage('exportMessage','បានបង្កើតរបាយការណ៍ Excel ប្រចាំខែ '+month+' ដោយជោគជ័យ។');
+ wb.Props={Title:(range?'Family Finance Date Range Report ':'Family Finance Monthly Report ')+month,Subject:range?'Income and expense report for selected date range':'Monthly income and expense report',Author:'Family Finance'};
+ XLSX.writeFile(wb,range?'Family-Finance-'+range.start+'-to-'+range.end+'.xlsx':'Family-Finance-'+month+'.xlsx',{compression:true});
+ setMessage('exportMessage',range?'បានបង្កើតរបាយការណ៍ Excel ចាប់ពី '+range.start+' ដល់ '+range.end+' ដោយជោគជ័យ។':'បានបង្កើតរបាយការណ៍ Excel ប្រចាំខែ '+month+' ដោយជោគជ័យ។');
 }
 
 
-function exportMonthlyPdf(){
- const month=$('exportMonthFilter').value;
- if(!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
- const rows=allTransactions.filter(x=>(x.transaction_date||'').startsWith(month));
- const savingsRows=getSavingsReportRows(month);
+function exportMonthlyPdf(range=null){
+ const month=range?range.label:$('exportMonthFilter').value;
+ if(!range&&!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
+ const rows=allTransactions.filter(x=>range?((x.transaction_date||'')>=range.start&&(x.transaction_date||'')<=range.end):(x.transaction_date||'').startsWith(month));
+ const savingsRows=range?getSavingsReportRowsByDateRange(range.start,range.end):getSavingsReportRows(month);
  if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងខែនេះសម្រាប់ Export ទេ។',true);return}
  const incomeRows=rows.filter(x=>x.transaction_type==='income').sort((a,b)=>(a.transaction_date||'').localeCompare(b.transaction_date||''));
  const expenseRows=rows.filter(x=>x.transaction_type==='expense').sort((a,b)=>(a.transaction_date||'').localeCompare(b.transaction_date||''));
@@ -1269,8 +1282,8 @@ function exportMonthlyPdf(){
   (items.length?items.map((x,index)=>'<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(x.transaction_date||'')+'</td><td>'+escapeHtml(x.category||'')+'</td><td>'+escapeHtml(x.description||'—')+'</td><td class="number">'+money(x.amount)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">'+emptyLabel+'</td></tr>')+
   '<tr class="pdf-total-row"><td colspan="4">'+totalLabel+'</td><td class="number">'+money(total)+'</td></tr>'
  );
- const incomeHtml=buildDetailRows(incomeRows,'មិនមានប្រតិបត្តិការចំណូលក្នុងខែនេះទេ។','សរុបចំណូល',income);
- const expenseHtml=buildDetailRows(expenseRows,'មិនមានប្រតិបត្តិការចំណាយក្នុងខែនេះទេ។','សរុបចំណាយ',expense);
+ const incomeHtml=buildDetailRows(incomeRows,range?'មិនមានប្រតិបត្តិការចំណូលក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។':'មិនមានប្រតិបត្តិការចំណូលក្នុងខែនេះទេ។','សរុបចំណូល',income);
+ const expenseHtml=buildDetailRows(expenseRows,range?'មិនមានប្រតិបត្តិការចំណាយក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។':'មិនមានប្រតិបត្តិការចំណាយក្នុងខែនេះទេ។','សរុបចំណាយ',expense);
  const topExpenseHtml=topExpenseRows.length?topExpenseRows.map((x,index)=>{
   const percent=topExpenseTotal>0?(x.total/topExpenseTotal)*100:0;
   return '<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(x.category)+'</td><td class="number">'+money(x.total)+'</td><td class="number">'+x.count+'</td><td class="number">'+percent.toFixed(1)+'%</td></tr>';
@@ -1281,8 +1294,8 @@ function exportMonthlyPdf(){
  report.innerHTML=
   '<header class="pdf-header">'+
    '<div class="pdf-brand">家 <span>Family Finance</span></div>'+
-   '<h1>របាយការណ៍ចំណូល និងចំណាយប្រចាំខែ</h1>'+
-   '<p>ខែរបាយការណ៍៖ <strong>'+escapeHtml(month)+'</strong></p>'+
+   '<h1>'+(range?'របាយការណ៍ចំណូល និងចំណាយតាមចន្លោះកាលបរិច្ឆេទ':'របាយការណ៍ចំណូល និងចំណាយប្រចាំខែ')+'</h1>'+
+   '<p>'+(range?'ចន្លោះកាលបរិច្ឆេទ៖ ':'ខែរបាយការណ៍៖ ')+'<strong>'+escapeHtml(month)+'</strong></p>'+
    '<p>រូបិយប័ណ្ណ៖ KHR (៛) · កាលបរិច្ឆេទបង្កើត៖ '+escapeHtml(localDate(new Date()))+'</p>'+
   '</header>'+
   '<section class="pdf-section"><h2>១. សង្ខេបហិរញ្ញវត្ថុ (Summary)</h2>'+
@@ -1296,7 +1309,7 @@ function exportMonthlyPdf(){
   detailTable('៣. តារាងប្រតិបត្តិការចំណាយ (Expenses)',expenseHtml)+
   '<section class="pdf-section"><h2>៤. ប្រតិបត្តិការសន្សំ (Savings)</h2>'+
    '<table class="pdf-table"><thead><tr><th class="row-number">ល.រ.</th><th>ឈ្មោះគោលដៅសន្សំ</th><th class="number">ចំនួនទឹកប្រាក់សន្សំ</th><th>កាលបរិច្ឆេទដាក់ប្រាក់</th><th>កំណត់ចំណាំ (Note)</th></tr></thead><tbody>'+
-   (savingsRows.length?savingsRows.map((item,index)=>'<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(item.title)+'</td><td class="number">'+money(item.amount)+'</td><td>'+escapeHtml(item.date)+'</td><td>'+escapeHtml(item.note||'—')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">មិនមានប្រតិបត្តិការសន្សំក្នុងខែនេះទេ។</td></tr>')+
+   (savingsRows.length?savingsRows.map((item,index)=>'<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(item.title)+'</td><td class="number">'+money(item.amount)+'</td><td>'+escapeHtml(item.date)+'</td><td>'+escapeHtml(item.note||'—')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">'+(range?'មិនមានប្រតិបត្តិការសន្សំក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។':'មិនមានប្រតិបត្តិការសន្សំក្នុងខែនេះទេ។')+'</td></tr>')+
    '<tr class="pdf-total-row"><td colspan="2">ប្រតិបត្តិការសរុប៖ '+savingsRows.length+'</td><td class="number">'+money(savingsTotal)+'</td><td colspan="2">គោលដៅសន្សំសរុប</td></tr>'+
    '</tbody></table></section>'+
   '<section class="pdf-section"><h2>៥. TOP EXPENSE CATEGORIES (ប្រភេទចំណាយច្រើនជាងគេក្នុងខែ)</h2>'+
@@ -1304,8 +1317,8 @@ function exportMonthlyPdf(){
   '<footer class="pdf-footer">Family Finance · របាយការណ៍សម្រាប់ប្រើប្រាស់ក្នុងគ្រួសារ</footer>';
  const oldTitle=document.title;
  report.classList.remove('hidden');
- document.title='Family-Finance-'+month;
- setMessage('exportMessage','សូមជ្រើសរើស “Save as PDF” ក្នុងផ្ទាំង Print ដើម្បីរក្សាទុករបាយការណ៍។');
+ document.title=range?'Family-Finance-'+range.start+'-to-'+range.end:'Family-Finance-'+month;
+ setMessage('exportMessage',range?'សូមជ្រើសរើស “Save as PDF” ដើម្បីរក្សាទុករបាយការណ៍តាមចន្លោះកាលបរិច្ឆេទ។':'សូមជ្រើសរើស “Save as PDF” ក្នុងផ្ទាំង Print ដើម្បីរក្សាទុករបាយការណ៍។');
  try{window.print()}catch(error){setMessage('exportMessage','មិនអាចបើកផ្ទាំង Print បានទេ៖ '+error.message,true)}
  report.classList.add('hidden');
  document.title=oldTitle;
