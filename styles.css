@@ -17549,10 +17549,11 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 }
 
 /* DATA MANAGEMENT report period selectors */
-.export-period-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.export-period-controls label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}
-.export-period-controls input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit}
-@media(max-width:600px){.export-period-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.export-period-controls label{min-width:0}.export-period-controls input{min-height:44px;padding:9px 8px;font-size:13px}}
+/* DATA MANAGEMENT report period selectors: centered native values and equal responsive fields. */
+.export-period-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin:16px 0}
+.export-period-controls label{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;text-align:center;font-weight:600}
+.export-period-controls input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit;text-align:center;text-align-last:center}
+@media(max-width:600px){.export-period-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.export-period-controls label{min-width:0}.export-period-controls input{width:100%;min-width:0;min-height:44px;padding:9px 6px;font-size:13px;text-align:center;text-align-last:center}}
 
 
 /* Advanced Security Monitor */
