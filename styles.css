@@ -17694,33 +17694,3 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #dashboardView .month-tools-heading h3 {
   color: #2468a8;
 }
-
-
-/* Export report month/year grid pickers: centered values and equal responsive fields. */
-.export-period-picker-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.export-period-field{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
-.export-period-label{display:block;min-height:38px;font-size:13px;font-weight:700;color:var(--text-main);line-height:1.55}
-.export-period-picker-trigger{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:48px;padding:0 42px;border:1px solid var(--border-main);border-radius:10px;background:var(--input-bg);color:var(--text-main);font:inherit;font-size:14px;font-weight:700;text-align:center;cursor:pointer;box-sizing:border-box}
-.export-period-picker-trigger>span:first-child{display:block;width:100%;text-align:center}
-.export-period-picker-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:19px;line-height:1;color:var(--text-muted);pointer-events:none}
-.export-period-picker-trigger:focus-visible,.export-period-option:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
-.export-period-picker-panel{position:absolute;z-index:50;top:100%;left:0;width:100%;min-width:250px;margin-top:7px;padding:12px;border:1px solid var(--border-main);border-radius:12px;background:var(--surface);box-shadow:0 14px 32px #10243b26;box-sizing:border-box}
-.export-period-picker-panel[hidden]{display:none}
-.export-period-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--text-main);font-size:13px}
-.export-period-picker-close{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:var(--surface-muted);color:var(--text-main);font-size:21px;cursor:pointer}
-.export-month-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.export-year-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:230px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
-.export-period-option{display:flex;align-items:center;justify-content:center;min-width:0;min-height:40px;padding:7px 4px;border:1px solid var(--border-main);border-radius:8px;background:var(--surface-soft);color:var(--text-main);font:inherit;font-size:12px;font-weight:600;text-align:center;cursor:pointer}
-.export-period-option:hover{border-color:#79a9d7;background:var(--surface-muted)}
-.export-period-option.is-selected{border-color:#168b68;background:#e7f6ef;color:#126b4e;font-weight:800}
-:root[data-theme="dark"] .export-period-option.is-selected{background:#173b32;border-color:#269b75;color:#8ce0bd}
-@media(max-width:760px){
- .export-period-picker-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .export-period-label{min-height:44px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:12px;line-height:1.45}
- .export-period-picker-trigger{width:100%;height:48px;min-height:48px;padding:0 34px;font-size:13px;text-align:center}
- .export-period-picker-icon{right:9px;font-size:17px}
- .export-period-picker-panel{left:0;right:auto;width:min(300px,calc(100vw - 42px));min-width:0}
- .export-year-picker-panel{left:auto;right:0}
- .export-month-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .export-year-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:210px}
-}
