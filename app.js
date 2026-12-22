@@ -815,7 +815,7 @@ function renderAdvancedSecurityMonitor(data){
  });
  const devices=[...deviceMap.values()];
  const ips=[...new Set(devices.map(s=>s.ip_address).filter(Boolean))];
- $('securityMonitorSessionCount').textContent=String(Number.isFinite(Number(data?.active_session_count))?Number(data.active_session_count):sessions.length);
+ $('securityMonitorSessionCount').textContent=String(sessions.length);
  $('securityMonitorDeviceCount').textContent=String(devices.length);
  $('securityMonitorEventCount').textContent=String(events.length);
  const signals=[];
