@@ -336,11 +336,21 @@
         <div class="panel-head"><div><div class="eyebrow">DATA MANAGEMENT</div><h3 id="dataToolsTitle">Export របាយការណ៍</h3></div></div>
         <p class="muted data-tools-intro">ជ្រើសរើសខែ ឬឆ្នាំដែលអ្នកចង់ Export របាយការណ៍។</p>
         <div class="export-period-controls">
-          <label for="exportMonthFilter">ខែ និងឆ្នាំ សម្រាប់ Export ប្រចាំខែ
-            <input id="exportMonthFilter" type="month">
+          <label>
+            <span class="month-tool-label">ខែ និងឆ្នាំ សម្រាប់ Export ប្រចាំខែ</span>
+            <span class="report-period-segmented">
+              <button type="button" class="export-period-step" data-export-period-target="month" data-export-period-step="-1" aria-label="ខែមុន">‹</button>
+              <span class="report-period-value"><select id="exportMonthFilter" aria-label="ខែ និងឆ្នាំ សម្រាប់ Export ប្រចាំខែ"></select></span>
+              <button type="button" class="export-period-step" data-export-period-target="month" data-export-period-step="1" aria-label="ខែបន្ទាប់">›</button>
+            </span>
           </label>
-          <label for="exportYearFilter">ឆ្នាំ សម្រាប់ Export ប្រចាំឆ្នាំ
-            <input id="exportYearFilter" type="number" inputmode="numeric" min="2000" max="2100" step="1">
+          <label>
+            <span class="month-tool-label">ឆ្នាំ សម្រាប់ Export ប្រចាំឆ្នាំ</span>
+            <span class="report-period-segmented">
+              <button type="button" class="export-period-step" data-export-period-target="year" data-export-period-step="-1" aria-label="ឆ្នាំមុន">‹</button>
+              <span class="report-period-value"><select id="exportYearFilter" aria-label="ឆ្នាំ សម្រាប់ Export ប្រចាំឆ្នាំ"></select></span>
+              <button type="button" class="export-period-step" data-export-period-target="year" data-export-period-step="1" aria-label="ឆ្នាំបន្ទាប់">›</button>
+            </span>
           </label>
         </div>
         <div class="data-tools-actions">
