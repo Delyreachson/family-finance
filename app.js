@@ -408,9 +408,16 @@ function renderNotificationHistoryTable(type){
  const visibleRows=rows.slice(startIndex,startIndex+perPage);
  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
-  const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
+  const number=startIndex+index+1;
   const displayedDeviceCount=notificationRegisteredDeviceCount>0?notificationRegisteredDeviceCount:Number(row.device_count??0);
   const displayedSentCount=Math.min(Number(row.sent_count??0),displayedDeviceCount);
+  // Recalculate the visible result against the current registered-device total.
+  // Historical rows may have been recorded when fewer devices were counted.
+  let displayedStatus=row.status;
+  if(row.status!=='no_notification'&&row.status!=='no_devices'&&displayedDeviceCount>0){
+   displayedStatus=displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
+  }
+  const status=escapeHtml(statusNames[displayedStatus]||displayedStatus||'—');
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(displayedSentCount)+'/'+String(displayedDeviceCount));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
   if(type==='balance')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់នៅសល់">'+escapeHtml(money(row.balance_total||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
