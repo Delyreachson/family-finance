@@ -17694,3 +17694,11 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #dashboardView .month-tools-heading h3 {
   color: #2468a8;
 }
+
+/* DATA MANAGEMENT custom date range */
+.export-custom-range{margin:18px 0 16px;padding-top:14px;border-top:1px solid var(--border-color,#d1d5db)}
+.export-custom-range h4{margin:0 0 12px;font-size:15px;font-weight:700}
+.export-custom-range-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.export-custom-range-fields label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}
+.export-custom-range-fields input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border-color,#d1d5db);border-radius:10px;background:var(--input-bg,var(--surface));color:var(--text-color,inherit);font:inherit}
+@media(max-width:600px){.export-custom-range-fields{gap:8px}.export-custom-range-fields input{min-height:44px;padding:9px 8px;font-size:13px}}
