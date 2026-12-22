@@ -1196,14 +1196,14 @@ async function exportMonthlyExcel(range=null){
  if(!range&&!month){setMessage('exportMessage','សូមជ្រើសរើសខែជាមុនសិន។',true);return}
  const rows=allTransactions.filter(x=>range?((x.transaction_date||'')>=range.start&&(x.transaction_date||'')<=range.end):(x.transaction_date||'').startsWith(month));
  const savingsRows=range?getSavingsReportRowsByDateRange(range.start,range.end):getSavingsReportRows(month);
- if(!rows.length&&!savingsRows.length){setMessage('exportMessage','មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងខែនេះសម្រាប់ Export ទេ។',true);return}
+ if(!rows.length&&!savingsRows.length){setMessage('exportMessage',range?'មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងចន្លោះកាលបរិច្ឆេទនេះសម្រាប់ Export ទេ។':'មិនមានប្រតិបត្តិការចំណូល ចំណាយ ឬសន្សំក្នុងខែនេះសម្រាប់ Export ទេ។',true);return}
  let XLSX;
  try{XLSX=await loadXlsxLibrary()}
  catch(error){setMessage('exportMessage',error.message,true);return}
  const income=rows.filter(x=>x.transaction_type==='income').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
  const expense=rows.filter(x=>x.transaction_type==='expense').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
  const summaryData=[
-  ['FAMILY FINANCE - MONTHLY REPORT'],
+  [range?'FAMILY FINANCE - DATE RANGE REPORT':'FAMILY FINANCE - MONTHLY REPORT'],
   [range?'ចន្លោះកាលបរិច្ឆេទរបាយការណ៍':'ខែរបាយការណ៍',month],
   ['រូបិយប័ណ្ណ','KHR (៛)'],
   [],
@@ -1287,7 +1287,7 @@ function exportMonthlyPdf(range=null){
  const topExpenseHtml=topExpenseRows.length?topExpenseRows.map((x,index)=>{
   const percent=topExpenseTotal>0?(x.total/topExpenseTotal)*100:0;
   return '<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(x.category)+'</td><td class="number">'+money(x.total)+'</td><td class="number">'+x.count+'</td><td class="number">'+percent.toFixed(1)+'%</td></tr>';
- }).join(''):'<tr><td colspan="5" class="empty">មិនមានប្រតិបត្តិការចំណាយក្នុងខែនេះទេ។</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">'+(range?'មិនមានប្រតិបត្តិការចំណាយក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។':'មិនមានប្រតិបត្តិការចំណាយក្នុងខែនេះទេ។')+'</td></tr>';
  const topExpenseTableHtml=topExpenseHtml+'<tr class="pdf-total-row"><td colspan="2">សរុបចំណាយ</td><td class="number">'+money(expense)+'</td><td class="number">'+expenseRows.length+'</td><td class="number">'+(expense>0?'100.0%':'0.0%')+'</td></tr>';
  const detailTable=(title,body)=>'<section class="pdf-section"><h2>'+title+'</h2><table class="pdf-table"><thead><tr><th class="row-number">ល.រ.</th><th>កាលបរិច្ឆេទ</th><th>ប្រភេទ</th><th>កំណត់ចំណាំ</th><th class="number">ចំនួនទឹកប្រាក់</th></tr></thead><tbody>'+body+'</tbody></table></section>';
  const report=$('pdfReport');
@@ -1312,7 +1312,7 @@ function exportMonthlyPdf(range=null){
    (savingsRows.length?savingsRows.map((item,index)=>'<tr><td class="row-number">'+(index+1)+'</td><td>'+escapeHtml(item.title)+'</td><td class="number">'+money(item.amount)+'</td><td>'+escapeHtml(item.date)+'</td><td>'+escapeHtml(item.note||'—')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">'+(range?'មិនមានប្រតិបត្តិការសន្សំក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។':'មិនមានប្រតិបត្តិការសន្សំក្នុងខែនេះទេ។')+'</td></tr>')+
    '<tr class="pdf-total-row"><td colspan="2">ប្រតិបត្តិការសរុប៖ '+savingsRows.length+'</td><td class="number">'+money(savingsTotal)+'</td><td colspan="2">គោលដៅសន្សំសរុប</td></tr>'+
    '</tbody></table></section>'+
-  '<section class="pdf-section"><h2>៥. TOP EXPENSE CATEGORIES (ប្រភេទចំណាយច្រើនជាងគេក្នុងខែ)</h2>'+
+  '<section class="pdf-section"><h2>៥. TOP EXPENSE CATEGORIES (ប្រភេទចំណាយច្រើនជាងគេ)</h2>'+
    '<table class="pdf-table"><thead><tr><th class="row-number">ល.រ.</th><th>ប្រភេទចំណាយ</th><th class="number">ចំនួនទឹកប្រាក់</th><th class="number">ចំនួនប្រតិបត្តិការ</th><th class="number">ភាគរយ</th></tr></thead><tbody>'+topExpenseTableHtml+'</tbody></table></section>'+
   '<footer class="pdf-footer">Family Finance · របាយការណ៍សម្រាប់ប្រើប្រាស់ក្នុងគ្រួសារ</footer>';
  const oldTitle=document.title;
