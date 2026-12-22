@@ -1102,10 +1102,11 @@ function populateExportPeriodOptions(preferredMonth,preferredYear){
  if(!monthSelect||!yearSelect)return;
  const selectedMonth=preferredMonth||monthSelect.value||currentMonth;
  const selectedYear=preferredYear||yearSelect.value||String(new Date().getFullYear());
- const years=new Set([String(new Date().getFullYear()),...allTransactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>/^\\d{4}$/.test(year)),selectedMonth.slice(0,4)]);
+ const reportYears=new Set([String(new Date().getFullYear()),...allTransactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>year.length===4&&Number.isInteger(Number(year)))]);
+ const monthYears=new Set([...reportYears,selectedMonth.slice(0,4)]);
  const formatter=new Intl.DateTimeFormat('km-KH',{month:'long'});
  const monthOptions=[];
- [...years].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{
+ [...monthYears].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{
   for(let month=1;month<=12;month++){
    const value=year+'-'+String(month).padStart(2,'0');
    monthOptions.push('<option value="'+value+'">'+formatter.format(new Date(Number(year),month-1,1))+' '+year+'</option>');
@@ -1114,9 +1115,9 @@ function populateExportPeriodOptions(preferredMonth,preferredYear){
  monthSelect.innerHTML=monthOptions.join('');
  monthSelect.value=selectedMonth;
  if(!monthSelect.value)monthSelect.value=currentMonth;
- const yearOptions=[...years].sort((a,b)=>Number(b)-Number(a)).map(year=>'<option value="'+year+'">'+year+'</option>').join('');
+ const yearOptions=[...reportYears].sort((a,b)=>Number(b)-Number(a)).map(year=>'<option value="'+year+'">'+year+'</option>').join('');
  yearSelect.innerHTML=yearOptions;
- yearSelect.value=years.has(selectedYear)?selectedYear:String(new Date().getFullYear());
+ yearSelect.value=reportYears.has(selectedYear)?selectedYear:String(new Date().getFullYear());
  syncExportPeriodStepButtons();
 }
 function stepExportPeriod(target,direction){
@@ -1138,20 +1139,15 @@ function stepExportPeriod(target,direction){
  }
 }
 function syncExportPeriodStepButtons(){
- const monthSelect=$('exportMonthFilter'),yearSelect=$('exportYearFilter');
+ const yearSelect=$('exportYearFilter');
  document.querySelectorAll('.export-period-step').forEach(button=>{
-  const select=button.dataset.exportPeriodTarget==='month'?monthSelect:yearSelect;
-  const direction=Number(button.dataset.exportPeriodStep);
-  if(!select||!direction){button.disabled=true;return}
   if(button.dataset.exportPeriodTarget==='month'){
-   const parts=(select.value||'').split('-').map(Number);
-   const targetDate=new Date(parts[0],parts[1]-1+direction,1);
-   const target=targetDate.getFullYear()+'-'+String(targetDate.getMonth()+1).padStart(2,'0');
-   button.disabled=![...select.options].some(option=>option.value===target);
-  }else{
-   const target=String(Number(select.value)+direction);
-   button.disabled=![...select.options].some(option=>option.value===target);
+   button.disabled=false;
+   return;
   }
+  const direction=Number(button.dataset.exportPeriodStep);
+  const target=String(Number(yearSelect?.value)+direction);
+  button.disabled=!yearSelect||!direction||![...yearSelect.options].some(option=>option.value===target);
  });
 }
 function stepAnnualYear(direction){
