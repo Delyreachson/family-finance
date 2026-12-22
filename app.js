@@ -242,7 +242,7 @@ $('dailyExpenseNotificationEnabled').addEventListener('change',async()=>{
 $('monthFilter').addEventListener('change',()=>{transactionPage=1;renderDashboard();syncReportPeriodStepButtons()});$('yearFilter').addEventListener('change',()=>{renderDashboard();syncReportPeriodStepButtons()});
 document.querySelectorAll('.report-period-step').forEach(button=>button.addEventListener('click',()=>stepReportPeriod(button.dataset.periodTarget,Number(button.dataset.periodStep))));$('annualYearFilter').addEventListener('change',()=>{renderDashboard();syncAnnualYearStepButtons()});
 document.querySelectorAll('.annual-year-segmented [data-annual-year-step]').forEach(button=>button.addEventListener('click',()=>stepAnnualYear(Number(button.dataset.annualYearStep))));
-$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });const exportNow=new Date();$('exportMonthFilter').value=exportNow.getFullYear()+'-'+String(exportNow.getMonth()+1).padStart(2,'0');$('exportYearFilter').value=String(exportNow.getFullYear());$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
+$('chartMode').addEventListener('change',()=>{ $('dashboardChartMode').value=$('chartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });$('dashboardChartMode').addEventListener('change',()=>{ $('chartMode').value=$('dashboardChartMode').value;renderChart('financeChart');renderChart('dashboardFinanceChart') });initializeExportPeriodPickers();$('exportAnnualExcelBtn').addEventListener('click',exportAnnualExcel);$('exportExcelBtn').addEventListener('click',exportMonthlyExcel);$('exportPdfBtn').addEventListener('click',exportMonthlyPdf);$('type').addEventListener('change',renderCategoryOptions);$('addCategoryBtn').addEventListener('click',addCategory);$('categoryRows').addEventListener('click',handleCategoryAction);
 
 // Receipt Scanner: OCR runs in this browser tab; receipt images are not uploaded or saved.
 let receiptImageUrl=null,receiptOcrWorker=null;
@@ -1152,6 +1152,39 @@ function loadXlsxLibrary(){
  return xlsxLoadingPromise;
 }
 
+const EXPORT_PICKER_MONTHS=[['01','មករា'],['02','កុម្ភៈ'],['03','មីនា'],['04','មេសា'],['05','ឧសភា'],['06','មិថុនា'],['07','កក្កដា'],['08','សីហា'],['09','កញ្ញា'],['10','តុលា'],['11','វិច្ឆិកា'],['12','ធ្នូ']];
+function initializeExportPeriodPickers(){
+ const now=new Date(),monthValue=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),yearValue=String(now.getFullYear());
+ $('exportMonthFilter').value=monthValue;$('exportYearFilter').value=yearValue;
+ renderExportMonthPicker();renderExportYearPicker();
+ $('exportMonthPickerTrigger').addEventListener('click',()=>toggleExportPicker('month'));
+ $('exportYearPickerTrigger').addEventListener('click',()=>toggleExportPicker('year'));
+ $('exportMonthPickerGrid').addEventListener('click',event=>{const button=event.target.closest('[data-export-month]');if(!button)return;$('exportMonthFilter').value=button.dataset.exportMonth;renderExportMonthPicker();closeExportPickers()});
+ $('exportYearPickerGrid').addEventListener('click',event=>{const button=event.target.closest('[data-export-year]');if(!button)return;$('exportYearFilter').value=button.dataset.exportYear;renderExportYearPicker();closeExportPickers()});
+ document.querySelectorAll('[data-close-export-picker]').forEach(button=>button.addEventListener('click',closeExportPickers));
+ document.addEventListener('click',event=>{if(!event.target.closest('.export-period-field'))closeExportPickers()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeExportPickers()});
+}
+function renderExportMonthPicker(){
+ const value=$('exportMonthFilter').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'),[year,month]=value.split('-');
+ const selected=EXPORT_PICKER_MONTHS.find(item=>item[0]===month);
+ $('exportMonthPickerValue').textContent=(selected?selected[1]:'មករា')+' '+year;
+ $('exportMonthPickerGrid').innerHTML=EXPORT_PICKER_MONTHS.map(([key,label])=>'<button type="button" class="export-period-option'+(key===month?' is-selected':'')+'" data-export-month="'+year+'-'+key+'" aria-pressed="'+(key===month?'true':'false')+'">'+label+'</button>').join('');
+}
+function renderExportYearPicker(){
+ const year=Number($('exportYearFilter').value)||new Date().getFullYear();
+ $('exportYearPickerValue').textContent=String(year);
+ const years=Array.from({length:101},(_,index)=>2000+index);
+ $('exportYearPickerGrid').innerHTML=years.map(item=>'<button type="button" class="export-period-option'+(item===year?' is-selected':'')+'" data-export-year="'+item+'" aria-pressed="'+(item===year?'true':'false')+'">'+item+'</button>').join('');
+ const selected=$('exportYearPickerGrid').querySelector('.is-selected');if(selected)selected.scrollIntoView({block:'center',inline:'nearest'});
+}
+function toggleExportPicker(type){
+ const panel=$(type==='month'?'exportMonthPickerPanel':'exportYearPickerPanel'),trigger=$(type==='month'?'exportMonthPickerTrigger':'exportYearPickerTrigger'),wasOpen=!panel.hidden;
+ closeExportPickers();if(!wasOpen){panel.hidden=false;trigger.setAttribute('aria-expanded','true')}
+}
+function closeExportPickers(){
+ [['month','exportMonthPickerPanel','exportMonthPickerTrigger'],['year','exportYearPickerPanel','exportYearPickerTrigger']].forEach(([type,panelId,triggerId])=>{const panel=$(panelId),trigger=$(triggerId);if(panel)panel.hidden=true;if(trigger)trigger.setAttribute('aria-expanded','false')});
+}
 async function exportAnnualExcel(){
  const year=String($('exportYearFilter').value||'').trim();
  if(!/^\d{4}$/.test(year)||Number(year)<2000||Number(year)>2100){setMessage('exportMessage','សូមជ្រើសរើសឆ្នាំត្រឹមត្រូវសម្រាប់ Export។',true);return}
