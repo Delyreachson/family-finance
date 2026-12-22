@@ -335,13 +335,25 @@
       <section id="exportPanel" class="panel data-tools-panel" aria-labelledby="dataToolsTitle">
         <div class="panel-head"><div><div class="eyebrow">DATA MANAGEMENT</div><h3 id="dataToolsTitle">Export របាយការណ៍</h3></div></div>
         <p class="muted data-tools-intro">ជ្រើសរើសខែ ឬឆ្នាំដែលអ្នកចង់ Export របាយការណ៍។</p>
-        <div class="export-period-controls">
-          <label for="exportMonthFilter">ខែ និងឆ្នាំ សម្រាប់ Export ប្រចាំខែ
-            <input id="exportMonthFilter" type="month">
-          </label>
-          <label for="exportYearFilter">ឆ្នាំ សម្រាប់ Export ប្រចាំឆ្នាំ
-            <input id="exportYearFilter" type="number" inputmode="numeric" min="2000" max="2100" step="1">
-          </label>
+        <div class="export-period-controls export-period-picker-controls">
+          <div class="export-period-field">
+            <span class="export-period-label">ខែ និងឆ្នាំ សម្រាប់ Export ប្រចាំខែ</span>
+            <input id="exportMonthFilter" type="hidden">
+            <button id="exportMonthPickerTrigger" class="export-period-picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="exportMonthPickerPanel"><span id="exportMonthPickerValue"></span><span class="export-period-picker-icon" aria-hidden="true">▦</span></button>
+            <div id="exportMonthPickerPanel" class="export-period-picker-panel" role="dialog" aria-label="ជ្រើសរើសខែ និងឆ្នាំ" hidden>
+              <div class="export-period-picker-heading"><strong>ជ្រើសរើសខែ</strong><button type="button" class="export-period-picker-close" data-close-export-picker="month" aria-label="បិទ">×</button></div>
+              <div id="exportMonthPickerGrid" class="export-month-picker-grid" role="group" aria-label="ខែទាំង ១២"></div>
+            </div>
+          </div>
+          <div class="export-period-field">
+            <span class="export-period-label">ឆ្នាំ សម្រាប់ Export ប្រចាំឆ្នាំ</span>
+            <input id="exportYearFilter" type="hidden">
+            <button id="exportYearPickerTrigger" class="export-period-picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="exportYearPickerPanel"><span id="exportYearPickerValue"></span><span class="export-period-picker-icon" aria-hidden="true">▦</span></button>
+            <div id="exportYearPickerPanel" class="export-period-picker-panel export-year-picker-panel" role="dialog" aria-label="ជ្រើសរើសឆ្នាំ" hidden>
+              <div class="export-period-picker-heading"><strong>ជ្រើសរើសឆ្នាំ</strong><button type="button" class="export-period-picker-close" data-close-export-picker="year" aria-label="បិទ">×</button></div>
+              <div id="exportYearPickerGrid" class="export-year-picker-grid" role="group" aria-label="បញ្ជីឆ្នាំ"></div>
+            </div>
+          </div>
         </div>
         <div class="data-tools-actions">
           <button id="exportExcelBtn" class="btn btn-primary" type="button">↓ Excel ប្រចាំខែ</button>
