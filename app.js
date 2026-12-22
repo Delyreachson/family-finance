@@ -1176,11 +1176,10 @@ function renderExportYearPicker(){
  $('exportYearPickerValue').textContent=String(year);
  const years=Array.from({length:101},(_,index)=>2000+index);
  $('exportYearPickerGrid').innerHTML=years.map(item=>'<button type="button" class="export-period-option'+(item===year?' is-selected':'')+'" data-export-year="'+item+'" aria-pressed="'+(item===year?'true':'false')+'">'+item+'</button>').join('');
- const selected=$('exportYearPickerGrid').querySelector('.is-selected');if(selected)selected.scrollIntoView({block:'center',inline:'nearest'});
-}
+ }
 function toggleExportPicker(type){
  const panel=$(type==='month'?'exportMonthPickerPanel':'exportYearPickerPanel'),trigger=$(type==='month'?'exportMonthPickerTrigger':'exportYearPickerTrigger'),wasOpen=!panel.hidden;
- closeExportPickers();if(!wasOpen){panel.hidden=false;trigger.setAttribute('aria-expanded','true')}
+ closeExportPickers();if(!wasOpen){panel.hidden=false;trigger.setAttribute('aria-expanded','true');if(type==='year'){const selected=$('exportYearPickerGrid').querySelector('.is-selected');if(selected)selected.scrollIntoView({block:'center',inline:'nearest'})}}
 }
 function closeExportPickers(){
  [['month','exportMonthPickerPanel','exportMonthPickerTrigger'],['year','exportYearPickerPanel','exportYearPickerTrigger']].forEach(([type,panelId,triggerId])=>{const panel=$(panelId),trigger=$(triggerId);if(panel)panel.hidden=true;if(trigger)trigger.setAttribute('aria-expanded','false')});
