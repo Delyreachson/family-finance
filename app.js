@@ -572,9 +572,11 @@ async function loadNotificationDashboard(){
  const permissionLabels={granted:'បានអនុញ្ញាត',denied:'បានបិទក្នុង Browser',default:'មិនទាន់ស្នើសុំ',unsupported:'មិនគាំទ្រ'};
  $('notificationPermissionValue').textContent=permissionLabels[permission]||permission;
  try{
-  const {data:registeredRows,error}=await db.from('push_subscriptions').select('device_id').not('device_id','is',null);
-  if(error)throw error;
-  const registeredDeviceIds=[...new Set((registeredRows||[]).map(row=>row.device_id).filter(Boolean))];
+  // Count all active registered device identities from Security Monitor,
+  // not only devices that already have a linked Push Subscription.
+  const {data:securityData,error:securityError}=await db.rpc('get_security_monitor_data');
+  if(securityError)throw securityError;
+  const registeredDeviceIds=[...new Set((securityData?.sessions||[]).map(row=>row.device_id).filter(Boolean))];
   notificationRegisteredDeviceCount=registeredDeviceIds.length;
   $('notificationDeviceCount').textContent=String(notificationRegisteredDeviceCount)+' ឧបករណ៍';
   const {data:latestRows,error:latestError}=await db.from('notification_delivery_history')
