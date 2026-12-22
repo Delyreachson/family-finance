@@ -17687,3 +17687,10 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  .security-monitor-device-identity-controls{flex-direction:column;align-items:stretch;flex-basis:auto}
  .security-monitor-device-identity-controls input,.security-monitor-device-identity-controls .btn{width:100%;min-height:44px}
 }
+
+
+/* Set both Report Period heading languages to the requested blue. */
+#dashboardView .month-tools-heading .eyebrow,
+#dashboardView .month-tools-heading h3 {
+  color: #2468a8;
+}
