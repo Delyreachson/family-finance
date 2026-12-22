@@ -330,6 +330,7 @@ async function loadDailyExpenseNotificationSettings(){
    setDailyExpenseNotificationStatus('កម្មវិធីរុករកនេះមិនគាំទ្រ Push Notification ទេ។',true);
    return;
   }
+  await registerCurrentSecurityDevice();
   const permission=Notification.permission;
   const registration=await navigator.serviceWorker.ready;
   const subscription=await registration.pushManager.getSubscription();
@@ -339,7 +340,7 @@ async function loadDailyExpenseNotificationSettings(){
   if(deviceReady){
    const {data:userResult,error:userError}=await db.auth.getUser();
    if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលធ្វើបច្ចុប្បន្នភាព Push Subscription។');
-   const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+   const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
    const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
    if(subscriptionError)throw subscriptionError;
   }
@@ -367,6 +368,7 @@ const NOTIFICATION_HISTORY_MONTHS=[
 ];
 let notificationHistoryFiltersInitialized=false;
 const notificationHistoryPages={expense:1,income:1,balance:1,carLoan:1,familyLoan:1,loanSuccess:1};
+let notificationRegisteredDeviceCount=0;
 const notificationHistoryRowsByType={expense:[],income:[],balance:[],carLoan:[],familyLoan:[],loanSuccess:[]};
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
@@ -407,7 +409,9 @@ function renderNotificationHistoryTable(type){
  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const number=startIndex+index+1,status=escapeHtml(statusNames[row.status]||row.status||'—');
-  const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
+  const displayedDeviceCount=notificationRegisteredDeviceCount>0?notificationRegisteredDeviceCount:Number(row.device_count??0);
+  const displayedSentCount=Math.min(Number(row.sent_count??0),displayedDeviceCount);
+  const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(displayedSentCount)+'/'+String(displayedDeviceCount));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
   if(type==='balance')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់នៅសល់">'+escapeHtml(money(row.balance_total||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   if(type==='carLoan'){
@@ -563,13 +567,16 @@ function handleNotificationHistoryError(error){
 }
 async function loadNotificationDashboard(){
  if(!db||!$('notificationPermissionValue'))return;
+ await loadDailyExpenseNotificationSettings();
  const permission=window.Notification?Notification.permission:'unsupported';
  const permissionLabels={granted:'បានអនុញ្ញាត',denied:'បានបិទក្នុង Browser',default:'មិនទាន់ស្នើសុំ',unsupported:'មិនគាំទ្រ'};
  $('notificationPermissionValue').textContent=permissionLabels[permission]||permission;
  try{
-  const {count,error}=await db.from('push_subscriptions').select('id',{count:'exact',head:true});
+  const {data:registeredRows,error}=await db.from('push_subscriptions').select('device_id').not('device_id','is',null);
   if(error)throw error;
-  $('notificationDeviceCount').textContent=String(count??0)+' ឧបករណ៍';
+  const registeredDeviceIds=[...new Set((registeredRows||[]).map(row=>row.device_id).filter(Boolean))];
+  notificationRegisteredDeviceCount=registeredDeviceIds.length;
+  $('notificationDeviceCount').textContent=String(notificationRegisteredDeviceCount)+' ឧបករណ៍';
   const {data:latestRows,error:latestError}=await db.from('notification_delivery_history')
    .select('created_at').order('created_at',{ascending:false}).limit(1);
   if(latestError)throw latestError;
@@ -659,7 +666,7 @@ async function enableDailyExpensePushNotifications(){
  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(DAILY_EXPENSE_VAPID_PUBLIC_KEY)});
  const {data:userResult,error:userError}=await db.auth.getUser();
  if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលបើក Notification។');
- const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+ const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
  const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
  if(subscriptionError)throw new Error('មិនអាចរក្សាទុក Push Subscription បានទេ៖ '+subscriptionError.message);
  await persistDailyExpenseNotificationSettings(true);
@@ -686,7 +693,7 @@ async function repairCurrentDevicePushSubscription(){
  }catch(error){
   throw new Error('មិនអាចបង្កើត Push Subscription ថ្មីបានទេ៖ '+(error?.message||String(error)));
  }
- const payload={user_id:userResult.user.id,endpoint:newSubscription.endpoint,subscription:newSubscription.toJSON(),updated_at:new Date().toISOString()};
+ const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:newSubscription.endpoint,subscription:newSubscription.toJSON(),updated_at:new Date().toISOString()};
  const {error:saveError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
  if(saveError){
   await newSubscription.unsubscribe();
