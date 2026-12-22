@@ -805,7 +805,10 @@ function renderAdvancedSecurityMonitor(data){
  const events=Array.isArray(data?.auth_events)?data.auth_events:[];
  const deviceMap=new Map();
  sessions.forEach(s=>{
-  const key=s.device_id||('session:'+s.id);
+  // Only registered device identities belong in this table. Legacy Auth sessions
+  // without a stable device_id remain in the session count, not as fake devices.
+  if(!s?.device_id)return;
+  const key=String(s.device_id);
   const existing=deviceMap.get(key);
   if(!existing)deviceMap.set(key,{...s,is_current:!!s.is_current});
   else existing.is_current=existing.is_current||!!s.is_current;
@@ -826,7 +829,7 @@ function renderAdvancedSecurityMonitor(data){
   const suffix=s.device_id?' · '+String(s.device_id).slice(0,6).toUpperCase():'';
   const label=s.device_label||fallback+suffix;
   return '<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(label)+(s.device_label?'<span class="security-device-browser">'+escapeHtml(fallback)+'</span>':'')+'</td><td>'+escapeHtml(s.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(s.refreshed_at||s.updated_at||s.created_at))+'</td><td>'+(s.is_current?'<span class="security-current-session">ឧបករណ៍បច្ចុប្បន្ន</span>':'<span class="security-session-label">Session</span>')+'</td></tr>';
- }).join(''):'<tr><td colspan="5" class="empty">មិនមាន Session កំពុងប្រើទេ។</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">មិនទាន់មានឧបករណ៍ដែលបានចុះឈ្មោះទេ។</td></tr>';
  $('securityMonitorEventRows').innerHTML=events.length?events.map((e,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(securityActionLabel(e.action))+'</td><td>'+escapeHtml(e.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(e.created_at))+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">មិនទាន់មានកំណត់ត្រា Auth Audit Logs ក្នុង Database ទេ។</td></tr>';
  setMessage('securityMonitorMessage','បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ '+formatSecurityMonitorDate(data?.generated_at));
 }
