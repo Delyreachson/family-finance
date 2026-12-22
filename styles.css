@@ -17887,3 +17887,14 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     text-align:center;
   }
 }
+
+/* Notification delivery status text colors — shared by desktop and mobile tables. */
+#notificationsView .notification-history-table .notification-status{
+ display:inline-block;
+ font-weight:700;
+ line-height:1.45;
+}
+#notificationsView .notification-history-table .notification-status--sent{color:#16a34a}
+#notificationsView .notification-history-table .notification-status--partial{color:#d97706}
+#notificationsView .notification-history-table .notification-status--failed{color:#dc2626}
+#notificationsView .notification-history-table .notification-status--no-notification{color:#6b7280}
