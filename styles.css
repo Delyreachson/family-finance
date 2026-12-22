@@ -17805,3 +17805,27 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #dashboardView .month-tools-heading h3 {
   color: #2468a8;
 }
+
+
+/* Give the Export PDF action a subtle green accent without changing its layout. */
+#exportView #exportPdfBtn{
+  background:#e8f6ef;
+  border:1px solid #b9e3cc;
+  color:#16734a;
+  font-weight:600;
+}
+#exportView #exportPdfBtn:hover{
+  background:#d8f0e3;
+  border-color:#91d3b0;
+  color:#105f3c;
+}
+:root[data-theme="dark"] #exportView #exportPdfBtn{
+  background:#203d32;
+  border-color:#356c53;
+  color:#a8e6c1;
+}
+:root[data-theme="dark"] #exportView #exportPdfBtn:hover{
+  background:#294d3e;
+  border-color:#478565;
+  color:#c5f3d5;
+}
