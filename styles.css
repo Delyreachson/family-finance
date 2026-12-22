@@ -17829,3 +17829,34 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   border-color:#478565;
   color:#c5f3d5;
 }
+
+
+/* Give the Backup file picker the same subtle green accent as Export PDF. */
+#backupView .backup-file-label{
+  background:#e8f6ef;
+  border:1px solid #b9e3cc;
+  color:#16734a;
+  font-weight:600;
+}
+#backupView .backup-file-label:hover{
+  background:#d8f0e3;
+  border-color:#91d3b0;
+  color:#105f3c;
+}
+#backupView .backup-file-label:focus-visible{
+  outline:3px solid #91d3b0;
+  outline-offset:2px;
+}
+:root[data-theme="dark"] #backupView .backup-file-label{
+  background:#203d32;
+  border-color:#356c53;
+  color:#a8e6c1;
+}
+:root[data-theme="dark"] #backupView .backup-file-label:hover{
+  background:#294d3e;
+  border-color:#478565;
+  color:#c5f3d5;
+}
+:root[data-theme="dark"] #backupView .backup-file-label:focus-visible{
+  outline-color:#478565;
+}
