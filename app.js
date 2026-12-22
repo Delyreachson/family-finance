@@ -414,8 +414,8 @@ function renderNotificationHistoryTable(type){
   // Recalculate the visible result against the current registered-device total.
   // Historical rows may have been recorded when fewer devices were counted.
   let displayedStatus=row.status;
-  if(row.status!=='no_notification'&&row.status!=='no_devices'&&displayedDeviceCount>0){
-   displayedStatus=displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
+  if(row.status!=='no_notification'){
+   displayedStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
   }
   const status=escapeHtml(statusNames[displayedStatus]||displayedStatus||'—');
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(displayedSentCount)+'/'+String(displayedDeviceCount));
@@ -440,7 +440,8 @@ function renderNotificationHistoryTable(type){
    const amount=isCar?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(row.amount_due)||0):money(row.amount_due||0);
    const loanType=isCar?'CAR LOAN':'FAMILY LOAN';
    const deliveryNames={sent:'បានផ្ញើ',partial:'បានផ្ញើមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
-   const delivery=escapeHtml(deliveryNames[row.delivery_status]||row.delivery_status||'—');
+   const deliveryStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
+   const delivery=escapeHtml(deliveryNames[deliveryStatus]||deliveryStatus);
    return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(sentAt)+'</td><td data-label="ប្រភេទកម្ចី">'+loanType+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+escapeHtml(paymentDate)+'</td><td data-label="ទឹកប្រាក់ត្រូវបង់">'+escapeHtml(amount)+'</td><td data-label="ស្ថានភាព">ជោគជ័យ</td><td data-label="លទ្ធផលផ្ញើ">'+delivery+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   }
   return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណូល">'+escapeHtml(money(row.income_total||0))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+escapeHtml(String(row.income_count||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
