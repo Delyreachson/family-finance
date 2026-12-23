@@ -17900,6 +17900,10 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #notificationsView .notification-history-table .notification-status--no-notification{color:#6b7280}
 
 
-/* Backup file picker: blue text at rest, preserve green pressed feedback. */
-.backup-panel .backup-file-label{color:#2468a8}
-.backup-panel .backup-file-label:active{color:#168e7a}
+/* Backup file picker: override the more-specific theme and hover rules. */
+#backupView .backup-file-label,
+:root[data-theme="dark"] #backupView .backup-file-label,
+#backupView .backup-file-label:hover,
+:root[data-theme="dark"] #backupView .backup-file-label:hover{color:#2468a8}
+#backupView .backup-file-label:active,
+:root[data-theme="dark"] #backupView .backup-file-label:active{color:#168e7a}
