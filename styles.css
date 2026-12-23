@@ -17975,3 +17975,31 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  #exportView .export-period-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #exportView .export-period-controls label{min-width:0;width:100%}
 }
+
+/* REPORT PERIOD: compact date-picker inspired month/year controls. */
+#dashboardView .report-period-picker-row{align-items:end;gap:14px}
+#dashboardView .report-period-picker-row>label{display:grid;gap:7px;max-width:320px;min-width:0;flex:1 1 230px}
+#dashboardView .report-period-picker{position:relative;display:block;min-width:0}
+#dashboardView .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#dashboardView .report-period-trigger{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:0 14px;border:1px solid #dce5ef;border-radius:12px;background:#fff;color:#172b46;font:inherit;font-size:14px;font-weight:600;text-align:left;box-shadow:0 2px 7px #17385c0a;cursor:pointer}
+#dashboardView .report-period-trigger:focus-visible{outline:3px solid #2468a833;border-color:#2468a8}
+#dashboardView .report-period-calendar-icon{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;color:#64748b;font-size:22px;line-height:1}
+#dashboardView .report-period-trigger-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dashboardView .report-period-chevron{color:#64748b;font-size:18px;line-height:1}
+#dashboardView .report-period-popup{position:absolute;z-index:80;top:calc(100% + 8px);left:0;display:block;width:min(100%,340px);min-width:260px;padding:13px;border:1px solid #e4eaf1;border-radius:16px;background:#fff;box-shadow:0 16px 42px #142b451f}
+#dashboardView .report-period-popup.hidden{display:none!important}
+#dashboardView .report-period-popup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#dashboardView .report-period-popup-head strong{flex:1;text-align:center;color:#172b46;font-size:16px;font-weight:700}
+#dashboardView .report-period-popup-head button{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:9px;background:transparent;color:#2468a8;font-size:23px;cursor:pointer}
+#dashboardView .report-period-popup-head button:hover{background:#eef5fc}
+#dashboardView .report-period-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#dashboardView .report-period-month-grid button,#dashboardView .report-period-year-grid button{min-width:0;min-height:40px;padding:7px 5px;border:0;border-radius:9px;background:transparent;color:#334155;font:inherit;font-size:13px;cursor:pointer}
+#dashboardView .report-period-month-grid button:hover,#dashboardView .report-period-year-grid button:hover{background:#eef4fb}
+#dashboardView .report-period-month-grid button.is-selected,#dashboardView .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff;font-weight:700}
+#dashboardView .report-period-year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto}
+:root[data-theme="dark"] #dashboardView .report-period-trigger{background:#172235;border-color:#34465d;color:#e6edf6}
+:root[data-theme="dark"] #dashboardView .report-period-popup{background:#172235;border-color:#34465d;box-shadow:0 16px 42px #0006}
+:root[data-theme="dark"] #dashboardView .report-period-popup-head strong{color:#e6edf6}
+:root[data-theme="dark"] #dashboardView .report-period-month-grid button,:root[data-theme="dark"] #dashboardView .report-period-year-grid button{color:#d5deeb}
+:root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-selected,:root[data-theme="dark"] #dashboardView .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff}
+@media(max-width:760px){#dashboardView .report-period-picker-row{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 14px}#dashboardView .report-period-picker-row>label{max-width:none;width:100%}#dashboardView .report-period-trigger{min-height:50px}#dashboardView .report-period-popup{width:100%;min-width:0}}
