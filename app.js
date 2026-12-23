@@ -1104,7 +1104,7 @@ function renderReportPeriodPopup(picker){
   if(heading){heading.textContent='ឆ្នាំ '+reportPeriodKhmerDigits(year);heading.dataset.month=year+'-'+String(selectedMonth+1).padStart(2,'0')}
   popup.querySelector('.report-period-month-grid').innerHTML=months.map((name,index)=>{
    const value=year+'-'+String(index+1).padStart(2,'0');
-   return '<button type="button" data-picker-month="'+value+'" class="'+(value===select.value?'is-selected':'')+'">'+name+'</button>';
+   return '<button type="button" data-picker-month="'+value+'" class="'+(value===select.value?'is-selected':'')+'">'+name+' '+reportPeriodKhmerDigits(year)+'</button>';
   }).join('');
  }else{
   const heading=popup.querySelector('.report-period-popup-head strong');if(heading)heading.textContent='ជ្រើសរើសឆ្នាំ';
