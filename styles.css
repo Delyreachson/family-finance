@@ -18154,3 +18154,30 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  max-width:none!important;
  box-sizing:border-box;
 }
+
+
+/* Report Period: use neutral containers rather than wrapping labels.
+   Only the actual Month/Year trigger buttons should open the custom pickers. */
+#dashboardView .report-period-picker-row > .report-period-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  flex: 1 1 230px;
+  width: auto;
+  max-width: 320px;
+  min-width: 0;
+  position: relative;
+}
+@media (max-width: 760px) {
+  #dashboardView .report-period-picker-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 9px;
+  }
+  #dashboardView .report-period-picker-row > .report-period-field {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
