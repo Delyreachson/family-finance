@@ -18023,3 +18023,39 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  #dashboardView .report-period-popup{min-width:0;width:min(300px,calc(100vw - 28px));}
  #dashboardView .report-period-month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Keep REPORT PERIOD pickers above the monthly summary cards when opened. */
+#dashboardView .month-tools-section{
+ position:relative;
+ z-index:20;
+ overflow:visible;
+}
+#dashboardView .month-tools.report-period-picker-row{
+ position:relative;
+ z-index:21;
+ overflow:visible;
+}
+#dashboardView .report-period-picker{
+ position:relative;
+ z-index:22;
+}
+#dashboardView .report-period-popup{
+ position:absolute!important;
+ z-index:9999!important;
+ display:block;
+ top:calc(100% + 8px);
+}
+#dashboardView .report-period-popup.hidden{
+ display:none!important;
+}
+#dashboardView .monthly-stats{
+ position:relative;
+ z-index:1;
+}
+#dashboardView .report-period-picker-row>label{
+ position:relative;
+}
+@media(max-width:760px){
+ #dashboardView .month-tools-section{z-index:20}
+ #dashboardView .report-period-popup{max-height:min(65vh,420px);overflow-y:auto}
+}
