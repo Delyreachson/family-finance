@@ -1048,7 +1048,7 @@ function initReportPeriodPickers(){
   const choice=event.target.closest('[data-picker-month],[data-picker-year],[data-picker-step]');if(!choice)return;
   const picker=popup.closest('.report-period-picker'),type=picker?.dataset.picker;
   if(choice.hasAttribute('data-picker-step')){const heading=popup.querySelector('.report-period-popup-head strong'),year=Number(heading?.dataset.year||$('monthFilter').value.slice(0,4));if(heading)heading.dataset.year=String(year+Number(choice.dataset.pickerStep));renderReportPeriodPopup(picker);return}
-  const select=picker.querySelector('select');select.value=type==='month'?choice.dataset.pickerMonth:choice.dataset.pickerYear;select.dispatchEvent(new Event('change',{bubbles:true}));closeReportPeriodPickers();
+  const select=picker.querySelector('select');if(type==='month')populateMonthOptions(choice.dataset.pickerMonth);select.value=type==='month'?choice.dataset.pickerMonth:choice.dataset.pickerYear;select.dispatchEvent(new Event('change',{bubbles:true}));closeReportPeriodPickers();
  }));
  document.addEventListener('click',event=>{if(!event.target.closest('.report-period-picker'))closeReportPeriodPickers()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeReportPeriodPickers()});syncReportPeriodPickerLabels();
 }
