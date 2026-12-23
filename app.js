@@ -107,7 +107,7 @@ const today = new Date(); $('date').value = localDate(today);
 $('dateFromFilter').value = localDate(today);
 $('dateToFilter').value = localDate(today);
 populateMonthOptions(localDate(today).slice(0,7));
-$('yearFilter').innerHTML = `<option value="${today.getFullYear()}">${today.getFullYear()}</option>`;
+$('yearFilter').innerHTML = `<option value="${today.getFullYear()}">${reportPeriodKhmerDigits(today.getFullYear())}</option>`;
  $('yearFilter').value = String(today.getFullYear());
 if(!configured) $('setupNotice').classList.remove('hidden');
 function localDate(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
