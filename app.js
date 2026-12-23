@@ -330,7 +330,6 @@ async function loadDailyExpenseNotificationSettings(){
    setDailyExpenseNotificationStatus('កម្មវិធីរុករកនេះមិនគាំទ្រ Push Notification ទេ។',true);
    return;
   }
-  await registerCurrentSecurityDevice();
   const permission=Notification.permission;
   const registration=await navigator.serviceWorker.ready;
   const subscription=await registration.pushManager.getSubscription();
@@ -340,7 +339,7 @@ async function loadDailyExpenseNotificationSettings(){
   if(deviceReady){
    const {data:userResult,error:userError}=await db.auth.getUser();
    if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលធ្វើបច្ចុប្បន្នភាព Push Subscription។');
-   const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+   const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
    const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
    if(subscriptionError)throw subscriptionError;
   }
@@ -368,7 +367,6 @@ const NOTIFICATION_HISTORY_MONTHS=[
 ];
 let notificationHistoryFiltersInitialized=false;
 const notificationHistoryPages={expense:1,income:1,balance:1,carLoan:1,familyLoan:1,loanSuccess:1};
-let notificationRegisteredDeviceCount=0;
 const notificationHistoryRowsByType={expense:[],income:[],balance:[],carLoan:[],familyLoan:[],loanSuccess:[]};
 function getCambodiaYearMonth(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:DAILY_EXPENSE_NOTIFICATION_TIMEZONE,year:'numeric',month:'2-digit'}).formatToParts(new Date());
@@ -409,16 +407,8 @@ function renderNotificationHistoryTable(type){
  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const number=startIndex+index+1;
-  const displayedDeviceCount=notificationRegisteredDeviceCount>0?notificationRegisteredDeviceCount:Number(row.device_count??0);
-  const displayedSentCount=Math.min(Number(row.sent_count??0),displayedDeviceCount);
-  // Recalculate the visible result against the current registered-device total.
-  // Historical rows may have been recorded when fewer devices were counted.
-  let displayedStatus=row.status;
-  if(row.status!=='no_notification'){
-   displayedStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
-  }
-  const status='<span class="notification-status notification-status--'+(displayedStatus==='sent'?'sent':displayedStatus==='partial'?'partial':displayedStatus==='no_notification'?'no-notification':'failed')+'">'+escapeHtml(statusNames[displayedStatus]||displayedStatus||'—')+'</span>';
-  const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(displayedSentCount)+'/'+String(displayedDeviceCount));
+  const status=escapeHtml(statusNames[row.status]||row.status||'—');
+  const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
   if(type==='balance')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់នៅសល់">'+escapeHtml(money(row.balance_total||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   if(type==='carLoan'){
@@ -440,7 +430,7 @@ function renderNotificationHistoryTable(type){
    const amount=isCar?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(row.amount_due)||0):money(row.amount_due||0);
    const loanType=isCar?'CAR LOAN':'FAMILY LOAN';
    const deliveryNames={sent:'បានផ្ញើ',partial:'បានផ្ញើមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍'};
-   const deliveryStatus=displayedDeviceCount<=0?'no_devices':displayedSentCount>=displayedDeviceCount?'sent':displayedSentCount>0?'partial':'failed';
+   const deliveryStatus=Number(row.device_count||0)<=0?'no_devices':Number(row.sent_count||0)>=Number(row.device_count||0)?'sent':Number(row.sent_count||0)>0?'partial':'failed';
    const delivery='<span class="notification-status notification-status--'+(deliveryStatus==='sent'?'sent':deliveryStatus==='partial'?'partial':deliveryStatus==='no_devices'?'failed':'failed')+'">'+escapeHtml(deliveryNames[deliveryStatus]||deliveryStatus)+'</span>';
    return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+escapeHtml(sentAt)+'</td><td data-label="ប្រភេទកម្ចី">'+loanType+'</td><td data-label="កាលបរិច្ឆេទបង់ប្រាក់">'+escapeHtml(paymentDate)+'</td><td data-label="ទឹកប្រាក់ត្រូវបង់">'+escapeHtml(amount)+'</td><td data-label="ស្ថានភាព">ជោគជ័យ</td><td data-label="លទ្ធផលផ្ញើ">'+delivery+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
   }
@@ -575,18 +565,13 @@ function handleNotificationHistoryError(error){
 }
 async function loadNotificationDashboard(){
  if(!db||!$('notificationPermissionValue'))return;
- await loadDailyExpenseNotificationSettings();
  const permission=window.Notification?Notification.permission:'unsupported';
  const permissionLabels={granted:'បានអនុញ្ញាត',denied:'បានបិទក្នុង Browser',default:'មិនទាន់ស្នើសុំ',unsupported:'មិនគាំទ្រ'};
  $('notificationPermissionValue').textContent=permissionLabels[permission]||permission;
  try{
-  // Count all active registered device identities from Security Monitor,
-  // not only devices that already have a linked Push Subscription.
-  const {data:securityData,error:securityError}=await db.rpc('get_security_monitor_data');
-  if(securityError)throw securityError;
-  const registeredDeviceIds=[...new Set((securityData?.sessions||[]).map(row=>row.device_id).filter(Boolean))];
-  notificationRegisteredDeviceCount=registeredDeviceIds.length;
-  $('notificationDeviceCount').textContent=String(notificationRegisteredDeviceCount)+' ឧបករណ៍';
+  const {count,error}=await db.from('push_subscriptions').select('id',{count:'exact',head:true});
+  if(error)throw error;
+  $('notificationDeviceCount').textContent=String(count??0)+' ឧបករណ៍';
   const {data:latestRows,error:latestError}=await db.from('notification_delivery_history')
    .select('created_at').order('created_at',{ascending:false}).limit(1);
   if(latestError)throw latestError;
@@ -676,7 +661,7 @@ async function enableDailyExpensePushNotifications(){
  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(DAILY_EXPENSE_VAPID_PUBLIC_KEY)});
  const {data:userResult,error:userError}=await db.auth.getUser();
  if(userError||!userResult?.user)throw new Error('សូមចូលគណនីម្តងទៀត មុនពេលបើក Notification។');
- const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
+ const payload={user_id:userResult.user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()};
  const {error:subscriptionError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
  if(subscriptionError)throw new Error('មិនអាចរក្សាទុក Push Subscription បានទេ៖ '+subscriptionError.message);
  await persistDailyExpenseNotificationSettings(true);
@@ -703,7 +688,7 @@ async function repairCurrentDevicePushSubscription(){
  }catch(error){
   throw new Error('មិនអាចបង្កើត Push Subscription ថ្មីបានទេ៖ '+(error?.message||String(error)));
  }
- const payload={user_id:userResult.user.id,device_id:getSecurityDeviceId(),endpoint:newSubscription.endpoint,subscription:newSubscription.toJSON(),updated_at:new Date().toISOString()};
+ const payload={user_id:userResult.user.id,endpoint:newSubscription.endpoint,subscription:newSubscription.toJSON(),updated_at:new Date().toISOString()};
  const {error:saveError}=await db.from('push_subscriptions').upsert(payload,{onConflict:'endpoint'});
  if(saveError){
   await newSubscription.unsubscribe();
@@ -822,10 +807,7 @@ function renderAdvancedSecurityMonitor(data){
  const events=Array.isArray(data?.auth_events)?data.auth_events:[];
  const deviceMap=new Map();
  sessions.forEach(s=>{
-  // Only registered device identities belong in this table. Legacy Auth sessions
-  // without a stable device_id remain in the session count, not as fake devices.
-  if(!s?.device_id)return;
-  const key=String(s.device_id);
+  const key=s.device_id||('session:'+s.id);
   const existing=deviceMap.get(key);
   if(!existing)deviceMap.set(key,{...s,is_current:!!s.is_current});
   else existing.is_current=existing.is_current||!!s.is_current;
@@ -846,7 +828,7 @@ function renderAdvancedSecurityMonitor(data){
   const suffix=s.device_id?' · '+String(s.device_id).slice(0,6).toUpperCase():'';
   const label=s.device_label||fallback+suffix;
   return '<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(label)+(s.device_label?'<span class="security-device-browser">'+escapeHtml(fallback)+'</span>':'')+'</td><td>'+escapeHtml(s.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(s.refreshed_at||s.updated_at||s.created_at))+'</td><td>'+(s.is_current?'<span class="security-current-session">ឧបករណ៍បច្ចុប្បន្ន</span>':'<span class="security-session-label">Session</span>')+'</td></tr>';
- }).join(''):'<tr><td colspan="5" class="empty">មិនទាន់មានឧបករណ៍ដែលបានចុះឈ្មោះទេ។</td></tr>';
+ }).join(''):'<tr><td colspan="5" class="empty">មិនមាន Session កំពុងប្រើទេ។</td></tr>';
  $('securityMonitorEventRows').innerHTML=events.length?events.map((e,i)=>'<tr><td>'+String(i+1)+'</td><td>'+escapeHtml(securityActionLabel(e.action))+'</td><td>'+escapeHtml(e.ip_address||'មិនមានទិន្នន័យ')+'</td><td>'+escapeHtml(formatSecurityMonitorDate(e.created_at))+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">មិនទាន់មានកំណត់ត្រា Auth Audit Logs ក្នុង Database ទេ។</td></tr>';
  setMessage('securityMonitorMessage','បានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ '+formatSecurityMonitorDate(data?.generated_at));
 }
