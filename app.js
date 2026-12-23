@@ -1088,7 +1088,11 @@ function closeReportPeriodPickers(){document.querySelectorAll('#dashboardView .r
 function syncReportPeriodPickerLabels(){
  document.querySelectorAll('#dashboardView .report-period-picker').forEach(picker=>{
   const select=picker.querySelector('select'),label=picker.querySelector('.report-period-trigger-value');if(!select||!label)return;
-  label.textContent=select.selectedOptions[0]?.textContent||'';
+  const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+  if(picker.dataset.picker==='month'){
+   const [year,month]=select.value.split('-').map(Number);
+   label.textContent=(monthNames[month-1]||'')+' '+reportPeriodKhmerDigits(year);
+  }else label.textContent=select.selectedOptions[0]?.textContent||'';
   const heading=picker.querySelector('.report-period-popup-head strong');
   if(heading&&picker.dataset.picker==='month'){
    const year=Number(select.value.slice(0,4));heading.dataset.month=select.value;heading.textContent='ឆ្នាំ '+reportPeriodKhmerDigits(year);
@@ -1104,7 +1108,7 @@ function renderReportPeriodPopup(picker){
   if(heading){heading.textContent='ឆ្នាំ '+reportPeriodKhmerDigits(year);heading.dataset.month=year+'-'+String(selectedMonth+1).padStart(2,'0')}
   popup.querySelector('.report-period-month-grid').innerHTML=months.map((name,index)=>{
    const value=year+'-'+String(index+1).padStart(2,'0');
-   return '<button type="button" data-picker-month="'+value+'" class="'+(value===select.value?'is-selected':'')+'">'+name+' '+reportPeriodKhmerDigits(year)+'</button>';
+   return '<button type="button" data-picker-month="'+value+'" class="'+(value===select.value?'is-selected':'')+'">'+name+'</button>';
   }).join('');
  }else{
   const heading=popup.querySelector('.report-period-popup-head strong');if(heading)heading.textContent='ជ្រើសរើសឆ្នាំ';
@@ -1120,7 +1124,7 @@ function populateMonthOptions(preferredValue){
  [...years].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{
   for(let month=1;month<=12;month++){
    const value=year+'-'+String(month).padStart(2,'0');
-   months.push('<option value="'+value+'">'+monthNames[month-1]+' '+reportPeriodKhmerDigits(year)+'</option>');
+   months.push('<option value="'+value+'">'+monthNames[month-1]+'</option>');
   }
  });
  $('monthFilter').innerHTML=months.join('');
