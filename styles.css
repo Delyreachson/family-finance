@@ -18135,3 +18135,12 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 :root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-outside{color:#718096}
 :root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-in-selected-month{background:#263f5e;color:#dceaff}
 @media(max-width:600px){#dashboardView .report-period-trigger{padding-left:37px;padding-right:8px}#dashboardView .report-period-trigger-divider{margin-left:5px;margin-right:5px}#dashboardView .report-period-clear{flex-basis:22px;width:22px}}
+
+/* Month/year selectors use Khmer labels and a 12-month chooser. */
+#dashboardView .report-period-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#dashboardView .report-period-month-grid button{min-height:38px;padding:6px 4px;border-radius:9px;font-size:13px}
+#dashboardView .report-period-month-grid button.is-selected{background:#2468a8;color:#fff;font-weight:700}
+#dashboardView .report-period-month-grid button.is-selected:hover{background:#1d568f}
+#dashboardView .report-period-clear{position:relative;z-index:2;pointer-events:auto;user-select:none}
+#dashboardView .report-period-clear:focus-visible{outline:2px solid #2468a8;outline-offset:2px}
+:root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-selected{background:#2468a8;color:#fff}
