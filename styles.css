@@ -18113,3 +18113,25 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  #dashboardView .report-period-calendar-icon{left:9px}
  #dashboardView .report-period-chevron{right:9px}
 }
+
+/* Compact calendar treatment for REPORT PERIOD, matching the supplied reference. */
+#dashboardView .report-period-trigger{gap:0;padding-right:12px;border-radius:10px;min-height:52px;box-shadow:0 2px 8px #17385c12}
+#dashboardView .report-period-trigger-value{padding:0 10px}
+#dashboardView .report-period-clear{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;color:#8a96a6;font-size:20px;font-weight:400;line-height:1;cursor:pointer}
+#dashboardView .report-period-clear:hover{background:#edf3fa;color:#2468a8}
+#dashboardView .report-period-trigger-divider{align-self:stretch;flex:0 0 1px;width:1px;margin:10px 8px;background:#dce4ee}
+#dashboardView .report-period-chevron{position:static;transform:none;flex:0 0 20px;width:20px;margin:0;color:#64748b}
+#dashboardView .report-period-popup{top:calc(100% + 5px);padding:10px 11px 12px;border-radius:15px;box-shadow:0 14px 34px #142b4524}
+#dashboardView .report-period-popup:before{content:"";display:block;height:1px;background:#e7edf4;margin:-10px -11px 9px}
+#dashboardView .report-period-popup-head{margin-bottom:8px}
+#dashboardView .report-period-calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-bottom:7px;margin-bottom:5px;border-bottom:1px solid #e6ebf1;color:#687789;text-align:center;font-size:11px;font-weight:600}
+#dashboardView .report-period-month-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
+#dashboardView .report-period-month-grid button{min-height:35px;padding:4px 0;border-radius:8px;font-size:13px}
+#dashboardView .report-period-month-grid button.is-outside{color:#aab4c0}
+#dashboardView .report-period-month-grid button.is-in-selected-month{background:#e8f0fb;color:#2468a8;font-weight:600}
+#dashboardView .report-period-month-grid button.is-in-selected-month:hover{background:#d8e7fa}
+:root[data-theme="dark"] #dashboardView .report-period-trigger-divider{background:#40516a}
+:root[data-theme="dark"] #dashboardView .report-period-popup:before,:root[data-theme="dark"] #dashboardView .report-period-calendar-weekdays{background:#34465d;border-color:#34465d}
+:root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-outside{color:#718096}
+:root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-in-selected-month{background:#263f5e;color:#dceaff}
+@media(max-width:600px){#dashboardView .report-period-trigger{padding-left:37px;padding-right:8px}#dashboardView .report-period-trigger-divider{margin-left:5px;margin-right:5px}#dashboardView .report-period-clear{flex-basis:22px;width:22px}}
