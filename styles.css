@@ -18212,3 +18212,48 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     margin-top: 0;
   }
 }
+
+
+/* Final mobile REPORT PERIOD layout: keep Month and Year aligned on one row.
+   Use the same 8px spacing between the two fields and before the summary cards. */
+@media (max-width: 760px) {
+  #dashboardView .month-tools-section .month-tools.report-period-picker-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    justify-content: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 0 8px !important;
+  }
+
+  #dashboardView .month-tools-section .report-period-picker-row > .report-period-field {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+  }
+
+  #dashboardView .month-tools-section .report-period-picker-row .report-period-picker {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #dashboardView .month-tools-section .report-period-picker-row .report-period-trigger {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #dashboardView .month-tools-section > .monthly-stats {
+    margin: 0 !important;
+  }
+}
