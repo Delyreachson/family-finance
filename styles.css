@@ -18143,3 +18143,14 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #dashboardView .report-period-month-grid button{min-height:40px;padding:7px 5px;border-radius:9px;font-size:13px}
 #dashboardView .report-period-month-grid button.is-outside,#dashboardView .report-period-month-grid button.is-in-selected-month{color:inherit;background:transparent}
 #dashboardView .report-period-month-grid button.is-selected{background:#4f83d1!important;color:#fff!important;font-weight:700}
+
+/* Center the month/year dropdown directly beneath its own trigger. */
+#dashboardView .report-period-popup{
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(-50%);
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ box-sizing:border-box;
+}
