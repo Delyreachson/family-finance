@@ -1120,7 +1120,7 @@ function populateMonthOptions(preferredValue){
  [...years].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{
   for(let month=1;month<=12;month++){
    const value=year+'-'+String(month).padStart(2,'0');
-   months.push('<option value="'+value+'">'+monthNames[month-1]+'</option>');
+   months.push('<option value="'+value+'">'+monthNames[month-1]+' '+reportPeriodKhmerDigits(year)+'</option>');
   }
  });
  $('monthFilter').innerHTML=months.join('');
