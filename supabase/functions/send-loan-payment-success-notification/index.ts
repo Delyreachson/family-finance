@@ -52,22 +52,6 @@ async function sendWithRetry(subscription: unknown, payload: string) {
   return { status: "failed" as const, statusCode: null, message: "Push delivery attempts exhausted." };
 }
 
-async function getRegisteredPushSubscriptions(supabase: any) {
-  const { data, error } = await supabase
-    .from("push_subscriptions")
-    .select("id,device_id,endpoint,subscription,updated_at")
-    .not("device_id", "is", null)
-    .order("updated_at", { ascending: false });
-  if (error) throw error;
-  const latestByDevice = new Map<string, any>();
-  for (const row of data ?? []) {
-    if (row.device_id && !latestByDevice.has(row.device_id)) {
-      latestByDevice.set(row.device_id, row);
-    }
-  }
-  return [...latestByDevice.values()];
-}
-
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -140,7 +124,9 @@ Deno.serve(async (request) => {
       throw insertError;
     }
 
-    const subscriptions = await getRegisteredPushSubscriptions(supabase);
+    const { data: subscriptions, error: subscriptionError } = await supabase.from("push_subscriptions")
+      .select("id,subscription");
+    if (subscriptionError) throw subscriptionError;
     if (!subscriptions?.length) {
       await supabase.from("loan_payment_success_notification_history").update({
         delivery_status: "no_devices", device_count: 0, sent_count: 0, failed_count: 0,
