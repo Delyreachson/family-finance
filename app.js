@@ -1039,7 +1039,7 @@ async function loadTransactions(){
 }
 
 function initReportPeriodPickers(){
- const root=$('#dashboardView .month-tools');if(!root||root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
+ const root=document.querySelector('#dashboardView .month-tools');if(!root||root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
  root.querySelectorAll('.report-period-trigger').forEach(button=>button.addEventListener('click',()=>{
   const picker=button.closest('.report-period-picker'),popup=picker?.querySelector('.report-period-popup'),opening=popup?.classList.contains('hidden');closeReportPeriodPickers();
   if(opening){popup.classList.remove('hidden');button.setAttribute('aria-expanded','true');renderReportPeriodPopup(picker)}
