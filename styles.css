@@ -18238,9 +18238,15 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     flex: initial !important;
   }
 
-  #dashboardView .month-tools-section .report-period-picker-row .report-period-picker,
-  #dashboardView .month-tools-section .report-period-picker-row .report-period-trigger {
+  #dashboardView .month-tools-section .report-period-picker-row .report-period-picker {
     display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #dashboardView .month-tools-section .report-period-picker-row .report-period-trigger {
+    display: flex !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
