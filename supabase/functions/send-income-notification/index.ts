@@ -63,22 +63,6 @@ async function sendWithRetry(subscription: unknown, payload: string) {
   return { status: "failed" as const, attempts: MAX_SEND_ATTEMPTS, statusCode: null, message: "Push delivery attempts exhausted." };
 }
 
-async function getRegisteredPushSubscriptions(supabase: any) {
-  const { data, error } = await supabase
-    .from("push_subscriptions")
-    .select("id,device_id,endpoint,subscription,updated_at")
-    .not("device_id", "is", null)
-    .order("updated_at", { ascending: false });
-  if (error) throw error;
-  const latestByDevice = new Map<string, any>();
-  for (const row of data ?? []) {
-    if (row.device_id && !latestByDevice.has(row.device_id)) {
-      latestByDevice.set(row.device_id, row);
-    }
-  }
-  return [...latestByDevice.values()];
-}
-
 Deno.serve(async (request) => {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!CRON_SECRET || request.headers.get("x-cron-secret") !== CRON_SECRET) {
@@ -101,7 +85,10 @@ Deno.serve(async (request) => {
     if (claimError) throw claimError;
     if (!due?.length) return json({ ok: true, claimed: 0, sent: 0, failed: 0 });
 
-    const subscriptions = await getRegisteredPushSubscriptions(supabase);
+    const { data: subscriptions, error: subscriptionError } = await supabase
+      .from("push_subscriptions")
+      .select("id,subscription");
+    if (subscriptionError) throw subscriptionError;
 
     webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
     let sentRecords = 0;
