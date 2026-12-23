@@ -1038,56 +1038,35 @@ async function loadTransactions(){
  finally{transactionsLoadPromise=null}
 }
 
-function resetReportPeriodPicker(picker){
- const select=picker?.querySelector('select'),type=picker?.dataset.picker;if(!select)return;
- if(type==='month'){const current=localDate(new Date()).slice(0,7);populateMonthOptions(current);select.value=current}
- else{const current=String(new Date().getFullYear());if([...select.options].some(option=>option.value===current))select.value=current}
- select.dispatchEvent(new Event('change',{bubbles:true}));syncReportPeriodPickerLabels();
-}
 function initReportPeriodPickers(){
  const root=document.querySelector('#dashboardView .month-tools');if(!root||root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
- root.querySelectorAll('.report-period-clear').forEach(clear=>{
-  const reset=event=>{event.preventDefault();event.stopPropagation();resetReportPeriodPicker(clear.closest('.report-period-picker'))};
-  clear.addEventListener('click',reset);
-  clear.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){reset(event)}});
- });
  root.querySelectorAll('.report-period-trigger').forEach(button=>button.addEventListener('click',event=>{
-  if(event.target.closest('[data-picker-clear]'))return;
+  if(event.target.closest('[data-picker-clear]')){event.preventDefault();event.stopPropagation();const picker=button.closest('.report-period-picker'),type=picker?.dataset.picker,select=picker?.querySelector('select');if(!select)return;if(type==='month'){const current=localDate(new Date()).slice(0,7);populateMonthOptions(current);select.value=current}else{const current=String(new Date().getFullYear());if([...select.options].some(option=>option.value===current))select.value=current}select.dispatchEvent(new Event('change',{bubbles:true}));return}
   const picker=button.closest('.report-period-picker'),popup=picker?.querySelector('.report-period-popup'),opening=popup?.classList.contains('hidden');closeReportPeriodPickers();
   if(opening){popup.classList.remove('hidden');button.setAttribute('aria-expanded','true');renderReportPeriodPopup(picker)}
  }));
+ root.querySelectorAll('.report-period-clear').forEach(clear=>clear.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();clear.closest('.report-period-trigger')?.click()}}));
  root.querySelectorAll('.report-period-popup').forEach(popup=>popup.addEventListener('click',event=>{
-  const choice=event.target.closest('[data-picker-month],[data-picker-year],[data-picker-step]');if(!choice)return;
+  const choice=event.target.closest('[data-picker-date],[data-picker-year],[data-picker-step]');if(!choice)return;
   const picker=popup.closest('.report-period-picker'),type=picker?.dataset.picker;
-  if(choice.hasAttribute('data-picker-step')){const heading=popup.querySelector('.report-period-popup-head strong');if(type==='month'){const parts=(heading?.dataset.year||$('monthFilter').value.slice(0,4)),year=Number(parts)+Number(choice.dataset.pickerStep);if(heading)heading.dataset.year=String(year)}else{const year=Number(heading?.dataset.year||$('yearFilter').value)+Number(choice.dataset.pickerStep);if(heading)heading.dataset.year=String(year)}renderReportPeriodPopup(picker);return}
-  const select=picker.querySelector('select');if(type==='month'){const month=choice.dataset.pickerMonth;populateMonthOptions(month);select.value=month}else select.value=choice.dataset.pickerYear;
-  select.dispatchEvent(new Event('change',{bubbles:true}));closeReportPeriodPickers();syncReportPeriodPickerLabels();
+  if(choice.hasAttribute('data-picker-step')){const heading=popup.querySelector('.report-period-popup-head strong');if(type==='month'){const parts=(heading?.dataset.month||$('monthFilter').value).split('-').map(Number),next=new Date(parts[0],parts[1]-1+Number(choice.dataset.pickerStep),1);if(heading)heading.dataset.month=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0')}else{const year=Number(heading?.dataset.year||$('yearFilter').value);if(heading)heading.dataset.year=String(year+Number(choice.dataset.pickerStep))}renderReportPeriodPopup(picker);return}
+  const select=picker.querySelector('select');if(type==='month'){const month=choice.dataset.pickerDate.slice(0,7);populateMonthOptions(month);select.value=month}else select.value=choice.dataset.pickerYear;select.dispatchEvent(new Event('change',{bubbles:true}));closeReportPeriodPickers();
  }));
- document.addEventListener('click',event=>{if(!event.target.closest('.report-period-picker'))closeReportPeriodPickers()});
- document.addEventListener('keydown',event=>{if(event.key==='Escape')closeReportPeriodPickers()});syncReportPeriodPickerLabels();
+ document.addEventListener('click',event=>{if(!event.target.closest('.report-period-picker'))closeReportPeriodPickers()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeReportPeriodPickers()});syncReportPeriodPickerLabels();
 }
 function closeReportPeriodPickers(){document.querySelectorAll('#dashboardView .report-period-popup').forEach(p=>p.classList.add('hidden'));document.querySelectorAll('#dashboardView .report-period-trigger').forEach(b=>b.setAttribute('aria-expanded','false'))}
-const KH_MONTH_NAMES=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
-function toKhmerDigits(value){return String(value).replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])}
 function syncReportPeriodPickerLabels(){
- document.querySelectorAll('#dashboardView .report-period-picker').forEach(picker=>{
-  const select=picker.querySelector('select'),label=picker.querySelector('.report-period-trigger-value');if(!select||!label)return;
-  if(picker.dataset.picker==='month'){const [year,month]=select.value.split('-').map(Number);label.textContent=KH_MONTH_NAMES[month-1]+' '+toKhmerDigits(year)}
-  else label.textContent=toKhmerDigits(select.value);
-  renderReportPeriodPopup(picker);
- });
+ document.querySelectorAll('#dashboardView .report-period-picker').forEach(picker=>{const select=picker.querySelector('select'),label=picker.querySelector('.report-period-trigger-value');if(!select||!label)return;label.textContent=select.selectedOptions[0]?.textContent||'';const heading=picker.querySelector('.report-period-popup-head strong');if(heading&&picker.dataset.picker==='month'){heading.dataset.month=select.value;heading.textContent=new Intl.DateTimeFormat('km-KH',{month:'long',year:'numeric'}).format(new Date(Number(select.value.slice(0,4)),Number(select.value.slice(5,7))-1,1))}renderReportPeriodPopup(picker)});
 }
 function renderReportPeriodPopup(picker){
  if(!picker)return;const select=picker.querySelector('select'),type=picker.dataset.picker,popup=picker.querySelector('.report-period-popup');if(!select||!popup)return;
- const heading=popup.querySelector('.report-period-popup-head strong');
  if(type==='month'){
-  const activeYear=Number(heading?.dataset.year||select.value.slice(0,4));
-  if(heading){heading.textContent='ជ្រើសរើសខែ · '+toKhmerDigits(activeYear);heading.dataset.year=String(activeYear)}
-  popup.querySelector('.report-period-month-grid').innerHTML=KH_MONTH_NAMES.map((name,index)=>{const value=String(activeYear)+'-'+String(index+1).padStart(2,'0');return '<button type="button" data-picker-month="'+value+'" class="'+(value===select.value?'is-selected':'')+'">'+name+'</button>'}).join('');
+  const heading=popup.querySelector('.report-period-popup-head strong'),active=(heading?.dataset.month||select.value).split('-').map(Number),year=active[0],month=active[1]-1,first=new Date(year,month,1),start=new Date(year,month,1-((first.getDay()+6)%7)),formatter=new Intl.DateTimeFormat('km-KH',{month:'long',year:'numeric'});
+  if(heading){heading.textContent=formatter.format(first);heading.dataset.month=year+'-'+String(month+1).padStart(2,'0')}
+  popup.querySelector('.report-period-month-grid').innerHTML=Array.from({length:42},(_,i)=>{const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),value=localDate(date),sameMonth=date.getMonth()===month&&date.getFullYear()===year;return '<button type="button" data-picker-date="'+value+'" class="'+(sameMonth?'':'is-outside ')+(value.slice(0,7)===select.value?'is-in-selected-month':'')+'">'+date.getDate()+'</button>'}).join('');
  }else{
-  const activeYear=Number(heading?.dataset.year||select.value);
-  if(heading){heading.textContent='ជ្រើសរើសឆ្នាំ';heading.dataset.year=String(activeYear)}
-  popup.querySelector('.report-period-year-grid').innerHTML=[...select.options].map(o=>o.value).filter(Boolean).map(year=>'<button type="button" data-picker-year="'+year+'" class="'+(year===select.value?'is-selected':'')+'">'+toKhmerDigits(year)+'</button>').join('');
+  const heading=popup.querySelector('.report-period-popup-head strong');if(heading)heading.textContent='ជ្រើសរើសឆ្នាំ';
+  popup.querySelector('.report-period-year-grid').innerHTML=[...select.options].map(o=>o.value).filter(Boolean).map(year=>'<button type="button" data-picker-year="'+year+'" class="'+(year===select.value?'is-selected':'')+'">'+year+'</button>').join('');
  }
 }
 function populateMonthOptions(preferredValue){
@@ -1099,7 +1078,7 @@ function populateMonthOptions(preferredValue){
  [...years].sort((a,b)=>Number(b)-Number(a)).forEach(year=>{
   for(let month=1;month<=12;month++){
    const value=year+'-'+String(month).padStart(2,'0');
-   const label=KH_MONTH_NAMES[month-1]+' '+toKhmerDigits(year);
+   const label=formatter.format(new Date(Number(year),month-1,1));
    months.push('<option value="'+value+'">'+label+' '+year+'</option>');
   }
  });
