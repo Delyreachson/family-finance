@@ -18181,3 +18181,34 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     min-width: 0;
   }
 }
+
+
+/* Mobile REPORT PERIOD: keep Month and Year on one row with clear separation from monthly summary. */
+@media (max-width: 760px) {
+  #dashboardView .report-period-picker-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 10px;
+    row-gap: 0;
+    width: 100%;
+    margin: 16px 0 18px;
+  }
+  #dashboardView .report-period-picker-row > .report-period-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  #dashboardView .report-period-picker-row .report-period-picker,
+  #dashboardView .report-period-picker-row .report-period-trigger {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #dashboardView .monthly-stats {
+    margin-top: 0;
+  }
+}
