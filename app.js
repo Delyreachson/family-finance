@@ -407,7 +407,9 @@ function renderNotificationHistoryTable(type){
  const statusNames={sent:'ជោគជ័យ',partial:'ជោគជ័យមួយចំនួន',failed:'បរាជ័យ',no_devices:'គ្មានឧបករណ៍',no_notification:'មិនមានការជូនដំណឹង'};
  body.innerHTML=rows.length?visibleRows.map((row,index)=>{
   const number=startIndex+index+1;
-  const status=escapeHtml(statusNames[row.status]||row.status||'—');
+  const statusLabel=statusNames[row.status]||row.status||'—';
+  const statusClass=row.status==='sent'?'sent':row.status==='partial'?'partial':row.status==='no_notification'?'no-notification':'failed';
+  const status='<span class="notification-status notification-status--'+statusClass+'">'+escapeHtml(statusLabel)+'</span>';
   const sentDevices=row.status==='no_notification'?'—':escapeHtml(String(row.sent_count??0)+'/'+String(row.device_count??0));
   if(type==='expense'){const hasExpenses=Number(row.expense_count||0)>0;return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់ចំណាយ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(money(row.expense_total||0)))+'</td><td data-label="ចំនួនប្រតិបត្តិការ">'+(row.status==='no_notification'&&!hasExpenses?'—':escapeHtml(String(row.expense_count||0)))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>'}
   if(type==='balance')return '<tr><td data-label="លេខរៀង">'+number+'</td><td data-label="កាលបរិច្ឆេទ និងម៉ោង">'+formatNotificationHistoryDateTime(row)+'</td><td data-label="ទឹកប្រាក់នៅសល់">'+escapeHtml(money(row.balance_total||0))+'</td><td data-label="លទ្ធផល">'+status+'</td><td data-label="ផ្ញើបាន / ឧបករណ៍">'+sentDevices+'</td></tr>';
