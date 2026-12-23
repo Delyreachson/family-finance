@@ -1108,10 +1108,10 @@ function populateExportPeriodOptions(preferredMonth,preferredYear){
  const reportYears=new Set([String(new Date().getFullYear()),...allTransactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>year.length===4&&Number.isInteger(Number(year)))]);
  const selectedYear=String(preferredYear||yearSelect.value||currentDate.slice(0,4));
  const selectedMonth=String(preferredMonth||monthSelect.value||currentMonth).slice(-2).padStart(2,'0');
- const formatter=new Intl.DateTimeFormat('km-KH',{month:'long'});
+ const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
  monthSelect.innerHTML=Array.from({length:12},(_,index)=>{
   const month=String(index+1).padStart(2,'0');
-  return '<option value="'+selectedYear+'-'+month+'">'+formatter.format(new Date(Number(selectedYear),index,1))+'</option>';
+  return '<option value="'+selectedYear+'-'+month+'">'+monthNames[index]+'</option>';
  }).join('');
  monthSelect.value=selectedYear+'-'+selectedMonth;
  const yearOptions=[...reportYears].sort((a,b)=>Number(b)-Number(a)).map(year=>'<option value="'+year+'">'+year+'</option>').join('');
