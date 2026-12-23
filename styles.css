@@ -18061,3 +18061,55 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
  #dashboardView .month-tools-section{z-index:20}
  #dashboardView .report-period-popup{max-height:min(65vh,420px);overflow-y:auto}
 }
+
+
+/* REPORT PERIOD: centered values and consistent blue SVG icons. */
+#dashboardView .report-period-trigger{
+ position:relative;
+ justify-content:center;
+ padding-left:44px;
+ padding-right:44px;
+ color:#2468a8;
+}
+#dashboardView .report-period-calendar-icon{
+ position:absolute;
+ left:13px;
+ top:50%;
+ transform:translateY(-50%);
+ color:#2468a8;
+ width:26px;
+ height:26px;
+}
+#dashboardView .report-period-calendar-icon svg{
+ width:23px;
+ height:23px;
+}
+#dashboardView .report-period-trigger-value{
+ flex:1 1 100%;
+ width:100%;
+ text-align:center;
+ color:#2468a8;
+}
+#dashboardView .report-period-chevron{
+ position:absolute;
+ right:13px;
+ top:50%;
+ transform:translateY(-50%);
+ color:#2468a8;
+ width:22px;
+ height:26px;
+ flex-basis:22px;
+}
+#dashboardView .report-period-chevron svg{
+ width:17px;
+ height:17px;
+ fill:currentColor;
+}
+@media(max-width:600px){
+ #dashboardView .report-period-trigger{
+  padding-left:37px;
+  padding-right:37px;
+ }
+ #dashboardView .report-period-calendar-icon{left:9px}
+ #dashboardView .report-period-chevron{right:9px}
+}
