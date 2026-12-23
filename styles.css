@@ -17898,3 +17898,8 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 #notificationsView .notification-history-table .notification-status--partial{color:#d97706}
 #notificationsView .notification-history-table .notification-status--failed{color:#dc2626}
 #notificationsView .notification-history-table .notification-status--no-notification{color:#6b7280}
+
+
+/* Backup file picker: blue text at rest, preserve green pressed feedback. */
+.backup-panel .backup-file-label{color:#2468a8}
+.backup-panel .backup-file-label:active{color:#168e7a}
