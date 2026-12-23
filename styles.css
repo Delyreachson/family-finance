@@ -17550,12 +17550,18 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 
 /* DATA MANAGEMENT: keep month/year selectors aligned with the section heading. */
 #exportView .data-tools-heading{
-  align-items:flex-start;
-  gap:18px;
+  align-items:center;
+  gap:14px;
 }
 #exportView .data-tools-title{
-  flex:1 1 220px;
+  flex:0 0 auto;
   min-width:180px;
+}
+#exportView .data-tools-intro{
+  flex:1 1 190px;
+  min-width:150px;
+  margin:0;
+  line-height:1.5;
 }
 #exportView .data-tools-title h3{margin-top:5px}
 #exportView .export-period-controls{
@@ -17671,6 +17677,7 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     gap:12px;
   }
   #exportView .data-tools-title{width:100%;min-width:0}
+  #exportView .data-tools-intro{width:100%;min-width:0;margin:0}
   #exportView .export-period-controls{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
