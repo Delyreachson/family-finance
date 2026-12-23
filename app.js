@@ -1061,6 +1061,8 @@ function initReportPeriodPickers(){
   if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();resetReportPeriodPicker(clear.closest('.report-period-picker'))}
  }));
  root.querySelectorAll('.report-period-popup').forEach(popup=>popup.addEventListener('click',event=>{
+  // Prevent clicks on empty popup space from activating the wrapping label and opening the hidden native select.
+  event.preventDefault();
   const choice=event.target.closest('[data-picker-month],[data-picker-year],[data-picker-step]');if(!choice)return;
   const picker=popup.closest('.report-period-picker'),type=picker?.dataset.picker;
   if(choice.hasAttribute('data-picker-step')){
