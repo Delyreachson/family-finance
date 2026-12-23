@@ -18135,3 +18135,11 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 :root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-outside{color:#718096}
 :root[data-theme="dark"] #dashboardView .report-period-month-grid button.is-in-selected-month{background:#263f5e;color:#dceaff}
 @media(max-width:600px){#dashboardView .report-period-trigger{padding-left:37px;padding-right:8px}#dashboardView .report-period-trigger-divider{margin-left:5px;margin-right:5px}#dashboardView .report-period-clear{flex-basis:22px;width:22px}}
+
+
+/* Report Period month selection is a 12-month picker, not a day calendar. */
+#dashboardView .report-period-calendar-weekdays{display:none!important}
+#dashboardView .report-period-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#dashboardView .report-period-month-grid button{min-height:40px;padding:7px 5px;border-radius:9px;font-size:13px}
+#dashboardView .report-period-month-grid button.is-outside,#dashboardView .report-period-month-grid button.is-in-selected-month{color:inherit;background:transparent}
+#dashboardView .report-period-month-grid button.is-selected{background:#4f83d1!important;color:#fff!important;font-weight:700}
