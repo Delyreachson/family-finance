@@ -18257,3 +18257,35 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     margin: 0 !important;
   }
 }
+
+
+/* ANNUAL OVERVIEW year picker reuses the REPORT PERIOD year-picker design. */
+#summaryView .annual-year-filter{display:grid;gap:7px;width:100%;max-width:320px;min-width:0;color:var(--text-muted);font-size:12px;font-weight:700}
+#summaryView .annual-year-filter .report-period-picker{position:relative;display:block;width:100%;min-width:0;z-index:22}
+#summaryView .annual-year-filter .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#summaryView .annual-year-filter .report-period-trigger{position:relative;display:flex;align-items:center;justify-content:center;gap:0;width:100%;min-height:52px;padding:0 12px 0 44px;border:1px solid #dce5ef;border-radius:10px;background:#fff;color:#2468a8;font:inherit;font-size:14px;font-weight:600;text-align:center;box-shadow:0 2px 8px #17385c12;cursor:pointer}
+#summaryView .annual-year-filter .report-period-trigger:focus-visible{outline:3px solid #2468a833;border-color:#2468a8}
+#summaryView .annual-year-filter .report-period-calendar-icon{position:absolute;left:13px;top:50%;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;transform:translateY(-50%);color:#2468a8}
+#summaryView .annual-year-filter .report-period-calendar-icon svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#summaryView .annual-year-filter .report-period-trigger-value{flex:1 1 100%;width:100%;min-width:0;padding:0 10px;overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;color:#2468a8}
+#summaryView .annual-year-filter .report-period-clear{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;color:#8a96a6;font-size:20px;font-weight:400;line-height:1;cursor:pointer}
+#summaryView .annual-year-filter .report-period-clear:hover{background:#edf3fa;color:#2468a8}
+#summaryView .annual-year-filter .report-period-trigger-divider{align-self:stretch;flex:0 0 1px;width:1px;margin:10px 8px;background:#dce4ee}
+#summaryView .annual-year-filter .report-period-chevron{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;margin:0;color:#64748b}
+#summaryView .annual-year-filter .report-period-chevron svg{display:block;width:17px;height:17px;fill:currentColor}
+#summaryView .annual-year-filter .report-period-popup{position:absolute!important;z-index:9999!important;top:calc(100% + 5px);right:0;left:auto;display:block;width:min(300px,calc(100vw - 32px));min-width:0;max-width:min(340px,calc(100vw - 32px));max-height:min(65vh,420px);overflow-y:auto;padding:10px 11px 12px;border:1px solid #e4eaf1;border-radius:15px;background:#fff;box-shadow:0 14px 34px #142b4524;box-sizing:border-box}
+#summaryView .annual-year-filter .report-period-popup.hidden{display:none!important}
+#summaryView .annual-year-filter .report-period-popup:before{content:"";display:block;height:1px;background:#e7edf4;margin:-10px -11px 9px}
+#summaryView .annual-year-filter .report-period-popup-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#summaryView .annual-year-filter .report-period-popup-head strong{flex:1;text-align:center;color:#172b46;font-size:16px;font-weight:700}
+#summaryView .annual-year-filter .report-period-year-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto}
+#summaryView .annual-year-filter .report-period-year-grid button{min-width:0;min-height:40px;padding:7px 5px;border:0;border-radius:9px;background:transparent;color:#334155;font:inherit;font-size:13px;cursor:pointer}
+#summaryView .annual-year-filter .report-period-year-grid button:hover{background:#eef4fb}
+#summaryView .annual-year-filter .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff;font-weight:700}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-trigger{background:#172235;border-color:#34465d;color:#e6edf6}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-trigger-divider{background:#40516a}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-popup{background:#172235;border-color:#34465d;box-shadow:0 16px 42px #0006}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-popup:before{background:#34465d}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-popup-head strong,:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-year-grid button{color:#d5deeb}
+:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff}
+@media(max-width:560px){#summaryView .annual-year-filter{width:100%;max-width:none;min-width:0}#summaryView .annual-year-filter .report-period-trigger{min-height:48px;padding-left:37px;padding-right:8px}#summaryView .annual-year-filter .report-period-calendar-icon{left:9px}#summaryView .annual-year-filter .report-period-trigger-divider{margin-left:5px;margin-right:5px}#summaryView .annual-year-filter .report-period-clear{flex-basis:22px;width:22px}}
