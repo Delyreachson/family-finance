@@ -11574,16 +11574,7 @@ html.auth-initializing body::after {
 }
 
 
-/* Annual Overview: size the year selector to match one annual statistic card. */
-#summaryView > .annual-panel > .panel-head{align-items:center;justify-content:space-between;gap:12px;}
-#summaryView .annual-year-filter{display:flex;flex-direction:column;gap:5px;width:calc((100% - 36px)/4);min-width:112px;color:var(--text-muted);font-size:12px;font-weight:700;}
-#summaryView .annual-year-filter .annual-year-segmented{width:100%;}
-#summaryView .annual-year-filter select{box-sizing:border-box;width:100%;min-height:40px;padding:8px 30px 8px 10px;border:1px solid var(--border-main);border-radius:9px;background:var(--surface);color:var(--text-main);font:inherit;font-size:14px;}
-@media(max-width:560px){#summaryView > .annual-panel > .panel-head{align-items:stretch;}#summaryView .annual-year-filter{width:100%;min-width:0;} }
-#summaryView > .annual-panel > .panel-head{align-items:center;justify-content:space-between;gap:12px;}
-#summaryView .annual-year-filter{display:flex;flex-direction:column;gap:5px;min-width:112px;color:var(--text-muted);font-size:12px;font-weight:700;}
-#summaryView .annual-year-filter select{box-sizing:border-box;width:100%;min-height:40px;padding:8px 30px 8px 10px;border:1px solid var(--border-main);border-radius:9px;background:var(--surface);color:var(--text-main);font:inherit;font-size:14px;}
-@media(max-width:560px){#summaryView > .annual-panel > .panel-head{align-items:stretch;}#summaryView .annual-year-filter{width:100%;min-width:0;} }
+/* Obsolete Annual Overview native-select sizing rules removed; shared picker sizing is defined below. */
 
 
 /* Desktop horizontal spacing standard: 12px at both outer edges and between sidebar/content.
@@ -18289,3 +18280,32 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 :root[data-theme="dark"] #summaryView .annual-year-filter .report-period-popup-head strong,:root[data-theme="dark"] #summaryView .annual-year-filter .report-period-year-grid button{color:#d5deeb}
 :root[data-theme="dark"] #summaryView .annual-year-filter .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff}
 @media(max-width:560px){#summaryView .annual-year-filter{width:100%;max-width:none;min-width:0}#summaryView .annual-year-filter .report-period-trigger{min-height:48px;padding-left:37px;padding-right:8px}#summaryView .annual-year-filter .report-period-calendar-icon{left:9px}#summaryView .annual-year-filter .report-period-trigger-divider{margin-left:5px;margin-right:5px}#summaryView .annual-year-filter .report-period-clear{flex-basis:22px;width:22px}}
+
+
+/* Match the Annual Overview year picker width to exactly one statistic card.
+   Desktop: 4 cards with 16px gaps. Tablet: 2 cards with 10px gaps.
+   Small phones: both the picker and statistic card use the full row width. */
+#summaryView > .annual-panel > .panel-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc((100% - 48px) / 4);
+  align-items: center;
+  gap: 12px;
+}
+#summaryView .annual-year-filter {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  #summaryView > .annual-panel > .panel-head {
+    grid-template-columns: minmax(0, 1fr) calc((100% - 10px) / 2);
+  }
+}
+@media (max-width: 420px) {
+  #summaryView > .annual-panel > .panel-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #summaryView .annual-year-filter {
+    grid-column: 1;
+  }
+}
