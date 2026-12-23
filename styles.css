@@ -17548,13 +17548,25 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   color: #e2ffed !important;
 }
 
-/* DATA MANAGEMENT export selectors reuse the segmented REPORT PERIOD control design. */
+/* DATA MANAGEMENT: keep month/year selectors aligned with the section heading. */
+#exportView .data-tools-heading{
+  align-items:flex-start;
+  gap:18px;
+}
+#exportView .data-tools-title{
+  flex:1 1 220px;
+  min-width:180px;
+}
+#exportView .data-tools-title h3{margin-top:5px}
 #exportView .export-period-controls{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
+  flex:0 1 510px;
+  width:min(100%,510px);
+  min-width:0;
   align-items:stretch;
-  gap:12px;
-  margin:16px 0;
+  gap:10px;
+  margin:0;
 }
 #exportView .export-period-controls > label{
   display:flex;
@@ -17653,16 +17665,29 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
   color:#8be0b4;
 }
 @media(max-width:760px){
-  #exportView .export-period-controls{
-    display:flex;
+  #exportView .data-tools-heading{
     flex-direction:column;
     align-items:stretch;
+    gap:12px;
+  }
+  #exportView .data-tools-title{width:100%;min-width:0}
+  #exportView .export-period-controls{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    max-width:none;
+    flex:initial;
     gap:8px;
   }
-  #exportView .export-period-controls > label{width:100%;max-width:none;}
-  #exportView .export-period-controls .report-period-segmented{min-height:48px;}
-  #exportView .export-period-controls .export-period-step{min-height:46px;}
-  #exportView .export-period-controls .report-period-value select{min-height:46px;font-size:13px;}
+  #exportView .export-period-controls > label{width:100%;max-width:none;min-width:0;}
+  #exportView .export-period-controls .month-tool-label{font-size:11px;line-height:1.4;}
+  #exportView .export-period-controls .report-period-segmented{min-height:46px;}
+  #exportView .export-period-controls .export-period-step{min-height:44px;min-width:34px;}
+  #exportView .export-period-controls .report-period-segmented{grid-template-columns:34px minmax(0,1fr) 34px;}
+  #exportView .export-period-controls .report-period-value select{min-height:44px;font-size:12px;padding-left:4px;padding-right:20px;}
+}
+@media(max-width:360px){
+  #exportView .export-period-controls{grid-template-columns:minmax(0,1fr);}
 }
 
 
