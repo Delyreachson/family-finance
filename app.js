@@ -1051,16 +1051,19 @@ function resetReportPeriodPicker(picker){
  select.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function initReportPeriodPickers(){
- const root=document.querySelector('#dashboardView .month-tools');if(!root||root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
- root.querySelectorAll('.report-period-trigger').forEach(button=>button.addEventListener('click',event=>{
+ const roots=[document.querySelector('#dashboardView .month-tools'),document.querySelector('#summaryView .annual-year-filter')].filter(Boolean);
+ roots.forEach(root=>{
+  if(root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
+  root.querySelectorAll('.report-period-trigger').forEach(button=>button.addEventListener('click',event=>{
   if(event.target.closest('[data-picker-clear]')){event.preventDefault();event.stopPropagation();resetReportPeriodPicker(button.closest('.report-period-picker'));return}
   const picker=button.closest('.report-period-picker'),popup=picker?.querySelector('.report-period-popup'),opening=popup?.classList.contains('hidden');closeReportPeriodPickers();
   if(opening){popup.classList.remove('hidden');button.setAttribute('aria-expanded','true');renderReportPeriodPopup(picker)}
  }));
- root.querySelectorAll('.report-period-clear').forEach(clear=>clear.addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();resetReportPeriodPicker(clear.closest('.report-period-picker'))}
- }));
- root.querySelectorAll('.report-period-popup').forEach(popup=>popup.addEventListener('click',event=>{
+  root.querySelectorAll('.report-period-clear').forEach(clear=>clear.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();resetReportPeriodPicker(clear.closest('.report-period-picker'))}
+  }));
+  root.querySelectorAll('.report-period-picker>select').forEach(select=>select.addEventListener('change',syncReportPeriodPickerLabels));
+  root.querySelectorAll('.report-period-popup').forEach(popup=>popup.addEventListener('click',event=>{
   // Prevent clicks on empty popup space from activating the wrapping label and opening the hidden native select.
   event.preventDefault();
   const choice=event.target.closest('[data-picker-month],[data-picker-year],[data-picker-step]');if(!choice)return;
@@ -1079,14 +1082,15 @@ function initReportPeriodPickers(){
   const select=picker.querySelector('select');
   if(type==='month')select.value=choice.dataset.pickerMonth;else select.value=choice.dataset.pickerYear;
   select.dispatchEvent(new Event('change',{bubbles:true}));closeReportPeriodPickers();
- }));
+  }));
+ });
  document.addEventListener('click',event=>{if(!event.target.closest('.report-period-picker'))closeReportPeriodPickers()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeReportPeriodPickers()});
  syncReportPeriodPickerLabels();
 }
-function closeReportPeriodPickers(){document.querySelectorAll('#dashboardView .report-period-popup').forEach(p=>p.classList.add('hidden'));document.querySelectorAll('#dashboardView .report-period-trigger').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function closeReportPeriodPickers(){document.querySelectorAll('.report-period-picker .report-period-popup').forEach(p=>p.classList.add('hidden'));document.querySelectorAll('.report-period-picker .report-period-trigger').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function syncReportPeriodPickerLabels(){
- document.querySelectorAll('#dashboardView .report-period-picker').forEach(picker=>{
+ document.querySelectorAll('#dashboardView .report-period-picker, #summaryView .annual-year-filter .report-period-picker').forEach(picker=>{
   const select=picker.querySelector('select'),label=picker.querySelector('.report-period-trigger-value');if(!select||!label)return;
   const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
   if(picker.dataset.picker==='month'){
@@ -1175,6 +1179,7 @@ function populateYearOptions(){
  }
  syncReportPeriodStepButtons();
  syncAnnualYearStepButtons();
+ syncReportPeriodPickerLabels();
 }
 function populateExportPeriodOptions(preferredMonth,preferredYear){
  const currentDate=localDate(new Date());
