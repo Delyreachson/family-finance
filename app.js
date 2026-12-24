@@ -93,11 +93,12 @@ if (configured && window.supabase?.createClient) {
 const money = (v) => new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(v)||0)+' ៛';
 const setMessage=(id,msg,error=false)=>{const el=$(id);el.textContent=msg;el.classList.toggle('error',error)};
 let toastTimer=null;
-function showToast(message,error=false){
+function showToast(message,error=false,position='right'){
  let toast=$('appToast');
  if(!toast){toast=document.createElement('div');toast.id='appToast';toast.className='app-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
  toast.textContent=message;
  toast.classList.toggle('error',error);
+ toast.classList.toggle('centered',position==='center');
  toast.classList.add('visible');
  if(toastTimer)clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>toast.classList.remove('visible'),3600);
