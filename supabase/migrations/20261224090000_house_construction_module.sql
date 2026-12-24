@@ -73,12 +73,12 @@ alter table public.data_change_log
 drop trigger if exists data_change_log_house_construction_categories on public.house_construction_categories;
 create trigger data_change_log_house_construction_categories
   after insert or update or delete on public.house_construction_categories
-  for each row execute function public.capture_data_change_log();
+  for each row execute function private.capture_data_change_log();
 
 drop trigger if exists data_change_log_house_construction_transactions on public.house_construction_transactions;
 create trigger data_change_log_house_construction_transactions
   after insert or update or delete on public.house_construction_transactions
-  for each row execute function public.capture_data_change_log();
+  for each row execute function private.capture_data_change_log();
 
 comment on table public.house_construction_categories is
   'Independent income and expense categories used only by the House Construction module.';
