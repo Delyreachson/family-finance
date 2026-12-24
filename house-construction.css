@@ -1048,3 +1048,18 @@
     margin: 0;
   }
 }
+
+
+
+/* Mobile HOUSE CONSTRUCTION summary cards: slightly enlarge labels and values
+   while preserving the existing single-column cards and all desktop sizing. */
+@media (max-width: 760px) {
+  #houseConstructionView .house-construction-stats .stat span {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  #houseConstructionView .house-construction-stats .stat strong {
+    font-size: clamp(20px, 5vw, 24px);
+    line-height: 1.4;
+  }
+}
