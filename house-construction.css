@@ -1216,3 +1216,21 @@
   :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td.amount-in{color:#6ee7b7}
   :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td.amount-out{color:#ffad91}
 }
+
+
+/* Keep the House Construction date-range filters arranged like Recent Activity
+   on regular phones, with a safe single-column fallback on narrow phones. */
+@media(min-width:390px) and (max-width:760px){
+  #houseConstructionView .house-transaction-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #houseConstructionView .house-transaction-filters>label:not(:has(#houseDateFromFilter)):not(:has(#houseDateToFilter)){grid-column:1/-1}
+  #houseConstructionView .house-transaction-filters>label:has(#houseDateFromFilter),
+  #houseConstructionView .house-transaction-filters>label:has(#houseDateToFilter){grid-column:span 1}
+}
+@media(max-width:389px){
+  #houseConstructionView .house-transaction-filters{grid-template-columns:minmax(0,1fr)}
+  #houseConstructionView .house-transaction-filters>label:has(#houseDateFromFilter),
+  #houseConstructionView .house-transaction-filters>label:has(#houseDateToFilter){grid-column:1/-1}
+}
+@media(max-width:760px){
+  #houseConstructionView .house-transaction-filters #houseTransactionSearch{font-size:16px!important}
+}
