@@ -590,7 +590,7 @@
 /* HOUSE CONSTRUCTION REPORT PERIOD follows the original Dashboard REPORT PERIOD template. */
 #houseConstructionView .house-report-period.month-tools-section{
   display:block;
-  margin:24px 0 14px;
+  margin:14px 0 0;
   padding:0;
   border:0;
   border-radius:0;
@@ -613,12 +613,12 @@
 #houseConstructionView .month-tools-section .month-tools{margin:0}
 #houseConstructionView .month-tool-label{font-size:12px;font-weight:600;color:var(--text-muted)}
 @media(max-width:760px){
-  #houseConstructionView .house-report-period.month-tools-section{margin:16px 0 12px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  #houseConstructionView .house-report-period.month-tools-section{margin:11px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
   #houseConstructionView .month-tools-heading{gap:5px;margin-bottom:11px}
   #houseConstructionView .month-tools-heading h3{font-size:15px}
 }
 
-.report-period-picker-row{align-items:end;gap:14px}
+#houseConstructionView .report-period-picker-row{align-items:end;gap:14px}
 #houseConstructionView .report-period-picker-row>label{display:grid;gap:7px;max-width:320px;min-width:0;flex:1 1 230px}
 #houseConstructionView .report-period-picker{position:relative;display:block;min-width:0}
 #houseConstructionView .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
