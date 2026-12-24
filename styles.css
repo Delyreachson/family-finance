@@ -18359,3 +18359,13 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     grid-template-columns:1fr;
   }
 }
+
+
+/* Desktop ANNUAL OVERVIEW: match the year selector width to the fourth annual stat card. */
+@media (min-width: 761px) {
+  #summaryView .annual-year-filter {
+    width: calc((100% - 48px) / 4);
+    max-width: none;
+    flex: 0 0 calc((100% - 48px) / 4);
+  }
+}
