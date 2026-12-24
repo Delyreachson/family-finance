@@ -18316,3 +18316,11 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     align-self: start !important;
   }
 }
+
+/* Desktop ANNUAL OVERVIEW: align the title block to the top like REPORT PERIOD.
+   Keep the year selector and mobile layout unchanged. */
+@media (min-width: 761px) {
+  #summaryView > .annual-panel > .panel-head > div:first-child {
+    align-self: start !important;
+  }
+}
