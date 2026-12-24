@@ -9,6 +9,7 @@ const monthNames=['មករា','កុម្ភៈ','មីនា','មេស�
 let transactions=[],categories=[],editingId=null,currentPage=1,selectedDate='',calendarMonth=localToday().slice(0,7),selectedReportMonth=localToday().slice(0,7),selectedReportYear=localToday().slice(0,4),loadedAt=0,loading=null;
 const pageSize=()=>window.matchMedia('(max-width: 760px)').matches?5:10;
 const notify=(message,isError=false)=>{if(typeof showToast==='function')showToast(message,isError);else window.alert(message)};
+const notifyCategory=(message,isError=false)=>{if(typeof showToast==='function')showToast(message,isError,'center');else notify(message,isError)};
 const setMsg=(id,message,error=false)=>{const node=byId(id);if(node){node.textContent=message;node.classList.toggle('error',error)}};
 function syncCategoryOptions(){
  const type=byId('houseTransactionType').value,current=byId('houseCategory').value;
@@ -111,15 +112,15 @@ byId('houseTransactionRows').addEventListener('click',async event=>{
  if(remove){const item=transactions.find(row=>row.id===remove.dataset.houseDelete);if(!item||!window.confirm('តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការនេះមែនទេ?'))return;remove.disabled=true;try{const {error}=await db.from('house_construction_transactions').delete().eq('id',item.id);if(error)throw error;notify('បានលុបប្រតិបត្តិការដោយជោគជ័យ។');await load()}catch(error){notify('មិនអាចលុបបានទេ៖ '+error.message,true);remove.disabled=false}}
 });
 function openHouseCategoryAdd(){
- const modal=openCategoryModal('បន្ថែមប្រភេទថ្មី','<form id="houseCategoryAddForm" class="form-grid"><label class="full">ប្រភេទ<select id="houseNewCategoryType" required><option value="income">ប្រភេទចំណូល</option><option value="expense" selected>ប្រភេទចំណាយ</option></select></label><label class="full">ឈ្មោះប្រភេទ<input id="houseNewCategoryName" type="text" maxlength="80" required placeholder="បញ្ចូលឈ្មោះប្រភេទថ្មី"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">＋ រក្សាទុកប្រភេទ</button></div><p class="message full" id="houseCategoryAddMessage" role="status"></p></form>');
+ const modal=openCategoryModal('បន្ថែមប្រភេទថ្មី','<form id="houseCategoryAddForm" class="form-grid"><label class="full">ប្រភេទ<select id="houseNewCategoryType" required><option value="income">ប្រភេទចំណូល</option><option value="expense" selected>ប្រភេទចំណាយ</option></select></label><label class="full">ឈ្មោះប្រភេទ<input id="houseNewCategoryName" type="text" maxlength="80" required placeholder="បញ្ចូលឈ្មោះប្រភេទថ្មី"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">＋ រក្សាទុកប្រភេទ</button></div></form>');
  const body=modal.querySelector('#transactionModalBody');
  body.querySelector('[data-house-category-cancel]').addEventListener('click',()=>modal.close());
  body.querySelector('#houseCategoryAddForm').addEventListener('submit',async event=>{
   event.preventDefault();const type=body.querySelector('#houseNewCategoryType').value,name=body.querySelector('#houseNewCategoryName').value.trim(),button=body.querySelector('button[type="submit"]');
   if(!name){body.querySelector('#houseNewCategoryName').focus();return}
   button.disabled=true;button.textContent='កំពុងរក្សាទុក...';
-  try{const {error}=await db.from('house_construction_categories').insert({transaction_type:type,name});if(error)throw error;modal.close();setMsg('houseCategoryMessage','បានបន្ថែមប្រភេទដោយជោគជ័យ។');houseCategoryPages[type]=1;await load()}
-  catch(error){setMsg('houseCategoryAddMessage',error.code==='23505'?'ប្រភេទនេះមានរួចហើយ។':error.message,true);button.disabled=false;button.textContent='＋ រក្សាទុកប្រភេទ'}
+  try{const {error}=await db.from('house_construction_categories').insert({transaction_type:type,name});if(error)throw error;modal.close();notifyCategory('បានបន្ថែមប្រភេទដោយជោគជ័យ។');houseCategoryPages[type]=1;await load()}
+  catch(error){notifyCategory(error.code==='23505'?'ប្រភេទនេះមានរួចហើយ។':error.message,true);button.disabled=false;button.textContent='＋ រក្សាទុកប្រភេទ'}
  });
 }
 byId('houseAddCategoryBtn').addEventListener('click',openHouseCategoryAdd);
@@ -130,13 +131,13 @@ byId('houseCategoryColumns').addEventListener('click',async event=>{
  if(edit){
   const item=categories.find(row=>row.id===edit.dataset.houseCategoryEdit);if(!item)return;
   const isMobile=window.matchMedia('(max-width: 760px)').matches;
-  const modal=openCategoryModal('កែឈ្មោះប្រភេទ','<form id="houseCategoryEditForm" class="form-grid"><label class="full">ប្រភេទ<input type="text" value="'+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'" disabled></label><label class="full">ឈ្មោះប្រភេទ<input id="houseEditCategoryName" type="text" maxlength="80" required value="'+esc(item.name)+'"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div><p class="message full" id="houseCategoryEditMessage" role="status"></p></form>',{focusDialog:isMobile});
+  const modal=openCategoryModal('កែឈ្មោះប្រភេទ','<form id="houseCategoryEditForm" class="form-grid"><label class="full">ប្រភេទ<input type="text" value="'+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'" disabled></label><label class="full">ឈ្មោះប្រភេទ<input id="houseEditCategoryName" type="text" maxlength="80" required value="'+esc(item.name)+'"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">រក្សាទុកការកែប្រែ</button></div></form>',{focusDialog:isMobile});
   const body=modal.querySelector('#transactionModalBody');body.querySelector('[data-house-category-cancel]').addEventListener('click',()=>modal.close());
   body.querySelector('#houseCategoryEditForm').addEventListener('submit',async submitEvent=>{
    submitEvent.preventDefault();const input=body.querySelector('#houseEditCategoryName'),name=input.value.trim(),button=body.querySelector('button[type="submit"]');if(!name){input.focus();return}
    button.disabled=true;button.textContent='កំពុងរក្សាទុក...';
-   try{const {error}=await db.from('house_construction_categories').update({name}).eq('id',item.id);if(error)throw error;modal.close();setMsg('houseCategoryMessage','បានកែឈ្មោះប្រភេទដោយជោគជ័យ។');await load()}
-   catch(error){setMsg('houseCategoryEditMessage',error.code==='23505'?'ឈ្មោះប្រភេទនេះមានរួចហើយ។':error.message,true);button.disabled=false;button.textContent='រក្សាទុកការកែប្រែ'}
+   try{const {error}=await db.from('house_construction_categories').update({name}).eq('id',item.id);if(error)throw error;modal.close();notifyCategory('បានកែឈ្មោះប្រភេទដោយជោគជ័យ។');await load()}
+   catch(error){notifyCategory(error.code==='23505'?'ឈ្មោះប្រភេទនេះមានរួចហើយ។':error.message,true);button.disabled=false;button.textContent='រក្សាទុកការកែប្រែ'}
   });
   if(!isMobile)body.querySelector('#houseEditCategoryName').focus({preventScroll:true});
   return;
@@ -144,17 +145,17 @@ byId('houseCategoryColumns').addEventListener('click',async event=>{
  const deleteButton=event.target.closest('[data-house-category-delete]');if(!deleteButton)return;
  const item=categories.find(row=>row.id===deleteButton.dataset.houseCategoryDelete);if(!item)return;
  const {count,error:checkError}=await db.from('house_construction_transactions').select('id',{count:'exact',head:true}).eq('transaction_type',item.transaction_type).eq('category',item.name);
- if(checkError){setMsg('houseCategoryMessage',checkError.message,true);return}
+ if(checkError){notifyCategory(checkError.message,true);return}
  if(count>0){
   const modal=openCategoryModal('មិនអាចលុបប្រភេទនេះបានទេ','<div class="delete-confirm-content"><p>ប្រភេទ «'+esc(item.name)+'» មិនអាចលុបបានទេ។</p><p class="muted">ព្រោះប្រភេទនេះមានក្នុងប្រវត្តិប្រតិបត្តិការសាងសង់ផ្ទះ។ សូមរក្សាទុកប្រវត្តិទិន្នន័យ ឬកែប្រភេទប្រតិបត្តិការជាមុនសិន។</p><div class="delete-confirm-actions"><button type="button" class="btn btn-primary" data-house-category-cancel>យល់ព្រម</button></div></div>');
   modal.querySelector('[data-house-category-cancel]').addEventListener('click',()=>modal.close());return;
  }
- const modal=openCategoryModal('បញ្ជាក់ការលុបប្រភេទ','<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រភេទ «'+esc(item.name)+'» មែនទេ?</p><p class="muted">ប្រភេទ៖ '+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-house-category-delete>បញ្ជាក់លុប</button></div><p class="message" id="houseCategoryDeleteMessage" role="status"></p></div>');
+ const modal=openCategoryModal('បញ្ជាក់ការលុបប្រភេទ','<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រភេទ «'+esc(item.name)+'» មែនទេ?</p><p class="muted">ប្រភេទ៖ '+(item.transaction_type==='income'?'ចំណូល':'ចំណាយ')+'</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-house-category-delete>បញ្ជាក់លុប</button></div></div>');
  const body=modal.querySelector('#transactionModalBody');body.querySelector('[data-house-category-cancel]').addEventListener('click',()=>modal.close());
  body.querySelector('[data-house-category-delete]').addEventListener('click',async buttonEvent=>{
   const button=buttonEvent.currentTarget;button.disabled=true;button.textContent='កំពុងលុប...';
-  try{const {error}=await db.from('house_construction_categories').delete().eq('id',item.id);if(error)throw error;modal.close();setMsg('houseCategoryMessage','បានលុបប្រភេទដោយជោគជ័យ។');await load()}
-  catch(error){setMsg('houseCategoryDeleteMessage',error.message,true);button.disabled=false;button.textContent='បញ្ជាក់លុប'}
+  try{const {error}=await db.from('house_construction_categories').delete().eq('id',item.id);if(error)throw error;modal.close();notifyCategory('បានលុបប្រភេទដោយជោគជ័យ។');await load()}
+  catch(error){notifyCategory(error.message,true);button.disabled=false;button.textContent='បញ្ជាក់លុប'}
  });
 });
 byId('houseCalendarPrev').addEventListener('click',()=>{const [y,m]=calendarMonth.split('-').map(Number);calendarMonth=new Date(y,m-2,15).toISOString().slice(0,7);renderCalendar()});
