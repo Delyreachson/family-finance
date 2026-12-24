@@ -18307,3 +18307,12 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     grid-column: 1;
   }
 }
+
+
+/* Desktop REPORT PERIOD: keep both heading lines aligned to the top of the panel.
+   Leave the Month/Year controls and the mobile layout unchanged. */
+@media (min-width: 761px) {
+  #dashboardView .month-tools-section > .month-tools-heading {
+    align-self: start !important;
+  }
+}
