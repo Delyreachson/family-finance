@@ -1080,7 +1080,8 @@ function initReportPeriodPickers(){
     const currentYear=Number(select?.value);
     const direction=Number(choice.dataset.pickerStep);
     const availableYears=[...(select?.options||[])].map(option=>Number(option.value)).filter(Number.isFinite);
-    const nextYear=availableYears.find(year=>direction<0?year<currentYear:year>currentYear);
+    const candidates=availableYears.filter(year=>direction<0?year<currentYear:year>currentYear);
+    const nextYear=candidates.length?(direction<0?Math.max(...candidates):Math.min(...candidates)):null;
     if(nextYear){
      select.value=String(nextYear);
      select.dispatchEvent(new Event('change',{bubbles:true}));
