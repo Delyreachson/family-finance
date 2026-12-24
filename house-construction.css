@@ -592,7 +592,7 @@
   margin:0 0 14px;padding:14px 16px;border:1px solid var(--border-main);
   border-radius:12px;background:var(--surface-soft);position:relative;z-index:20;overflow:visible;
 }
-#dashboardView .dashboard-report-period-heading{min-width:0;display:grid;gap:4px}
+#dashboardView .dashboard-report-period-heading{min-width:0;display:grid;gap:4px;margin:0!important;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #dashboardView .dashboard-report-period-heading h4{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--text-main)}
 #dashboardView .dashboard-report-period-fields{
   position:relative;z-index:21;display:grid;grid-template-columns:repeat(2,minmax(0,220px));
