@@ -4,7 +4,7 @@ const APP_SHELL = [
   "./index.html",
   "./styles.css?v=dashboard-report-period-house-template-20261224",
   "./mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8",
-  "./app.js?v=remove-new-record-inline-messages-20261224",
+  "./app.js?v=dashboard-report-period-house-template-20261224",
   "./house-construction.css?v=dashboard-report-period-house-template-20261224",
   "./house-construction.js?v=remove-new-record-inline-messages-20261224",
   "./manifest.webmanifest",
