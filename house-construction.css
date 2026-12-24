@@ -583,3 +583,116 @@
   min-width:112px;
   white-space:nowrap;
 }
+
+
+/* Dashboard REPORT PERIOD: use the complete HOUSE CONSTRUCTION report-period layout.
+   Keep the dashboard's existing filter IDs and shared picker behavior unchanged. */
+#dashboardView .dashboard-report-period{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  margin:0 0 14px;padding:14px 16px;border:1px solid var(--border-main);
+  border-radius:12px;background:var(--surface-soft);position:relative;z-index:20;overflow:visible;
+}
+#dashboardView .dashboard-report-period-heading{min-width:0;display:grid;gap:4px}
+#dashboardView .dashboard-report-period-heading h4{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--text-main)}
+#dashboardView .dashboard-report-period-fields{
+  position:relative;z-index:21;display:grid;grid-template-columns:repeat(2,minmax(0,220px));
+  justify-content:end;gap:12px;align-items:end;overflow:visible;
+}
+#dashboardView .dashboard-report-period-fields>.report-period-field{
+  position:relative;z-index:22;display:grid;align-content:start;gap:7px;min-width:0;
+}
+#dashboardView .dashboard-report-period .month-tool-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+#dashboardView .dashboard-report-period .report-period-picker{position:relative;display:block;min-width:0;width:100%;z-index:22}
+#dashboardView .dashboard-report-period .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#dashboardView .dashboard-report-period .report-period-trigger{
+  display:flex;align-items:center;justify-content:center;position:relative;gap:0;width:100%;
+  min-height:52px;padding:0 12px 0 44px;border:1px solid #dce5ef;border-radius:10px;
+  background:#fff;color:#2468a8;font:inherit;font-size:14px;font-weight:600;text-align:left;
+  box-shadow:0 2px 8px #17385c12;cursor:pointer;
+}
+#dashboardView .dashboard-report-period .report-period-trigger:focus-visible{outline:3px solid #2468a833;border-color:#2468a8}
+#dashboardView .dashboard-report-period .report-period-calendar-icon{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);display:inline-flex;
+  align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:#2468a8;line-height:1;
+}
+#dashboardView .dashboard-report-period .report-period-calendar-icon svg{
+  display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+#dashboardView .dashboard-report-period .report-period-trigger-value{
+  flex:1 1 100%;width:100%;min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;text-align:center;color:#2468a8;
+}
+#dashboardView .dashboard-report-period .report-period-clear{
+  display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;
+  color:#8a96a6;font-size:20px;font-weight:400;line-height:1;cursor:pointer;
+}
+#dashboardView .dashboard-report-period .report-period-clear:hover{background:#edf3fa;color:#2468a8}
+#dashboardView .dashboard-report-period .report-period-trigger-divider{
+  align-self:stretch;flex:0 0 1px;width:1px;margin:10px 8px;background:#dce4ee;
+}
+#dashboardView .dashboard-report-period .report-period-chevron{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:24px;margin:0;color:#64748b;line-height:1;
+}
+#dashboardView .dashboard-report-period .report-period-chevron svg{display:block;width:17px;height:17px;fill:currentColor}
+#dashboardView .dashboard-report-period .report-period-popup{
+  position:absolute!important;z-index:9999!important;top:calc(100% + 5px);left:50%!important;right:auto!important;
+  transform:translateX(-50%);display:block;width:100%!important;min-width:0!important;max-width:none!important;
+  box-sizing:border-box;padding:10px 11px 12px;border:1px solid #e4eaf1;border-radius:15px;
+  background:#fff;box-shadow:0 14px 34px #142b4524;
+}
+#dashboardView .dashboard-report-period .report-period-popup.hidden{display:none!important}
+#dashboardView .dashboard-report-period .report-period-popup:before{
+  content:"";display:block;height:1px;background:#e7edf4;margin:-10px -11px 9px;
+}
+#dashboardView .dashboard-report-period .report-period-popup-head{
+  display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;
+}
+#dashboardView .dashboard-report-period .report-period-popup-head strong{
+  flex:1;text-align:center;color:#172b46;font-size:16px;font-weight:700;
+}
+#dashboardView .dashboard-report-period .report-period-popup-head button{
+  display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;
+  border-radius:9px;background:transparent;color:#2468a8;font-size:23px;cursor:pointer;
+}
+#dashboardView .dashboard-report-period .report-period-popup-head button:hover{background:#eef5fc}
+#dashboardView .dashboard-report-period .report-period-month-grid,
+#dashboardView .dashboard-report-period .report-period-year-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+}
+#dashboardView .dashboard-report-period .report-period-month-grid button,
+#dashboardView .dashboard-report-period .report-period-year-grid button{
+  min-width:0;min-height:40px;padding:7px 5px;border:0;border-radius:9px;background:transparent;
+  color:#334155;font:inherit;font-size:13px;cursor:pointer;
+}
+#dashboardView .dashboard-report-period .report-period-month-grid button:hover,
+#dashboardView .dashboard-report-period .report-period-year-grid button:hover{background:#eef4fb}
+#dashboardView .dashboard-report-period .report-period-month-grid button.is-selected,
+#dashboardView .dashboard-report-period .report-period-year-grid button.is-selected{
+  background:#4f83d1!important;color:#fff!important;font-weight:700;
+}
+#dashboardView .dashboard-report-period .report-period-year-grid{max-height:220px;overflow:auto}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-trigger{background:#172235;border-color:#34465d;color:#2468a8}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup{background:#172235;border-color:#34465d;box-shadow:0 16px 42px #0006}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup-head strong{color:#e6edf6}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-month-grid button,
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-year-grid button{color:#d5deeb}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-trigger-divider{background:#40516a}
+:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup:before{background:#34465d}
+@media(max-width:900px){
+  #dashboardView .dashboard-report-period{align-items:stretch;flex-direction:column;gap:12px}
+  #dashboardView .dashboard-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+}
+@media(max-width:760px){
+  #dashboardView .dashboard-report-period{padding:12px;margin-top:0}
+  #dashboardView .dashboard-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #dashboardView .dashboard-report-period-fields>.report-period-field{width:100%;max-width:none}
+  #dashboardView .dashboard-report-period .report-period-trigger{min-height:48px;gap:0;padding-left:37px;padding-right:8px;font-size:12px}
+  #dashboardView .dashboard-report-period .report-period-calendar-icon{left:9px;width:20px;height:20px;flex-basis:20px}
+  #dashboardView .dashboard-report-period .report-period-calendar-icon svg{width:20px;height:20px}
+  #dashboardView .dashboard-report-period .report-period-chevron{flex-basis:20px;width:20px}
+  #dashboardView .dashboard-report-period .report-period-trigger-divider{margin-left:5px;margin-right:5px}
+  #dashboardView .dashboard-report-period .report-period-clear{flex-basis:22px;width:22px}
+  #dashboardView .dashboard-report-period .report-period-popup{width:100%!important;max-width:calc(100vw - 32px);max-height:min(65vh,420px);overflow-y:auto}
+  #dashboardView .month-tools-section{padding:16px;border-radius:14px}
+  #dashboardView .month-tools-section>.monthly-stats{margin-top:12px!important}
+}
