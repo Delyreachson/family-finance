@@ -18324,3 +18324,7 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     align-self: start !important;
   }
 }
+
+
+/* Supporting description under the Annual Overview heading. */
+#summaryView .annual-overview-description{margin:6px 0 0;color:var(--text-muted);font-size:13px;line-height:1.5}
