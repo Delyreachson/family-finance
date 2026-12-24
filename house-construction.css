@@ -2005,3 +2005,21 @@
     width:100%;
   }
 }
+
+/* Desktop date column: center both date and time as one vertical group. */
+@media(min-width:761px){
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td.transaction-date-time{
+    display:flex!important;
+    flex-direction:column;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    white-space:normal;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td.transaction-date-time .transaction-time{
+    display:block;
+    width:100%;
+    margin:2px 0 0;
+    text-align:center!important;
+  }
+}
