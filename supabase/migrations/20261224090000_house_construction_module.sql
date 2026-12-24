@@ -17,6 +17,11 @@ create table if not exists public.house_construction_transactions (
   currency text not null default 'KHR' check (currency = 'KHR'),
   category text not null check (char_length(btrim(category)) between 1 and 80),
   description text,
+  constraint house_construction_transactions_category_fkey
+    foreign key (transaction_type, category)
+    references public.house_construction_categories (transaction_type, name)
+    on update cascade
+    on delete restrict,
   transaction_date date not null default current_date,
   created_at timestamptz not null default now()
 );
