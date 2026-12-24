@@ -1945,3 +1945,11 @@
   #houseConstructionView .house-construction-history .transaction-pagination .pagination-controls{width:100%;gap:5px}
   #houseConstructionView .house-construction-history .transaction-pagination .pagination-controls button{min-width:34px;min-height:40px;padding:0 8px}
 }
+
+
+/* HOUSE CONSTRUCTION: stack the four overview cards in one column on phones only. */
+@media(max-width:760px){
+  #houseConstructionView .house-construction-stats{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
