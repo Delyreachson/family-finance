@@ -292,7 +292,6 @@
             <label>កាលបរិច្ឆេទ<input id="houseDate" type="date" required></label>
             <label class="full">ព័ត៌មាន / កំណត់ចំណាំ<input id="houseDescription" type="text" maxlength="200" placeholder="ព័ត៌មានលម្អិត (មិនចាំបាច់)"></label>
             <div class="full house-form-actions"><button id="houseCancelEdit" class="btn btn-light hidden" type="button">បោះបង់ការកែប្រែ</button><button id="houseSubmitTransaction" class="btn btn-primary" type="submit">រក្សាទុកប្រតិបត្តិការ</button></div>
-            <p id="houseTransactionMessage" class="message full" role="status" aria-live="polite"></p>
           </form>
         </section>
         <section class="panel house-construction-history">
@@ -344,7 +343,7 @@
           <div id="receiptScanProgress" class="receipt-scan-progress hidden" role="status" aria-live="polite"><span id="receiptScanProgressText">កំពុងអានវិក្កយបត្រ...</span><progress id="receiptScanProgressBar" max="1" value="0"></progress></div>
           <p id="receiptScannerMessage" class="message receipt-scanner-message" role="status" aria-live="polite">រូបភាពនឹងត្រូវបានអាននៅលើឧបករណ៍នេះ។ សូមពិនិត្យព័ត៌មានដែលបានស្គេន មុនរក្សាទុក។</p>
         </section>
-        <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense" selected>ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><div class="full transaction-form-actions"><button id="cancelEditBtn" class="btn btn-light hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary" type="submit">＋ រក្សាទុកទិន្នន័យ</button></div><p id="formMessage" class="message full" role="status"></p></form>
+        <form id="transactionForm" class="form-grid"><label>ប្រភេទ<select id="type"><option value="income">ចំណូល</option><option value="expense" selected>ចំណាយ</option></select></label><label>ចំនួនទឹកប្រាក់ (៛)<input id="amount" type="number" min="1" step="1" required placeholder="ឧ. 50000"></label><label>ប្រភេទចំណាយ/ចំណូល<select id="category" required><option value="">កំពុងផ្ទុកប្រភេទ...</option></select></label><label>កាលបរិច្ឆេទ<input id="date" type="date" required></label><label class="full">កំណត់ចំណាំ (មិនចាំបាច់)<input id="description" maxlength="250" placeholder="ព័ត៌មានបន្ថែម"></label><div class="full transaction-form-actions"><button id="cancelEditBtn" class="btn btn-light hidden" type="button">បោះបង់ការកែប្រែ</button><button class="btn btn-primary" type="submit">＋ រក្សាទុកទិន្នន័យ</button></div></form>
       </section><section id="transactionsPanel" class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>ប្រវត្តិប្រតិបត្តិការ</h3></div></div>
         <section class="transaction-calendar" aria-labelledby="transactionCalendarTitle">
           <div class="calendar-heading">
