@@ -1005,3 +1005,28 @@
     margin:0;
   }
 }
+
+/* Mobile HOUSE CONSTRUCTION summary cards: match Dashboard monthly summary exactly. */
+@media (max-width: 760px) {
+  #houseConstructionView .house-construction-overview > .house-construction-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+  #houseConstructionView .house-construction-stats .stat {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 14px;
+  }
+  #houseConstructionView .house-construction-stats .stat span {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  #houseConstructionView .house-construction-stats .stat strong {
+    margin-top: 7px;
+    font-size: clamp(17px, 4.5vw, 22px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
