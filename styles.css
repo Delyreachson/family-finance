@@ -3437,6 +3437,8 @@ html,body{
   transition:opacity .2s ease,transform .2s ease;
 }
 .app-toast.visible{opacity:1;transform:translateY(0)}
+.app-toast.centered{right:auto;left:50%;width:max-content;max-width:min(420px,calc(100vw - 28px));transform:translate(-50%,12px)}
+.app-toast.centered.visible{transform:translate(-50%,0)}
 .app-toast.error{border-color:rgba(220,91,82,.3);border-left-color:#dc5b52;background:#fff7f6;color:#a8322c}
 :root[data-theme="dark"] .app-toast{background:#18382f;color:#c4f4df;border-color:#327c65}
 :root[data-theme="dark"] .app-toast.error{background:#442a2b;color:#ffd1cd;border-color:#a94c49}
