@@ -1,0 +1,39 @@
+/* House Construction module — styles scoped to this view only. */
+#houseConstructionView{display:grid;gap:12px}
+#houseConstructionView .house-construction-stats{margin-top:12px}
+#houseConstructionView .house-construction-entry .form-grid{align-items:end}
+#houseConstructionView .house-form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#houseConstructionView .house-calendar{margin:14px 0}
+#houseConstructionView .house-category-form{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(220px,1.3fr) auto;gap:12px;align-items:end}
+#houseConstructionView .house-category-form label{display:grid;gap:6px;font-weight:600}
+#houseConstructionView .house-category-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+#houseConstructionView .house-category-columns h4{margin:0 0 10px}
+#houseConstructionView .house-category-list{display:grid;gap:7px}
+#houseConstructionView .house-category-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-color,rgba(120,140,165,.22))}
+#houseConstructionView .house-row-actions{display:flex;gap:5px;justify-content:center;white-space:nowrap}
+#houseConstructionView .house-transaction-table th,#houseConstructionView .house-transaction-table td{text-align:center;vertical-align:middle}
+#houseConstructionView .house-transaction-table td:nth-child(3),#houseConstructionView .house-transaction-table td:nth-child(6){text-align:left}
+#houseConstructionView .transaction-type{font-weight:600}
+#houseConstructionView .income-text{color:#16a34a;font-weight:700}
+#houseConstructionView .expense-text{color:#dc2626;font-weight:700}
+#houseConstructionView .btn-small{padding:6px 9px;font-size:12px}
+#houseConstructionView .transaction-pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){
+ #houseConstructionView .house-category-form{grid-template-columns:1fr}
+ #houseConstructionView .house-category-columns{grid-template-columns:1fr;gap:14px}
+ #houseConstructionView .house-transaction-table{min-width:760px}
+ #houseConstructionView .house-construction-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+ #houseConstructionView .house-transaction-table{min-width:0;width:100%;border-collapse:separate;border-spacing:0}
+ #houseConstructionView .house-transaction-table thead{display:none}
+ #houseConstructionView .house-transaction-table tbody{display:grid;gap:10px}
+ #houseConstructionView .house-transaction-table tbody tr{display:grid;gap:0;border:1px solid var(--border-color,rgba(120,140,165,.24));border-radius:10px;padding:8px 10px;background:transparent}
+ #houseConstructionView .house-transaction-table tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:6px 0;border:0;text-align:right!important;white-space:normal}
+ #houseConstructionView .house-transaction-table tbody td::before{content:attr(data-label);font-weight:600;color:var(--muted,#718096);text-align:left;flex:0 0 auto}
+ #houseConstructionView .house-transaction-table tbody td:last-child{padding-top:8px;border-top:1px solid var(--border-color,rgba(120,140,165,.2));margin-top:3px}
+ #houseConstructionView .house-transaction-table tbody td.empty{justify-content:center}
+ #houseConstructionView .house-transaction-table tbody td.empty::before{content:none}
+ #houseConstructionView .house-row-actions{justify-content:flex-end}
+}
