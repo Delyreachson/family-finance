@@ -18,7 +18,7 @@
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
   <link rel="stylesheet" href="styles.css?v=transaction-new-record-house-template-20261224">
-  <link rel="stylesheet" href="house-construction.css?v=house-construction-mobile-spacing-balanced-20261224">
+  <link rel="stylesheet" href="house-construction.css?v=house-transaction-history-recent-activity-template-20261224">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -302,6 +302,13 @@
             <div class="calendar-legend"><span><i class="calendar-income-dot"></i> ចំណូល</span><span><i class="calendar-expense-dot"></i> ចំណាយ</span><button id="houseCalendarClear" type="button">បង្ហាញទាំងអស់</button></div>
             <p id="houseCalendarSelection" class="muted calendar-selection" aria-live="polite"></p>
           </section>
+          <div class="transaction-filters house-transaction-filters">
+            <label class="search-filter">ស្វែងរក<input id="houseTransactionSearch" name="house-transaction-query" type="search" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ស្វែងរកតាមប្រភេទ កំណត់ចំណាំ ឬចំនួនទឹកប្រាក់"></label>
+            <label>ប្រភេទ<select id="houseTransactionTypeFilter"><option value="">ទាំងអស់</option><option value="income">ចំណូល</option><option value="expense">ចំណាយ</option></select></label>
+            <label>ប្រភេទចំណាយ/ចំណូល<select id="houseTransactionCategoryFilter"><option value="">គ្រប់ប្រភេទ</option></select></label>
+            <label>ចាប់ពីថ្ងៃ<input id="houseDateFromFilter" type="date"></label>
+            <label>ដល់ថ្ងៃ<input id="houseDateToFilter" type="date"></label>
+          </div>
           <div id="houseFilteredSummary" class="transaction-summary"></div>
           <div class="table-wrap"><table class="house-transaction-table"><thead><tr><th class="transaction-number">ល.រ</th><th>កាលបរិច្ឆេទ</th><th>ព័ត៌មាន</th><th>ប្រភេទ</th><th>ចំនួន</th><th>កំណត់ចំណាំ</th><th>សកម្មភាព</th></tr></thead><tbody id="houseTransactionRows"><tr><td colspan="7" class="empty">មិនទាន់មានទិន្នន័យ</td></tr></tbody></table></div>
           <nav id="houseTransactionPagination" class="transaction-pagination" aria-label="ទំព័រតារាងប្រតិបត្តិការសាងសង់ផ្ទះ"></nav>
@@ -577,7 +584,7 @@
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
   </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
-<script defer src="house-construction.js?v=remove-new-record-inline-messages-20261224"></script>
+<script defer src="house-construction.js?v=house-transaction-history-recent-activity-template-20261224"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
