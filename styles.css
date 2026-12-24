@@ -18328,3 +18328,15 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
 
 /* Supporting description under the Annual Overview heading. */
 #summaryView .annual-overview-description{margin:6px 0 0;color:var(--text-muted);font-size:13px;line-height:1.5}
+
+
+/* Prevent repeated taps on the Dashboard month/year report selectors from triggering
+   double-tap page zoom on touch devices; pinch-to-zoom remains available. */
+@media (hover: none) and (pointer: coarse) {
+  #dashboardView .report-period-picker,
+  #dashboardView .report-period-picker .report-period-trigger,
+  #dashboardView .report-period-picker .report-period-popup button,
+  #dashboardView .report-period-picker [data-picker-clear] {
+    touch-action: manipulation;
+  }
+}
