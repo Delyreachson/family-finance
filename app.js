@@ -1076,8 +1076,17 @@ function initReportPeriodPickers(){
     const parts=(heading?.dataset.month||picker.querySelector('select')?.value||$('monthFilter').value).split('-').map(Number),next=new Date(parts[0],parts[1]-1+Number(choice.dataset.pickerStep),1);
     if(heading)heading.dataset.month=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
    }else{
-    const year=Number(heading?.dataset.year||picker.querySelector('select')?.value||$('yearFilter').value);
-    if(heading)heading.dataset.year=String(year+Number(choice.dataset.pickerStep));
+    const select=picker.querySelector('select');
+    const currentYear=Number(select?.value);
+    const direction=Number(choice.dataset.pickerStep);
+    const availableYears=[...(select?.options||[])].map(option=>Number(option.value)).filter(Number.isFinite);
+    const nextYear=availableYears.find(year=>direction<0?year<currentYear:year>currentYear);
+    if(nextYear){
+     select.value=String(nextYear);
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+     closeReportPeriodPickers();
+    }
+    return;
    }
    renderReportPeriodPopup(picker);return;
   }
