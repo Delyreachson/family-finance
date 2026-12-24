@@ -567,21 +567,19 @@
 }
 
 
-/* HOUSE CATEGORIES delete confirmation: keep both actions on one left-aligned row on mobile. */
-@media (max-width:760px){
-  .transaction-modal .delete-confirm-content .house-category-delete-actions{
-    display:flex;
-    flex-direction:row;
-    justify-content:flex-start;
-    align-items:center;
-    flex-wrap:nowrap;
-    gap:8px;
-    width:100%;
-  }
-  .transaction-modal .delete-confirm-content .house-category-delete-actions .btn{
-    flex:0 1 auto;
-    width:auto;
-    min-width:112px;
-    white-space:nowrap;
-  }
+/* HOUSE CATEGORIES delete confirmation: use one identical action-row layout on desktop and mobile. */
+.transaction-modal .delete-confirm-content .house-category-delete-actions{
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-start;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:8px;
+  width:100%;
+}
+.transaction-modal .delete-confirm-content .house-category-delete-actions .btn{
+  flex:0 1 auto;
+  width:auto;
+  min-width:112px;
+  white-space:nowrap;
 }
