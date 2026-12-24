@@ -374,16 +374,18 @@
 }
 
 
-/* House Categories: match Category Settings surfaces, borders, and dark-mode row cards.
-   Higher specificity intentionally overrides the legacy house-category section rules. */
-#houseConstructionView .house-category-columns > .category-table-section{
+/* House Categories: match the real Category Settings DOM structure.
+   Each rendered table lives inside #houseIncomeCategories / #houseExpenseCategories,
+   so scope styles to .house-category-list > .category-table-section. */
+#houseConstructionView .house-category-list > .category-table-section{
+  box-sizing:border-box;
   min-width:0;
   overflow:hidden;
   border:1px solid var(--border-main);
   border-radius:12px;
   background:var(--surface);
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-table-heading{
+#houseConstructionView .house-category-list > .category-table-section .category-table-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -392,81 +394,160 @@
   border-bottom:1px solid var(--border-main);
   background:var(--surface-soft);
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table{
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table{
   width:100%;
   min-width:320px;
   border-collapse:collapse;
   table-layout:fixed;
   background:var(--surface);
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table th,
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table td{
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table th,
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table td{
   padding:10px 9px;
   border-bottom:1px solid var(--table-line,var(--border-main));
   text-align:left;
   vertical-align:middle;
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table thead th{
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table thead th{
   background:var(--surface-soft);
   color:var(--text-muted);
   font-size:12px;
   font-weight:700;
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table .category-table-number{
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table tbody tr:last-child td{
+  border-bottom:1px solid var(--table-line,var(--border-main));
+}
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table .category-table-number{
   width:48px;
   text-align:center;
   color:var(--text-muted);
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-settings-table .category-table-actions{
+#houseConstructionView .house-category-list > .category-table-section .category-settings-table .category-table-actions{
   width:126px;
   text-align:right;
 }
-#houseConstructionView .house-category-columns > .category-table-section .category-table-name{
+#houseConstructionView .house-category-list > .category-table-section .category-table-name{
   min-width:0;
   overflow-wrap:anywhere;
   font-weight:600;
   color:var(--text-main);
 }
+#houseConstructionView .house-category-list > .category-table-section .category-table-actions .category-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:6px;
+}
+#houseConstructionView .house-category-list > .category-table-section .category-table-actions .category-actions button{
+  min-height:34px;
+  padding:6px 9px;
+}
+#houseConstructionView .house-category-list > .category-table-section .category-table-pagination{
+  margin:0;
+  padding:10px 12px;
+  border-top:1px solid var(--border-main);
+}
+#houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-info{font-size:12px}
+#houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls{gap:5px}
+#houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls button{
+  min-width:32px;
+  min-height:32px;
+  padding:0 8px;
+  background:var(--surface);
+  color:var(--text-main);
+  border:1px solid var(--border-main);
+}
+#houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls button.active{
+  background:#176b9f;
+  color:#fff;
+  border-color:#3288bd;
+}
 @media(max-width:760px){
-  #houseConstructionView .house-category-columns > .category-table-section{
+  /* Same responsive treatment as CATEGORY SETTINGS: no nested card on mobile. */
+  #houseConstructionView .house-category-list > .category-table-section{
     border:0;
     border-radius:0;
     background:transparent;
     overflow:visible;
   }
-  #houseConstructionView .house-category-columns > .category-table-section .category-table-heading{
-    padding:10px;
-  }
-  #houseConstructionView .house-category-columns > .category-table-section .category-settings-table{
-    min-width:300px;
-  }
-  #houseConstructionView .house-category-columns > .category-table-section .category-settings-table th,
-  #houseConstructionView .house-category-columns > .category-table-section .category-settings-table td{
+  #houseConstructionView .house-category-list > .category-table-section .category-table-heading{padding:10px}
+  #houseConstructionView .house-category-list > .category-table-section .category-settings-table{min-width:300px}
+  #houseConstructionView .house-category-list > .category-table-section .category-settings-table th,
+  #houseConstructionView .house-category-list > .category-table-section .category-settings-table td{
     padding:10px 6px;
     line-height:1.55;
     border-bottom:1px solid var(--table-line,var(--border-main));
   }
-  #houseConstructionView .house-category-columns > .category-table-section .category-settings-table .category-table-actions{
-    width:116px;
-  }
-  #houseConstructionView .house-category-columns > .category-table-section .category-table-pagination{
+  #houseConstructionView .house-category-list > .category-table-section .category-settings-table .category-table-actions{width:116px}
+  #houseConstructionView .house-category-list > .category-table-section .category-table-pagination{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:8px;
+    width:100%;
+    min-width:0;
     margin-top:12px;
     padding:10px 0 0;
     border-top:1px solid var(--border-main);
+    color:var(--text-muted);
+    font-size:12px;
   }
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table,
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table tbody,
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table tbody tr,
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table tbody td{
-    background-color:var(--surface);
+  #houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-info{
+    flex:1 1 auto;
+    min-width:0;
+    color:var(--text-muted);
+    font-size:11px;
+    text-align:left;
+    white-space:nowrap;
+  }
+  #houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex:0 0 auto;
+    width:auto;
+    gap:4px;
+    flex-wrap:nowrap;
+  }
+  #houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls button{
+    min-width:34px;
+    min-height:34px;
+    padding:6px 10px;
+    border:1px solid var(--border-main);
+    border-radius:8px;
+    background:var(--surface);
+    color:var(--text-main);
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table tbody,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table tbody tr,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table tbody td{
+    background-color:var(--surface)!important;
     color:var(--text-main);
     border-color:var(--border-main);
   }
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table thead,
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table thead tr,
-  :root[data-theme="dark"] #houseConstructionView .house-category-columns > .category-table-section .category-settings-table thead th{
-    background-color:var(--surface-soft);
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-table-heading,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table thead,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table thead tr,
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-settings-table thead th{
+    background-color:var(--surface-soft)!important;
     color:var(--text-muted);
     border-color:var(--border-main);
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls button{
+    color:#e3edf9;
+    background:#1c2c40;
+    border-color:#42556e;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list > .category-table-section .category-table-pagination .pagination-controls button.active{
+    color:#fff;
+    background:#176b9f;
+    border-color:#3288bd;
   }
 }
