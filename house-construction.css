@@ -505,3 +505,63 @@
     border-color:#3288bd;
   }
 }
+
+
+/* Mobile House Categories headings: match the CATEGORY SETTINGS reference exactly. */
+@media (max-width:760px){
+  #houseConstructionView .house-category-list .category-table-income .category-table-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:48px;
+    margin:4px 0 10px;
+    padding:10px 13px;
+    border:1px solid #c9ead5;
+    border-radius:13px;
+    border-bottom:1px solid #c9ead5;
+    background:linear-gradient(115deg,#e8f8ef 0%,#f2fbf5 100%);
+  }
+  #houseConstructionView .house-category-list .category-table-expense .category-table-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:48px;
+    margin:4px 0 10px;
+    padding:10px 13px;
+    border:1px solid #f4d1cc;
+    border-radius:13px;
+    border-bottom:1px solid #f4d1cc;
+    background:linear-gradient(115deg,#fff0ee 0%,#fff7f5 100%);
+  }
+  #houseConstructionView .house-category-list .category-table-income .category-table-heading strong{
+    color:#16834a;
+  }
+  #houseConstructionView .house-category-list .category-table-expense .category-table-heading strong{
+    color:#c94f48;
+  }
+  #houseConstructionView .house-category-list .category-table-count{
+    flex:0 0 auto;
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list .category-table-income .category-table-heading{
+    background:linear-gradient(115deg,#173b2a 0%,#1b3027 100%);
+    border-color:#315d43;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list .category-table-expense .category-table-heading{
+    background:linear-gradient(115deg,#482725 0%,#382523 100%);
+    border-color:#75433e;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list .category-table-income .category-table-heading strong{
+    color:#8fdbad;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list .category-table-expense .category-table-heading strong{
+    color:#f0a29a;
+  }
+  :root[data-theme="dark"] #houseConstructionView .house-category-list .category-table-count{
+    color:var(--text-muted);
+  }
+}
