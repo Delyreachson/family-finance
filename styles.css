@@ -18325,3 +18325,37 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     touch-action: manipulation;
   }
 }
+
+
+/* Transactions NEW RECORD follows the complete HOUSE CONSTRUCTION NEW RECORD
+   panel and form layout while retaining the transaction-specific fields. */
+#transactionsView .transaction-entry-panel{
+  box-sizing:border-box;
+  padding:22px;
+  border:1px solid var(--border-main);
+  border-radius:16px;
+  background:var(--surface);
+  box-shadow:var(--shadow-soft);
+}
+#transactionsView .transaction-entry-panel .panel-head{margin-bottom:10px}
+#transactionsView .transaction-entry-panel #transactionForm{
+  margin-top:18px;
+  gap:14px;
+  align-items:end;
+}
+#transactionsView .transaction-form-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:2px;
+}
+@media(max-width:760px){
+  #transactionsView .transaction-entry-panel{
+    padding:16px;
+    border-radius:14px;
+  }
+  #transactionsView .transaction-entry-panel #transactionForm{
+    grid-template-columns:1fr;
+  }
+}
