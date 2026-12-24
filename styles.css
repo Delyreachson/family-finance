@@ -18299,12 +18299,40 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     grid-template-columns: minmax(0, 1fr) calc((100% - 10px) / 2);
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 760px) {
+  /* On phones, keep the year control beside the ANNUAL OVERVIEW eyebrow.
+     The title and its description remain full-width rows underneath. */
   #summaryView > .annual-panel > .panel-head {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 132px;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  #summaryView > .annual-panel > .panel-head > div:first-child {
+    display: contents;
+  }
+  #summaryView > .annual-panel > .panel-head > div:first-child > .eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  #summaryView > .annual-panel > .panel-head > div:first-child > h3 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  #summaryView > .annual-panel > .panel-head > div:first-child > .annual-overview-description {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
   #summaryView .annual-year-filter {
-    grid-column: 1;
+    grid-column: 2;
+    grid-row: 1;
+    width: 132px;
+    max-width: 132px;
+  }
+  #summaryView .annual-year-filter .report-period-picker,
+  #summaryView .annual-year-filter .report-period-trigger {
+    width: 100%;
   }
 }
 
