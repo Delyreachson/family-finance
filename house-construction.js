@@ -17,11 +17,13 @@ function syncCategoryOptions(){
  if(list.some(item=>item.name===current))byId('houseCategory').value=current;
 }
 function renderCategories(){
- const render=(type,target)=>{
+ const render=(type,target,title)=>{
   const list=categories.filter(item=>item.transaction_type===type);
-  byId(target).innerHTML=list.length?list.map(item=>'<div class="house-category-item"><span>'+esc(item.name)+'</span><div class="house-row-actions"><button type="button" class="btn btn-light btn-small" data-house-category-edit="'+esc(item.id)+'">កែ</button><button type="button" class="btn btn-danger btn-small" data-house-category-delete="'+esc(item.id)+'">លុប</button></div></div>').join():'<p class="muted">មិនទាន់មានប្រភេទ</p>';
+  byId(target).innerHTML='<div class="table-wrap house-category-table-wrap"><table class="house-category-table"><thead><tr><th class="house-category-number">ល.រ</th><th>ឈ្មោះប្រភេទ</th><th class="house-category-actions-heading">សកម្មភាព</th></tr></thead><tbody>'+
+   (list.length?list.map((item,index)=>'<tr><td class="house-category-number" data-label="ល.រ">'+(index+1)+'</td><td class="house-category-name" data-label="ឈ្មោះប្រភេទ">'+esc(item.name)+'</td><td class="house-category-actions-cell" data-label="សកម្មភាព"><div class="house-row-actions"><button type="button" class="btn btn-light btn-small" data-house-category-edit="'+esc(item.id)+'">កែ</button><button type="button" class="btn btn-danger btn-small" data-house-category-delete="'+esc(item.id)+'">លុប</button></div></td></tr>').join(''):'<tr><td colspan="3" class="empty">មិនទាន់មានប្រភេទ'+(type==='income'?'ចំណូល':'ចំណាយ')+'</td></tr>')+
+   '</tbody></table></div>';
  };
- render('income','houseIncomeCategories');render('expense','houseExpenseCategories');syncCategoryOptions();
+ render('income','houseIncomeCategories','ប្រភេទចំណូល');render('expense','houseExpenseCategories','ប្រភេទចំណាយ');syncCategoryOptions();
 }
 function filteredTransactions(){return selectedDate?transactions.filter(item=>item.transaction_date===selectedDate):transactions}
 function renderSummary(){
