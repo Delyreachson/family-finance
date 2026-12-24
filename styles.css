@@ -18340,3 +18340,15 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     touch-action: manipulation;
   }
 }
+
+
+/* Prevent repeated taps on the Annual Overview year selector from triggering
+   double-tap page zoom on touch devices; pinch-to-zoom remains available. */
+@media (hover: none) and (pointer: coarse) {
+  #summaryView .annual-year-filter .report-period-picker,
+  #summaryView .annual-year-filter .report-period-picker .report-period-trigger,
+  #summaryView .annual-year-filter .report-period-picker .report-period-popup button,
+  #summaryView .annual-year-filter .report-period-picker [data-picker-clear] {
+    touch-action: manipulation;
+  }
+}
