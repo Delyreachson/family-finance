@@ -141,11 +141,88 @@ byId('houseTransactionForm').addEventListener('submit',async event=>{
  }catch(error){notify('មិនអាចរក្សាទុកបានទេ៖ '+error.message,true)}finally{button.disabled=false}
 });
 byId('houseCancelEdit').addEventListener('click',resetForm);
-byId('houseTransactionRows').addEventListener('click',async event=>{
- const edit=event.target.closest('[data-house-edit]'),duplicate=event.target.closest('[data-house-duplicate]'),remove=event.target.closest('[data-house-delete]');
- if(edit){const item=transactions.find(row=>row.id===edit.dataset.houseEdit);if(!item)return;editingId=item.id;byId('houseTransactionType').value=item.transaction_type;syncCategoryOptions();byId('houseAmount').value=item.amount;byId('houseCategory').value=item.category;byId('houseDate').value=item.transaction_date;byId('houseDescription').value=item.description||'';byId('houseFormHeading').textContent='កែប្រែប្រតិបត្តិការសាងសង់ផ្ទះ';byId('houseSubmitTransaction').textContent='រក្សាទុកការកែប្រែ';byId('houseCancelEdit').classList.remove('hidden');byId('houseTransactionForm').scrollIntoView({behavior:'smooth',block:'start'});return}
- if(duplicate){const item=transactions.find(row=>row.id===duplicate.dataset.houseDuplicate);if(!item)return;editingId=null;byId('houseTransactionType').value=item.transaction_type;syncCategoryOptions();byId('houseAmount').value=item.amount;byId('houseCategory').value=item.category;byId('houseDate').value=localToday();byId('houseDescription').value=item.description||'';byId('houseFormHeading').textContent='ចម្លងប្រតិបត្តិការសាងសង់ផ្ទះ';byId('houseSubmitTransaction').textContent='រក្សាទុកប្រតិបត្តិការថ្មី';byId('houseCancelEdit').classList.remove('hidden');notify('បានចម្លងព័ត៌មានរួចរាល់។ សូមពិនិត្យព័ត៌មាន មុនចុចរក្សាទុក។');byId('houseTransactionForm').scrollIntoView({behavior:'smooth',block:'start'});return}
- if(remove){const item=transactions.find(row=>row.id===remove.dataset.houseDelete);if(!item||!window.confirm('តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការនេះមែនទេ?'))return;remove.disabled=true;try{const {error}=await db.from('house_construction_transactions').delete().eq('id',item.id);if(error)throw error;notify('បានលុបប្រតិបត្តិការដោយជោគជ័យ។');await load()}catch(error){notify('មិនអាចលុបបានទេ៖ '+error.message,true);remove.disabled=false}}
+function houseActionCategoryOptions(type,selected){
+ const options=categories.filter(item=>item.transaction_type===type);
+ return '<option value="">ជ្រើសរើសប្រភេទ</option>'+options.map(item=>'<option value="'+esc(item.name)+'"'+(item.name===selected?' selected':'')+'>'+esc(item.name)+'</option>').join('');
+}
+function openHouseTransactionEditor(item,mode){
+ const isEdit=mode==='edit',isMobile=window.matchMedia('(max-width: 760px)').matches;
+ const initialType=item?.transaction_type||'expense';
+ const initialCategory=item?.category||'';
+ const initialDate=isEdit?(item.transaction_date||localToday()):localToday();
+ const modal=openCategoryModal(isEdit?'កែប្រែប្រតិបត្តិការ':'ចម្លងប្រតិបត្តិការ',
+  '<form id="houseTransactionActionForm" class="form-grid">'+
+   '<label>ប្រភេទប្រតិបត្តិការ<select id="houseActionType" required><option value="income"'+(initialType==='income'?' selected':'')+'>ចំណូល</option><option value="expense"'+(initialType==='expense'?' selected':'')+'>ចំណាយ</option></select></label>'+
+   '<label>ចំនួនទឹកប្រាក់ (KHR)<input id="houseActionAmount" type="number" min="1" step="1" required value="'+esc(item?.amount??'')+'"></label>'+
+   '<label class="full">ប្រភេទ<select id="houseActionCategory" required></select></label>'+
+   '<label class="full">កាលបរិច្ឆេទ<input id="houseActionDate" type="date" required value="'+esc(initialDate)+'"></label>'+
+   '<label class="full">ព័ត៌មាន / កំណត់ចំណាំ<input id="houseActionDescription" type="text" maxlength="200" value="'+esc(item?.description||'')+'" placeholder="ព័ត៌មានលម្អិត (មិនចាំបាច់)"></label>'+
+   '<div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-action-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">'+(isEdit?'រក្សាទុកការកែប្រែ':'រក្សាទុកប្រតិបត្តិការថ្មី')+'</button></div>'+
+   '<p id="houseTransactionActionMessage" class="message full" role="status" aria-live="polite"></p>'+
+  '</form>',{focusDialog:isMobile});
+ modal.style.top='';modal.style.left='';modal.style.right='';modal.style.bottom='';modal.style.width='';modal.style.maxHeight='';modal.style.margin='';modal.dataset.fixedTop='';
+ if(typeof syncTransactionModalViewport==='function')syncTransactionModalViewport();
+ const form=modal.querySelector('#houseTransactionActionForm');
+ const typeSelect=form.querySelector('#houseActionType');
+ const categorySelect=form.querySelector('#houseActionCategory');
+ const message=form.querySelector('#houseTransactionActionMessage');
+ const syncOptions=()=>{const selected=categorySelect.value||initialCategory;categorySelect.innerHTML=houseActionCategoryOptions(typeSelect.value,selected);};
+ categorySelect.innerHTML=houseActionCategoryOptions(initialType,initialCategory);
+ typeSelect.addEventListener('change',()=>{categorySelect.innerHTML=houseActionCategoryOptions(typeSelect.value,'');});
+ modal.querySelector('[data-house-action-cancel]').addEventListener('click',()=>modal.close());
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const payload={
+   transaction_type:typeSelect.value,
+   amount:Number(form.querySelector('#houseActionAmount').value),
+   currency:'KHR',
+   category:categorySelect.value,
+   description:form.querySelector('#houseActionDescription').value.trim()||null,
+   transaction_date:form.querySelector('#houseActionDate').value
+  };
+  if(!payload.category||!Number.isFinite(payload.amount)||payload.amount<=0||!payload.transaction_date){
+   message.textContent='សូមបំពេញព័ត៌មាន និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។';message.classList.add('error');return;
+  }
+  const submit=form.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='កំពុងរក្សាទុក...';
+  try{
+   const query=isEdit
+    ?db.from('house_construction_transactions').update(payload).eq('id',item.id)
+    :db.from('house_construction_transactions').insert(payload);
+   const {error}=await query;if(error)throw error;
+   modal.close();notify(isEdit?'បានកែប្រែប្រតិបត្តិការដោយជោគជ័យ។':'បានចម្លង និងរក្សាទុកប្រតិបត្តិការថ្មីដោយជោគជ័យ។');
+   currentPage=1;await load();
+  }catch(error){
+   message.textContent='មិនអាចរក្សាទុកបានទេ៖ '+error.message;message.classList.add('error');submit.disabled=false;submit.textContent=isEdit?'រក្សាទុកការកែប្រែ':'រក្សាទុកប្រតិបត្តិការថ្មី';
+  }
+ });
+ if(!isMobile)form.querySelector('#houseActionAmount').focus({preventScroll:true});
+}
+function openHouseTransactionDelete(item,triggerButton){
+ const modal=openCategoryModal('បញ្ជាក់ការលុបប្រតិបត្តិការ',
+  '<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការនេះមែនទេ?</p><p class="muted">ប្រភេទ៖ '+esc(item.category)+' · ចំនួន៖ '+formatMoney(item.amount)+' · កាលបរិច្ឆេទ៖ '+esc(item.transaction_date||'')+'</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-house-delete-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-house-delete-confirm>បញ្ជាក់លុប</button></div><p id="houseTransactionDeleteMessage" class="message" role="status" aria-live="polite"></p></div>',
+  {focusDialog:window.matchMedia('(max-width: 760px)').matches});
+ modal.style.top='';modal.style.left='';modal.style.right='';modal.style.bottom='';modal.style.width='';modal.style.maxHeight='';modal.style.margin='';modal.dataset.fixedTop='';
+ if(typeof syncTransactionModalViewport==='function')syncTransactionModalViewport();
+ modal.querySelector('[data-house-delete-cancel]').addEventListener('click',()=>modal.close());
+ modal.querySelector('[data-house-delete-confirm]').addEventListener('click',async event=>{
+  const button=event.currentTarget,message=modal.querySelector('#houseTransactionDeleteMessage');
+  button.disabled=true;button.textContent='កំពុងលុប...';if(triggerButton)triggerButton.disabled=true;
+  try{
+   const {error}=await db.from('house_construction_transactions').delete().eq('id',item.id);if(error)throw error;
+   modal.close();notify('បានលុបប្រតិបត្តិការដោយជោគជ័យ។');await load();
+  }catch(error){
+   message.textContent='មិនអាចលុបបានទេ៖ '+error.message;message.classList.add('error');
+   button.disabled=false;button.textContent='បញ្ជាក់លុប';if(triggerButton)triggerButton.disabled=false;
+  }
+ });
+}
+byId('houseTransactionRows').addEventListener('click',event=>{
+ const edit=event.target.closest('[data-house-edit]');
+ const duplicate=event.target.closest('[data-house-duplicate]');
+ const remove=event.target.closest('[data-house-delete]');
+ if(edit){const item=transactions.find(row=>row.id===edit.dataset.houseEdit);if(item)openHouseTransactionEditor(item,'edit');return}
+ if(duplicate){const item=transactions.find(row=>row.id===duplicate.dataset.houseDuplicate);if(item)openHouseTransactionEditor(item,'duplicate');return}
+ if(remove){const item=transactions.find(row=>row.id===remove.dataset.houseDelete);if(item)openHouseTransactionDelete(item,remove)}
 });
 function openHouseCategoryAdd(){
  const modal=openCategoryModal('បន្ថែមប្រភេទថ្មី','<form id="houseCategoryAddForm" class="form-grid"><label class="full">ប្រភេទ<select id="houseNewCategoryType" required><option value="income">ប្រភេទចំណូល</option><option value="expense" selected>ប្រភេទចំណាយ</option></select></label><label class="full">ឈ្មោះប្រភេទ<input id="houseNewCategoryName" type="text" maxlength="80" required placeholder="បញ្ចូលឈ្មោះប្រភេទថ្មី"></label><div class="full delete-confirm-actions"><button type="button" class="btn btn-light" data-house-category-cancel>បោះបង់</button><button type="submit" class="btn btn-primary">＋ រក្សាទុកប្រភេទ</button></div></form>');
