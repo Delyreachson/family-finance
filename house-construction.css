@@ -2097,3 +2097,12 @@
     white-space: normal;
   }
 }
+
+
+/* HOUSE CATEGORIES warning popup: align the single confirmation button to the right on desktop and mobile. */
+.transaction-modal .delete-confirm-content .house-category-warning-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  width:100%;
+}
