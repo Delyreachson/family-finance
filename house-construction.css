@@ -2233,3 +2233,22 @@
     font-size:16px;
   }
 }
+
+
+/* TRANSACTION HISTORY desktop: force semantic colors on the numeric amount column. */
+@media (min-width: 761px) {
+  #appPanel #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ចំនួន"].amount-in {
+    color: #159574 !important;
+    font-weight: 700 !important;
+  }
+  #appPanel #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ចំនួន"].amount-out {
+    color: #df6a61 !important;
+    font-weight: 700 !important;
+  }
+  :root[data-theme="dark"] #appPanel #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ចំនួន"].amount-in {
+    color: #6ee7b7 !important;
+  }
+  :root[data-theme="dark"] #appPanel #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ចំនួន"].amount-out {
+    color: #ffad91 !important;
+  }
+}
