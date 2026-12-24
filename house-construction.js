@@ -89,12 +89,12 @@ function renderTransactions(){
  byId('houseTransactionRows').innerHTML=visible.length?visible.map((item,index)=>{
   const income=item.transaction_type==='income',time=timeFor(item);
   return '<tr><td class="transaction-number" data-label="ល.រ">'+(start+index+1)+'</td>'+
-   '<td class="transaction-date-time" data-label="កាលបរិច្ឆេទ"><span class="transaction-date-time">'+esc(item.transaction_date)+(time?'<span class="muted transaction-time">'+esc(time)+'</span>':'')+'</span></td>'+
+   '<td class="transaction-date-time" data-label="កាលបរិច្ឆេទ">'+esc(item.transaction_date)+(time?'<span class="muted transaction-time">'+esc(time)+'</span>':'')+'</td>'+
    '<td data-label="ព័ត៌មាន"><strong>'+esc(item.category)+'</strong></td>'+
    '<td class="'+(income?'amount-in':'amount-out')+'" data-label="ប្រភេទ">'+(income?'ចំណូល':'ចំណាយ')+'</td>'+
    '<td class="'+(income?'amount-in':'amount-out')+'" data-label="ចំនួន">'+(income?'+':'−')+formatMoney(item.amount)+'</td>'+
    '<td data-label="កំណត់ចំណាំ">'+esc(item.description||'—')+'</td>'+
-   '<td data-label="សកម្មភាព"><div class="house-row-actions transaction-row-actions">'+
+   '<td data-label="សកម្មភាព"><div class="transaction-row-actions">'+
     '<button type="button" class="edit" data-house-edit="'+esc(item.id)+'" aria-label="កែប្រែប្រតិបត្តិការ" title="កែប្រែ">✎ កែ</button>'+
     '<button type="button" class="duplicate" data-house-duplicate="'+esc(item.id)+'" aria-label="ចម្លងប្រតិបត្តិការ" title="ចម្លងប្រតិបត្តិការ">⧉ ចម្លង</button>'+
     '<button type="button" class="delete" data-house-delete="'+esc(item.id)+'" aria-label="លុបប្រតិបត្តិការ" title="លុប"><svg class="delete-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg> លុប</button>'+
