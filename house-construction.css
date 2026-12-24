@@ -2023,3 +2023,49 @@
     text-align:center!important;
   }
 }
+
+
+/* HOUSE CONSTRUCTION desktop history: use the same table width model and
+   column proportions as the working RECENT ACTIVITY reference. */
+@media (min-width: 761px) {
+  #houseConstructionView .house-construction-history .table-wrap {
+    overflow-x: auto !important;
+    overflow-y: hidden;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table {
+    width: 100% !important;
+    min-width: 1040px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(1),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(1) { width: 5%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(2),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(2) { width: 14%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(3),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(3) { width: 15%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(4),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(4) { width: 10%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(5),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(5) { width: 15%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(6),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(6) { width: 17%; }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table th:nth-child(7),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table td:nth-child(7) { width: 24%; }
+
+  /* Keep the TD as a native table cell; center its date and time content. */
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td.transaction-date-time {
+    display: table-cell !important;
+    vertical-align: middle;
+    text-align: center !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td.transaction-date-time .transaction-time {
+    display: block;
+    width: auto;
+    margin: 2px auto 0;
+    text-align: center !important;
+    white-space: nowrap;
+  }
+}
