@@ -28,7 +28,7 @@ function renderCategories(){
 function filteredTransactions(){return selectedDate?transactions.filter(item=>item.transaction_date===selectedDate):transactions}
 function populateHouseReportPeriodOptions(){
  const monthSelect=byId('houseReportMonthFilter'),yearSelect=byId('houseReportYearFilter');
- const years=new Set([String(new Date().getFullYear()),...transactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>/^\\d{4}$/.test(year)),selectedReportYear]);
+ const years=new Set([String(new Date().getFullYear()),...transactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>/^\d{4}$/.test(year)),selectedReportYear]);
  const options=[...years].sort((a,b)=>Number(b)-Number(a));
  monthSelect.innerHTML=options.flatMap(year=>Array.from({length:12},(_,index)=>'<option value="'+year+'-'+String(index+1).padStart(2,'0')+'">'+monthNames[index]+' '+year+'</option>')).join('');
  yearSelect.innerHTML=options.map(year=>'<option value="'+year+'">'+year.replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+'</option>').join('');
