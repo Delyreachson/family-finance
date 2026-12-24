@@ -694,5 +694,6 @@
   #dashboardView .dashboard-report-period .report-period-clear{flex-basis:22px;width:22px}
   #dashboardView .dashboard-report-period .report-period-popup{width:100%!important;max-width:calc(100vw - 32px);max-height:min(65vh,420px);overflow-y:auto}
   #dashboardView .month-tools-section{padding:16px;border-radius:14px}
+  #dashboardView .month-tools-section .dashboard-report-period .dashboard-report-period-fields{margin:0!important}
   #dashboardView .month-tools-section>.monthly-stats{margin-top:12px!important}
 }
