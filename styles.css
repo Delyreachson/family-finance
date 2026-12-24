@@ -18418,3 +18418,17 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     background: var(--page-glow, #d9edff) !important;
   }
 }
+
+
+/* Annual Overview: slightly enlarge the four summary-card labels and values on mobile only. */
+@media (max-width: 760px) {
+  #summaryView > .annual-panel > .annual-stats > .stat > span {
+    font-size: 15px !important;
+    line-height: 1.55;
+  }
+  #summaryView > .annual-panel > .annual-stats > .stat > strong {
+    font-size: clamp(20px, 5vw, 25px) !important;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
