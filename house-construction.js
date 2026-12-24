@@ -6,7 +6,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&
 const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const formatMoney=value=>new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(value)||0)+' ៛';
 const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
-let transactions=[],categories=[],editingId=null,currentPage=1,selectedDate='',calendarMonth=localToday().slice(0,7),loadedAt=0,loading=null;
+let transactions=[],categories=[],editingId=null,currentPage=1,selectedDate='',calendarMonth=localToday().slice(0,7),selectedReportMonth=localToday().slice(0,7),selectedReportYear=localToday().slice(0,4),loadedAt=0,loading=null;
 const pageSize=()=>window.matchMedia('(max-width: 760px)').matches?5:10;
 const notify=(message,isError=false)=>{if(typeof showToast==='function')showToast(message,isError);else window.alert(message)};
 const setMsg=(id,message,error=false)=>{const node=byId(id);if(node){node.textContent=message;node.classList.toggle('error',error)}};
@@ -26,13 +26,26 @@ function renderCategories(){
  render('income','houseIncomeCategories','ប្រភេទចំណូល');render('expense','houseExpenseCategories','ប្រភេទចំណាយ');syncCategoryOptions();
 }
 function filteredTransactions(){return selectedDate?transactions.filter(item=>item.transaction_date===selectedDate):transactions}
+function populateHouseReportPeriodOptions(){
+ const monthSelect=byId('houseReportMonthFilter'),yearSelect=byId('houseReportYearFilter');
+ const years=new Set([String(new Date().getFullYear()),...transactions.map(item=>(item.transaction_date||'').slice(0,4)).filter(year=>/^\\d{4}$/.test(year)),selectedReportYear]);
+ const options=[...years].sort((a,b)=>Number(b)-Number(a));
+ monthSelect.innerHTML=options.flatMap(year=>Array.from({length:12},(_,index)=>'<option value="'+year+'-'+String(index+1).padStart(2,'0')+'">'+monthNames[index]+' '+year+'</option>')).join('');
+ yearSelect.innerHTML=options.map(year=>'<option value="'+year+'">'+year.replace(/[0-9]/g,d=>'០១២៣៤៥៦៧៨៩'[Number(d)])+'</option>').join('');
+ if(![...monthSelect.options].some(option=>option.value===selectedReportMonth))selectedReportMonth=localToday().slice(0,7);
+ if(!years.has(selectedReportYear))selectedReportYear=selectedReportMonth.slice(0,4);
+ monthSelect.value=selectedReportMonth;yearSelect.value=selectedReportYear;
+ monthSelect.dispatchEvent(new Event('change',{bubbles:true}));
+ yearSelect.dispatchEvent(new Event('change',{bubbles:true}));
+}
 function renderSummary(){
- const income=transactions.filter(item=>item.transaction_type==='income').reduce((sum,item)=>sum+Number(item.amount||0),0);
- const expense=transactions.filter(item=>item.transaction_type==='expense').reduce((sum,item)=>sum+Number(item.amount||0),0);
+ const reportRows=transactions.filter(item=>(item.transaction_date||'').startsWith(selectedReportMonth));
+ const income=reportRows.filter(item=>item.transaction_type==='income').reduce((sum,item)=>sum+Number(item.amount||0),0);
+ const expense=reportRows.filter(item=>item.transaction_type==='expense').reduce((sum,item)=>sum+Number(item.amount||0),0);
  byId('houseTotalIncome').textContent=formatMoney(income);
  byId('houseTotalExpense').textContent=formatMoney(expense);
  byId('houseBalance').textContent=formatMoney(income-expense);
- byId('houseTransactionCount').textContent=transactions.length.toLocaleString('km-KH')+' ប្រតិបត្តិការ';
+ byId('houseTransactionCount').textContent=reportRows.length.toLocaleString('km-KH')+' ប្រតិបត្តិការ';
  const visible=filteredTransactions(),sumIn=visible.filter(item=>item.transaction_type==='income').reduce((s,item)=>s+Number(item.amount||0),0),sumOut=visible.filter(item=>item.transaction_type==='expense').reduce((s,item)=>s+Number(item.amount||0),0);
  byId('houseFilteredSummary').innerHTML='<article class="search-total income"><span>ចំណូល</span><strong>'+formatMoney(sumIn)+'</strong></article><article class="search-total expense"><span>ចំណាយ</span><strong>'+formatMoney(sumOut)+'</strong></article><article class="search-total balance"><span>នៅសល់</span><strong>'+formatMoney(sumIn-sumOut)+'</strong></article><article class="search-total count"><span>ចំនួន</span><strong>'+visible.length.toLocaleString('km-KH')+'</strong></article>';
 }
@@ -62,7 +75,7 @@ async function load(){
     db.from('house_construction_categories').select('id,transaction_type,name,created_at').order('name',{ascending:true})
    ]);
    if(tx.error)throw tx.error;if(cat.error)throw cat.error;
-   transactions=tx.data||[];categories=cat.data||[];loadedAt=Date.now();renderCategories();render();
+   transactions=tx.data||[];categories=cat.data||[];loadedAt=Date.now();populateHouseReportPeriodOptions();renderCategories();render();
   }catch(error){setMsg('houseTransactionMessage','មិនអាចផ្ទុកទិន្នន័យសាងសង់ផ្ទះបានទេ៖ '+error.message,true);console.error('House construction load failed:',error)}
  })();
  try{await loading}finally{loading=null}
@@ -71,6 +84,8 @@ function resetForm(){
  editingId=null;byId('houseTransactionForm').reset();byId('houseTransactionType').value='expense';byId('houseDate').value=localToday();byId('houseFormHeading').textContent='បញ្ចូលប្រតិបត្តិការសាងសង់ផ្ទះ';byId('houseSubmitTransaction').textContent='រក្សាទុកប្រតិបត្តិការ';byId('houseCancelEdit').classList.add('hidden');syncCategoryOptions();
 }
 byId('houseDate').value=localToday();
+byId('houseReportMonthFilter').addEventListener('change',()=>{selectedReportMonth=byId('houseReportMonthFilter').value;if(selectedReportMonth)selectedReportYear=selectedReportMonth.slice(0,4);if(byId('houseReportYearFilter').value!==selectedReportYear)byId('houseReportYearFilter').value=selectedReportYear;renderSummary()});
+byId('houseReportYearFilter').addEventListener('change',()=>{selectedReportYear=byId('houseReportYearFilter').value;const month=selectedReportMonth.slice(5,7)||localToday().slice(5,7);selectedReportMonth=selectedReportYear+'-'+month;if([...byId('houseReportMonthFilter').options].some(option=>option.value===selectedReportMonth))byId('houseReportMonthFilter').value=selectedReportMonth;byId('houseReportMonthFilter').dispatchEvent(new Event('change',{bubbles:true}));renderSummary()});
 byId('houseTransactionType').addEventListener('change',syncCategoryOptions);
 byId('houseTransactionForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!db)return;
