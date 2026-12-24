@@ -2106,3 +2106,13 @@
   align-items:center;
   width:100%;
 }
+
+
+/* NEW RECORD: prevent iOS Safari from auto-zooming when mobile form fields receive focus.
+   Keep this scoped to the House Construction entry form; desktop and other views stay unchanged. */
+@media(max-width:760px){
+  #houseConstructionView .house-construction-entry .form-grid input,
+  #houseConstructionView .house-construction-entry .form-grid select{
+    font-size:16px !important;
+  }
+}
