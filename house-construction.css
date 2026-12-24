@@ -2193,3 +2193,30 @@
     font-size:16px !important;
   }
 }
+
+ 
+/* TRANSACTION HISTORY: enlarge summary labels and figures on desktop and mobile. */
+#houseConstructionView .house-construction-history #houseFilteredSummary > .search-total > span{
+  font-size:15px;
+  line-height:1.45;
+}
+#houseConstructionView .house-construction-history #houseFilteredSummary > .search-total > strong{
+  font-size:22px;
+  line-height:1.35;
+  font-weight:700;
+}
+#houseConstructionView .house-construction-history #houseFilteredSummary > .search-total.count > strong{
+  font-size:19px;
+}
+@media(max-width:760px){
+  #houseConstructionView .house-construction-history #houseFilteredSummary > .search-total > span{
+    font-size:14px;
+  }
+  #houseConstructionView .house-construction-history #houseFilteredSummary > .search-total > strong{
+    font-size:18px;
+    line-height:1.35;
+  }
+  #houseConstructionView .house-construction-history #houseFilteredSummary > .search-total.count > strong{
+    font-size:16px;
+  }
+}
