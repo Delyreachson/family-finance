@@ -309,9 +309,8 @@
           <nav id="houseTransactionPagination" class="transaction-pagination" aria-label="ទំព័រតារាងប្រតិបត្តិការសាងសង់ផ្ទះ"></nav>
         </section>
         <section class="panel house-category-manager">
-          <div class="panel-head"><div><div class="eyebrow">HOUSE CATEGORIES</div><h3>ប្រភេទចំណូល និងចំណាយ</h3><p class="muted">បញ្ជីប្រភេទទាំងនេះប្រើសម្រាប់សាងសង់ផ្ទះតែប៉ុណ្ណោះ។</p></div></div>
-          <form id="houseCategoryForm" class="house-category-form"><label>ប្រភេទ<select id="houseNewCategoryType"><option value="expense">ប្រភេទចំណាយ</option><option value="income">ប្រភេទចំណូល</option></select></label><label>ឈ្មោះប្រភេទ<input id="houseNewCategoryName" type="text" maxlength="80" required placeholder="បញ្ចូលឈ្មោះប្រភេទ"></label><button class="btn btn-primary" type="submit">＋ បន្ថែមប្រភេទ</button></form>
-          <div class="house-category-columns"><section><h4>ប្រភេទចំណូល</h4><div id="houseIncomeCategories" class="house-category-list"><p class="muted">មិនទាន់មានប្រភេទ</p></div></section><section><h4>ប្រភេទចំណាយ</h4><div id="houseExpenseCategories" class="house-category-list"><p class="muted">មិនទាន់មានប្រភេទ</p></div></section></div>
+          <div class="panel-head"><div><div class="eyebrow">HOUSE CATEGORIES</div><h3 id="houseCategoryManagerTitle">បញ្ជីប្រភេទចំណូល និងចំណាយ</h3><p class="muted">បញ្ជីប្រភេទទាំងនេះប្រើសម្រាប់សាងសង់ផ្ទះតែប៉ុណ្ណោះ។</p></div><button id="houseAddCategoryBtn" class="btn btn-primary" type="button">＋ បន្ថែមប្រភេទ</button></div>
+          <div id="houseCategoryColumns" class="house-category-columns"><div id="houseIncomeCategories" class="house-category-list"><span class="muted">កំពុងផ្ទុក...</span></div><div id="houseExpenseCategories" class="house-category-list"><span class="muted">កំពុងផ្ទុក...</span></div></div>
           <p id="houseCategoryMessage" class="message" role="status" aria-live="polite"></p>
         </section>
       </section>
