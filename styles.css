@@ -18409,3 +18409,12 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     height: 22px !important;
   }
 }
+
+
+/* Mobile safe-area and page canvas should share one background color. */
+@media (max-width: 760px) {
+  html,
+  body {
+    background: var(--page-glow, #d9edff) !important;
+  }
+}
