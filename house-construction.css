@@ -2025,6 +2025,13 @@
 }
 
 
+/* TRANSACTION HISTORY mobile: add breathing room between the four summary cards and the table card. */
+@media (max-width: 760px) {
+  #houseConstructionView .house-construction-history .table-wrap {
+    margin-top: 26px !important;
+  }
+}
+
 /* HOUSE CONSTRUCTION desktop history: fit all columns in the available width.
    Keep date/time centered; never require horizontal scrolling. */
 @media (min-width: 761px) {
