@@ -18,7 +18,7 @@
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
   <link rel="stylesheet" href="styles.css?v=transaction-new-record-house-template-20261224">
-  <link rel="stylesheet" href="house-construction.css?v=house-transaction-history-exact-recent-activity-20261224">
+  <link rel="stylesheet" href="house-construction.css?v=house-transaction-history-popups-summary-20261224">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -278,7 +278,7 @@
           <div class="stats house-construction-stats">
             <article class="stat income"><span>ចំណូលសរុប</span><strong id="houseTotalIncome">0 ៛</strong></article>
             <article class="stat expense"><span>ចំណាយសរុប</span><strong id="houseTotalExpense">0 ៛</strong></article>
-            <article class="stat balance"><span>ប្រាក់នៅសល់</span><strong id="houseBalance">0 ៛</strong></article>
+            <article class="stat balance"><span>ទឹកប្រាក់នៅសល់</span><strong id="houseBalance">0 ៛</strong></article>
             <article class="stat count"><span>ចំនួនប្រតិបត្តិការ</span><strong id="houseTransactionCount">0 ប្រតិបត្តិការ</strong></article>
           </div>
         </section>
@@ -584,7 +584,7 @@
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
   </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
-<script defer src="house-construction.js?v=house-transaction-history-exact-recent-activity-20261224"></script>
+<script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
