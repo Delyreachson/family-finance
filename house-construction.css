@@ -1082,3 +1082,137 @@
     margin: 0 !important;
   }
 }
+
+
+/* HOUSE CONSTRUCTION TRANSACTION HISTORY: mirror the complete RECENT ACTIVITY
+   table geometry, date/time treatment, pagination and responsive row cards. */
+#houseConstructionView .house-construction-history .house-transaction-filters{margin-top:16px}
+#houseConstructionView .house-construction-history .table-wrap{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:hidden;
+  overflow-y:visible;
+  border:1px solid var(--border-main);
+  border-radius:12px;
+  background:var(--surface);
+}
+#houseConstructionView .house-transaction-table{
+  display:table;
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:12px;
+}
+#houseConstructionView .house-transaction-table th,
+#houseConstructionView .house-transaction-table td{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+  padding:8px 5px;
+  font-size:12px;
+  line-height:1.45;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  vertical-align:middle;
+  border-bottom:1px solid var(--border-main);
+  text-align:center!important;
+}
+#houseConstructionView .house-transaction-table th{background:var(--surface-soft);color:var(--text-muted);font-weight:700}
+#houseConstructionView .house-transaction-table th:nth-child(1),
+#houseConstructionView .house-transaction-table td:nth-child(1){width:6%}
+#houseConstructionView .house-transaction-table th:nth-child(2),
+#houseConstructionView .house-transaction-table td:nth-child(2){width:15%}
+#houseConstructionView .house-transaction-table th:nth-child(3),
+#houseConstructionView .house-transaction-table td:nth-child(3){width:14%}
+#houseConstructionView .house-transaction-table th:nth-child(4),
+#houseConstructionView .house-transaction-table td:nth-child(4){width:9%}
+#houseConstructionView .house-transaction-table th:nth-child(5),
+#houseConstructionView .house-transaction-table td:nth-child(5){width:14%}
+#houseConstructionView .house-transaction-table th:nth-child(6),
+#houseConstructionView .house-transaction-table td:nth-child(6){width:20%}
+#houseConstructionView .house-transaction-table th:nth-child(7),
+#houseConstructionView .house-transaction-table td:nth-child(7){width:22%}
+#houseConstructionView .house-transaction-table tbody tr:last-child td{border-bottom:0}
+#houseConstructionView .house-transaction-table tbody tr:hover{background:var(--surface-hover,rgba(22,142,122,.045))}
+#houseConstructionView .house-transaction-table td .transaction-date-time{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center}
+#houseConstructionView .house-transaction-table td .transaction-time{display:block;margin:0;font-size:11px;text-align:center}
+#houseConstructionView .house-transaction-table td:nth-child(3) strong{display:block;color:var(--text-main);font-size:13px;font-weight:700;line-height:1.45}
+#houseConstructionView .house-transaction-table td.amount-in{color:#159574;font-weight:700}
+#houseConstructionView .house-transaction-table td.amount-out{color:#df6a61;font-weight:700}
+#houseConstructionView .house-transaction-table td .transaction-row-actions{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:100%;min-width:0;max-width:100%
+}
+#houseConstructionView .house-transaction-table td .transaction-row-actions button{
+  display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;max-width:100%;
+  min-height:36px;padding:7px 10px;border-radius:8px;font-size:11px;line-height:1.25;white-space:nowrap
+}
+#houseConstructionView .house-transaction-table td .transaction-row-actions .delete-icon{width:12px;height:12px;flex:0 0 12px}
+:root[data-theme="dark"] #houseConstructionView .house-transaction-table td:nth-child(3) strong{color:#5eead4}
+:root[data-theme="dark"] #houseConstructionView .house-transaction-table td.amount-in{color:#6ee7b7}
+:root[data-theme="dark"] #houseConstructionView .house-transaction-table td.amount-out{color:#ffad91}
+@media(max-width:760px){
+  #houseConstructionView .house-construction-history{padding-left:12px;padding-right:12px}
+  #houseConstructionView .house-construction-history .table-wrap{
+    display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:4px 0;overflow:hidden;border:0;background:transparent
+  }
+  #houseConstructionView .house-transaction-table{
+    display:block;width:100%;max-width:100%;min-width:0;margin:0;border:0;border-collapse:separate;border-spacing:0;background:transparent
+  }
+  #houseConstructionView .house-transaction-table thead{display:none}
+  #houseConstructionView .house-transaction-table tbody{
+    display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:100%;min-width:0;margin:0;padding:0
+  }
+  #houseConstructionView .house-transaction-table tbody tr{
+    display:block;box-sizing:border-box;flex:0 0 auto;width:100%;max-width:100%;min-width:0;margin:0;padding:8px 10px;overflow:hidden;
+    border:1px solid var(--border-main);border-radius:12px;background:var(--surface);box-shadow:none
+  }
+  #houseConstructionView .house-transaction-table tbody td{
+    display:grid;grid-template-columns:minmax(105px,42%) minmax(0,1fr);align-items:center;column-gap:8px;
+    box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:9px 2px;border:0;border-bottom:1px solid var(--border-main);
+    text-align:right!important;white-space:normal;overflow-wrap:anywhere;word-break:break-word;font-size:12px
+  }
+  #houseConstructionView .house-transaction-table tbody td::before{
+    display:block;grid-column:1;box-sizing:border-box;width:auto;min-width:0;max-width:100%;
+    color:var(--text-muted);font-size:12px;font-weight:700;line-height:1.45;text-align:left;justify-self:start;overflow-wrap:anywhere;word-break:normal
+  }
+  #houseConstructionView .house-transaction-table tbody td:nth-child(1)::before{content:"ល.រ"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(2)::before{content:"កាលបរិច្ឆេទ"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(3)::before{content:"ព័ត៌មាន"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(4)::before{content:"ប្រភេទ"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(5)::before{content:"ចំនួន"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(6)::before{content:"កំណត់ចំណាំ"}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7)::before{content:"សកម្មភាព"}
+  #houseConstructionView .house-transaction-table tbody td>*{grid-column:2;justify-self:stretch;min-width:0;max-width:100%;text-align:right}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(1){color:#9cc7ff;font-weight:700}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(2) .transaction-date-time{align-items:flex-end;justify-content:center;text-align:right}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(2) .transaction-time{text-align:right}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(3) strong{color:#0f766e}
+  #houseConstructionView .house-transaction-table tbody td.amount-in{color:#159574}
+  #houseConstructionView .house-transaction-table tbody td.amount-out{color:#df6a61}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7){
+    display:grid;grid-template-columns:minmax(105px,42%) minmax(0,1fr);align-items:center;column-gap:8px;border-bottom:0
+  }
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7)::before{grid-column:1;justify-self:start;text-align:left}
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7) .transaction-row-actions{
+    grid-column:2;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:4px;width:100%;min-width:0;max-width:100%
+  }
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7) .transaction-row-actions button{
+    flex:1 1 0;min-width:0;max-width:100%;min-height:34px;padding:6px 3px;font-size:11px;white-space:nowrap
+  }
+  #houseConstructionView .house-transaction-table tbody td:nth-child(7) .transaction-row-actions .delete-icon{width:12px;height:12px;flex:0 0 12px}
+  #houseConstructionView .house-transaction-table tbody td.empty{display:block;padding:16px 8px;border:0;text-align:center}
+  #houseConstructionView .house-transaction-table tbody td.empty::before{content:none}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody tr{background:var(--surface);box-shadow:none}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td{color:#e3edf9;border-bottom-color:var(--border-main)}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td::before{color:#91abc9}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td:nth-child(3) strong{color:#5eead4}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td.amount-in{color:#6ee7b7}
+  :root[data-theme="dark"] #houseConstructionView .house-transaction-table tbody td.amount-out{color:#ffad91}
+}
