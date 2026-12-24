@@ -19,7 +19,7 @@ function syncCategoryOptions(){
 function renderCategories(){
  const render=(type,target)=>{
   const list=categories.filter(item=>item.transaction_type===type);
-  byId(target).innerHTML=list.length?list.map(item=>'<div class="house-category-item"><span>'+esc(item.name)+'</span><button type="button" class="btn btn-danger btn-small" data-house-category-delete="'+esc(item.id)+'" aria-label="លុបប្រភេទ '+esc(item.name)+'">លុប</button></div>').join():'<p class="muted">មិនទាន់មានប្រភេទ</p>';
+  byId(target).innerHTML=list.length?list.map(item=>'<div class="house-category-item"><span>'+esc(item.name)+'</span><div class="house-row-actions"><button type="button" class="btn btn-light btn-small" data-house-category-edit="'+esc(item.id)+'">កែ</button><button type="button" class="btn btn-danger btn-small" data-house-category-delete="'+esc(item.id)+'">លុប</button></div></div>').join():'<p class="muted">មិនទាន់មានប្រភេទ</p>';
  };
  render('income','houseIncomeCategories');render('expense','houseExpenseCategories');syncCategoryOptions();
 }
@@ -92,6 +92,8 @@ byId('houseCategoryForm').addEventListener('submit',async event=>{
  try{const {error}=await db.from('house_construction_categories').insert({transaction_type:type,name});if(error)throw error;byId('houseNewCategoryName').value='';setMsg('houseCategoryMessage','បានបន្ថែមប្រភេទដោយជោគជ័យ។');await load()}catch(error){setMsg('houseCategoryMessage','មិនអាចបន្ថែមប្រភេទបានទេ៖ '+error.message,true)}
 });
 document.querySelector('.house-category-columns').addEventListener('click',async event=>{
+ const edit=event.target.closest('[data-house-category-edit]');
+ if(edit){const item=categories.find(row=>row.id===edit.dataset.houseCategoryEdit);if(!item)return;const next=window.prompt('កែឈ្មោះប្រភេទ',item.name);if(next===null)return;const name=next.trim();if(!name){setMsg('houseCategoryMessage','ឈ្មោះប្រភេទមិនអាចទទេបានទេ។',true);return}try{const {error}=await db.from('house_construction_categories').update({name}).eq('id',item.id);if(error)throw error;setMsg('houseCategoryMessage','បានកែឈ្មោះប្រភេទដោយជោគជ័យ។');await load()}catch(error){setMsg('houseCategoryMessage','មិនអាចកែប្រភេទបានទេ៖ '+error.message,true)}return}
  const button=event.target.closest('[data-house-category-delete]');if(!button)return;const item=categories.find(row=>row.id===button.dataset.houseCategoryDelete);if(!item)return;
  if(transactions.some(row=>row.transaction_type===item.transaction_type&&row.category===item.name)){setMsg('houseCategoryMessage','មិនអាចលុបប្រភេទនេះបានទេ ព្រោះមានប្រតិបត្តិការកំពុងប្រើប្រាស់។',true);return}
  if(!window.confirm('តើអ្នកចង់លុបប្រភេទ «'+item.name+'» មែនទេ?'))return;
