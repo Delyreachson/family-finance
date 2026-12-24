@@ -2195,6 +2195,19 @@
 }
 
  
+
+
+/* TRANSACTION HISTORY desktop: distinguish income and expense in the Type column. */
+@media (min-width: 761px) {
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ប្រភេទ"].amount-in {
+    color: #159574 !important;
+    font-weight: 700;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td[data-label="ប្រភេទ"].amount-out {
+    color: #df6a61 !important;
+    font-weight: 700;
+  }
+}
 /* TRANSACTION HISTORY: enlarge summary labels and figures on desktop and mobile. */
 #houseConstructionView .house-construction-history #houseFilteredSummary > .search-total > span{
   font-size:15px;
