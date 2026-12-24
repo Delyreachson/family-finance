@@ -18,6 +18,7 @@
   if (location.hash) history.replaceState(history.state, document.title, location.pathname + location.search);
 </script>
   <link rel="stylesheet" href="styles.css?v=backup-file-label-specificity-fix-20261223">
+  <link rel="stylesheet" href="house-construction.css?v=house-construction-20261224">
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -76,6 +77,7 @@
           <a href="#transactionsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h13l-3-3"></path><path d="m20 7-3 3"></path><path d="M17 17H4l3 3"></path><path d="m4 17 3-3"></path></svg></span><span class="sidebar-link-label">ប្រតិបត្តិការ</span></a>
           <a href="#debtManagementView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.5.6L7 13"></path><path d="m7 14-2.5 2.5a2 2 0 0 0 0 3.5H13a3 3 0 0 0 2.1-.9l4.4-4.4a2 2 0 0 0-2.8-2.8L14 14"></path><circle cx="16" cy="5" r="3"></circle></svg></span><span class="sidebar-link-label">ព័ត៌មានកម្ចី</span></a>
           <a href="#savingsGoalsView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 8.5A7.5 7.5 0 0 0 6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2.2a7.5 7.5 0 0 0 13.3-5"></path><path d="M7 7 5 4"></path><circle cx="16" cy="11" r="1"></circle><path d="M20 5v4h-4"></path></svg></span><span class="sidebar-link-label">គោលដៅសន្សំ</span></a>
+          <a href="#houseConstructionView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9M9 21v-7h6v7"></path><path d="M3 21h18"></path></svg></span><span class="sidebar-link-label">សាងសង់ផ្ទះ</span></a>
           <a href="#summaryView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span class="sidebar-link-label">សង្ខេបសរុប</span></a>
           <a href="#categoriesView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span class="sidebar-link-label">ប្រភេទចំណូល/ចំណាយ</span></a>
           <a href="#exportView"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span><span class="sidebar-link-label">Export &amp; Backup</span></a>
@@ -96,6 +98,7 @@
         <button id="mobileMoreToggle" type="button" aria-expanded="false" aria-controls="mobileMoreMenu" aria-label="បង្ហាញ Menu បន្ថែម"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle></svg></span><span>ការកំណត់</span></button>
       </nav>
       <nav id="mobileMoreMenu" class="mobile-more-menu hidden" aria-label="Menu បន្ថែម">
+        <a href="#houseConstructionView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9M9 21v-7h6v7"></path><path d="M3 21h18"></path></svg></span> សាងសង់ផ្ទះ</a>
         <a href="#summaryView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span> សង្ខេបសរុប</a>
         <a href="#categoriesView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span> ប្រភេទចំណូល/ចំណាយ</a>
         <a href="#exportView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="M15 16v4m-2-2 2 2 2-2"></path></svg></span> Export &amp; Backup</a>
@@ -262,7 +265,50 @@
         </section>
       </section>
 
-      <section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
+      
+      <section id="houseConstructionView" class="app-view hidden" data-feature-name="សាងសង់ផ្ទះ" data-feature-created="2026-12-24">
+        <section class="panel house-construction-overview">
+          <div class="panel-head"><div><div class="eyebrow">HOUSE CONSTRUCTION</div><h3>គ្រប់គ្រងចំណូល និងចំណាយសាងសង់ផ្ទះ</h3><p class="muted">កត់ត្រា និងតាមដានហិរញ្ញវត្ថុសាងសង់ផ្ទះដោយឡែកពីប្រតិបត្តិការប្រចាំថ្ងៃ។</p></div></div>
+          <div class="stats house-construction-stats">
+            <article class="stat income"><span>ចំណូលសរុប</span><strong id="houseTotalIncome">0 ៛</strong></article>
+            <article class="stat expense"><span>ចំណាយសរុប</span><strong id="houseTotalExpense">0 ៛</strong></article>
+            <article class="stat balance"><span>ប្រាក់នៅសល់</span><strong id="houseBalance">0 ៛</strong></article>
+            <article class="stat count"><span>ចំនួនប្រតិបត្តិការ</span><strong id="houseTransactionCount">0 ប្រតិបត្តិការ</strong></article>
+          </div>
+        </section>
+        <section class="panel house-construction-entry">
+          <div class="panel-head"><div><div class="eyebrow">NEW RECORD</div><h3 id="houseFormHeading">បញ្ចូលប្រតិបត្តិការសាងសង់ផ្ទះ</h3></div></div>
+          <form id="houseTransactionForm" class="form-grid">
+            <label>ប្រភេទប្រតិបត្តិការ<select id="houseTransactionType" required><option value="expense">ចំណាយ</option><option value="income">ចំណូល</option></select></label>
+            <label>ចំនួនទឹកប្រាក់ (KHR)<input id="houseAmount" type="number" min="1" step="1" required placeholder="បញ្ចូលចំនួនទឹកប្រាក់"></label>
+            <label>ប្រភេទ<select id="houseCategory" required><option value="">សូមបន្ថែមប្រភេទជាមុន</option></select></label>
+            <label>កាលបរិច្ឆេទ<input id="houseDate" type="date" required></label>
+            <label class="full">ព័ត៌មាន / កំណត់ចំណាំ<input id="houseDescription" type="text" maxlength="200" placeholder="ព័ត៌មានលម្អិត (មិនចាំបាច់)"></label>
+            <div class="full house-form-actions"><button id="houseCancelEdit" class="btn btn-light hidden" type="button">បោះបង់ការកែប្រែ</button><button id="houseSubmitTransaction" class="btn btn-primary" type="submit">រក្សាទុកប្រតិបត្តិការ</button></div>
+            <p id="houseTransactionMessage" class="message full" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel house-construction-history">
+          <div class="panel-head"><div><div class="eyebrow">TRANSACTION HISTORY</div><h3>តារាងប្រតិបត្តិការ</h3></div></div>
+          <section class="transaction-calendar house-calendar" aria-labelledby="houseCalendarTitle">
+            <div class="calendar-heading"><div><div class="eyebrow">MONTHLY CALENDAR</div><h4 id="houseCalendarTitle">ប្រតិទិនសាងសង់ផ្ទះ</h4></div><div class="calendar-controls"><button id="houseCalendarPrev" type="button" aria-label="ខែមុន">‹</button><strong id="houseCalendarMonth"></strong><button id="houseCalendarNext" type="button" aria-label="ខែបន្ទាប់">›</button></div></div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>ចន្ទ</span><span>អង្គារ</span><span>ពុធ</span><span>ព្រហ</span><span>សុក្រ</span><span>សៅរ៍</span><span>អាទិត្យ</span></div>
+            <div id="houseCalendarGrid" class="calendar-grid"></div>
+            <div class="calendar-legend"><span><i class="calendar-income-dot"></i> ចំណូល</span><span><i class="calendar-expense-dot"></i> ចំណាយ</span><button id="houseCalendarClear" type="button">បង្ហាញទាំងអស់</button></div>
+            <p id="houseCalendarSelection" class="muted calendar-selection" aria-live="polite"></p>
+          </section>
+          <div id="houseFilteredSummary" class="transaction-summary"></div>
+          <div class="table-wrap"><table class="house-transaction-table"><thead><tr><th class="transaction-number">ល.រ</th><th>កាលបរិច្ឆេទ</th><th>ព័ត៌មាន</th><th>ប្រភេទ</th><th>ចំនួន</th><th>កំណត់ចំណាំ</th><th>សកម្មភាព</th></tr></thead><tbody id="houseTransactionRows"><tr><td colspan="7" class="empty">មិនទាន់មានទិន្នន័យ</td></tr></tbody></table></div>
+          <nav id="houseTransactionPagination" class="transaction-pagination" aria-label="ទំព័រតារាងប្រតិបត្តិការសាងសង់ផ្ទះ"></nav>
+        </section>
+        <section class="panel house-category-manager">
+          <div class="panel-head"><div><div class="eyebrow">HOUSE CATEGORIES</div><h3>ប្រភេទចំណូល និងចំណាយ</h3><p class="muted">បញ្ជីប្រភេទទាំងនេះប្រើសម្រាប់សាងសង់ផ្ទះតែប៉ុណ្ណោះ។</p></div></div>
+          <form id="houseCategoryForm" class="house-category-form"><label>ប្រភេទ<select id="houseNewCategoryType"><option value="expense">ប្រភេទចំណាយ</option><option value="income">ប្រភេទចំណូល</option></select></label><label>ឈ្មោះប្រភេទ<input id="houseNewCategoryName" type="text" maxlength="80" required placeholder="បញ្ចូលឈ្មោះប្រភេទ"></label><button class="btn btn-primary" type="submit">＋ បន្ថែមប្រភេទ</button></form>
+          <div class="house-category-columns"><section><h4>ប្រភេទចំណូល</h4><div id="houseIncomeCategories" class="house-category-list"><p class="muted">មិនទាន់មានប្រភេទ</p></div></section><section><h4>ប្រភេទចំណាយ</h4><div id="houseExpenseCategories" class="house-category-list"><p class="muted">មិនទាន់មានប្រភេទ</p></div></section></div>
+          <p id="houseCategoryMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+<section id="summaryView" class="app-view hidden" data-feature-name="Summary" data-feature-created="2026-11-12">
         <section class="panel annual-panel"><div class="panel-head"><div><div class="eyebrow">ANNUAL OVERVIEW</div><h3>សង្ខេបរបាយការណ៍ប្រចាំឆ្នាំ</h3><p class="annual-overview-description">កំណត់ឆ្នាំ ដើម្បីពិនិត្យមើលសង្ខេបចំណូល ចំណាយ ទឹកប្រាក់នៅសល់ និងចំនួនប្រតិបត្តិការ</p></div><div class="annual-year-filter">ជ្រើសរើសឆ្នាំ<span class="report-period-picker" data-picker="year"><select id="annualYearFilter" aria-label="ជ្រើសរើសឆ្នាំសម្រាប់សង្ខេបប្រចាំឆ្នាំ"><option value="">កំពុងផ្ទុក...</option></select><button type="button" class="report-period-trigger" aria-expanded="false" aria-haspopup="dialog" aria-controls="annualYearPopup"><span class="report-period-calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2.2"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 17h.01M12 17h.01M16.5 17h.01"></path></svg></span><span class="report-period-trigger-value"></span><span class="report-period-clear" data-picker-clear role="button" tabindex="0" aria-label="សម្អាតការជ្រើសរើស">×</span><span class="report-period-trigger-divider" aria-hidden="true"></span><span class="report-period-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 8.5 12 16l7-7.5z"></path></svg></span></button><span id="annualYearPopup" class="report-period-popup report-period-year-popup hidden" role="dialog" aria-label="ជ្រើសរើសឆ្នាំ"><span class="report-period-popup-head"><strong>ជ្រើសរើសឆ្នាំ</strong></span><span class="report-period-year-grid"></span></span></span></div></div><div class="stats annual-stats"><article class="stat income"><span>ចំណូលសរុបប្រចាំឆ្នាំ</span><strong id="yearIncome">0 ៛</strong></article><article class="stat expense"><span>ចំណាយសរុបប្រចាំឆ្នាំ</span><strong id="yearExpense">0 ៛</strong></article><article class="stat balance"><span>ទឹកប្រាក់នៅសល់ក្នុងឆ្នាំ</span><strong id="yearBalance">0 ៛</strong></article><article class="stat count"><span>ចំនួនប្រតិបត្តិការប្រចាំឆ្នាំ</span><strong id="yearRecordCount">0 ប្រតិបត្តិការ</strong></article></div></section>
 
         <section class="dashboard-reports summary-reports" aria-label="របាយការណ៍ហិរញ្ញវត្ថុ">
@@ -528,6 +574,7 @@
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
   </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script defer src="app.js?v=rollback-dec21-notifications-security-monitor-20261223"></script>
+<script defer src="house-construction.js?v=house-construction-20261224"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
