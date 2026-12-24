@@ -585,115 +585,318 @@
 }
 
 
-/* Dashboard REPORT PERIOD: use the complete HOUSE CONSTRUCTION report-period layout.
-   Keep the dashboard's existing filter IDs and shared picker behavior unchanged. */
-#dashboardView .dashboard-report-period{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
-  margin:0 0 14px;padding:14px 16px;border:1px solid var(--border-main);
-  border-radius:12px;background:var(--surface-soft);position:relative;z-index:20;overflow:visible;
+
+
+/* HOUSE CONSTRUCTION REPORT PERIOD follows the original Dashboard REPORT PERIOD template. */
+#houseConstructionView .house-report-period.month-tools-section{
+  display:block;
+  margin:24px 0 14px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  position:relative;
+  z-index:20;
+  overflow:visible;
 }
-#dashboardView .dashboard-report-period-heading{min-width:0;display:grid;gap:4px;margin:0!important;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-#dashboardView .dashboard-report-period-heading h4{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--text-main)}
-#dashboardView .dashboard-report-period-fields{
-  position:relative;z-index:21;display:grid;grid-template-columns:repeat(2,minmax(0,220px));
-  justify-content:end;gap:12px;align-items:end;overflow:visible;
+#houseConstructionView .month-tools-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  margin:0 0 14px;
 }
-#dashboardView .dashboard-report-period-fields>.report-period-field{
-  position:relative;z-index:22;display:grid;align-content:start;gap:7px;min-width:0;
+#houseConstructionView .month-tools-heading .eyebrow,
+#houseConstructionView .month-tools-heading h3{margin:0}
+#houseConstructionView .month-tools-heading h3{font-size:17px;line-height:1.5;color:var(--text-main,#172b46)}
+#houseConstructionView .month-tools-section .month-tools{margin:0}
+#houseConstructionView .month-tool-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+@media(max-width:760px){
+  #houseConstructionView .house-report-period.month-tools-section{margin:16px 0 12px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  #houseConstructionView .month-tools-heading{gap:5px;margin-bottom:11px}
+  #houseConstructionView .month-tools-heading h3{font-size:15px}
 }
-#dashboardView .dashboard-report-period .month-tool-label{font-size:12px;font-weight:600;color:var(--text-muted)}
-#dashboardView .dashboard-report-period .report-period-picker{position:relative;display:block;min-width:0;width:100%;z-index:22}
-#dashboardView .dashboard-report-period .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
-#dashboardView .dashboard-report-period .report-period-trigger{
-  display:flex;align-items:center;justify-content:center;position:relative;gap:0;width:100%;
-  min-height:52px;padding:0 12px 0 44px;border:1px solid #dce5ef;border-radius:10px;
-  background:#fff;color:#2468a8;font:inherit;font-size:14px;font-weight:600;text-align:left;
-  box-shadow:0 2px 8px #17385c12;cursor:pointer;
+
+.report-period-picker-row{align-items:end;gap:14px}
+#houseConstructionView .report-period-picker-row>label{display:grid;gap:7px;max-width:320px;min-width:0;flex:1 1 230px}
+#houseConstructionView .report-period-picker{position:relative;display:block;min-width:0}
+#houseConstructionView .report-period-picker>select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#houseConstructionView .report-period-trigger{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:0 14px;border:1px solid #dce5ef;border-radius:12px;background:#fff;color:#172b46;font:inherit;font-size:14px;font-weight:600;text-align:left;box-shadow:0 2px 7px #17385c0a;cursor:pointer}
+#houseConstructionView .report-period-trigger:focus-visible{outline:3px solid #2468a833;border-color:#2468a8}
+#houseConstructionView .report-period-calendar-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;color:#64748b;line-height:1}
+#houseConstructionView .report-period-calendar-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#houseConstructionView .report-period-trigger-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#houseConstructionView .report-period-chevron{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 18px;width:18px;height:24px;margin:0;color:#64748b;line-height:1}
+#houseConstructionView .report-period-chevron svg{display:block;width:14px;height:14px;fill:currentColor}
+#houseConstructionView .report-period-popup{position:absolute;z-index:80;top:calc(100% + 8px);left:0;display:block;width:min(100%,340px);min-width:260px;padding:13px;border:1px solid #e4eaf1;border-radius:16px;background:#fff;box-shadow:0 16px 42px #142b451f}
+#houseConstructionView .report-period-popup.hidden{display:none!important}
+#houseConstructionView .report-period-popup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#houseConstructionView .report-period-popup-head strong{flex:1;text-align:center;color:#172b46;font-size:16px;font-weight:700}
+#houseConstructionView .report-period-popup-head button{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:9px;background:transparent;color:#2468a8;font-size:23px;cursor:pointer}
+#houseConstructionView .report-period-popup-head button:hover{background:#eef5fc}
+#houseConstructionView .report-period-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#houseConstructionView .report-period-month-grid button,#houseConstructionView .report-period-year-grid button{min-width:0;min-height:40px;padding:7px 5px;border:0;border-radius:9px;background:transparent;color:#334155;font:inherit;font-size:13px;cursor:pointer}
+#houseConstructionView .report-period-month-grid button:hover,#houseConstructionView .report-period-year-grid button:hover{background:#eef4fb}
+#houseConstructionView .report-period-month-grid button.is-selected,#houseConstructionView .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff;font-weight:700}
+#houseConstructionView .report-period-year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto}
+:root[data-theme="dark"] #houseConstructionView .report-period-trigger{background:#172235;border-color:#34465d;color:#e6edf6}
+:root[data-theme="dark"] #houseConstructionView .report-period-popup{background:#172235;border-color:#34465d;box-shadow:0 16px 42px #0006}
+:root[data-theme="dark"] #houseConstructionView .report-period-popup-head strong{color:#e6edf6}
+:root[data-theme="dark"] #houseConstructionView .report-period-month-grid button,:root[data-theme="dark"] #houseConstructionView .report-period-year-grid button{color:#d5deeb}
+:root[data-theme="dark"] #houseConstructionView .report-period-month-grid button.is-selected,:root[data-theme="dark"] #houseConstructionView .report-period-year-grid button.is-selected{background:#4f83d1;color:#fff}
+@media(max-width:760px){#houseConstructionView .report-period-picker-row{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 14px}#houseConstructionView .report-period-picker-row>label{max-width:none;width:100%}#houseConstructionView .report-period-trigger{min-height:50px}#houseConstructionView .report-period-popup{width:100%;min-width:0}}
+
+/* Stabilize the Report Period picker layout against legacy month-tools rules. */
+#houseConstructionView .report-period-picker-row{display:flex;align-items:flex-end;justify-content:flex-start;flex-wrap:wrap;gap:14px}
+#houseConstructionView .report-period-picker-row>label{display:grid;align-content:start;gap:7px;flex:1 1 230px;width:auto;max-width:320px;min-width:0}
+#houseConstructionView .report-period-picker{display:block;width:100%;min-width:0}
+#houseConstructionView .report-period-picker-popup{box-sizing:border-box}
+#houseConstructionView .report-period-popup{box-sizing:border-box;max-width:min(340px,calc(100vw - 32px));}
+#houseConstructionView .report-period-year-popup{left:auto;right:0}
+#houseConstructionView .report-period-popup-head{display:flex!important;align-items:center;justify-content:space-between}
+#houseConstructionView .report-period-month-grid,#houseConstructionView .report-period-year-grid{display:grid!important}
+#houseConstructionView .report-period-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#houseConstructionView .report-period-year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){
+ #houseConstructionView .report-period-picker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:9px}
+ #houseConstructionView .report-period-picker-row>label{width:100%;max-width:none;min-width:0}
+ #houseConstructionView .report-period-trigger{gap:7px;min-height:48px;padding:0 9px;font-size:12px}
+ #houseConstructionView .report-period-calendar-icon{flex-basis:20px;width:20px;font-size:19px}
+ #houseConstructionView .report-period-popup{min-width:0;width:min(300px,calc(100vw - 28px));}
+ #houseConstructionView .report-period-month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-#dashboardView .dashboard-report-period .report-period-trigger:focus-visible{outline:3px solid #2468a833;border-color:#2468a8}
-#dashboardView .dashboard-report-period .report-period-calendar-icon{
-  position:absolute;left:13px;top:50%;transform:translateY(-50%);display:inline-flex;
-  align-items:center;justify-content:center;flex:0 0 26px;width:26px;height:26px;color:#2468a8;line-height:1;
+
+/* Keep REPORT PERIOD pickers above the monthly summary cards when opened. */
+#houseConstructionView .month-tools-section{
+ position:relative;
+ z-index:20;
+ overflow:visible;
 }
-#dashboardView .dashboard-report-period .report-period-calendar-icon svg{
-  display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+#houseConstructionView .month-tools.report-period-picker-row{
+ position:relative;
+ z-index:21;
+ overflow:visible;
 }
-#dashboardView .dashboard-report-period .report-period-trigger-value{
-  flex:1 1 100%;width:100%;min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap;text-align:center;color:#2468a8;
+#houseConstructionView .report-period-picker{
+ position:relative;
+ z-index:22;
 }
-#dashboardView .dashboard-report-period .report-period-clear{
-  display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;
-  color:#8a96a6;font-size:20px;font-weight:400;line-height:1;cursor:pointer;
+#houseConstructionView .report-period-popup{
+ position:absolute!important;
+ z-index:9999!important;
+ display:block;
+ top:calc(100% + 8px);
 }
-#dashboardView .dashboard-report-period .report-period-clear:hover{background:#edf3fa;color:#2468a8}
-#dashboardView .dashboard-report-period .report-period-trigger-divider{
-  align-self:stretch;flex:0 0 1px;width:1px;margin:10px 8px;background:#dce4ee;
+#houseConstructionView .report-period-popup.hidden{
+ display:none!important;
 }
-#dashboardView .dashboard-report-period .report-period-chevron{
-  display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:24px;margin:0;color:#64748b;line-height:1;
+#houseConstructionView .monthly-stats{
+ position:relative;
+ z-index:1;
 }
-#dashboardView .dashboard-report-period .report-period-chevron svg{display:block;width:17px;height:17px;fill:currentColor}
-#dashboardView .dashboard-report-period .report-period-popup{
-  position:absolute!important;z-index:9999!important;top:calc(100% + 5px);left:50%!important;right:auto!important;
-  transform:translateX(-50%);display:block;width:100%!important;min-width:0!important;max-width:none!important;
-  box-sizing:border-box;padding:10px 11px 12px;border:1px solid #e4eaf1;border-radius:15px;
-  background:#fff;box-shadow:0 14px 34px #142b4524;
-}
-#dashboardView .dashboard-report-period .report-period-popup.hidden{display:none!important}
-#dashboardView .dashboard-report-period .report-period-popup:before{
-  content:"";display:block;height:1px;background:#e7edf4;margin:-10px -11px 9px;
-}
-#dashboardView .dashboard-report-period .report-period-popup-head{
-  display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;
-}
-#dashboardView .dashboard-report-period .report-period-popup-head strong{
-  flex:1;text-align:center;color:#172b46;font-size:16px;font-weight:700;
-}
-#dashboardView .dashboard-report-period .report-period-popup-head button{
-  display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;
-  border-radius:9px;background:transparent;color:#2468a8;font-size:23px;cursor:pointer;
-}
-#dashboardView .dashboard-report-period .report-period-popup-head button:hover{background:#eef5fc}
-#dashboardView .dashboard-report-period .report-period-month-grid,
-#dashboardView .dashboard-report-period .report-period-year-grid{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
-}
-#dashboardView .dashboard-report-period .report-period-month-grid button,
-#dashboardView .dashboard-report-period .report-period-year-grid button{
-  min-width:0;min-height:40px;padding:7px 5px;border:0;border-radius:9px;background:transparent;
-  color:#334155;font:inherit;font-size:13px;cursor:pointer;
-}
-#dashboardView .dashboard-report-period .report-period-month-grid button:hover,
-#dashboardView .dashboard-report-period .report-period-year-grid button:hover{background:#eef4fb}
-#dashboardView .dashboard-report-period .report-period-month-grid button.is-selected,
-#dashboardView .dashboard-report-period .report-period-year-grid button.is-selected{
-  background:#4f83d1!important;color:#fff!important;font-weight:700;
-}
-#dashboardView .dashboard-report-period .report-period-year-grid{max-height:220px;overflow:auto}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-trigger{background:#172235;border-color:#34465d;color:#2468a8}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup{background:#172235;border-color:#34465d;box-shadow:0 16px 42px #0006}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup-head strong{color:#e6edf6}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-month-grid button,
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-year-grid button{color:#d5deeb}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-trigger-divider{background:#40516a}
-:root[data-theme="dark"] #dashboardView .dashboard-report-period .report-period-popup:before{background:#34465d}
-@media(max-width:900px){
-  #dashboardView .dashboard-report-period{align-items:stretch;flex-direction:column;gap:12px}
-  #dashboardView .dashboard-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+#houseConstructionView .report-period-picker-row>label{
+ position:relative;
 }
 @media(max-width:760px){
-  #dashboardView .dashboard-report-period{padding:12px;margin-top:0}
-  #dashboardView .dashboard-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #dashboardView .dashboard-report-period-fields>.report-period-field{width:100%;max-width:none}
-  #dashboardView .dashboard-report-period .report-period-trigger{min-height:48px;gap:0;padding-left:37px;padding-right:8px;font-size:12px}
-  #dashboardView .dashboard-report-period .report-period-calendar-icon{left:9px;width:20px;height:20px;flex-basis:20px}
-  #dashboardView .dashboard-report-period .report-period-calendar-icon svg{width:20px;height:20px}
-  #dashboardView .dashboard-report-period .report-period-chevron{flex-basis:20px;width:20px}
-  #dashboardView .dashboard-report-period .report-period-trigger-divider{margin-left:5px;margin-right:5px}
-  #dashboardView .dashboard-report-period .report-period-clear{flex-basis:22px;width:22px}
-  #dashboardView .dashboard-report-period .report-period-popup{width:100%!important;max-width:calc(100vw - 32px);max-height:min(65vh,420px);overflow-y:auto}
-  #dashboardView .month-tools-section{padding:16px;border-radius:14px}
-  #dashboardView .month-tools-section .dashboard-report-period .dashboard-report-period-fields{margin:0!important}
-  #dashboardView .month-tools-section>.monthly-stats{margin-top:12px!important}
+ #houseConstructionView .month-tools-section{z-index:20}
+ #houseConstructionView .report-period-popup{max-height:min(65vh,420px);overflow-y:auto}
 }
+
+
+/* REPORT PERIOD: centered values and consistent blue SVG icons. */
+#houseConstructionView .report-period-trigger{
+ position:relative;
+ justify-content:center;
+ padding-left:44px;
+ padding-right:44px;
+ color:#2468a8;
+}
+#houseConstructionView .report-period-calendar-icon{
+ position:absolute;
+ left:13px;
+ top:50%;
+ transform:translateY(-50%);
+ color:#2468a8;
+ width:26px;
+ height:26px;
+}
+#houseConstructionView .report-period-calendar-icon svg{
+ width:23px;
+ height:23px;
+}
+#houseConstructionView .report-period-trigger-value{
+ flex:1 1 100%;
+ width:100%;
+ text-align:center;
+ color:#2468a8;
+}
+#houseConstructionView .report-period-chevron{
+ position:absolute;
+ right:13px;
+ top:50%;
+ transform:translateY(-50%);
+ color:#2468a8;
+ width:22px;
+ height:26px;
+ flex-basis:22px;
+}
+#houseConstructionView .report-period-chevron svg{
+ width:17px;
+ height:17px;
+ fill:currentColor;
+}
+@media(max-width:600px){
+ #houseConstructionView .report-period-trigger{
+  padding-left:37px;
+  padding-right:37px;
+ }
+ #houseConstructionView .report-period-calendar-icon{left:9px}
+ #houseConstructionView .report-period-chevron{right:9px}
+}
+
+/* Compact calendar treatment for REPORT PERIOD, matching the supplied reference. */
+#houseConstructionView .report-period-trigger{gap:0;padding-right:12px;border-radius:10px;min-height:52px;box-shadow:0 2px 8px #17385c12}
+#houseConstructionView .report-period-trigger-value{padding:0 10px}
+#houseConstructionView .report-period-clear{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;color:#8a96a6;font-size:20px;font-weight:400;line-height:1;cursor:pointer}
+#houseConstructionView .report-period-clear:hover{background:#edf3fa;color:#2468a8}
+#houseConstructionView .report-period-trigger-divider{align-self:stretch;flex:0 0 1px;width:1px;margin:10px 8px;background:#dce4ee}
+#houseConstructionView .report-period-chevron{position:static;transform:none;flex:0 0 20px;width:20px;margin:0;color:#64748b}
+#houseConstructionView .report-period-popup{top:calc(100% + 5px);padding:10px 11px 12px;border-radius:15px;box-shadow:0 14px 34px #142b4524}
+#houseConstructionView .report-period-popup:before{content:"";display:block;height:1px;background:#e7edf4;margin:-10px -11px 9px}
+#houseConstructionView .report-period-popup-head{margin-bottom:8px}
+#houseConstructionView .report-period-calendar-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-bottom:7px;margin-bottom:5px;border-bottom:1px solid #e6ebf1;color:#687789;text-align:center;font-size:11px;font-weight:600}
+#houseConstructionView .report-period-month-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
+#houseConstructionView .report-period-month-grid button{min-height:35px;padding:4px 0;border-radius:8px;font-size:13px}
+#houseConstructionView .report-period-month-grid button.is-outside{color:#aab4c0}
+#houseConstructionView .report-period-month-grid button.is-in-selected-month{background:#e8f0fb;color:#2468a8;font-weight:600}
+#houseConstructionView .report-period-month-grid button.is-in-selected-month:hover{background:#d8e7fa}
+:root[data-theme="dark"] #houseConstructionView .report-period-trigger-divider{background:#40516a}
+:root[data-theme="dark"] #houseConstructionView .report-period-popup:before,:root[data-theme="dark"] #houseConstructionView .report-period-calendar-weekdays{background:#34465d;border-color:#34465d}
+:root[data-theme="dark"] #houseConstructionView .report-period-month-grid button.is-outside{color:#718096}
+:root[data-theme="dark"] #houseConstructionView .report-period-month-grid button.is-in-selected-month{background:#263f5e;color:#dceaff}
+@media(max-width:600px){#houseConstructionView .report-period-trigger{padding-left:37px;padding-right:8px}#houseConstructionView .report-period-trigger-divider{margin-left:5px;margin-right:5px}#houseConstructionView .report-period-clear{flex-basis:22px;width:22px}}
+
+
+/* Report Period month selection is a 12-month picker, not a day calendar. */
+#houseConstructionView .report-period-calendar-weekdays{display:none!important}
+#houseConstructionView .report-period-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#houseConstructionView .report-period-month-grid button{min-height:40px;padding:7px 5px;border-radius:9px;font-size:13px}
+#houseConstructionView .report-period-month-grid button.is-outside,#houseConstructionView .report-period-month-grid button.is-in-selected-month{color:inherit;background:transparent}
+#houseConstructionView .report-period-month-grid button.is-selected{background:#4f83d1!important;color:#fff!important;font-weight:700}
+
+/* Center the month/year dropdown directly beneath its own trigger. */
+#houseConstructionView .report-period-popup{
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(-50%);
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ box-sizing:border-box;
+}
+
+
+/* Report Period: use neutral containers rather than wrapping labels.
+   Only the actual Month/Year trigger buttons should open the custom pickers. */
+#houseConstructionView .report-period-picker-row > .report-period-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  flex: 1 1 230px;
+  width: auto;
+  max-width: 320px;
+  min-width: 0;
+  position: relative;
+}
+@media (max-width: 760px) {
+  #houseConstructionView .report-period-picker-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 9px;
+  }
+  #houseConstructionView .report-period-picker-row > .report-period-field {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+
+/* Mobile REPORT PERIOD: keep Month and Year on one row with clear separation from monthly summary. */
+@media (max-width: 760px) {
+  #houseConstructionView .report-period-picker-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 10px;
+    row-gap: 0;
+    width: 100%;
+    margin: 16px 0 18px;
+  }
+  #houseConstructionView .report-period-picker-row > .report-period-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  #houseConstructionView .report-period-picker-row .report-period-picker,
+  #houseConstructionView .report-period-picker-row .report-period-trigger {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #houseConstructionView .monthly-stats {
+    margin-top: 0;
+  }
+}
+
+
+/* Final mobile REPORT PERIOD layout: keep Month and Year aligned on one row.
+   Use the same 8px spacing between the two fields and before the summary cards. */
+@media (max-width: 760px) {
+  #houseConstructionView .month-tools-section .month-tools.report-period-picker-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    justify-content: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 0 8px !important;
+  }
+
+  #houseConstructionView .month-tools-section .report-period-picker-row > .report-period-field {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+  }
+
+  #houseConstructionView .month-tools-section .report-period-picker-row .report-period-picker {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #houseConstructionView .month-tools-section .report-period-picker-row .report-period-trigger {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #houseConstructionView .month-tools-section > .monthly-stats {
+    margin: 0 !important;
+  }
+}
+
+
