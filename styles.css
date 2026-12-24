@@ -18369,3 +18369,43 @@ dialog.transaction-modal[data-receipt-image-dialog="true"] .delete-confirm-actio
     flex: 0 0 calc((100% - 48px) / 4);
   }
 }
+
+
+/* Desktop sidebar: distribute the full menu vertically so Logout stays visible at the bottom.
+   Compact item sizing slightly while using the available sidebar height evenly.
+   Desktop only; mobile navigation is unchanged. */
+@media (min-width: 761px) {
+  #appPanel > .desktop-elegant-sidebar {
+    padding: 14px 14px 12px !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-sidebar-brand {
+    flex: 0 0 auto !important;
+    margin-bottom: 5px !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav {
+    flex: 1 1 auto !important;
+    justify-content: space-between !important;
+    gap: 1px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn {
+    min-height: 35px !important;
+    padding: 5px 9px !important;
+    gap: 9px !important;
+    line-height: 1.25 !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-label {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+  }
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
+  #appPanel > .desktop-elegant-sidebar .desktop-elegant-nav > .sidebar-action-btn .sidebar-link-icon {
+    flex-basis: 22px !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    height: 22px !important;
+  }
+}
