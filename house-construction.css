@@ -24,3 +24,16 @@
  #houseConstructionView .house-transaction-table{min-width:760px}
  #houseConstructionView .house-construction-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+@media(max-width:760px){
+ #houseConstructionView .house-transaction-table{min-width:0;width:100%;border-collapse:separate;border-spacing:0}
+ #houseConstructionView .house-transaction-table thead{display:none}
+ #houseConstructionView .house-transaction-table tbody{display:grid;gap:10px}
+ #houseConstructionView .house-transaction-table tbody tr{display:grid;gap:0;border:1px solid var(--border-color,rgba(120,140,165,.24));border-radius:10px;padding:8px 10px;background:transparent}
+ #houseConstructionView .house-transaction-table tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:6px 0;border:0;text-align:right!important;white-space:normal}
+ #houseConstructionView .house-transaction-table tbody td::before{content:attr(data-label);font-weight:600;color:var(--muted,#718096);text-align:left;flex:0 0 auto}
+ #houseConstructionView .house-transaction-table tbody td:last-child{padding-top:8px;border-top:1px solid var(--border-color,rgba(120,140,165,.2));margin-top:3px}
+ #houseConstructionView .house-transaction-table tbody td.empty{justify-content:center}
+ #houseConstructionView .house-transaction-table tbody td.empty::before{content:none}
+ #houseConstructionView .house-row-actions{justify-content:flex-end}
+}
