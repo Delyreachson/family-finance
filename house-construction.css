@@ -1961,3 +1961,48 @@
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* TRANSACTION HISTORY: four filtered-summary cards stay in one desktop row
+   and form a balanced 2-by-2 grid on mobile. */
+#houseConstructionView .house-construction-history #houseFilteredSummary{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px;
+  width:100%;
+  min-width:0;
+}
+#houseConstructionView .house-construction-history #houseFilteredSummary > .search-total{
+  box-sizing:border-box;
+  min-width:0;
+  width:100%;
+}
+@media(max-width:760px){
+  #houseConstructionView .house-construction-history #houseFilteredSummary{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px;
+  }
+}
+
+/* Keep each transaction value visually aligned with its matching column.
+   Mobile keeps the established left-label / right-value card presentation. */
+@media(min-width:761px){
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table thead th{
+    text-align:center!important;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(1),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(2),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(4),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(7){
+    text-align:center!important;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(3),
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(6){
+    text-align:left!important;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(5){
+    text-align:right!important;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+}
