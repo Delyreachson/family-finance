@@ -1063,3 +1063,15 @@
     line-height: 1.4;
   }
 }
+
+
+/* Mobile HOUSE CONSTRUCTION: reduce unused space below the fourth summary card.
+   Keep the four cards stacked in one column and leave desktop spacing untouched. */
+@media (max-width: 760px) {
+  #houseConstructionView .house-construction-overview.month-tools-section {
+    padding-bottom: 12px;
+  }
+  #houseConstructionView .house-construction-overview > .house-construction-stats {
+    margin-bottom: 0 !important;
+  }
+}
