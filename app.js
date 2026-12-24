@@ -1043,7 +1043,8 @@ function resetReportPeriodPicker(picker){
  const type=picker?.dataset.picker,select=picker?.querySelector('select');if(!select)return;
  if(type==='month'){
   const current=localDate(new Date()).slice(0,7);
-  populateMonthOptions(current);select.value=current;
+  if(picker.closest('#houseConstructionView')){if([...select.options].some(option=>option.value===current))select.value=current;}
+  else{populateMonthOptions(current);select.value=current;}
  }else{
   const current=String(new Date().getFullYear());
   if([...select.options].some(option=>option.value===current))select.value=current;
@@ -1051,7 +1052,7 @@ function resetReportPeriodPicker(picker){
  select.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function initReportPeriodPickers(){
- const roots=[document.querySelector('#dashboardView .month-tools'),document.querySelector('#summaryView .annual-year-filter')].filter(Boolean);
+ const roots=[document.querySelector('#dashboardView .month-tools'),document.querySelector('#summaryView .annual-year-filter'),document.querySelector('#houseConstructionView .house-report-period')].filter(Boolean);
  roots.forEach(root=>{
   if(root.dataset.pickersReady==='true')return;root.dataset.pickersReady='true';
   root.querySelectorAll('.report-period-trigger').forEach(button=>button.addEventListener('click',event=>{
@@ -1071,10 +1072,10 @@ function initReportPeriodPickers(){
   if(choice.hasAttribute('data-picker-step')){
    const heading=popup.querySelector('.report-period-popup-head strong');
    if(type==='month'){
-    const parts=(heading?.dataset.month||$('monthFilter').value).split('-').map(Number),next=new Date(parts[0],parts[1]-1+Number(choice.dataset.pickerStep),1);
+    const parts=(heading?.dataset.month||picker.querySelector('select')?.value||$('monthFilter').value).split('-').map(Number),next=new Date(parts[0],parts[1]-1+Number(choice.dataset.pickerStep),1);
     if(heading)heading.dataset.month=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
    }else{
-    const year=Number(heading?.dataset.year||$('yearFilter').value);
+    const year=Number(heading?.dataset.year||picker.querySelector('select')?.value||$('yearFilter').value);
     if(heading)heading.dataset.year=String(year+Number(choice.dataset.pickerStep));
    }
    renderReportPeriodPopup(picker);return;
@@ -1090,7 +1091,7 @@ function initReportPeriodPickers(){
 }
 function closeReportPeriodPickers(){document.querySelectorAll('.report-period-picker .report-period-popup').forEach(p=>p.classList.add('hidden'));document.querySelectorAll('.report-period-picker .report-period-trigger').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function syncReportPeriodPickerLabels(){
- document.querySelectorAll('#dashboardView .report-period-picker, #summaryView .annual-year-filter .report-period-picker').forEach(picker=>{
+ document.querySelectorAll('#dashboardView .report-period-picker, #summaryView .annual-year-filter .report-period-picker, #houseConstructionView .house-report-period .report-period-picker').forEach(picker=>{
   const select=picker.querySelector('select'),label=picker.querySelector('.report-period-trigger-value');if(!select||!label)return;
   const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
   if(picker.dataset.picker==='month'){

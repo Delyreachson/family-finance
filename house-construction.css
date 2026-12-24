@@ -203,3 +203,26 @@
 }
 :root[data-theme="dark"] #houseConstructionView .house-construction-history .house-calendar,
 :root[data-theme="dark"] #houseConstructionView .house-category-columns>section{box-shadow:0 8px 22px rgba(0,0,0,.18)}
+
+
+/* House Construction report period and four KPI cards. */
+#houseConstructionView .house-report-period{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  margin:14px 0 2px;padding:14px 16px;border:1px solid var(--border-main);
+  border-radius:12px;background:var(--surface-soft);
+}
+#houseConstructionView .house-report-period-heading{min-width:0}
+#houseConstructionView .house-report-period-heading h4{margin:4px 0 0;font-size:15px;color:var(--text-main)}
+#houseConstructionView .house-report-period-fields{display:grid;grid-template-columns:repeat(2,minmax(180px,220px));gap:12px;align-items:end}
+#houseConstructionView .house-report-period .report-period-field{display:grid;gap:6px;min-width:0}
+#houseConstructionView .house-report-period .month-tool-label{font-size:12px;font-weight:600;color:var(--text-muted)}
+#houseConstructionView .house-construction-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:900px){
+ #houseConstructionView .house-report-period{align-items:stretch;flex-direction:column;gap:12px}
+ #houseConstructionView .house-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+}
+@media(max-width:760px){
+ #houseConstructionView .house-report-period{padding:12px;margin-top:12px}
+ #houseConstructionView .house-report-period-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #houseConstructionView .house-construction-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
