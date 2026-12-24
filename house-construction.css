@@ -1953,3 +1953,11 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* Final mobile override: the overview KPI grid has an earlier !important two-column rule. */
+@media(max-width:760px){
+  #houseConstructionView .house-construction-overview > .house-construction-stats{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
