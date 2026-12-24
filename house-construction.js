@@ -7,6 +7,9 @@ const localToday=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezo
 const formatMoney=value=>new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(value)||0)+' ៛';
 const monthNames=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
 let transactions=[],categories=[],editingId=null,currentPage=1,selectedDate='',dateRangeFilterActive=false,calendarMonth=localToday().slice(0,7),selectedReportMonth=localToday().slice(0,7),selectedReportYear=localToday().slice(0,4),loadedAt=0,loading=null;
+// Match the main Transactions filters: show today's date in both range fields on first load.
+if(!byId('houseDateFromFilter').value)byId('houseDateFromFilter').value=localToday();
+if(!byId('houseDateToFilter').value)byId('houseDateToFilter').value=localToday();
 const pageSize=()=>window.matchMedia('(max-width: 760px)').matches?5:10;
 const notify=(message,isError=false)=>{if(typeof showToast==='function')showToast(message,isError);else window.alert(message)};
 const notifyCategory=(message,isError=false)=>{if(typeof showToast==='function')showToast(message,isError,'center');else notify(message,isError)};
