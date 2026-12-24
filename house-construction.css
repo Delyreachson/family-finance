@@ -1984,25 +1984,24 @@
   }
 }
 
-/* Keep each transaction value visually aligned with its matching column.
-   Mobile keeps the established left-label / right-value card presentation. */
+/* TRANSACTION HISTORY desktop: center every header and every cell value
+   inside its own fixed-width column. Mobile layout remains unchanged. */
 @media(min-width:761px){
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table thead th{
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table{
+    table-layout:fixed;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table thead th,
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td{
+    text-align:center!important;
+    vertical-align:middle;
+  }
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td > *{
     text-align:center!important;
   }
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(1),
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(2),
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(4),
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(7){
-    text-align:center!important;
-  }
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(3),
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(6){
-    text-align:left!important;
-  }
-  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td:nth-child(5){
-    text-align:right!important;
-    white-space:nowrap;
-    font-variant-numeric:tabular-nums;
+  #houseConstructionView .house-construction-history .table-wrap > table.house-transaction-table tbody td .transaction-row-actions{
+    display:flex;
+    justify-content:center!important;
+    align-items:center;
+    width:100%;
   }
 }
