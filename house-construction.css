@@ -1065,13 +1065,20 @@
 }
 
 
-/* Mobile HOUSE CONSTRUCTION: reduce unused space below the fourth summary card.
-   Keep the four cards stacked in one column and leave desktop spacing untouched. */
+/* Mobile HOUSE CONSTRUCTION: use one balanced 10px vertical rhythm
+   from the Month/Year controls through all four stacked summary cards. */
 @media (max-width: 760px) {
   #houseConstructionView .house-construction-overview.month-tools-section {
+    row-gap: 10px;
     padding-bottom: 12px;
   }
-  #houseConstructionView .house-construction-overview > .house-construction-stats {
+  #houseConstructionView .house-construction-overview.month-tools-section
+    .month-tools.report-period-picker-row {
     margin-bottom: 0 !important;
+  }
+  #houseConstructionView .house-construction-overview > .house-construction-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    margin: 0 !important;
   }
 }
