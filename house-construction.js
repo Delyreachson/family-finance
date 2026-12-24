@@ -83,7 +83,7 @@ async function load(){
    ]);
    if(tx.error)throw tx.error;if(cat.error)throw cat.error;
    transactions=tx.data||[];categories=cat.data||[];loadedAt=Date.now();populateHouseReportPeriodOptions();renderCategories();render();
-  }catch(error){setMsg('houseTransactionMessage','មិនអាចផ្ទុកទិន្នន័យសាងសង់ផ្ទះបានទេ៖ '+error.message,true);console.error('House construction load failed:',error)}
+  }catch(error){notify('មិនអាចផ្ទុកទិន្នន័យសាងសង់ផ្ទះបានទេ៖ '+error.message,true);console.error('House construction load failed:',error)}
  })();
  try{await loading}finally{loading=null}
 }
@@ -97,13 +97,13 @@ byId('houseTransactionType').addEventListener('change',syncCategoryOptions);
 byId('houseTransactionForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!db)return;
  const payload={transaction_type:byId('houseTransactionType').value,amount:Number(byId('houseAmount').value),currency:'KHR',category:byId('houseCategory').value,description:byId('houseDescription').value.trim()||null,transaction_date:byId('houseDate').value};
- if(!payload.category||!Number.isFinite(payload.amount)||payload.amount<=0){setMsg('houseTransactionMessage','សូមបំពេញប្រភេទ និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
+ if(!payload.category||!Number.isFinite(payload.amount)||payload.amount<=0){notify('សូមបំពេញប្រភេទ និងចំនួនទឹកប្រាក់ឱ្យបានត្រឹមត្រូវ។',true);return}
  const button=byId('houseSubmitTransaction');button.disabled=true;
  try{
   const query=editingId?db.from('house_construction_transactions').update(payload).eq('id',editingId):db.from('house_construction_transactions').insert(payload);
   const {error}=await query;if(error)throw error;
-  resetForm();setMsg('houseTransactionMessage','បានរក្សាទុកប្រតិបត្តិការដោយជោគជ័យ។');notify('បានរក្សាទុកប្រតិបត្តិការសាងសង់ផ្ទះដោយជោគជ័យ។');await load();
- }catch(error){setMsg('houseTransactionMessage','មិនអាចរក្សាទុកបានទេ៖ '+error.message,true)}finally{button.disabled=false}
+  resetForm();notify('បានរក្សាទុកប្រតិបត្តិការសាងសង់ផ្ទះដោយជោគជ័យ។');await load();
+ }catch(error){notify('មិនអាចរក្សាទុកបានទេ៖ '+error.message,true)}finally{button.disabled=false}
 });
 byId('houseCancelEdit').addEventListener('click',resetForm);
 byId('houseTransactionRows').addEventListener('click',async event=>{

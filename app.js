@@ -91,7 +91,7 @@ if (configured && window.supabase?.createClient) {
  });
 }
 const money = (v) => new Intl.NumberFormat('km-KH',{maximumFractionDigits:0}).format(Number(v)||0)+' ៛';
-const setMessage=(id,msg,error=false)=>{const el=$(id);el.textContent=msg;el.classList.toggle('error',error)};
+const setMessage=(id,msg,error=false)=>{const el=$(id);if(!el)return;el.textContent=msg;el.classList.toggle('error',error)};
 let toastTimer=null;
 function showToast(message,error=false,position='right'){
  let toast=$('appToast');
