@@ -1030,3 +1030,21 @@
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Desktop HOUSE CONSTRUCTION heading: add comfortable separation between
+   the English label, Khmer title, and explanatory description.
+   Keep the existing mobile spacing unchanged. */
+@media (min-width: 761px) {
+  #houseConstructionView .house-construction-overview > .month-tools-heading > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #houseConstructionView .house-construction-overview > .month-tools-heading .eyebrow,
+  #houseConstructionView .house-construction-overview > .month-tools-heading h3,
+  #houseConstructionView .house-construction-overview > .month-tools-heading p {
+    margin: 0;
+  }
+}
