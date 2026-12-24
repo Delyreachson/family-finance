@@ -36,7 +36,7 @@ let selectedActivityDate = localDate(new Date());
 const THEME_STORAGE_KEY = 'family-finance-theme';
 function syncBrowserChromeTheme(theme){
  const dark = theme === 'dark';
- const color = dark ? '#0c1422' : '#f3f6fb';
+ const color = dark ? '#142b43' : '#d9edff';
  const themeMeta = document.querySelector('meta[name="theme-color"]');
  const statusBarMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
  if(themeMeta)themeMeta.setAttribute('content',color);
