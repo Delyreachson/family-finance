@@ -478,3 +478,45 @@
     color: #91d9b9 !important;
   }
 }
+
+
+/* Clear selected state for the Mobile Bottom MENU only.
+   Keep desktop navigation and the mobile drawer unchanged. */
+@media (max-width: 760px) {
+  .mobile-bottom-nav a[aria-current="page"],
+  .mobile-bottom-nav button.is-active {
+    box-sizing: border-box !important;
+    background: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 2px solid #15803D !important;
+    border-radius: 13px !important;
+  }
+
+  .mobile-bottom-nav a[aria-current="page"] > span:first-child,
+  .mobile-bottom-nav button.is-active > span:first-child {
+    background: transparent !important;
+    color: #15803D !important;
+  }
+
+  .mobile-bottom-nav a[aria-current="page"] > span:first-child svg,
+  .mobile-bottom-nav button.is-active > span:first-child svg {
+    color: #15803D !important;
+    stroke: currentColor !important;
+  }
+
+  :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"],
+  :root[data-theme="dark"] .mobile-bottom-nav button.is-active {
+    background: #24432B !important;
+    color: #86EFAC !important;
+    border-color: #4ADE80 !important;
+  }
+
+  :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"] > span:first-child,
+  :root[data-theme="dark"] .mobile-bottom-nav button.is-active > span:first-child,
+  :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"] > span:first-child svg,
+  :root[data-theme="dark"] .mobile-bottom-nav button.is-active > span:first-child svg {
+    background: transparent !important;
+    color: #86EFAC !important;
+    stroke: currentColor !important;
+  }
+}
