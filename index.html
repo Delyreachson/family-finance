@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <link rel="stylesheet" href="menu-emerald-theme.css?v=20261231-v1">
+  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v1">
   <link rel="stylesheet" href="camera-timestamp.css?v=20261231-v7">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -124,6 +125,9 @@
           <strong>Family Finance</strong>
           <time id="mobileHeaderDate" aria-label="កាលបរិច្ឆេទបច្ចុប្បន្ន"></time>
         </div>
+        <button id="mobileKhmerCompass" class="mobile-header-compass-button" type="button" aria-label="បើកត្រីវិស័យខ្មែរ" title="ត្រីវិស័យខ្មែរ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.8 8.2-2.7 5.1-4.9 2.5 2.5-4.9 5.1-2.7Z"></path><path d="M12 3v2m9 7h-2"></path></svg>
+        </button>
         <button id="mobileCameraTimestamp" class="mobile-header-camera-button" type="button" aria-label="បើក Camera Timestamp" title="Camera Timestamp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
         </button>
@@ -676,6 +680,25 @@
         <button id="scrollToBottom" class="scroll-control" type="button" aria-label="រំកិលទៅខាងក្រោម" title="ទៅខាងក្រោម"><svg class="scroll-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m6.5-6.5L12 19l-6.5-6.5"/></svg></button>
       </div>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
+    <section id="khmerCompassPanel" class="khmer-compass-panel" aria-label="ត្រីវិស័យខ្មែរ" aria-hidden="true">
+      <div class="khmer-compass-header"><strong>ត្រីវិស័យខ្មែរ</strong><button id="khmerCompassClose" type="button" aria-label="បិទត្រីវិស័យ">×</button></div>
+      <div class="khmer-compass-reading"><div id="khmerCompassDirection" class="khmer-compass-direction">មិនទាន់មានទិស</div><div id="khmerCompassDegrees" class="khmer-compass-degrees">០០០°</div></div>
+      <div class="khmer-compass-dial-wrap">
+        <svg id="khmerCompassDial" class="khmer-compass-dial" viewBox="0 0 320 320" role="img" aria-label="រង្វង់ត្រីវិស័យប្រាំបីទិស">
+          <defs><linearGradient id="khmerCompassGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".48" stop-color="#d99a22"/><stop offset="1" stop-color="#fff0b0"/></linearGradient><radialGradient id="khmerCompassFace"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#f4ead1"/></radialGradient></defs>
+          <circle cx="160" cy="160" r="151" fill="#0c3158" stroke="url(#khmerCompassGold)" stroke-width="5"/><circle cx="160" cy="160" r="137" fill="url(#khmerCompassFace)" stroke="#d7a53d" stroke-width="3"/><circle cx="160" cy="160" r="112" fill="none" stroke="#c69a45" stroke-width="1.5"/>
+          <g stroke="#c99d4a" stroke-width="2"><path d="M160 25v20M160 275v20M25 160h20M275 160h20"/><path d="m64.5 64.5 14 14m163 163 14 14m0-191-14 14m-163 163-14 14"/></g>
+          <g fill="#123d68" font-size="16" font-weight="700" text-anchor="middle"><text x="160" y="64">ជើង</text><text x="228" y="91">ឦសាន</text><text x="263" y="166">កើត</text><text x="228" y="239">អាគ្នេយ៍</text><text x="160" y="272">ត្បូង</text><text x="92" y="239">និរតី</text><text x="57" y="166">លិច</text><text x="92" y="91">ពាយ័ព្យ</text></g>
+          <g id="khmerCompassRotating"><path d="M160 48 174 160 160 272 146 160Z" fill="#123d68" opacity=".95"/><path d="M160 48 174 160 160 160Z" fill="#c92d28"/><path d="M160 48 146 160 160 160Z" fill="#f3bd45"/><path d="M160 272 146 160 160 160Z" fill="#173d66"/><path d="M160 272 174 160 160 160Z" fill="#d9b15a"/></g>
+          <circle cx="160" cy="160" r="13" fill="url(#khmerCompassGold)" stroke="#805713" stroke-width="2"/><circle cx="160" cy="160" r="4" fill="#fff5d7"/>
+        </svg>
+      </div>
+      <div id="khmerCompassAccuracy" class="khmer-compass-accuracy">មិនទាន់ភ្ជាប់ឧបករណ៍ចាប់ទិស</div>
+      <div class="khmer-compass-help"><strong>របៀបប្រើប្រាស់</strong><p>សូមកាន់ទូរស័ព្ទឱ្យរាបស្មើ ហើយបង្វិលវាដើម្បីមើលទិស។</p><p>បើទិសមិនត្រឹមត្រូវ សូមផ្លាស់ទីឱ្យឆ្ងាយពីដែក និងមេដែក។</p></div>
+      <button id="khmerCompassEnable" class="khmer-compass-enable" type="button">ចាប់ផ្តើមប្រើត្រីវិស័យ</button>
+      <button id="khmerCompassLock" class="khmer-compass-lock" type="button" aria-pressed="false" disabled>ចាក់សោទិស</button>
+      <p id="khmerCompassStatus" class="khmer-compass-status" role="status" aria-live="polite">ចុចប៊ូតុងខាងលើ ដើម្បីអនុញ្ញាតឧបករណ៍ចាប់ទិស។</p>
+    </section>
     <section id="cameraTimestampPanel" class="camera-timestamp-panel" aria-label="Camera Timestamp" aria-hidden="true">
       <div class="camera-timestamp-header"><strong>CAMERA TIMESTAMP</strong><button id="cameraTimestampClose" class="camera-timestamp-close" type="button" aria-label="បិទកាមេរ៉ា">×</button></div>
       <div class="camera-timestamp-stage">
@@ -708,6 +731,7 @@
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
 <script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
 <script defer src="camera-timestamp.js?v=20261231-v7"></script>
+<script defer src="khmer-compass.js?v=20261231-v1"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
