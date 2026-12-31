@@ -167,12 +167,14 @@
   }
 }
 
-/* Raise all five mobile navigation touch targets while keeping the bar flush with the screen edge. */
+/* Keep each mobile navigation hit area aligned with its visible item.
+   The previous negative top offset moved the clickable area away from the
+   bottom navigation's actual layout position on touch devices. */
 @media (max-width: 760px) {
   .mobile-bottom-nav a,
   .mobile-bottom-nav button {
     position: relative !important;
-    top: -12px !important;
+    top: auto !important;
   }
 }
 
