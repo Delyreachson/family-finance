@@ -1164,10 +1164,6 @@ if ("serviceWorker" in navigator) {
       setSidebarOpen(false);
     });
   });
-  document.getElementById('mobileSidebarTheme')?.addEventListener('click',()=>{
-    document.getElementById('mobileThemeToggleBtn')?.click();
-    syncSidebarThemeLabel();
-  });
   document.getElementById('mobileProfilePassword')?.addEventListener('click',()=>{
     setSidebarOpen(false);
     document.getElementById('mobileChangePasswordBtn')?.click();
