@@ -297,7 +297,10 @@
       return true;
     } catch (error) {
       if (nextStream && nextStream !== previousStream) {
-        nextStream.getTracks().forEach(track => track.stop());
+        const previousTracks = previousStream ? previousStream.getTracks() : [];
+        nextStream.getTracks().forEach(track => {
+          if (!previousTracks.includes(track)) track.stop();
+        });
       }
       stream = previousStream;
       if (previousStream) {
