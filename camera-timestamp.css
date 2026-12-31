@@ -1,5 +1,7 @@
 @media (max-width:760px){
-  #mobileCameraTimestamp{order:0}
+  .mobile-header-camera-button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;margin-right:8px;border:1px solid var(--border-main,rgba(148,163,184,.24));border-radius:12px;background:var(--surface,#fff);color:#16a34a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .mobile-header-camera-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  :root[data-theme="dark"] .mobile-header-camera-button{background:var(--surface,#182333);color:#4ade80}
   .camera-timestamp-panel{display:none;position:fixed;inset:0;z-index:3000;background:#07111d;color:#fff;align-items:stretch;justify-content:center;flex-direction:column;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px);box-sizing:border-box}
   .camera-timestamp-panel.is-open{display:flex}
   .camera-timestamp-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
@@ -21,4 +23,4 @@
   :root[data-theme="light"] .camera-timestamp-header strong{color:#172b42}
   :root[data-theme="light"] .camera-timestamp-status{color:#42556b}
 }
-@media (min-width:761px){#mobileCameraTimestamp,.camera-timestamp-panel{display:none!important}}
+@media (min-width:761px){.mobile-header-camera-button,.camera-timestamp-panel{display:none!important}}
