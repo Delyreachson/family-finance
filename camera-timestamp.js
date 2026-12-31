@@ -112,12 +112,13 @@
     const textWidth = Math.max(...lines.map(line => target.measureText(line).width));
     const boxWidth = Math.min(width - padding * 2, textWidth + padding * 2);
     const boxHeight = lineHeight * lines.length + padding * 2;
+    const boxTop = Math.max(0, height - boxHeight);
     target.fillStyle = "rgba(0,0,0,.58)";
-    target.fillRect(0, 0, boxWidth, boxHeight);
+    target.fillRect(0, boxTop, boxWidth, boxHeight);
     target.fillStyle = "#fff";
     target.textBaseline = "top";
     lines.forEach((line, index) => {
-      target.fillText(line, padding, padding + index * lineHeight, boxWidth - padding * 2);
+      target.fillText(line, padding, boxTop + padding + index * lineHeight, boxWidth - padding * 2);
     });
     target.restore();
   };
@@ -163,7 +164,8 @@
     const frameWidth = geometry.width * scale;
     const frameHeight = geometry.height * scale;
     overlay.style.left = Math.max(0, (stageWidth - frameWidth) / 2 + 10) + "px";
-    overlay.style.top = Math.max(0, (stageHeight - frameHeight) / 2 + 10) + "px";
+    overlay.style.top = "auto";
+    overlay.style.bottom = Math.max(0, (stageHeight - frameHeight) / 2 + 10) + "px";
     overlay.style.maxWidth = Math.max(100, frameWidth - 20) + "px";
   };
   let recordingGeometry = null;
