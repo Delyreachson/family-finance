@@ -206,8 +206,9 @@
       const pattern = mode === "environment"
         ? /(back|rear|environment|world|ក្រោយ)/i
         : /(front|user|facetime|មុខ)/i;
-      return cameras.find(device => device.deviceId !== excludeDeviceId && pattern.test(device.label)) ||
-        cameras.find(device => device.deviceId !== excludeDeviceId) || null;
+      // Do not guess based on device order: phones may expose several
+      // rear lenses, so an unlabeled alternative is not necessarily front-facing.
+      return cameras.find(device => device.deviceId !== excludeDeviceId && pattern.test(device.label)) || null;
     } catch (error) {
       return null;
     }
