@@ -121,13 +121,60 @@
     });
     target.restore();
   };
+  // Match the saved media orientation to the phone's current camera view.
+  // Some mobile browsers keep the camera track in portrait dimensions after
+  // the phone is turned sideways, so rotate those frames before stamping.
+  const getCaptureGeometry = () => {
+    const sourceWidth = video.videoWidth || 1280;
+    const sourceHeight = video.videoHeight || 720;
+    const stage = video.parentElement;
+    const landscape = stage
+      ? stage.clientWidth > stage.clientHeight
+      : window.matchMedia("(orientation: landscape)").matches;
+    const sourceLandscape = sourceWidth > sourceHeight;
+    const rotate = landscape !== sourceLandscape;
+    return {
+      width: rotate ? sourceHeight : sourceWidth,
+      height: rotate ? sourceWidth : sourceHeight,
+      rotate,
+      rotation: sourceLandscape ? -Math.PI / 2 : Math.PI / 2
+    };
+  };
+  const drawCameraFrame = (target, geometry) => {
+    target.clearRect(0, 0, geometry.width, geometry.height);
+    if (geometry.rotate) {
+      target.save();
+      target.translate(geometry.width, 0);
+      target.rotate(geometry.rotation);
+      target.drawImage(video, 0, 0, geometry.height, geometry.width);
+      target.restore();
+    } else {
+      target.drawImage(video, 0, 0, geometry.width, geometry.height);
+    }
+  };
+  const updateOverlayPosition = () => {
+    if (!video.videoWidth || !video.videoHeight) return;
+    const stage = video.parentElement;
+    if (!stage) return;
+    const geometry = getCaptureGeometry();
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+    const scale = Math.min(stageWidth / geometry.width, stageHeight / geometry.height);
+    const frameWidth = geometry.width * scale;
+    const frameHeight = geometry.height * scale;
+    overlay.style.left = Math.max(0, (stageWidth - frameWidth) / 2 + 10) + "px";
+    overlay.style.top = Math.max(0, (stageHeight - frameHeight) / 2 + 10) + "px";
+    overlay.style.maxWidth = Math.max(100, frameWidth - 20) + "px";
+  };
+  let recordingGeometry = null;
   const drawVideoFrame = () => {
     if (!stream || video.readyState < 2 || !recorder || recorder.state !== "recording") return;
-    if (!canvas.width || !canvas.height) {
-      canvas.width = video.videoWidth || 1280;
-      canvas.height = video.videoHeight || 720;
+    if (!recordingGeometry) recordingGeometry = getCaptureGeometry();
+    if (canvas.width !== recordingGeometry.width || canvas.height !== recordingGeometry.height) {
+      canvas.width = recordingGeometry.width;
+      canvas.height = recordingGeometry.height;
     }
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    drawCameraFrame(context, recordingGeometry);
     drawTimestamp(context, canvas.width, canvas.height);
     animationFrame = requestAnimationFrame(drawVideoFrame);
   };
@@ -163,6 +210,7 @@
       });
       video.srcObject = stream;
       await video.play();
+      updateOverlayPosition();
       photoButton.disabled = false;
       recordButton.disabled = false;
       switchButton.disabled = false;
@@ -199,9 +247,10 @@
   };
   const takePhoto = async () => {
     if (!stream || !video.videoWidth) return;
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const geometry = getCaptureGeometry();
+    canvas.width = geometry.width;
+    canvas.height = geometry.height;
+    drawCameraFrame(context, geometry);
     drawTimestamp(context, canvas.width, canvas.height);
     canvas.toBlob(async blob => {
       if (!blob) return setStatus("មិនអាចបង្កើតរូបភាពបានទេ។", true);
@@ -214,8 +263,9 @@
       setStatus("Browser នេះមិនគាំទ្រការថតវីដេអូជាមួយ Timestamp ទេ។", true);
       return;
     }
-    canvas.width = video.videoWidth || 1280;
-    canvas.height = video.videoHeight || 720;
+    recordingGeometry = getCaptureGeometry();
+    canvas.width = recordingGeometry.width;
+    canvas.height = recordingGeometry.height;
     const canvasStream = canvas.captureStream(30);
     const audioTrack = stream.getAudioTracks()[0];
     if (audioTrack) canvasStream.addTrack(audioTrack);
@@ -281,5 +331,8 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && panel.classList.contains("is-open")) closePanel();
   });
+  window.addEventListener("resize", updateOverlayPosition, { passive: true });
+  window.addEventListener("orientationchange", () => window.setTimeout(updateOverlayPosition, 150));
+  video.addEventListener("loadedmetadata", updateOverlayPosition);
   window.addEventListener("pagehide", stopTracks);
 })();
