@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <link rel="stylesheet" href="menu-emerald-theme.css?v=20261231-v1">
-  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v4">
+  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v5">
   <link rel="stylesheet" href="camera-timestamp.css?v=20261231-v7">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -683,6 +683,7 @@
     <section id="khmerCompassPanel" class="khmer-compass-panel" aria-label="ត្រីវិស័យខ្មែរ" aria-hidden="true">
       <div class="khmer-compass-header"><strong>ត្រីវិស័យខ្មែរ</strong><button id="khmerCompassClose" type="button" aria-label="បិទត្រីវិស័យ">×</button></div>
       <div class="khmer-compass-reading"><div id="khmerCompassDirection" class="khmer-compass-direction">មិនទាន់មានទិស</div><div id="khmerCompassDegrees" class="khmer-compass-degrees">០០០°</div></div>
+      <div class="khmer-compass-reading khmer-compass-opposite-reading" aria-live="polite"><div class="khmer-compass-reading-label">ទិសផ្ទុយ</div><div id="khmerCompassOppositeDirection" class="khmer-compass-direction">មិនទាន់មានទិស</div><div id="khmerCompassOppositeDegrees" class="khmer-compass-degrees">១៨០°</div></div>
       <div class="khmer-compass-dial-wrap">
         <svg id="khmerCompassDial" class="khmer-compass-dial" viewBox="0 0 320 320" role="img" aria-label="រង្វង់ត្រីវិស័យប្រាំបីទិស">
           <defs>
@@ -769,7 +770,7 @@
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
 <script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
 <script defer src="camera-timestamp.js?v=20261231-v7"></script>
-<script defer src="khmer-compass.js?v=20261231-v4"></script>
+<script defer src="khmer-compass.js?v=20261231-v5"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
