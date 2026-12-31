@@ -45,7 +45,8 @@
   const overlayLines = () => {
     const stamp = getTimestamp();
     return [
-      stamp.date + "  " + stamp.time,
+      "DATE: " + stamp.date,
+      "TIME: " + stamp.time,
       "LOCATION: " + locationText,
       "GPS: " + coordinatesText
     ];
@@ -145,8 +146,13 @@
     target.clearRect(0, 0, geometry.width, geometry.height);
     if (geometry.rotate) {
       target.save();
-      target.translate(geometry.width, 0);
-      target.rotate(geometry.rotation);
+      if (geometry.rotation < 0) {
+        target.translate(0, geometry.height);
+        target.rotate(geometry.rotation);
+      } else {
+        target.translate(geometry.width, 0);
+        target.rotate(geometry.rotation);
+      }
       target.drawImage(video, 0, 0, geometry.height, geometry.width);
       target.restore();
     } else {
@@ -154,19 +160,15 @@
     }
   };
   const updateOverlayPosition = () => {
-    if (!video.videoWidth || !video.videoHeight) return;
     const stage = video.parentElement;
-    if (!stage) return;
-    const geometry = getCaptureGeometry();
-    const stageWidth = stage.clientWidth;
-    const stageHeight = stage.clientHeight;
-    const scale = Math.min(stageWidth / geometry.width, stageHeight / geometry.height);
-    const frameWidth = geometry.width * scale;
-    const frameHeight = geometry.height * scale;
-    overlay.style.left = Math.max(0, (stageWidth - frameWidth) / 2 + 10) + "px";
+    if (!stage || !overlay) return;
+    // Anchor the live timestamp to the stage itself. This avoids stale
+    // letterbox calculations after a phone rotates into landscape.
+    overlay.style.left = "10px";
+    overlay.style.right = "auto";
     overlay.style.top = "auto";
-    overlay.style.bottom = Math.max(0, (stageHeight - frameHeight) / 2 + 10) + "px";
-    overlay.style.maxWidth = Math.max(100, frameWidth - 20) + "px";
+    overlay.style.bottom = "10px";
+    overlay.style.maxWidth = Math.max(100, stage.clientWidth - 20) + "px";
   };
   let recordingGeometry = null;
   const drawVideoFrame = () => {
@@ -197,21 +199,57 @@
     document.body.classList.remove("camera-timestamp-open");
     openButton.focus({ preventScroll: true });
   };
-  const startCamera = async () => {
+  const findCameraDevice = async (mode, excludeDeviceId = "") => {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const cameras = devices.filter(device => device.kind === "videoinput" && device.deviceId);
+      const pattern = mode === "environment"
+        ? /(back|rear|environment|world|ក្រោយ)/i
+        : /(front|user|facetime|មុខ)/i;
+      // Do not guess based on device order: phones may expose several
+      // rear lenses, so an unlabeled alternative is not necessarily front-facing.
+      return cameras.find(device => device.deviceId !== excludeDeviceId && pattern.test(device.label)) || null;
+    } catch (error) {
+      return null;
+    }
+  };
+  const startCamera = async (requestedMode = facingMode, requestedDeviceId = "") => {
     if (!mobileOnly.matches) {
       setStatus("មុខងារនេះអាចប្រើបានតែលើទូរស័ព្ទ។", true);
-      return;
+      return false;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setStatus("Browser នេះមិនគាំទ្រកាមេរ៉ាទេ។ សូមប្រើ HTTPS និង Browser ថ្មី។", true);
-      return;
+      return false;
     }
     try {
       setStatus("កំពុងបើកកាមេរ៉ា...");
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-        video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-      });
+      const videoConstraints = {
+        width: { ideal: 1920 },
+        height: { ideal: 1080 }
+      };
+      if (requestedDeviceId) videoConstraints.deviceId = { exact: requestedDeviceId };
+      else videoConstraints.facingMode = { exact: requestedMode };
+      let nextStream;
+      try {
+        nextStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: videoConstraints });
+      } catch (firstError) {
+        // Some browsers expose camera labels only after permission is granted.
+        // If facingMode is unsupported, choose a camera by its actual device label.
+        if (requestedDeviceId) throw firstError;
+        const device = await findCameraDevice(requestedMode);
+        if (!device) throw firstError;
+        nextStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: {
+            deviceId: { exact: device.deviceId },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          }
+        });
+      }
+      stream = nextStream;
+      facingMode = requestedMode;
       video.srcObject = stream;
       await video.play();
       updateOverlayPosition();
@@ -221,11 +259,16 @@
       setStatus("កាមេរ៉ារួចរាល់។ ជ្រើសរើស Photo ឬ Video។");
       void resolveLocation();
       updateOverlay();
+      return true;
     } catch (error) {
       stopTracks();
+      photoButton.disabled = true;
+      recordButton.disabled = true;
+      switchButton.disabled = true;
       setStatus(error.name === "NotAllowedError"
         ? "សូមអនុញ្ញាត Camera និង Microphone ក្នុង Browser។"
-        : "មិនអាចបើកកាមេរ៉ាបានទេ៖ " + error.message, true);
+        : "មិនអាចបើកកាមេរ៉ាដែលបានជ្រើសរើសបានទេ៖ " + error.message, true);
+      return false;
     }
   };
   const saveBlob = async (blob, filename) => {
@@ -283,6 +326,7 @@
       recorder.onstop = async () => {
         if (animationFrame) cancelAnimationFrame(animationFrame);
         canvasStream.getTracks().forEach(track => track.stop());
+        switchButton.disabled = false;
         const type = recorder.mimeType || mimeType || "video/webm";
         const blob = new Blob(chunks, { type });
         const extension = type.includes("mp4") ? "mp4" : "webm";
@@ -295,6 +339,7 @@
       };
       recorder.start(1000);
       recordingStartedAt = Date.now();
+      switchButton.disabled = true;
       recordButton.hidden = true;
       stopButton.hidden = false;
       setStatus("កំពុងថតវីដេអូ... Timestamp ត្រូវបានបញ្ចូលក្នុងវីដេអូ។");
@@ -325,9 +370,21 @@
     }
   });
   switchButton.addEventListener("click", async () => {
-    facingMode = facingMode === "environment" ? "user" : "environment";
+    if (!stream || (recorder && recorder.state === "recording")) return;
+    const previousMode = facingMode;
+    const nextMode = previousMode === "environment" ? "user" : "environment";
+    const currentTrack = stream.getVideoTracks()[0];
+    const currentDeviceId = currentTrack?.getSettings?.().deviceId || "";
+    const nextDevice = await findCameraDevice(nextMode, currentDeviceId);
+    switchButton.disabled = true;
     stopTracks();
-    await startCamera();
+    const opened = await startCamera(nextMode, nextDevice?.deviceId || "");
+    if (!opened) {
+      // Restore the original camera if the requested opposite camera is not
+      // available, rather than leaving the user with a blank camera screen.
+      await startCamera(previousMode, currentDeviceId);
+      setStatus("មិនអាចប្តូរកាមេរ៉ាទៅទិសថ្មីបានទេ។ បានត្រឡប់ទៅកាមេរ៉ាមុនវិញ។", true);
+    }
   });
   panel.addEventListener("click", event => {
     if (event.target === panel) closePanel();
@@ -346,5 +403,14 @@
   window.addEventListener("resize", refreshCameraLayout, { passive: true });
   mobileOnly.addEventListener?.("change", refreshCameraLayout);
   video.addEventListener("loadedmetadata", updateOverlayPosition);
+  video.addEventListener("resize", refreshCameraLayout);
+  const cameraStage = video.parentElement;
+  if (cameraStage && "ResizeObserver" in window) {
+    new ResizeObserver(refreshCameraLayout).observe(cameraStage);
+  }
+  if (screen.orientation?.addEventListener) {
+    screen.orientation.addEventListener("change", refreshCameraLayout);
+  }
+  window.visualViewport?.addEventListener("resize", refreshCameraLayout, { passive: true });
   window.addEventListener("pagehide", stopTracks);
 })();
