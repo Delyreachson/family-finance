@@ -1,0 +1,96 @@
+/* Unified Emerald navigation palette: labels and symbols share one exact color. */
+:root {
+  --menu-emerald: #15803D;
+  --menu-emerald-surface: #F0FDF4;
+  --menu-emerald-active: #DCFCE7;
+}
+
+/* Desktop sidebar navigation */
+.desktop-elegant-sidebar {
+  background: var(--menu-emerald-surface) !important;
+  border-color: #BBF7D0 !important;
+}
+.desktop-elegant-sidebar .desktop-elegant-nav > a,
+.desktop-elegant-sidebar .desktop-elegant-nav > a:hover,
+.desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible,
+.desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] {
+  color: var(--menu-emerald) !important;
+}
+.desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-icon,
+.desktop-elegant-sidebar .desktop-elegant-nav > a .sidebar-link-label,
+.desktop-elegant-sidebar .desktop-elegant-nav > a svg {
+  color: var(--menu-emerald) !important;
+  stroke: currentColor;
+}
+.desktop-elegant-sidebar .desktop-elegant-nav > a[aria-current="page"] {
+  background: var(--menu-emerald-active) !important;
+  border-color: #BBF7D0 !important;
+  box-shadow: inset 3px 0 var(--menu-emerald) !important;
+}
+.desktop-elegant-sidebar .desktop-elegant-nav > a:hover,
+.desktop-elegant-sidebar .desktop-elegant-nav > a:focus-visible {
+  background: var(--menu-emerald-active) !important;
+}
+
+/* Mobile drawer: navigation labels and symbols use the same Emerald value. */
+@media (max-width: 760px) {
+  .mobile-sidebar-panel {
+    background: var(--menu-emerald-surface) !important;
+  }
+  .mobile-sidebar-links a,
+  .mobile-sidebar-links a > span,
+  .mobile-sidebar-links a .mobile-sidebar-icon,
+  .mobile-sidebar-links a svg,
+  .mobile-sidebar-links button:not(#mobileProfileLogout),
+  .mobile-sidebar-links button:not(#mobileProfileLogout) .mobile-sidebar-icon {
+    color: var(--menu-emerald) !important;
+  }
+  .mobile-sidebar-links a:active,
+  .mobile-sidebar-links button:not(#mobileProfileLogout):active {
+    background: var(--menu-emerald-active) !important;
+  }
+  .mobile-bottom-nav {
+    background: var(--menu-emerald-surface) !important;
+  }
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button,
+  .mobile-bottom-nav a > span,
+  .mobile-bottom-nav button > span,
+  .mobile-bottom-nav a svg,
+  .mobile-bottom-nav button svg,
+  .mobile-bottom-nav a[aria-current="page"],
+  .mobile-bottom-nav button.is-active {
+    color: var(--menu-emerald) !important;
+  }
+  .mobile-bottom-nav a > span:first-child,
+  .mobile-bottom-nav button > span:first-child,
+  .mobile-bottom-nav a[aria-current="page"] > span:first-child,
+  .mobile-bottom-nav button.is-active > span:first-child {
+    background: var(--menu-emerald-active) !important;
+    color: var(--menu-emerald) !important;
+  }
+  .mobile-more-menu {
+    background: var(--menu-emerald-surface) !important;
+  }
+  .mobile-more-menu a,
+  .mobile-more-menu button,
+  .mobile-more-menu a .mobile-utility-icon,
+  .mobile-more-menu button .mobile-utility-icon,
+  .mobile-more-menu a[aria-current="page"] {
+    color: var(--menu-emerald) !important;
+  }
+  .mobile-more-menu a[aria-current="page"] {
+    background: var(--menu-emerald-active) !important;
+  }
+
+  /* Keep the logout action's established red warning color. */
+  .mobile-sidebar-links #mobileProfileLogout,
+  .mobile-sidebar-links #mobileProfileLogout .mobile-sidebar-icon {
+    color: #DC2626 !important;
+  }
+  :root[data-theme="dark"] .mobile-sidebar-panel,
+  :root[data-theme="dark"] .mobile-bottom-nav,
+  :root[data-theme="dark"] .mobile-more-menu {
+    background: var(--menu-emerald-surface) !important;
+  }
+}
