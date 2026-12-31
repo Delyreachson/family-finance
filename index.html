@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <link rel="stylesheet" href="menu-emerald-theme.css?v=20261231-v1">
-  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v1">
+  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v2">
   <link rel="stylesheet" href="camera-timestamp.css?v=20261231-v7">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -686,10 +686,11 @@
       <div class="khmer-compass-dial-wrap">
         <svg id="khmerCompassDial" class="khmer-compass-dial" viewBox="0 0 320 320" role="img" aria-label="រង្វង់ត្រីវិស័យប្រាំបីទិស">
           <defs><linearGradient id="khmerCompassGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".48" stop-color="#d99a22"/><stop offset="1" stop-color="#fff0b0"/></linearGradient><radialGradient id="khmerCompassFace"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#f4ead1"/></radialGradient></defs>
-          <circle cx="160" cy="160" r="151" fill="#0c3158" stroke="url(#khmerCompassGold)" stroke-width="5"/><circle cx="160" cy="160" r="137" fill="url(#khmerCompassFace)" stroke="#d7a53d" stroke-width="3"/><circle cx="160" cy="160" r="112" fill="none" stroke="#c69a45" stroke-width="1.5"/>
+          <g id="khmerCompassRotating"><circle cx="160" cy="160" r="151" fill="#0c3158" stroke="url(#khmerCompassGold)" stroke-width="5"/><circle cx="160" cy="160" r="137" fill="url(#khmerCompassFace)" stroke="#d7a53d" stroke-width="3"/><circle cx="160" cy="160" r="112" fill="none" stroke="#c69a45" stroke-width="1.5"/>
           <g stroke="#c99d4a" stroke-width="2"><path d="M160 25v20M160 275v20M25 160h20M275 160h20"/><path d="m64.5 64.5 14 14m163 163 14 14m0-191-14 14m-163 163-14 14"/></g>
           <g fill="#123d68" font-size="16" font-weight="700" text-anchor="middle"><text x="160" y="64">ជើង</text><text x="228" y="91">ឦសាន</text><text x="263" y="166">កើត</text><text x="228" y="239">អាគ្នេយ៍</text><text x="160" y="272">ត្បូង</text><text x="92" y="239">និរតី</text><text x="57" y="166">លិច</text><text x="92" y="91">ពាយ័ព្យ</text></g>
-          <g id="khmerCompassRotating"><path d="M160 48 174 160 160 272 146 160Z" fill="#123d68" opacity=".95"/><path d="M160 48 174 160 160 160Z" fill="#c92d28"/><path d="M160 48 146 160 160 160Z" fill="#f3bd45"/><path d="M160 272 146 160 160 160Z" fill="#173d66"/><path d="M160 272 174 160 160 160Z" fill="#d9b15a"/></g>
+          </g>
+          <g><path d="M160 48 174 160 160 272 146 160Z" fill="#123d68" opacity=".95"/><path d="M160 48 174 160 160 160Z" fill="#c92d28"/><path d="M160 48 146 160 160 160Z" fill="#f3bd45"/><path d="M160 272 146 160 160 160Z" fill="#173d66"/><path d="M160 272 174 160 160 160Z" fill="#d9b15a"/></g>
           <circle cx="160" cy="160" r="13" fill="url(#khmerCompassGold)" stroke="#805713" stroke-width="2"/><circle cx="160" cy="160" r="4" fill="#fff5d7"/>
         </svg>
       </div>
@@ -731,7 +732,7 @@
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
 <script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
 <script defer src="camera-timestamp.js?v=20261231-v7"></script>
-<script defer src="khmer-compass.js?v=20261231-v1"></script>
+<script defer src="khmer-compass.js?v=20261231-v2"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
