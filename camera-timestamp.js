@@ -248,7 +248,8 @@
       if (requestedDeviceId) videoConstraints.deviceId = { exact: requestedDeviceId };
       else videoConstraints.facingMode = { exact: requestedMode };
       try {
-        nextStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: videoConstraints });
+        // Keep the existing microphone track during a camera-only switch.
+        nextStream = await navigator.mediaDevices.getUserMedia({ audio: previousStream ? false : true, video: videoConstraints });
       } catch (firstError) {
         // Prefer the browser's exact front/rear constraint. Use device labels
         // only as a fallback, and never guess from device enumeration order.
@@ -257,7 +258,7 @@
         const device = await findCameraDevice(requestedMode, previousDeviceId);
         if (!device) throw firstError;
         nextStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
+          audio: previousStream ? false : true,
           video: {
             deviceId: { exact: device.deviceId },
             width: { ideal: 1920 },
@@ -273,12 +274,18 @@
       if (requestedDeviceId && actualSettings.deviceId && actualSettings.deviceId !== requestedDeviceId) {
         throw new Error("Browser បានបើក Camera Device មិនត្រូវនឹងឧបករណ៍ដែលបានជ្រើសរើស។");
       }
+      // Reuse the already-authorized microphone while replacing only the
+      // camera track; this avoids opening a second microphone during switch.
+      if (previousStream) {
+        const previousAudioTrack = previousStream.getAudioTracks()[0];
+        if (previousAudioTrack) nextStream.addTrack(previousAudioTrack);
+      }
       video.srcObject = nextStream;
       await video.play();
       stream = nextStream;
       facingMode = requestedMode;
       if (previousStream && previousStream !== nextStream) {
-        previousStream.getTracks().forEach(track => track.stop());
+        previousStream.getVideoTracks().forEach(track => track.stop());
       }
       refreshCameraLayout();
       photoButton.disabled = false;
