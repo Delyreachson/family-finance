@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <link rel="stylesheet" href="menu-emerald-theme.css?v=20261231-v1">
+  <link rel="stylesheet" href="camera-timestamp.css?v=20261231-v1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
@@ -158,6 +159,7 @@
           <button id="mobileSidebarClose" type="button" aria-label="បិទម៉ឺនុយ">×</button>
         </div>
         <nav class="mobile-sidebar-links" aria-label="ការរុករក">
+          <button id="mobileCameraTimestamp" type="button" aria-label="បើក Camera Timestamp"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span><span>CAMERA TIMESTAMP</span></button>
           <a href="#summaryView" data-mobile-target="summaryView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span>សង្ខេបសរុប</span></a>
           <a href="#categoriesView" data-mobile-target="categoriesView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span>ប្រភេទចំណូល/ចំណាយ</span></a>
           <a href="#exportView" data-mobile-target="exportView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg></span><span>Export &amp; Backup</span></a>
@@ -672,9 +674,25 @@
         <button id="scrollToBottom" class="scroll-control" type="button" aria-label="រំកិលទៅខាងក្រោម" title="ទៅខាងក្រោម"><svg class="scroll-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m6.5-6.5L12 19l-6.5-6.5"/></svg></button>
       </div>
     <section id="pdfReport" class="pdf-report hidden" aria-hidden="true"></section>
+    <section id="cameraTimestampPanel" class="camera-timestamp-panel" aria-label="Camera Timestamp" aria-hidden="true">
+      <div class="camera-timestamp-header"><strong>CAMERA TIMESTAMP</strong><button id="cameraTimestampClose" class="camera-timestamp-close" type="button" aria-label="បិទកាមេរ៉ា">×</button></div>
+      <div class="camera-timestamp-stage">
+        <video id="cameraTimestampVideo" autoplay playsinline muted></video>
+        <div id="cameraTimestampOverlay" class="camera-timestamp-overlay" aria-live="off"><span>កំពុងកំណត់ទីតាំង...</span></div>
+      </div>
+      <div class="camera-timestamp-controls">
+        <button id="cameraTakePhoto" type="button" disabled>📷 ថតរូប</button>
+        <button id="cameraRecordVideo" type="button" disabled>● ថតវីដេអូ</button>
+        <button id="cameraStopVideo" type="button" hidden>■ បញ្ឈប់វីដេអូ</button>
+        <button id="cameraSwitchFacing" type="button" disabled>ប្ដូរកាមេរ៉ា ↻</button>
+      </div>
+      <p id="cameraTimestampStatus" class="camera-timestamp-status" role="status" aria-live="polite">សូមអនុញ្ញាត Camera និង Location។</p>
+    </section>
+
   </main><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
 <script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
+<script defer src="camera-timestamp.js?v=20261231-v1"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
