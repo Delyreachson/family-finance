@@ -138,3 +138,20 @@
     color:#a8b7c9;
   }
 }
+
+
+/* Match the legacy desktop action symbols and use the app's green accent in the mobile drawer. */
+@media (max-width:760px) {
+  .mobile-sidebar-links a,
+  .mobile-sidebar-links button {
+    color:#16a34a;
+  }
+  .mobile-sidebar-icon {
+    color:#16a34a;
+  }
+  :root[data-theme="dark"] .mobile-sidebar-links a,
+  :root[data-theme="dark"] .mobile-sidebar-links button,
+  :root[data-theme="dark"] .mobile-sidebar-icon {
+    color:#4ade80;
+  }
+}
