@@ -480,16 +480,29 @@
 }
 
 
-/* Clear selected state for the Mobile Bottom MENU only.
-   Keep desktop navigation and the mobile drawer unchanged. */
+/* Compact selected state for the Mobile Bottom MENU only.
+   Keep the highlight inset so it does not fill the full navigation touch target. */
 @media (max-width: 760px) {
   .mobile-bottom-nav a[aria-current="page"],
   .mobile-bottom-nav button.is-active {
-    box-sizing: border-box !important;
-    background: #DCFCE7 !important;
+    position: relative !important;
+    isolation: isolate;
+    background: transparent !important;
     color: #15803D !important;
-    border: 2px solid #15803D !important;
-    border-radius: 13px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .mobile-bottom-nav a[aria-current="page"]::before,
+  .mobile-bottom-nav button.is-active::before {
+    content: "";
+    position: absolute;
+    inset: 5px 4px !important;
+    z-index: -1;
+    border: 1px solid #15803D !important;
+    border-radius: 10px !important;
+    background: #DCFCE7 !important;
+    pointer-events: none;
   }
 
   .mobile-bottom-nav a[aria-current="page"] > span:first-child,
@@ -506,9 +519,13 @@
 
   :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"],
   :root[data-theme="dark"] .mobile-bottom-nav button.is-active {
-    background: #24432B !important;
     color: #86EFAC !important;
+  }
+
+  :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"]::before,
+  :root[data-theme="dark"] .mobile-bottom-nav button.is-active::before {
     border-color: #4ADE80 !important;
+    background: #24432B !important;
   }
 
   :root[data-theme="dark"] .mobile-bottom-nav a[aria-current="page"] > span:first-child,
