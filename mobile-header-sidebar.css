@@ -155,3 +155,71 @@
     color:#4ade80;
   }
 }
+
+
+/* Header theme control sits immediately before the existing logo; drawer sizing is mobile-only. */
+@media (max-width:760px) {
+  .mobile-header-theme-toggle {
+    display:grid;
+    place-items:center;
+    flex:0 0 40px;
+    width:40px;
+    height:40px;
+    padding:0;
+    margin-right:8px;
+    border:1px solid var(--border-main,rgba(148,163,184,.24));
+    border-radius:12px;
+    background:var(--surface,#fff);
+    color:var(--text-main,#203044);
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-header-theme-toggle svg {
+    width:22px;
+    height:22px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .mobile-header-theme-sun {display:none}
+  .mobile-header-theme-toggle[aria-pressed="true"] .mobile-header-theme-moon {display:none}
+  .mobile-header-theme-toggle[aria-pressed="true"] .mobile-header-theme-sun {display:block}
+  :root[data-theme="dark"] .mobile-header-theme-toggle {
+    background:var(--surface,#182333);
+    color:var(--text-main,#e2e8f0);
+  }
+
+  .mobile-sidebar-links a,
+  .mobile-sidebar-links button {
+    min-height:53px;
+    gap:14px;
+    padding:11px 13px;
+    font-size:14px;
+    line-height:1.4;
+  }
+  .mobile-sidebar-icon {
+    flex-basis:25px;
+    width:25px;
+    height:25px;
+  }
+  .mobile-sidebar-icon svg {
+    width:24px;
+    height:24px;
+  }
+
+  .mobile-sidebar-links #mobileProfileLogout,
+  .mobile-sidebar-links #mobileProfileLogout .mobile-sidebar-icon {
+    color:#dc2626 !important;
+  }
+  .mobile-sidebar-links #mobileProfileLogout:active {
+    color:#b91c1c !important;
+    background:rgba(220,38,38,.07);
+  }
+  :root[data-theme="dark"] .mobile-sidebar-links #mobileProfileLogout,
+  :root[data-theme="dark"] .mobile-sidebar-links #mobileProfileLogout .mobile-sidebar-icon {
+    color:#f87171 !important;
+  }
+}

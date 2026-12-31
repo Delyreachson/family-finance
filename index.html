@@ -43,7 +43,7 @@
   })();
   </script>
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
-  <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v2">
+  <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
@@ -122,6 +122,10 @@
           <strong>Family Finance</strong>
           <time id="mobileHeaderDate" aria-label="កាលបរិច្ឆេទបច្ចុប្បន្ន"></time>
         </div>
+        <button id="mobileHeaderThemeToggle" class="mobile-header-theme-toggle" type="button" aria-label="ប្ដូរទៅ Dark Mode" aria-pressed="false" title="ប្ដូររបៀបពណ៌">
+          <svg class="mobile-header-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg>
+          <svg class="mobile-header-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
         <button id="mobileProfileToggle" class="mobile-profile-toggle" type="button" aria-label="បើកម៉ឺនុយគណនី" aria-expanded="false" aria-controls="mobileProfileMenu">
           <img src="icons/family-finance-original.jpg" alt="Family Finance">
         </button>
@@ -157,7 +161,6 @@
           <a href="#categoriesView" data-mobile-target="categoriesView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span>ប្រភេទចំណូល/ចំណាយ</span></a>
           <a href="#exportView" data-mobile-target="exportView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg></span><span>Export &amp; Backup</span></a>
           <a href="#notificationsView" data-mobile-target="notificationsView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span><span>ការជូនដំណឹង</span></a>
-          <button id="mobileSidebarTheme" type="button"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span>Dark Mode</span></button>
           <a href="#systemFeaturesView" data-mobile-target="systemFeaturesView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span><span>System Features</span></a>
           <button id="mobileProfilePassword" type="button" aria-label="ប្តូរ Password"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"></path></svg></span><span>ប្តូរ Password</span></button>
           <button id="mobileProfileLogout" type="button" aria-label="ចាកចេញ"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span>ចាកចេញ</span></button>
@@ -1133,11 +1136,20 @@ if ("serviceWorker" in navigator) {
     profileMenu.hidden=true;
     profileButton.setAttribute('aria-expanded','false');
   };
-  const syncSidebarThemeLabel=()=>{
-    const label=document.querySelector('#mobileSidebarTheme span:last-child');
-    if(label)label.textContent=document.documentElement.dataset.theme==='dark'?'Light Mode':'Dark Mode';
+  const headerThemeButton=document.getElementById('mobileHeaderThemeToggle');
+  const syncHeaderThemeButton=()=>{
+    if(!headerThemeButton)return;
+    const isDark=document.documentElement.dataset.theme==='dark';
+    headerThemeButton.setAttribute('aria-label',isDark?'ប្ដូរទៅ Light Mode':'ប្ដូរទៅ Dark Mode');
+    headerThemeButton.setAttribute('title',isDark?'Light Mode':'Dark Mode');
+    headerThemeButton.setAttribute('aria-pressed',String(isDark));
   };
-  syncSidebarThemeLabel();
+  syncHeaderThemeButton();
+  headerThemeButton?.addEventListener('click',()=>{
+    document.getElementById('mobileThemeToggleBtn')?.click();
+    window.setTimeout(syncHeaderThemeButton,0);
+  });
+  new MutationObserver(syncHeaderThemeButton).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   openButton.addEventListener('click',()=>{
     syncSidebarThemeLabel();
     setSidebarOpen(!sidebar.classList.contains('is-open'));
