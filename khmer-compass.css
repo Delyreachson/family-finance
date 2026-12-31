@@ -1,7 +1,7 @@
 @media (max-width:760px), (max-height:600px) and (pointer:coarse){
-  .mobile-header-compass-button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;margin-right:8px;border:1px solid rgba(220,35,48,.42);border-radius:12px;background:#08090b;color:#f04452;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .mobile-header-compass-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  :root[data-theme="dark"] .mobile-header-compass-button{background:#08090b;color:#ff5b65;border-color:#d51d2c}
+  .mobile-header-compass-button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;margin-right:8px;border:1px solid var(--border-main,rgba(148,163,184,.24));border-radius:12px;background:var(--surface,#fff);color:#d4af37;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .mobile-header-compass-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  :root[data-theme="dark"] .mobile-header-compass-button{background:var(--surface,#182333);color:#f2cc59}
   .khmer-compass-panel{display:none;position:fixed;inset:0;z-index:3100;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(env(safe-area-inset-bottom,0px) + 16px);background:#08090b;color:#f7f8fa}
   .khmer-compass-panel.is-open{display:flex}
   .khmer-compass-header{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;color:#fff;font-size:19px}
