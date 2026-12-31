@@ -108,18 +108,20 @@
     const fontSize = Math.max(18, Math.round(width * 0.027));
     const lineHeight = Math.round(fontSize * 1.55);
     const padding = Math.round(fontSize * 0.7);
+    const inset = Math.max(10, Math.round(width * 0.01));
     target.save();
     target.font = "600 " + fontSize + "px Arial, sans-serif";
     const textWidth = Math.max(...lines.map(line => target.measureText(line).width));
-    const boxWidth = Math.min(width - padding * 2, textWidth + padding * 2);
+    const boxWidth = Math.min(width - inset * 2, textWidth + padding * 2);
     const boxHeight = lineHeight * lines.length + padding * 2;
-    const boxTop = Math.max(0, height - boxHeight);
+    const boxLeft = inset;
+    const boxTop = Math.max(inset, height - boxHeight - inset);
     target.fillStyle = "rgba(0,0,0,.58)";
-    target.fillRect(0, boxTop, boxWidth, boxHeight);
+    target.fillRect(boxLeft, boxTop, boxWidth, boxHeight);
     target.fillStyle = "#fff";
     target.textBaseline = "top";
     lines.forEach((line, index) => {
-      target.fillText(line, padding, boxTop + padding + index * lineHeight, boxWidth - padding * 2);
+      target.fillText(line, boxLeft + padding, boxTop + padding + index * lineHeight, boxWidth - padding * 2);
     });
     target.restore();
   };
@@ -162,13 +164,26 @@
   const updateOverlayPosition = () => {
     const stage = video.parentElement;
     if (!stage || !overlay) return;
-    // Anchor the live timestamp to the stage itself. This avoids stale
-    // letterbox calculations after a phone rotates into landscape.
-    overlay.style.left = "10px";
+    const stageRect = stage.getBoundingClientRect();
+    const videoRect = video.getBoundingClientRect();
+    let frameLeft = videoRect.left - stageRect.left;
+    let frameBottom = videoRect.bottom - stageRect.top;
+    let frameWidth = videoRect.width;
+    if (video.videoWidth > 0 && video.videoHeight > 0 && videoRect.width > 0 && videoRect.height > 0) {
+      // object-fit: contain letterboxes the live video inside the video element.
+      // Anchor the timestamp to the actual visible image, not the whole stage.
+      const scale = Math.min(videoRect.width / video.videoWidth, videoRect.height / video.videoHeight);
+      frameWidth = video.videoWidth * scale;
+      const frameHeight = video.videoHeight * scale;
+      frameLeft += (videoRect.width - frameWidth) / 2;
+      frameBottom = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2 + frameHeight;
+    }
+    const inset = 10;
+    overlay.style.left = Math.max(0, frameLeft + inset) + "px";
     overlay.style.right = "auto";
     overlay.style.top = "auto";
-    overlay.style.bottom = "10px";
-    overlay.style.maxWidth = Math.max(100, stage.clientWidth - 20) + "px";
+    overlay.style.bottom = Math.max(0, stageRect.height - frameBottom + inset) + "px";
+    overlay.style.maxWidth = Math.max(100, frameWidth - inset * 2) + "px";
   };
   let recordingGeometry = null;
   const drawVideoFrame = () => {
@@ -222,6 +237,8 @@
       setStatus("Browser នេះមិនគាំទ្រកាមេរ៉ាទេ។ សូមប្រើ HTTPS និង Browser ថ្មី។", true);
       return false;
     }
+    const previousStream = stream;
+    let nextStream = null;
     try {
       setStatus("កំពុងបើកកាមេរ៉ា...");
       const videoConstraints = {
@@ -230,14 +247,14 @@
       };
       if (requestedDeviceId) videoConstraints.deviceId = { exact: requestedDeviceId };
       else videoConstraints.facingMode = { exact: requestedMode };
-      let nextStream;
       try {
         nextStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: videoConstraints });
       } catch (firstError) {
-        // Some browsers expose camera labels only after permission is granted.
-        // If facingMode is unsupported, choose a camera by its actual device label.
+        // Prefer the browser's exact front/rear constraint. Use device labels
+        // only as a fallback, and never guess from device enumeration order.
         if (requestedDeviceId) throw firstError;
-        const device = await findCameraDevice(requestedMode);
+        const previousDeviceId = previousStream?.getVideoTracks?.()[0]?.getSettings?.().deviceId || "";
+        const device = await findCameraDevice(requestedMode, previousDeviceId);
         if (!device) throw firstError;
         nextStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
@@ -248,11 +265,22 @@
           }
         });
       }
+      const nextTrack = nextStream.getVideoTracks()[0];
+      const actualSettings = nextTrack?.getSettings?.() || {};
+      if (actualSettings.facingMode && actualSettings.facingMode !== requestedMode) {
+        throw new Error("Browser បានបើកកាមេរ៉ាមិនត្រូវនឹងទិសដែលបានស្នើសុំ។");
+      }
+      if (requestedDeviceId && actualSettings.deviceId && actualSettings.deviceId !== requestedDeviceId) {
+        throw new Error("Browser បានបើក Camera Device មិនត្រូវនឹងឧបករណ៍ដែលបានជ្រើសរើស។");
+      }
+      video.srcObject = nextStream;
+      await video.play();
       stream = nextStream;
       facingMode = requestedMode;
-      video.srcObject = stream;
-      await video.play();
-      updateOverlayPosition();
+      if (previousStream && previousStream !== nextStream) {
+        previousStream.getTracks().forEach(track => track.stop());
+      }
+      refreshCameraLayout();
       photoButton.disabled = false;
       recordButton.disabled = false;
       switchButton.disabled = false;
@@ -261,10 +289,19 @@
       updateOverlay();
       return true;
     } catch (error) {
-      stopTracks();
-      photoButton.disabled = true;
-      recordButton.disabled = true;
-      switchButton.disabled = true;
+      if (nextStream && nextStream !== previousStream) {
+        nextStream.getTracks().forEach(track => track.stop());
+      }
+      stream = previousStream;
+      if (previousStream) {
+        video.srcObject = previousStream;
+        try { await video.play(); } catch (playError) { /* Keep the previous stream available for recovery. */ }
+      } else {
+        video.srcObject = null;
+      }
+      photoButton.disabled = !previousStream;
+      recordButton.disabled = !previousStream;
+      switchButton.disabled = !previousStream;
       setStatus(error.name === "NotAllowedError"
         ? "សូមអនុញ្ញាត Camera និង Microphone ក្នុង Browser។"
         : "មិនអាចបើកកាមេរ៉ាដែលបានជ្រើសរើសបានទេ៖ " + error.message, true);
@@ -371,19 +408,14 @@
   });
   switchButton.addEventListener("click", async () => {
     if (!stream || (recorder && recorder.state === "recording")) return;
-    const previousMode = facingMode;
-    const nextMode = previousMode === "environment" ? "user" : "environment";
-    const currentTrack = stream.getVideoTracks()[0];
-    const currentDeviceId = currentTrack?.getSettings?.().deviceId || "";
-    const nextDevice = await findCameraDevice(nextMode, currentDeviceId);
+    const nextMode = facingMode === "environment" ? "user" : "environment";
     switchButton.disabled = true;
-    stopTracks();
-    const opened = await startCamera(nextMode, nextDevice?.deviceId || "");
+    // Keep the current stream alive until the opposite-facing camera has
+    // successfully opened and started playing.
+    const opened = await startCamera(nextMode);
     if (!opened) {
-      // Restore the original camera if the requested opposite camera is not
-      // available, rather than leaving the user with a blank camera screen.
-      await startCamera(previousMode, currentDeviceId);
-      setStatus("មិនអាចប្តូរកាមេរ៉ាទៅទិសថ្មីបានទេ។ បានត្រឡប់ទៅកាមេរ៉ាមុនវិញ។", true);
+      switchButton.disabled = false;
+      setStatus("មិនអាចប្តូរទៅកាមេរ៉ាផ្ទុយបានទេ។ កាមេរ៉ាមុននៅតែដំណើរការ។", true);
     }
   });
   panel.addEventListener("click", event => {
