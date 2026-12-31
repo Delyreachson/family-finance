@@ -1,0 +1,24 @@
+@media (max-width:760px){
+  #mobileCameraTimestamp{order:0}
+  .camera-timestamp-panel{display:none;position:fixed;inset:0;z-index:3000;background:#07111d;color:#fff;align-items:stretch;justify-content:center;flex-direction:column;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px);box-sizing:border-box}
+  .camera-timestamp-panel.is-open{display:flex}
+  .camera-timestamp-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+  .camera-timestamp-header strong{font-size:16px;letter-spacing:.04em}
+  .camera-timestamp-close,.camera-timestamp-switch{border:0;border-radius:10px;min-width:42px;min-height:42px;background:#243449;color:#fff;font-size:22px}
+  .camera-timestamp-stage{position:relative;display:grid;place-items:center;flex:1;min-height:0;overflow:hidden;background:#000;border-radius:14px}
+  #cameraTimestampVideo{display:block;width:100%;height:100%;object-fit:contain}
+  .camera-timestamp-overlay{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 20px);padding:8px 10px;border-radius:5px;background:rgba(0,0,0,.58);color:#fff;font:600 clamp(10px,2.7vw,14px)/1.45 Arial,sans-serif;text-shadow:0 1px 2px #000;pointer-events:none;overflow-wrap:anywhere}
+  .camera-timestamp-overlay span{display:block}
+  .camera-timestamp-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0 8px}
+  .camera-timestamp-controls button{min-height:48px;border:0;border-radius:12px;background:#2563a6;color:#fff;font-family:inherit;font-size:14px;font-weight:700}
+  .camera-timestamp-controls button:disabled{opacity:.45}
+  .camera-timestamp-controls button[hidden]{display:none}
+  .camera-timestamp-status{min-height:24px;margin:0;padding:2px 2px 8px;color:#d6e3f2;font-size:12px;text-align:center}
+  .camera-timestamp-status.is-error{color:#fecaca}
+  .camera-timestamp-privacy{margin:0 4px 6px;color:#aabbd0;font-size:10px;line-height:1.4;text-align:center}
+  :root[data-theme="light"] .camera-timestamp-privacy{color:#64748b}
+  :root[data-theme="light"] .camera-timestamp-panel{background:#f4f7fb;color:#172b42}
+  :root[data-theme="light"] .camera-timestamp-header strong{color:#172b42}
+  :root[data-theme="light"] .camera-timestamp-status{color:#42556b}
+}
+@media (min-width:761px){#mobileCameraTimestamp,.camera-timestamp-panel{display:none!important}}

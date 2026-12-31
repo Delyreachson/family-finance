@@ -1,0 +1,285 @@
+(() => {
+  "use strict";
+  const mobileOnly = window.matchMedia("(max-width: 760px)");
+  const openButton = document.getElementById("mobileCameraTimestamp");
+  const panel = document.getElementById("cameraTimestampPanel");
+  if (!openButton || !panel) return;
+
+  const video = panel.querySelector("#cameraTimestampVideo");
+  const overlay = panel.querySelector("#cameraTimestampOverlay");
+  const status = panel.querySelector("#cameraTimestampStatus");
+  const photoButton = panel.querySelector("#cameraTakePhoto");
+  const recordButton = panel.querySelector("#cameraRecordVideo");
+  const stopButton = panel.querySelector("#cameraStopVideo");
+  const closeButton = panel.querySelector("#cameraTimestampClose");
+  const switchButton = panel.querySelector("#cameraSwitchFacing");
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  let stream = null;
+  let recorder = null;
+  let chunks = [];
+  let animationFrame = 0;
+  let facingMode = "environment";
+  let locationText = "ទីតាំងមិនទាន់អាចកំណត់បាន";
+  let coordinatesText = "មិនមាន GPS";
+  let locationReady = false;
+  let recordingStartedAt = 0;
+
+  const setStatus = (message, isError = false) => {
+    status.textContent = message;
+    status.classList.toggle("is-error", isError);
+  };
+  const pad = value => String(value).padStart(2, "0");
+  const getTimestamp = () => {
+    const now = new Date();
+    return {
+      date: new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Phnom_Penh", day: "2-digit", month: "2-digit", year: "numeric"
+      }).format(now),
+      time: new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Phnom_Penh", hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: true
+      }).format(now)
+    };
+  };
+  const overlayLines = () => {
+    const stamp = getTimestamp();
+    return [
+      stamp.date + "  " + stamp.time,
+      "LOCATION: " + locationText,
+      "GPS: " + coordinatesText
+    ];
+  };
+  const renderOverlay = () => {
+    overlay.replaceChildren();
+    overlayLines().forEach(line => {
+      const row = document.createElement("span");
+      row.textContent = line;
+      overlay.appendChild(row);
+    });
+  };
+  const updateOverlay = () => {
+    renderOverlay();
+    if (panel.classList.contains("is-open")) window.setTimeout(updateOverlay, 1000);
+  };
+  const resolveLocation = async () => {
+    if (!("geolocation" in navigator)) {
+      locationText = "GPS មិនត្រូវបានគាំទ្រ";
+      coordinatesText = "មិនមាន GPS";
+      renderOverlay();
+      return;
+    }
+    setStatus("កំពុងស្វែងរកទីតាំង GPS...");
+    navigator.geolocation.getCurrentPosition(async position => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      coordinatesText = latitude.toFixed(6) + ", " + longitude.toFixed(6);
+      locationText = "ទីតាំង GPS បានកំណត់";
+      locationReady = true;
+      renderOverlay();
+      setStatus("បានកំណត់ទីតាំង GPS រួចរាល់។");
+      try {
+        const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+          encodeURIComponent(latitude) + "&lon=" + encodeURIComponent(longitude) + "&zoom=10";
+        const response = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (response.ok) {
+          const result = await response.json();
+          const address = result.address || {};
+          const place = address.village || address.town || address.city || address.suburb ||
+            address.county || address.state || "";
+          const country = address.country || "";
+          locationText = [place, country].filter(Boolean).join(", ") || "ទីតាំង GPS បានកំណត់";
+          renderOverlay();
+        }
+      } catch (error) {
+        // Coordinates remain available even if reverse geocoding is unavailable.
+      }
+    }, error => {
+      locationText = error.code === 1 ? "មិនបានអនុញ្ញាត Location" : "មិនអាចកំណត់ទីតាំងបាន";
+      coordinatesText = "មិនមាន GPS";
+      locationReady = false;
+      renderOverlay();
+      setStatus("សូមអនុញ្ញាត Location ដើម្បីបង្ហាញទីតាំង និង GPS។", true);
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  };
+  const drawTimestamp = (target, width, height) => {
+    const lines = overlayLines();
+    const fontSize = Math.max(18, Math.round(width * 0.027));
+    const lineHeight = Math.round(fontSize * 1.55);
+    const padding = Math.round(fontSize * 0.7);
+    target.save();
+    target.font = "600 " + fontSize + "px Arial, sans-serif";
+    const textWidth = Math.max(...lines.map(line => target.measureText(line).width));
+    const boxWidth = Math.min(width - padding * 2, textWidth + padding * 2);
+    const boxHeight = lineHeight * lines.length + padding * 2;
+    target.fillStyle = "rgba(0,0,0,.58)";
+    target.fillRect(0, 0, boxWidth, boxHeight);
+    target.fillStyle = "#fff";
+    target.textBaseline = "top";
+    lines.forEach((line, index) => {
+      target.fillText(line, padding, padding + index * lineHeight, boxWidth - padding * 2);
+    });
+    target.restore();
+  };
+  const drawVideoFrame = () => {
+    if (!stream || video.readyState < 2 || !recorder || recorder.state !== "recording") return;
+    if (!canvas.width || !canvas.height) {
+      canvas.width = video.videoWidth || 1280;
+      canvas.height = video.videoHeight || 720;
+    }
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    drawTimestamp(context, canvas.width, canvas.height);
+    animationFrame = requestAnimationFrame(drawVideoFrame);
+  };
+  const stopTracks = () => {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+  };
+  const closePanel = () => {
+    if (recorder && recorder.state === "recording") recorder.stop();
+    stopTracks();
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("camera-timestamp-open");
+    openButton.focus({ preventScroll: true });
+  };
+  const startCamera = async () => {
+    if (!mobileOnly.matches) {
+      setStatus("មុខងារនេះអាចប្រើបានតែលើទូរស័ព្ទ។", true);
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setStatus("Browser នេះមិនគាំទ្រកាមេរ៉ាទេ។ សូមប្រើ HTTPS និង Browser ថ្មី។", true);
+      return;
+    }
+    try {
+      setStatus("កំពុងបើកកាមេរ៉ា...");
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      });
+      video.srcObject = stream;
+      await video.play();
+      photoButton.disabled = false;
+      recordButton.disabled = false;
+      switchButton.disabled = false;
+      setStatus("កាមេរ៉ារួចរាល់។ ជ្រើសរើស Photo ឬ Video។");
+      void resolveLocation();
+      updateOverlay();
+    } catch (error) {
+      stopTracks();
+      setStatus(error.name === "NotAllowedError"
+        ? "សូមអនុញ្ញាត Camera និង Microphone ក្នុង Browser។"
+        : "មិនអាចបើកកាមេរ៉ាបានទេ៖ " + error.message, true);
+    }
+  };
+  const saveBlob = async (blob, filename) => {
+    const file = new File([blob], filename, { type: blob.type || "application/octet-stream" });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      try {
+        await navigator.share({ files: [file], title: "Family Finance Camera Timestamp" });
+        setStatus("បានបើក Share ដើម្បីរក្សាទុកឯកសារ។");
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    setStatus("បានរៀបចំឯកសារសម្រាប់រក្សាទុកក្នុងទូរស័ព្ទ។");
+  };
+  const takePhoto = async () => {
+    if (!stream || !video.videoWidth) return;
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    drawTimestamp(context, canvas.width, canvas.height);
+    canvas.toBlob(async blob => {
+      if (!blob) return setStatus("មិនអាចបង្កើតរូបភាពបានទេ។", true);
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      await saveBlob(blob, "Family-Finance-Photo-" + stamp + ".jpg");
+    }, "image/jpeg", 0.94);
+  };
+  const startRecording = () => {
+    if (!stream || !canvas.captureStream || !window.MediaRecorder) {
+      setStatus("Browser នេះមិនគាំទ្រការថតវីដេអូជាមួយ Timestamp ទេ។", true);
+      return;
+    }
+    canvas.width = video.videoWidth || 1280;
+    canvas.height = video.videoHeight || 720;
+    const canvasStream = canvas.captureStream(30);
+    const audioTrack = stream.getAudioTracks()[0];
+    if (audioTrack) canvasStream.addTrack(audioTrack);
+    const mimeType = ["video/mp4;codecs=h264,aac", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"]
+      .find(type => MediaRecorder.isTypeSupported(type));
+    try {
+      recorder = new MediaRecorder(canvasStream, mimeType ? { mimeType } : undefined);
+      chunks = [];
+      recorder.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+      recorder.onerror = () => setStatus("មានបញ្ហាក្នុងការថតវីដេអូ។", true);
+      recorder.onstop = async () => {
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        canvasStream.getTracks().forEach(track => track.stop());
+        const type = recorder.mimeType || mimeType || "video/webm";
+        const blob = new Blob(chunks, { type });
+        const extension = type.includes("mp4") ? "mp4" : "webm";
+        if (blob.size) {
+          const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+          await saveBlob(blob, "Family-Finance-Video-" + stamp + "." + extension);
+        }
+        recordButton.hidden = false;
+        stopButton.hidden = true;
+      };
+      recorder.start(1000);
+      recordingStartedAt = Date.now();
+      recordButton.hidden = true;
+      stopButton.hidden = false;
+      setStatus("កំពុងថតវីដេអូ... Timestamp ត្រូវបានបញ្ចូលក្នុងវីដេអូ។");
+      drawVideoFrame();
+    } catch (error) {
+      canvasStream.getTracks().forEach(track => track.stop());
+      setStatus("មិនអាចចាប់ផ្តើមថតវីដេអូបានទេ៖ " + error.message, true);
+    }
+  };
+
+  openButton.addEventListener("click", async () => {
+    if (!mobileOnly.matches) return;
+    document.getElementById("mobileSidebarClose")?.click();
+    panel.classList.add("is-open");
+    panel.setAttribute("aria-hidden", "false");
+    document.body.classList.add("camera-timestamp-open");
+    setStatus("សូមអនុញ្ញាត Camera និង Location នៅពេល Browser សួរ។");
+    await startCamera();
+    closeButton.focus({ preventScroll: true });
+  });
+  closeButton.addEventListener("click", closePanel);
+  photoButton.addEventListener("click", takePhoto);
+  recordButton.addEventListener("click", startRecording);
+  stopButton.addEventListener("click", () => {
+    if (recorder && recorder.state === "recording") {
+      recorder.stop();
+      setStatus("កំពុងបញ្ចប់វីដេអូ...");
+    }
+  });
+  switchButton.addEventListener("click", async () => {
+    facingMode = facingMode === "environment" ? "user" : "environment";
+    stopTracks();
+    await startCamera();
+  });
+  panel.addEventListener("click", event => {
+    if (event.target === panel) closePanel();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.classList.contains("is-open")) closePanel();
+  });
+  window.addEventListener("pagehide", stopTracks);
+})();
