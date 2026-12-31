@@ -10,7 +10,7 @@
   .camera-timestamp-overlay{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:3px;max-width:calc(100% - 20px);padding:8px 10px;border-radius:5px;background:rgba(0,0,0,.58);color:#fff;font:600 clamp(10px,2.7vw,14px)/1.45 Arial,sans-serif;text-shadow:0 1px 2px #000;pointer-events:none;overflow-wrap:anywhere}
   .camera-timestamp-overlay span{display:block}
   .camera-timestamp-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0 8px}
-  .camera-timestamp-controls button{min-height:48px;border:0;border-radius:12px;background:#2563a6;color:#fff;font:700 14px inherit}
+  .camera-timestamp-controls button{min-height:48px;border:0;border-radius:12px;background:#2563a6;color:#fff;font-family:inherit;font-size:14px;font-weight:700}
   .camera-timestamp-controls button:disabled{opacity:.45}
   .camera-timestamp-controls button[hidden]{display:none}
   .camera-timestamp-status{min-height:24px;margin:0;padding:2px 2px 8px;color:#d6e3f2;font-size:12px;text-align:center}
