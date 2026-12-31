@@ -43,6 +43,7 @@
   })();
   </script>
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
+  <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
@@ -113,6 +114,35 @@
           <button id="logoutBtn" class="sidebar-action-btn sidebar-logout-btn hidden" type="button" aria-label="ចាកចេញ" title="ចាកចេញ"><span class="sidebar-link-icon" aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path></svg></span><span class="sidebar-link-label">ចាកចេញ</span></button>
         </nav>
       </aside>
+      <header id="mobileAppHeader" class="mobile-app-header" aria-label="Family Finance mobile header">
+        <button id="mobileSidebarOpen" class="mobile-header-icon-button" type="button" aria-label="បើកម៉ឺនុយ" aria-expanded="false" aria-controls="mobileSidebarPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <button id="mobileProfileToggle" class="mobile-profile-toggle" type="button" aria-label="បើកម៉ឺនុយគណនី" aria-expanded="false" aria-controls="mobileProfileMenu">
+          <img src="icons/family-finance-original.jpg" alt="Family Finance">
+        </button>
+      </header>
+      <div class="mobile-header-spacer" aria-hidden="true"></div>
+      <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop" hidden></div>
+      <aside id="mobileSidebarPanel" class="mobile-sidebar-panel" aria-label="ម៉ឺនុយកម្មវិធី" aria-hidden="true" inert>
+        <div class="mobile-sidebar-heading">
+          <img src="icons/family-finance-original.jpg" alt="" aria-hidden="true">
+          <div><strong>Family Finance</strong><span>FAMILY WORKSPACE</span></div>
+          <button id="mobileSidebarClose" type="button" aria-label="បិទម៉ឺនុយ">×</button>
+        </div>
+        <nav class="mobile-sidebar-links" aria-label="ការរុករក">
+          <a href="#summaryView" data-mobile-target="summaryView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 14 4-4 3 3 6-7"></path><path d="M16 6h4v4"></path></svg></span><span>សង្ខេបសរុប</span></a>
+          <a href="#categoriesView" data-mobile-target="categoriesView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"></path><path d="M8 11h8M8 15h5"></path></svg></span><span>ប្រភេទចំណូល/ចំណាយ</span></a>
+          <a href="#exportView" data-mobile-target="exportView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg></span><span>Export &amp; Backup</span></a>
+          <a href="#notificationsView" data-mobile-target="notificationsView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></span><span>ការជូនដំណឹង</span></a>
+          <button id="mobileSidebarTheme" type="button"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path></svg></span><span>Dark Mode</span></button>
+          <a href="#systemFeaturesView" data-mobile-target="systemFeaturesView"><span class="mobile-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"></path></svg></span><span>System Features</span></a>
+        </nav>
+      </aside>
+      <div id="mobileProfileMenu" class="mobile-profile-menu" hidden>
+        <button id="mobileProfilePassword" type="button"><span aria-hidden="true">🔒</span> ប្តូរ Password</button>
+        <button id="mobileProfileLogout" type="button" class="mobile-profile-logout"><span aria-hidden="true">↪</span> ចាកចេញ</button>
+      </div>
       <nav class="mobile-bottom-nav" aria-label="ការរុករកផ្នែកសំខាន់ៗ">
         <a href="#dashboardView" aria-current="page"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span>ទំព័រដើម</span></a>
         <a href="#transactionsView"><span aria-hidden="true"><svg class="finance-menu-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h13l-3-3"></path><path d="m20 7-3 3"></path><path d="M17 17H4l3 3"></path><path d="m4 17 3-3"></path></svg></span><span>ប្រតិបត្តិការ</span></a>
@@ -1056,4 +1086,90 @@ if ("serviceWorker" in navigator) {
     }
   });
 }
-</script></body></html>
+</script>
+<script>
+(() => {
+  const header=document.getElementById('mobileAppHeader');
+  const openButton=document.getElementById('mobileSidebarOpen');
+  const closeButton=document.getElementById('mobileSidebarClose');
+  const sidebar=document.getElementById('mobileSidebarPanel');
+  const backdrop=document.getElementById('mobileSidebarBackdrop');
+  const profileButton=document.getElementById('mobileProfileToggle');
+  const profileMenu=document.getElementById('mobileProfileMenu');
+  if(!header||!openButton||!sidebar||!backdrop||!profileButton||!profileMenu)return;
+  const mobileQuery=window.matchMedia('(max-width: 760px)');
+  const setSidebarOpen=open=>{
+    if(!mobileQuery.matches)return;
+    sidebar.classList.toggle('is-open',open);
+    backdrop.hidden=!open;
+    sidebar.inert=!open;
+    sidebar.setAttribute('aria-hidden',String(!open));
+    openButton.setAttribute('aria-expanded',String(open));
+    if(open){closeProfile();closeButton?.focus({preventScroll:true});}
+    else openButton.focus({preventScroll:true});
+  };
+  const closeProfile=()=>{
+    profileMenu.hidden=true;
+    profileButton.setAttribute('aria-expanded','false');
+  };
+  const syncSidebarThemeLabel=()=>{
+    const label=document.querySelector('#mobileSidebarTheme span:last-child');
+    if(label)label.textContent=document.documentElement.dataset.theme==='dark'?'Light Mode':'Dark Mode';
+  };
+  syncSidebarThemeLabel();
+  openButton.addEventListener('click',()=>{
+    syncSidebarThemeLabel();
+    setSidebarOpen(!sidebar.classList.contains('is-open'));
+  });
+  closeButton?.addEventListener('click',()=>setSidebarOpen(false));
+  backdrop.addEventListener('click',()=>setSidebarOpen(false));
+  sidebar.querySelectorAll('a[data-mobile-target]').forEach(link=>{
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      const target=link.dataset.mobileTarget;
+      const existing=document.querySelector('#mobileMoreMenu a[href="#'+target+'"]');
+      if(existing)existing.click();
+      setSidebarOpen(false);
+    });
+  });
+  document.getElementById('mobileSidebarTheme')?.addEventListener('click',()=>{
+    document.getElementById('mobileThemeToggleBtn')?.click();
+    syncSidebarThemeLabel();
+  });
+  profileButton.addEventListener('click',()=>{
+    if(!mobileQuery.matches)return;
+    const willOpen=profileMenu.hidden;
+    setSidebarOpen(false);
+    profileMenu.hidden=!willOpen;
+    profileButton.setAttribute('aria-expanded',String(willOpen));
+  });
+  document.getElementById('mobileProfilePassword')?.addEventListener('click',()=>{
+    closeProfile();
+    document.getElementById('mobileChangePasswordBtn')?.click();
+  });
+  document.getElementById('mobileProfileLogout')?.addEventListener('click',()=>{
+    closeProfile();
+    document.getElementById('mobileLogoutBtn')?.click();
+  });
+  document.addEventListener('click',event=>{
+    if(!profileMenu.hidden&&!profileMenu.contains(event.target)&&!profileButton.contains(event.target))closeProfile();
+    if(sidebar.classList.contains('is-open')&&!sidebar.contains(event.target)&&!openButton.contains(event.target)&&!backdrop.contains(event.target))setSidebarOpen(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){setSidebarOpen(false);closeProfile();}
+  });
+  const syncResponsiveState=()=>{
+    if(!mobileQuery.matches){
+      sidebar.classList.remove('is-open');
+      sidebar.inert=true;
+      sidebar.setAttribute('aria-hidden','true');
+      backdrop.hidden=true;
+      openButton.setAttribute('aria-expanded','false');
+      closeProfile();
+    }
+  };
+  mobileQuery.addEventListener?.('change',syncResponsiveState);
+  syncResponsiveState();
+})();
+</script>
+</body></html>
