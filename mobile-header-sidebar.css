@@ -59,3 +59,45 @@
   :root[data-theme="dark"] .mobile-header-icon-button{color:var(--text-main,#e2e8f0)}
   @media (prefers-reduced-motion:reduce){.mobile-sidebar-panel{transition:none}}
 }
+
+
+/* Dark theme support for the new mobile drawer and account popover. */
+@media (max-width:760px) {
+  :root[data-theme="dark"] .mobile-sidebar-panel {
+    background:var(--surface,#182333);
+    color:var(--text-main,#e2e8f0);
+    box-shadow:12px 0 34px rgba(0,0,0,.38);
+  }
+  :root[data-theme="dark"] .mobile-sidebar-heading {
+    border-bottom-color:var(--border-main,#334155);
+  }
+  :root[data-theme="dark"] .mobile-sidebar-heading strong,
+  :root[data-theme="dark"] .mobile-sidebar-links a,
+  :root[data-theme="dark"] .mobile-sidebar-links button {
+    color:var(--text-main,#e2e8f0);
+  }
+  :root[data-theme="dark"] .mobile-sidebar-heading div span {
+    color:#9aaabd;
+  }
+  :root[data-theme="dark"] .mobile-sidebar-heading>button {
+    background:#29394b;
+    color:#e2e8f0;
+  }
+  :root[data-theme="dark"] .mobile-sidebar-links a:active,
+  :root[data-theme="dark"] .mobile-sidebar-links button:active {
+    background:#29394b;
+  }
+  :root[data-theme="dark"] .mobile-sidebar-icon {
+    color:#78b8e2;
+  }
+  :root[data-theme="dark"] .mobile-profile-menu:not([hidden]) {
+    background:var(--surface,#182333);
+    border-color:var(--border-main,#334155);
+  }
+  :root[data-theme="dark"] .mobile-profile-menu button {
+    color:var(--text-main,#e2e8f0);
+  }
+  :root[data-theme="dark"] .mobile-profile-menu .mobile-profile-logout {
+    color:#f87171;
+  }
+}
