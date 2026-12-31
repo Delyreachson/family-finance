@@ -253,6 +253,7 @@
 
   openButton.addEventListener("click", async () => {
     if (!mobileOnly.matches) return;
+    document.getElementById("mobileSidebarClose")?.click();
     panel.classList.add("is-open");
     panel.setAttribute("aria-hidden", "false");
     document.body.classList.add("camera-timestamp-open");
