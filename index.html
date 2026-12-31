@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
   <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v3">
   <link rel="stylesheet" href="menu-emerald-theme.css?v=20261231-v1">
-  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v2">
+  <link rel="stylesheet" href="khmer-compass.css?v=20261231-v4">
   <link rel="stylesheet" href="camera-timestamp.css?v=20261231-v7">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -685,20 +685,57 @@
       <div class="khmer-compass-reading"><div id="khmerCompassDirection" class="khmer-compass-direction">មិនទាន់មានទិស</div><div id="khmerCompassDegrees" class="khmer-compass-degrees">០០០°</div></div>
       <div class="khmer-compass-dial-wrap">
         <svg id="khmerCompassDial" class="khmer-compass-dial" viewBox="0 0 320 320" role="img" aria-label="រង្វង់ត្រីវិស័យប្រាំបីទិស">
-          <defs><linearGradient id="khmerCompassGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".48" stop-color="#d99a22"/><stop offset="1" stop-color="#fff0b0"/></linearGradient><radialGradient id="khmerCompassFace"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#f4ead1"/></radialGradient></defs>
-          <g id="khmerCompassRotating"><circle cx="160" cy="160" r="151" fill="#0c3158" stroke="url(#khmerCompassGold)" stroke-width="5"/><circle cx="160" cy="160" r="137" fill="url(#khmerCompassFace)" stroke="#d7a53d" stroke-width="3"/><circle cx="160" cy="160" r="112" fill="none" stroke="#c69a45" stroke-width="1.5"/>
-          <g stroke="#c99d4a" stroke-width="2"><path d="M160 25v20M160 275v20M25 160h20M275 160h20"/><path d="m64.5 64.5 14 14m163 163 14 14m0-191-14 14m-163 163-14 14"/></g>
-          <g fill="#123d68" font-size="16" font-weight="700" text-anchor="middle"><text x="160" y="64">ជើង</text><text x="228" y="91">ឦសាន</text><text x="263" y="166">កើត</text><text x="228" y="239">អាគ្នេយ៍</text><text x="160" y="272">ត្បូង</text><text x="92" y="239">និរតី</text><text x="57" y="166">លិច</text><text x="92" y="91">ពាយ័ព្យ</text></g>
+          <defs>
+            <linearGradient id="khmerCompassRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d7dce2"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+            <radialGradient id="khmerCompassFace"><stop offset="0" stop-color="#202328"/><stop offset="1" stop-color="#050608"/></radialGradient>
+            <linearGradient id="khmerCompassRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6868"/><stop offset=".5" stop-color="#e00016"/><stop offset="1" stop-color="#8d0010"/></linearGradient>
+            <linearGradient id="khmerCompassSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#aeb5bf"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+          </defs>
+          <g id="khmerCompassRotating">
+            <circle cx="160" cy="160" r="151" fill="#08090b" stroke="url(#khmerCompassRed)" stroke-width="7"/>
+            <circle cx="160" cy="160" r="143" fill="none" stroke="url(#khmerCompassRim)" stroke-width="7"/>
+            <circle cx="160" cy="160" r="132" fill="url(#khmerCompassFace)" stroke="#747b84" stroke-width="1.5"/>
+            <circle cx="160" cy="160" r="108" fill="none" stroke="#d9dde2" stroke-width="1.4"/>
+            <g stroke="#f5f6f8" stroke-width="2" stroke-linecap="round">
+              <path d="M160 20v13M160 287v13M20 160h13M287 160h13"/>
+              <path d="M61 61l10 10m178 178 10 10m0-198-10 10M71 249l-10 10"/>
+              <path d="M160 38v9M160 273v9M38 160h9M273 160h9" stroke-width="3"/>
+            </g>
+            <g fill="#f7f8fa" font-size="11" font-weight="700" text-anchor="middle">
+              <text x="160" y="48">០°</text><text x="239" y="81">៤៥°</text><text x="272" y="164">៩០°</text><text x="239" y="246">១៣៥°</text>
+              <text x="160" y="280">១៨០°</text><text x="81" y="246">២២៥°</text><text x="48" y="164">២៧០°</text><text x="81" y="81">៣១៥°</text>
+            </g>
+            <g fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">
+              <text x="160" y="78">ជើង</text><text x="218" y="101">ឦសាន</text><text x="245" y="165">កើត</text><text x="218" y="226">អាគ្នេយ៍</text>
+              <text x="160" y="252">ត្បូង</text><text x="102" y="226">និរតី</text><text x="75" y="165">លិច</text><text x="102" y="101">ពាយ័ព្យ</text>
+            </g>
+            <g fill="url(#khmerCompassSilver)" stroke="#6f7781" stroke-width="1.2">
+              <path d="M160 91 174 146 160 160 146 146Z"/>
+              <path d="M229 160 174 174 160 160 174 146Z"/>
+              <path d="M160 229 146 174 160 160 174 174Z"/>
+              <path d="M91 160 146 146 160 160 146 174Z"/>
+              <path d="M111 111 153 151 160 160 151 153Z" opacity=".8"/>
+              <path d="M209 111 169 153 160 160 167 151Z" opacity=".8"/>
+              <path d="M209 209 167 169 160 160 169 167Z" opacity=".8"/>
+              <path d="M111 209 151 167 160 160 153 169Z" opacity=".8"/>
+            </g>
           </g>
-          <g><path d="M160 48 174 160 160 272 146 160Z" fill="#123d68" opacity=".95"/><path d="M160 48 174 160 160 160Z" fill="#c92d28"/><path d="M160 48 146 160 160 160Z" fill="#f3bd45"/><path d="M160 272 146 160 160 160Z" fill="#173d66"/><path d="M160 272 174 160 160 160Z" fill="#d9b15a"/></g>
-          <circle cx="160" cy="160" r="13" fill="url(#khmerCompassGold)" stroke="#805713" stroke-width="2"/><circle cx="160" cy="160" r="4" fill="#fff5d7"/>
+          <g>
+            <path d="M160 48 174 160 160 272 146 160Z" fill="#f5f6f8" stroke="#4a5058" stroke-width="1.5"/>
+            <path d="M160 48 174 160 160 160Z" fill="url(#khmerCompassRed)"/>
+            <path d="M160 48 146 160 160 160Z" fill="#ffffff"/>
+            <path d="M160 272 146 160 160 160Z" fill="#c8cdd4"/>
+            <path d="M160 272 174 160 160 160Z" fill="#ffffff"/>
+            <path d="M160 13 173 34 147 34Z" fill="url(#khmerCompassRed)" stroke="#fff" stroke-width="2"/>
+            <path d="M160 307 173 286 147 286Z" fill="url(#khmerCompassRed)" stroke="#fff" stroke-width="2"/>
+          </g>
+          <circle cx="160" cy="160" r="17" fill="url(#khmerCompassRim)" stroke="#252a31" stroke-width="3"/>
+          <circle cx="160" cy="160" r="11" fill="url(#khmerCompassRed)" stroke="#fff" stroke-width="1.5"/>
         </svg>
       </div>
       <div id="khmerCompassAccuracy" class="khmer-compass-accuracy">មិនទាន់ភ្ជាប់ឧបករណ៍ចាប់ទិស</div>
       <div class="khmer-compass-help"><strong>របៀបប្រើប្រាស់</strong><p>សូមកាន់ទូរស័ព្ទឱ្យរាបស្មើ ហើយបង្វិលវាដើម្បីមើលទិស។</p><p>បើទិសមិនត្រឹមត្រូវ សូមផ្លាស់ទីឱ្យឆ្ងាយពីដែក និងមេដែក។</p></div>
-      <button id="khmerCompassEnable" class="khmer-compass-enable" type="button">ចាប់ផ្តើមប្រើត្រីវិស័យ</button>
-      <button id="khmerCompassLock" class="khmer-compass-lock" type="button" aria-pressed="false" disabled>ចាក់សោទិស</button>
-      <p id="khmerCompassStatus" class="khmer-compass-status" role="status" aria-live="polite">ចុចប៊ូតុងខាងលើ ដើម្បីអនុញ្ញាតឧបករណ៍ចាប់ទិស។</p>
+      <p id="khmerCompassStatus" class="khmer-compass-status" role="status" aria-live="polite">បើកត្រីវិស័យ ហើយអនុញ្ញាតឧបករណ៍ចាប់ទិសនៅពេលស្នើសុំ។</p>
     </section>
     <section id="cameraTimestampPanel" class="camera-timestamp-panel" aria-label="Camera Timestamp" aria-hidden="true">
       <div class="camera-timestamp-header"><strong>CAMERA TIMESTAMP</strong><button id="cameraTimestampClose" class="camera-timestamp-close" type="button" aria-label="បិទកាមេរ៉ា">×</button></div>
@@ -732,7 +769,7 @@
 <script defer src="app.js?v=house-report-period-dashboard-template-20261224"></script>
 <script defer src="house-construction.js?v=house-transaction-history-popups-summary-20261224"></script>
 <script defer src="camera-timestamp.js?v=20261231-v7"></script>
-<script defer src="khmer-compass.js?v=20261231-v2"></script>
+<script defer src="khmer-compass.js?v=20261231-v4"></script>
 <script>
 (() => {
   const views=[...document.querySelectorAll('.app-view')];
