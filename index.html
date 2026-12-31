@@ -43,7 +43,7 @@
   })();
   </script>
   <link rel="stylesheet" href="mobile-nav-touch.css?v=mobile-menu-tap-20261130-v8">
-  <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v1">
+  <link rel="stylesheet" href="mobile-header-sidebar.css?v=20261231-v2">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 </head>
@@ -118,10 +118,32 @@
         <button id="mobileSidebarOpen" class="mobile-header-icon-button" type="button" aria-label="បើកម៉ឺនុយ" aria-expanded="false" aria-controls="mobileSidebarPanel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
+        <div class="mobile-header-brand">
+          <strong>Family Finance</strong>
+          <time id="mobileHeaderDate" aria-label="កាលបរិច្ឆេទបច្ចុប្បន្ន"></time>
+        </div>
         <button id="mobileProfileToggle" class="mobile-profile-toggle" type="button" aria-label="បើកម៉ឺនុយគណនី" aria-expanded="false" aria-controls="mobileProfileMenu">
           <img src="icons/family-finance-original.jpg" alt="Family Finance">
         </button>
       </header>
+      <script>
+        (() => {
+          const dateElement = document.getElementById("mobileHeaderDate");
+          if (!dateElement) return;
+          const formatter = new Intl.DateTimeFormat("km-KH", {
+            timeZone: "Asia/Phnom_Penh",
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          const updateDate = () => {
+            dateElement.textContent = formatter.format(new Date());
+          };
+          updateDate();
+          window.setInterval(updateDate, 60000);
+        })();
+      </script>
       <div class="mobile-header-spacer" aria-hidden="true"></div>
       <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop" hidden></div>
       <aside id="mobileSidebarPanel" class="mobile-sidebar-panel" aria-label="ម៉ឺនុយកម្មវិធី" aria-hidden="true" inert>
