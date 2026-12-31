@@ -1151,7 +1151,6 @@ if ("serviceWorker" in navigator) {
   });
   new MutationObserver(syncHeaderThemeButton).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   openButton.addEventListener('click',()=>{
-    syncSidebarThemeLabel();
     setSidebarOpen(!sidebar.classList.contains('is-open'));
   });
   closeButton?.addEventListener('click',()=>setSidebarOpen(false));
@@ -1164,10 +1163,6 @@ if ("serviceWorker" in navigator) {
       if(existing)existing.click();
       setSidebarOpen(false);
     });
-  });
-  document.getElementById('mobileSidebarTheme')?.addEventListener('click',()=>{
-    document.getElementById('mobileThemeToggleBtn')?.click();
-    syncSidebarThemeLabel();
   });
   document.getElementById('mobileProfilePassword')?.addEventListener('click',()=>{
     setSidebarOpen(false);
