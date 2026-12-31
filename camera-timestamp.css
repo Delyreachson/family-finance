@@ -15,6 +15,8 @@
   .camera-timestamp-controls button[hidden]{display:none}
   .camera-timestamp-status{min-height:24px;margin:0;padding:2px 2px 8px;color:#d6e3f2;font-size:12px;text-align:center}
   .camera-timestamp-status.is-error{color:#fecaca}
+  .camera-timestamp-privacy{margin:0 4px 6px;color:#aabbd0;font-size:10px;line-height:1.4;text-align:center}
+  :root[data-theme="light"] .camera-timestamp-privacy{color:#64748b}
   :root[data-theme="light"] .camera-timestamp-panel{background:#f4f7fb;color:#172b42}
   :root[data-theme="light"] .camera-timestamp-header strong{color:#172b42}
   :root[data-theme="light"] .camera-timestamp-status{color:#42556b}
