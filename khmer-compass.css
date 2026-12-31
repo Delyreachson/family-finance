@@ -17,9 +17,6 @@
   .khmer-compass-help{width:100%;max-width:420px;box-sizing:border-box;padding:13px 15px;border:1px solid #444b54;border-radius:17px;background:#15181d;color:#dce0e5;font-size:13px;line-height:1.55}
   .khmer-compass-help strong{display:block;margin-bottom:4px;color:#fff;font-size:15px}
   .khmer-compass-help p{margin:3px 0}
-  .khmer-compass-enable,.khmer-compass-lock{width:100%;max-width:420px;min-height:46px;border:1px solid #f04452;border-radius:13px;background:linear-gradient(135deg,#e51e32,#a80017);color:#fff;font-family:inherit;font-size:15px;font-weight:700}
-  .khmer-compass-lock{border-color:#8e969f;background:linear-gradient(135deg,#454c55,#22272e)}
-  .khmer-compass-lock:disabled{opacity:.45}
   .khmer-compass-status{max-width:420px;min-height:22px;margin:0;color:#c5cbd2;font-size:12px;text-align:center}
   .khmer-compass-status.is-error{color:#ff737d}
   :root[data-theme="dark"] .khmer-compass-panel{background:#08090b;color:#f7f8fa}
