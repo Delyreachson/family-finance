@@ -5,8 +5,6 @@
   const panel = document.getElementById("khmerCompassPanel");
   if (!openButton || !panel) return;
   const closeButton = document.getElementById("khmerCompassClose");
-  const enableButton = document.getElementById("khmerCompassEnable");
-  const lockButton = document.getElementById("khmerCompassLock");
   const directionOutput = document.getElementById("khmerCompassDirection");
   const degreesOutput = document.getElementById("khmerCompassDegrees");
   const accuracyOutput = document.getElementById("khmerCompassAccuracy");
@@ -15,11 +13,9 @@
   const directions = ["ទិសជើង","ទិសឦសាន","ទិសកើត","ទិសអាគ្នេយ៍","ទិសត្បូង","ទិសនិរតី","ទិសលិច","ទិសពាយ័ព្យ"];
   const khmerDigits = value => String(value).replace(/[0-9]/g, digit => "០១២៣៤៥៦៧៨៩"[Number(digit)]);
   let listening = false;
-  let locked = false;
   let heading = null;
   let lastEventAt = 0;
   let sensorTimer = 0;
-  let permissionGranted = false;
   const setStatus = (message, error = false) => {
     statusOutput.textContent = message;
     statusOutput.classList.toggle("is-error", error);
@@ -52,7 +48,7 @@
     }
     if (nextHeading === null) return;
     lastEventAt = Date.now();
-    if (!locked) renderHeading(nextHeading);
+    renderHeading(nextHeading);
     if (sensorTimer) window.clearTimeout(sensorTimer);
     sensorTimer = window.setTimeout(() => {
       if (Date.now() - lastEventAt > 3500) {
@@ -83,14 +79,10 @@
           return;
         }
       }
-      permissionGranted = true;
       stopSensor();
       window.addEventListener("deviceorientationabsolute", handleOrientation, true);
       window.addEventListener("deviceorientation", handleOrientation, true);
       listening = true;
-      enableButton.textContent = "ភ្ជាប់ឧបករណ៍ចាប់ទិសរួច";
-      enableButton.disabled = true;
-      lockButton.disabled = false;
       setStatus("កំពុងរង់ចាំទិន្នន័យពីឧបករណ៍ចាប់ទិស...");
       window.setTimeout(() => {
         if (listening && !lastEventAt) {
@@ -110,7 +102,7 @@
     panel.setAttribute("aria-hidden", "false");
     document.body.classList.add("khmer-compass-open");
     closeButton.focus({ preventScroll: true });
-    if (permissionGranted && !listening) startSensor();
+    if (!listening) startSensor();
   };
   const closePanel = () => {
     panel.classList.remove("is-open");
@@ -121,13 +113,6 @@
   };
   openButton.addEventListener("click", openPanel);
   closeButton.addEventListener("click", closePanel);
-  enableButton.addEventListener("click", startSensor);
-  lockButton.addEventListener("click", () => {
-    locked = !locked;
-    lockButton.setAttribute("aria-pressed", String(locked));
-    lockButton.textContent = locked ? "ដោះសោទិស" : "ចាក់សោទិស";
-    setStatus(locked ? "បានចាក់សោទិសបច្ចុប្បន្ន។" : "កំពុងបង្ហាញទិសតាមទូរស័ព្ទ។");
-  });
   panel.addEventListener("click", event => {
     if (event.target === panel) closePanel();
   });
