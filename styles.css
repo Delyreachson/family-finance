@@ -1416,7 +1416,7 @@ button,.btn,.category-chip button,.edit,.delete{min-height:40px}
 .sidebar-footer{margin-top:auto;padding:15px 8px 4px;border-top:1px solid #ffffff25;color:#a9bdd2;font-size:11px}
 body.sidebar-open{overflow:hidden}
 #dashboardOverview,#reportsPanel,#transactionsPanel,#categoryManager,#exportPanel,#backupPanel{scroll-margin-top:20px}
-@media(max-width:760px){.app-menu-toolbar{margin:17px 0 0}.app-menu-context{font-size:12px}.app-sidebar{width:min(290px,88vw)}}
+@media(max-width:760px){.app-menu-toolbar{margin:17px 0 0}.app-menu-context{font-size:12px}.app-sidebar{width:50vw;max-width:50vw}}
 
 
 /* Show only the selected workspace from the sidebar menu. */
@@ -2326,7 +2326,7 @@ body.sidebar-open{overflow:hidden}
   .app-sticky-header .app-menu-brand h1{font-size:clamp(14px,4vw,17px)}
   .app-sticky-header .app-menu-brand p{font-size:10px;line-height:1.25}
   .app-sticky-header .sidebar-toggle{gap:7px;padding:9px 11px;font-size:12px;white-space:nowrap}
-  .app-sticky-header .app-sidebar{width:min(290px,88vw);padding:20px 16px}
+  .app-sticky-header .app-sidebar{width:50vw;max-width:50vw;padding:20px 12px}
   .app-sticky-header .sidebar-footer .sidebar-action-btn,
   .app-sticky-header .sidebar-footer .sidebar-refresh-btn{min-height:48px;padding:12px 14px;font-size:14px}
 }
