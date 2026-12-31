@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const mobileOnly = window.matchMedia("(max-width: 760px)");
+  const mobileOnly = window.matchMedia("(max-width: 760px), (max-height: 600px) and (pointer: coarse)");
   const openButton = document.getElementById("mobileCameraTimestamp");
   const panel = document.getElementById("cameraTimestampPanel");
   if (!openButton || !panel) return;
@@ -171,7 +171,9 @@
   let recordingGeometry = null;
   const drawVideoFrame = () => {
     if (!stream || video.readyState < 2 || !recorder || recorder.state !== "recording") return;
-    if (!recordingGeometry) recordingGeometry = getCaptureGeometry();
+    // Re-read the real camera/stage geometry while recording so turning the
+    // phone between portrait and landscape also updates the saved video.
+    recordingGeometry = getCaptureGeometry();
     if (canvas.width !== recordingGeometry.width || canvas.height !== recordingGeometry.height) {
       canvas.width = recordingGeometry.width;
       canvas.height = recordingGeometry.height;
@@ -334,7 +336,15 @@
     if (event.key === "Escape" && panel.classList.contains("is-open")) closePanel();
   });
   window.addEventListener("resize", updateOverlayPosition, { passive: true });
-  window.addEventListener("orientationchange", () => window.setTimeout(updateOverlayPosition, 150));
+  const refreshCameraLayout = () => {
+    window.requestAnimationFrame(() => {
+      updateOverlayPosition();
+      window.setTimeout(updateOverlayPosition, 150);
+    });
+  };
+  window.addEventListener("orientationchange", refreshCameraLayout);
+  window.addEventListener("resize", refreshCameraLayout, { passive: true });
+  mobileOnly.addEventListener?.("change", refreshCameraLayout);
   video.addEventListener("loadedmetadata", updateOverlayPosition);
   window.addEventListener("pagehide", stopTracks);
 })();
