@@ -7,6 +7,8 @@
   const closeButton = document.getElementById("khmerCompassClose");
   const directionOutput = document.getElementById("khmerCompassDirection");
   const degreesOutput = document.getElementById("khmerCompassDegrees");
+  const oppositeDirectionOutput = document.getElementById("khmerCompassOppositeDirection");
+  const oppositeDegreesOutput = document.getElementById("khmerCompassOppositeDegrees");
   const accuracyOutput = document.getElementById("khmerCompassAccuracy");
   const statusOutput = document.getElementById("khmerCompassStatus");
   const rotatingDial = document.getElementById("khmerCompassRotating");
@@ -26,6 +28,10 @@
     const sector = Math.round(heading / 45) % 8;
     directionOutput.textContent = directions[sector];
     degreesOutput.textContent = khmerDigits(String(rounded).padStart(3, "0")) + "°";
+    const oppositeHeading = (rounded + 180) % 360;
+    const oppositeSector = Math.round(oppositeHeading / 45) % 8;
+    oppositeDirectionOutput.textContent = directions[oppositeSector];
+    oppositeDegreesOutput.textContent = khmerDigits(String(oppositeHeading).padStart(3, "0")) + "°";
     rotatingDial.style.transform = "rotate(" + (-heading) + "deg)";
   };
   const handleOrientation = event => {
