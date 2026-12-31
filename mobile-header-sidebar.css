@@ -238,3 +238,16 @@
     color:#4ade80;
   }
 }
+
+
+/* Match the mobile header brand and date to the green accent in both themes. */
+@media (max-width:760px) {
+  .mobile-header-brand strong,
+  .mobile-header-brand time {
+    color:#16a34a;
+  }
+  :root[data-theme="dark"] .mobile-header-brand strong,
+  :root[data-theme="dark"] .mobile-header-brand time {
+    color:#4ade80;
+  }
+}
