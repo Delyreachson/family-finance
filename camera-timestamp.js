@@ -264,7 +264,7 @@
       stopTracks();
       photoButton.disabled = true;
       recordButton.disabled = true;
-      switchButton.disabled = false;
+      switchButton.disabled = true;
       setStatus(error.name === "NotAllowedError"
         ? "សូមអនុញ្ញាត Camera និង Microphone ក្នុង Browser។"
         : "មិនអាចបើកកាមេរ៉ាដែលបានជ្រើសរើសបានទេ៖ " + error.message, true);
