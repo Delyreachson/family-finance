@@ -538,3 +538,23 @@
     stroke: currentColor !important;
   }
 }
+
+
+/* Center the selected mobile menu symbol and label, with a slightly smaller highlight. */
+@media (max-width: 760px) {
+  .mobile-bottom-nav a[aria-current="page"],
+  .mobile-bottom-nav button.is-active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 0 2px !important;
+    text-align: center !important;
+  }
+
+  .mobile-bottom-nav a[aria-current="page"]::before,
+  .mobile-bottom-nav button.is-active::before {
+    inset: 8px 8px 4px !important;
+  }
+}
