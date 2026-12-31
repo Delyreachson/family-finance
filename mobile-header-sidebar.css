@@ -101,3 +101,40 @@
     color:#f87171;
   }
 }
+
+
+/* Mobile header brand and live date; desktop layout remains unchanged. */
+@media (max-width:760px) {
+  .mobile-header-brand {
+    display:flex;
+    flex:1 1 auto;
+    min-width:0;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    padding:0 6px;
+    text-align:center;
+    line-height:1.2;
+  }
+  .mobile-header-brand strong {
+    color:var(--text-main,#203044);
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:.1px;
+    white-space:nowrap;
+  }
+  .mobile-header-brand time {
+    color:var(--text-muted,#718096);
+    font-size:10px;
+    font-weight:600;
+    line-height:1.25;
+    white-space:normal;
+  }
+  :root[data-theme="dark"] .mobile-header-brand strong {
+    color:var(--text-main,#e2e8f0);
+  }
+  :root[data-theme="dark"] .mobile-header-brand time {
+    color:#a8b7c9;
+  }
+}
