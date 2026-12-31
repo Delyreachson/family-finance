@@ -491,16 +491,17 @@
     color: #15803D !important;
     border: 0 !important;
     border-radius: 0 !important;
+    padding-bottom: 5px !important;
   }
 
   .mobile-bottom-nav a[aria-current="page"]::before,
   .mobile-bottom-nav button.is-active::before {
     content: "";
     position: absolute;
-    inset: 5px 4px !important;
+    inset: 6px 6px 1px !important;
     z-index: -1;
     border: 1px solid #15803D !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
     background: #DCFCE7 !important;
     pointer-events: none;
   }
