@@ -3452,7 +3452,7 @@ html,body{
 .transaction-modal-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;border-bottom:1px solid var(--border-main);background:var(--surface)}
 .transaction-modal-head h3{margin:0;font-size:17px;color:var(--text-main)}
 .transaction-modal-close{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:var(--surface-soft);color:var(--text-main);font-size:25px;cursor:pointer}
-.transaction-modal-body{padding:18px}
+.transaction-modal-body{padding:18px 18px 12px}
 .transaction-modal-body .form-grid{margin:0}
 .delete-confirm-content>p:first-child{margin:0 0 10px;font-size:15px;font-weight:750}
 .delete-confirm-content .muted{margin:0 0 20px;line-height:1.6}
@@ -3460,7 +3460,7 @@ html,body{
 .delete-confirm-actions .btn{min-width:112px}
 .delete-confirm-actions .btn-danger{background:#d94d4d;color:#fff;border:1px solid #c83f3f}
 :root[data-theme="dark"] .transaction-modal{border-color:#3a506b;box-shadow:0 24px 80px rgba(0,0,0,.5)}
-@media(max-width:520px){.transaction-modal{width:calc(100vw - 20px);max-height:90vh;border-radius:15px}.transaction-modal-head{padding:13px 15px}.transaction-modal-body{padding:14px}.delete-confirm-actions{display:grid;grid-template-columns:1fr 1fr}.delete-confirm-actions .btn{min-width:0;width:100%}}
+@media(max-width:520px){.transaction-modal{width:calc(100vw - 20px);max-height:90vh;border-radius:15px}.transaction-modal-head{padding:13px 15px}.transaction-modal-body{padding:14px 14px 12px}.delete-confirm-actions{display:grid;grid-template-columns:1fr 1fr}.delete-confirm-actions .btn{min-width:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.transaction-modal::backdrop{backdrop-filter:none}}
 
 
@@ -11063,7 +11063,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 
 /* Fine-tune only the mobile Change Password dialog spacing and button alignment. */
 @media(max-width:760px){
- .transaction-modal-body:has(#changePasswordForm){padding-bottom:4px;}
+ 
  #changePasswordForm .delete-confirm-actions{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -11089,7 +11089,7 @@ body:has(#loginPanel:not(.hidden)) .login-mark img{display:block;width:100%;heig
 /* Mobile-only Category Edit dialog: defer keyboard until the name field is tapped,
    and keep the action buttons evenly aligned with a compact bottom edge. */
 @media(max-width:760px){
- .transaction-modal-body:has(#categoryEditForm){padding-bottom:4px;}
+ 
  #categoryEditForm input{font-size:16px!important;}
  #categoryEditForm #categoryEditMessage{min-height:0;margin:0;}
  #categoryEditForm .delete-confirm-actions{
@@ -19043,7 +19043,7 @@ dialog.transaction-modal:has(#transactionForm)[open]{
 dialog.transaction-modal:has(#transactionForm) .transaction-modal-body{
   height:auto!important;
   min-height:0!important;
-  padding-bottom:8px!important;
+  padding-bottom:12px!important;
 }
 dialog.transaction-modal:has(#transactionForm) #transactionForm{
   display:grid!important;
@@ -19059,3 +19059,9 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
   margin:0!important;
   padding:0!important;
 }
+
+
+/* Shared bottom-spacing standard for every in-app action dialog (desktop + mobile). */
+.transaction-modal .transaction-modal-body{padding-bottom:12px!important}
+.transaction-modal .message{min-height:0;margin:0;line-height:1.35}
+.transaction-modal .message:empty{display:none}
