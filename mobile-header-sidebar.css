@@ -291,10 +291,10 @@
 }
 
 
-/* Mobile-only: align drawer entries with the logo by shifting them 2px left. */
+/* Mobile-only: shift drawer entries another 2px left to align with the logo. */
 @media (max-width:760px) {
   .mobile-sidebar-links > a,
   .mobile-sidebar-links > button {
-    padding-left:9px;
+    padding-left:7px;
   }
 }
