@@ -1669,7 +1669,7 @@ function renderChart(canvasId='financeChart'){
   },
   font:chartFont,
   plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(window.matchMedia('(max-width: 760px)').matches)scale.width=Math.max(scale.width,64)},ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
+  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(window.matchMedia('(max-width: 760px)').matches)scale.width=64},ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
  } });
 }
 function renderDailyActivity(){
