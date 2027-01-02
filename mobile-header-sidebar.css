@@ -291,10 +291,21 @@
 }
 
 
-/* Mobile-only: shift drawer entries another 2px left to align with the logo. */
+/* Mobile-only: shift drawer entries 1px left and keep the drawer heading on one line. */
 @media (max-width:760px) {
   .mobile-sidebar-links > a,
   .mobile-sidebar-links > button {
-    padding-left:7px;
+    padding-left:6px;
+  }
+  .mobile-sidebar-heading strong,
+  .mobile-sidebar-heading div span {
+    white-space:nowrap;
+  }
+  .mobile-sidebar-heading strong {
+    font-size:12px;
+  }
+  .mobile-sidebar-heading div span {
+    font-size:8px;
+    letter-spacing:.3px;
   }
 }
