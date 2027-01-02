@@ -1653,6 +1653,8 @@ function renderChart(canvasId='financeChart'){
   maintainAspectRatio:false,
   onResize:(chart,size)=>{
    const mobile=size.width<=760;
+   chart.options.scales.x.offset=mobile?true:chart.options.scales.x.offset;
+   chart.options.scales.x.ticks.align=mobile?'center': 'center';
    chart.options.scales.x.ticks.padding=mobile?0:3;
    chart.options.scales.x.ticks.autoSkip=mobile?false:true;
    chart.options.scales.x.ticks.minRotation=0;
@@ -1660,7 +1662,7 @@ function renderChart(canvasId='financeChart'){
    chart.options.scales.x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
    chart.options.scales.y.ticks.padding=mobile?6:3;
    chart.options.plugins.legend.align='center';
-   chart.options.plugins.legend.labels.font=mobile?{...chartFont,size:11}:{...chartFont,size:10};
+   chart.options.plugins.legend.labels.font=mobile?{...chartFont,size:12}:{...chartFont,size:10};
    chart.options.plugins.legend.labels.padding=mobile?3:5;
    chart.options.plugins.legend.labels.boxWidth=mobile?8:10;
    chart.options.plugins.legend.labels.boxHeight=mobile?8:10;
@@ -1670,7 +1672,7 @@ function renderChart(canvasId='financeChart'){
   layout:{padding:{top:0,left:0,right:0,bottom:0}},
   font:chartFont,
   plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(scale.chart.width<=760)scale.width+=8},ticks:{font:chartFont,callback:v=>window.matchMedia('(max-width: 760px)').matches?new Intl.NumberFormat('en',{notation:'compact',compactDisplay:'short',maximumFractionDigits:1}).format(v):new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
+  scales:{x:{offset:true,ticks:{align:'center',font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(scale.chart.width<=760)scale.width+=8},ticks:{font:chartFont,callback:v=>window.matchMedia('(max-width: 760px)').matches?new Intl.NumberFormat('en',{notation:'compact',compactDisplay:'short',maximumFractionDigits:1}).format(v):new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
  } });
 }
 function renderDailyActivity(){
