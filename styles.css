@@ -19069,7 +19069,7 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
 
 
 /* Transactions menu only: compact dialog footer and centered mobile placement. */
-.transaction-modal[data-menu-scope="transactions"] .transaction-modal-body{padding-bottom:12px!important}
+.transaction-modal[data-menu-scope="transactions"] .transaction-modal-body{padding-bottom:8px!important}
 .transaction-modal[data-menu-scope="transactions"] .delete-confirm-content .muted{margin-bottom:0}
 @media(max-width:760px){
   dialog.transaction-modal[data-menu-scope="transactions"][open]{
