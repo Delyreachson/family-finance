@@ -18990,8 +18990,40 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
 .transaction-modal-body:has(#savingsContributionForm),
 .transaction-modal-body:has(#savingsContributionEditForm){padding-bottom:12px}
 
-/* Transaction History Edit and Copy popups: match Savings Transactions spacing. */
+/* Transaction History Edit and Copy popups: mirror Savings Transactions action spacing.
+   Keep the form compact and prevent mobile .form-grid button width rules from
+   stacking the two actions into oversized full-width rows. */
 .transaction-modal-body:has(#transactionForm){padding-bottom:12px}
 .transaction-modal #transactionForm{gap:10px}
-.transaction-modal #transactionForm .transaction-form-actions{margin-top:0}
-.transaction-modal #transactionForm #formMessage{min-height:0;line-height:1.35;margin:0}
+.transaction-modal #transactionForm .transaction-form-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:10px;
+  width:100%;
+  margin-top:0;
+}
+.transaction-modal #transactionForm .transaction-form-actions .btn{
+  flex:0 1 auto;
+  width:auto;
+  min-width:112px;
+  min-height:40px;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  .transaction-modal #transactionForm .transaction-form-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    gap:8px;
+  }
+  .transaction-modal #transactionForm .transaction-form-actions .btn{
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    padding:8px 6px;
+    font-size:13px;
+    line-height:1.3;
+  }
+}
