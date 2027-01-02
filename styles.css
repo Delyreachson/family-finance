@@ -19113,3 +19113,18 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
     max-width: 100%;
   }
 }
+
+
+/* Mobile financial overview charts: reserve only the space needed for readable Y-axis values. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-financial-overview .chart-wrap,
+  #summaryView #summaryFinanceChartPanel .chart-wrap {
+    overflow: visible;
+    padding-left: 0;
+  }
+  #dashboardView .dashboard-financial-overview .chart-wrap canvas,
+  #summaryView #summaryFinanceChartPanel .chart-wrap canvas {
+    width: 100% !important;
+    max-width: 100%;
+  }
+}
