@@ -1661,12 +1661,20 @@ function renderChart(canvasId='financeChart'){
    ctx.save();
    ctx.fillStyle=styles.getPropertyValue('--text-muted').trim()||'#718096';
    ctx.font="500 7px 'Kantumruy Pro','Battambang',sans-serif";
+   // Khmer month glyphs can have uneven visual side bearings. Center the
+   // visible glyph bounds, not only the text advance width, within each slot.
+   ctx.direction='ltr';
    ctx.textAlign='center';
    ctx.textBaseline='top';
    const labelY=area.bottom+2;
    chart.data.labels.forEach((label,index)=>{
+    const text=String(label);
     const center=area.left+categoryWidth*(index+0.5);
-    ctx.fillText(String(label),center,labelY);
+    const metrics=ctx.measureText(text);
+    const left=Number.isFinite(metrics.actualBoundingBoxLeft)?metrics.actualBoundingBoxLeft:0;
+    const right=Number.isFinite(metrics.actualBoundingBoxRight)?metrics.actualBoundingBoxRight:0;
+    const visualCenterOffset=(right-left)/2;
+    ctx.fillText(text,center-visualCenterOffset,labelY);
    });
    ctx.restore();
   }
