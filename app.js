@@ -1619,7 +1619,24 @@ function renderChart(canvasId='financeChart'){
  charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{
   responsive:true,maintainAspectRatio:false,font:chartFont,
   plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
+  scales:{
+   x:{ticks:{font:chartFont}},
+   y:{
+    beginAtZero:true,
+    ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)},
+    afterFit(scale){
+     if(!window.matchMedia('(max-width: 760px)').matches)return;
+     const formatter=new Intl.NumberFormat('km-KH',{notation:'compact'});
+     const ctx=scale.ctx;
+     ctx.save();
+     ctx.font=`500 12px 'Kantumruy Pro','Battambang',sans-serif`;
+     const widest=scale.ticks.reduce((width,tick)=>Math.max(width,ctx.measureText(formatter.format(tick.value)).width),0);
+     ctx.restore();
+     scale.width=Math.ceil(widest)+18;
+    }
+   }
+  },
+  layout:{padding:{left:0,right:8}}
  }});
 }
 
