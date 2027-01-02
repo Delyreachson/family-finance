@@ -19053,36 +19053,3 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
   align-self:start;
 }
 
-
-/* Savings Transactions Edit/Copy dialogs: remove the empty status row after the
-   action buttons and let the dialog/body shrink to the actual form content. */
-dialog.transaction-modal:has(#savingsContributionForm),
-dialog.transaction-modal:has(#savingsContributionEditForm){
-  height:fit-content!important;
-  min-height:0!important;
-}
-.transaction-modal-body:has(#savingsContributionForm),
-.transaction-modal-body:has(#savingsContributionEditForm){
-  padding-bottom:4px!important;
-}
-#savingsContributionForm,
-#savingsContributionEditForm{
-  height:auto!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  align-content:start;
-  grid-auto-rows:max-content;
-  gap:10px;
-}
-#savingsContributionForm .message:empty,
-#savingsContributionEditForm .message:empty{
-  display:none!important;
-}
-#savingsContributionForm .delete-confirm-actions,
-#savingsContributionEditForm .delete-confirm-actions{
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  align-self:start;
-}
