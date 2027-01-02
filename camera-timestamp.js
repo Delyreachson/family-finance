@@ -188,8 +188,9 @@
     video.style.position = "absolute";
     video.style.left = "50%";
     video.style.top = "50%";
-    video.style.width = stageHeight + "px";
-    video.style.height = stageWidth + "px";
+    const scale = Math.min(stageWidth / geometry.width, stageHeight / geometry.height);
+    video.style.width = geometry.height * scale + "px";
+    video.style.height = geometry.width * scale + "px";
     video.style.transform = "translate(-50%, -50%) rotate(" +
       (geometry.rotation * 180 / Math.PI) + "deg)";
   };
