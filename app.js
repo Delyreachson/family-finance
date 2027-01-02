@@ -1647,33 +1647,26 @@ function renderChart(canvasId='financeChart'){
   {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
  ]};
  const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
- // Draw mobile month labels directly at each category's pixel center. Chart.js
- // keeps its native tick-label area for spacing, but its mobile text is hidden.
+ // Draw mobile month labels at the exact center of each equal-width category slot.
+ // The category slots are defined by the plot area, not by individual bar offsets.
  const mobileMonthLabelPlugin={
   id:'mobileMonthLabelCategoryCentering',
   afterDraw(chart){
    if(chart.width>760||chart.data.labels?.length!==12||chart.data.labels[0]!=='មករា')return;
-   const x=chart.scales.x;
-   if(!x||!chart.chartArea)return;
+   const area=chart.chartArea;
+   if(!area||!Number.isFinite(area.left)||!Number.isFinite(area.right)||area.right<=area.left)return;
    const ctx=chart.ctx;
    const styles=getComputedStyle(chart.canvas);
+   const categoryWidth=(area.right-area.left)/12;
    ctx.save();
    ctx.fillStyle=styles.getPropertyValue('--text-muted').trim()||'#718096';
    ctx.font="500 7px 'Kantumruy Pro','Battambang',sans-serif";
    ctx.textAlign='center';
    ctx.textBaseline='top';
-   const labelY=chart.chartArea.bottom+2;
+   const labelY=area.bottom+2;
    chart.data.labels.forEach((label,index)=>{
-    // Use the actual rendered bar centers, not the axis tick coordinates.
-    // The midpoint of the grouped bars is the true center of each month slot.
-    const barCenters=chart.data.datasets.map((dataset,datasetIndex)=>{
-     const bar=chart.getDatasetMeta(datasetIndex)?.data?.[index];
-     return bar&&Number.isFinite(bar.x)?bar.x:null;
-    }).filter(center=>center!==null);
-    const center=barCenters.length
-     ?barCenters.reduce((sum,value)=>sum+value,0)/barCenters.length
-     :x.getPixelForTick(index);
-    if(Number.isFinite(center))ctx.fillText(String(label),center,labelY);
+    const center=area.left+categoryWidth*(index+0.5);
+    ctx.fillText(String(label),center,labelY);
    });
    ctx.restore();
   }
