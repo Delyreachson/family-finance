@@ -1647,8 +1647,31 @@ function renderChart(canvasId='financeChart'){
   charts[canvasId].update('none');
   return;
  }
- const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
- charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,font:chartFont,plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:axis=>{if(window.matchMedia('(max-width: 760px)').matches){const formatter=new Intl.NumberFormat('km-KH',{notation:'compact'});const widest=axis.ticks.reduce((width,tick)=>Math.max(width,axis.ctx.measureText(formatter.format(tick.value)).width),0);axis.width=Math.ceil(widest+16);}},ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
+ const mobileChart=window.matchMedia('(max-width: 760px)').matches;
+ const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:mobileChart?11:12,weight:'500'};
+ const compactNumber=new Intl.NumberFormat('km-KH',{notation:'compact'});
+ charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{
+  responsive:true,maintainAspectRatio:false,
+  layout:{padding:{top:6,right:mobileChart?8:10,bottom:mobileChart?2:4,left:mobileChart?2:4}},
+  font:chartFont,
+  plugins:{
+   legend:{position:'bottom',align:'center',labels:{font:{...chartFont,size:mobileChart?10:10},boxWidth:10,boxHeight:10,padding:mobileChart?9:5,usePointStyle:true,pointStyle:'circle'}},
+   tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}
+  },
+  scales:{
+   x:{grid:{display:false},ticks:{font:chartFont,autoSkip:mobileChart,maxTicksLimit:mobileChart?6:12,maxRotation:0,minRotation:0,autoSkipPadding:mobileChart?8:3}},
+   y:{beginAtZero:true,afterFit:axis=>{
+    if(!mobileChart)return;
+    const ctx=axis.ctx;
+    ctx.save();
+    ctx.font=`500 11px 'Kantumruy Pro','Battambang',sans-serif`;
+    const widest=axis.ticks.reduce((width,tick)=>Math.max(width,ctx.measureText(compactNumber.format(tick.value)).width),0);
+    ctx.restore();
+    axis.width=Math.ceil(widest+18);
+   },ticks:{font:chartFont,padding:6,callback:v=>compactNumber.format(v)}}
+  }
+ }});
+
 }
 function renderDailyActivity(){
  const grid=$('dailyTransactionCalendarGrid');if(!grid)return;
