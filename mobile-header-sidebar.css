@@ -272,3 +272,11 @@
     text-align:left;
   }
 }
+
+/* Mobile-only: keep the drawer full-height while limiting its width to half the viewport. */
+@media (max-width:760px) {
+  .mobile-sidebar-panel {
+    width:50vw;
+    max-width:50vw;
+  }
+}
