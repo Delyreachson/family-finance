@@ -19111,3 +19111,26 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
     margin-top: 4px !important;
   }
 }
+
+
+/* Mobile-only chart spacing correction: compact the header-to-plot stack on
+   Dashboard and Summary, including Dashboard Financial Overview. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-financial-overview .panel-head,
+  #dashboardView .dashboard-reports .chart-panel .panel-head,
+  #summaryView .summary-reports .chart-panel .panel-head {
+    padding-bottom: 2px !important;
+    margin-bottom: 0 !important;
+  }
+  #dashboardView .dashboard-financial-overview .chart-hint,
+  #dashboardView .dashboard-reports .chart-hint,
+  #summaryView .summary-reports .chart-hint {
+    margin-top: 2px !important;
+    margin-bottom: 0 !important;
+  }
+  #dashboardView .dashboard-financial-overview .chart-wrap,
+  #dashboardView .dashboard-reports .chart-wrap,
+  #summaryView .summary-reports .chart-wrap {
+    margin-top: 0 !important;
+  }
+}
