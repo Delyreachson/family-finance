@@ -131,10 +131,10 @@
   const getCaptureGeometry = () => {
     const sourceWidth = video.videoWidth || 1280;
     const sourceHeight = video.videoHeight || 720;
-    const stage = video.parentElement;
-    const landscape = stage
-      ? stage.clientWidth > stage.clientHeight
-      : window.matchMedia("(orientation: landscape)").matches;
+    // Use the device viewport orientation, not the camera stage dimensions.
+    // The stage is a flex child whose dimensions can lag behind rotation on
+    // mobile browsers, causing both the preview and timestamp to stay upright.
+    const landscape = window.matchMedia("(orientation: landscape)").matches;
     const sourceLandscape = sourceWidth > sourceHeight;
     const rotate = landscape !== sourceLandscape;
     return {
@@ -470,9 +470,13 @@
   });
   window.addEventListener("resize", updateOverlayPosition, { passive: true });
   const refreshCameraLayout = () => {
+    // Mobile browsers may update viewport metrics after the orientation event.
+    // Recalculate over several frames so the preview and overlay use the
+    // settled orientation and stage dimensions.
     window.requestAnimationFrame(() => {
       updateOverlayPosition();
-      window.setTimeout(updateOverlayPosition, 150);
+      window.setTimeout(updateOverlayPosition, 120);
+      window.setTimeout(updateOverlayPosition, 360);
     });
   };
   window.addEventListener("orientationchange", refreshCameraLayout);
