@@ -19065,3 +19065,4 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
 .transaction-modal .transaction-modal-body{padding-bottom:12px!important}
 .transaction-modal .message{min-height:0;margin:0;line-height:1.35}
 .transaction-modal .message:empty{display:none}
+.transaction-modal .delete-confirm-content .muted{margin-bottom:0}
