@@ -19115,3 +19115,22 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
   }
 }
 
+
+
+/* Mobile financial charts: reserve a readable plot area and legend without changing Desktop. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-financial-overview,
+  #summaryView #summaryFinanceChartPanel {
+    overflow: hidden;
+  }
+  #dashboardView .dashboard-financial-overview .chart-wrap,
+  #summaryView #summaryFinanceChartPanel .chart-wrap {
+    height: 285px;
+    min-height: 285px;
+    padding: 0;
+  }
+  #dashboardView .dashboard-financial-overview .chart-wrap canvas,
+  #summaryView #summaryFinanceChartPanel .chart-wrap canvas {
+    max-width: 100% !important;
+  }
+}
