@@ -19110,6 +19110,7 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
   #summaryView #summaryFinanceChartPanel .chart-wrap canvas {
     display: block;
     width: 100% !important;
+    height: 100% !important;
     max-width: 100%;
   }
 }

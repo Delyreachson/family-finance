@@ -1551,7 +1551,7 @@ function renderDashboard(){
   renderRows(rows);
  }
 }
-window.addEventListener('family-finance:viewchange',()=>{renderDashboard();if(document.querySelector('#notificationsView:not(.hidden)'))void loadNotificationDashboard();});
+window.addEventListener('family-finance:viewchange',()=>{renderDashboard();requestAnimationFrame(()=>{if(window.matchMedia('(max-width: 760px)').matches){charts.dashboardFinanceChart?.resize();charts.financeChart?.resize();}});if(document.querySelector('#notificationsView:not(.hidden)'))void loadNotificationDashboard();});
 
 document.addEventListener('change',event=>{
  const panel=event.target.closest('.top-expense-panel[data-category-type]');
@@ -1648,7 +1648,7 @@ function renderChart(canvasId='financeChart'){
   return;
  }
  const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
- charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,font:chartFont,plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
+ charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,font:chartFont,plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:axis=>{if(window.matchMedia('(max-width: 760px)').matches){const formatter=new Intl.NumberFormat('km-KH',{notation:'compact'});const widest=axis.ticks.reduce((width,tick)=>Math.max(width,axis.ctx.measureText(formatter.format(tick.value)).width),0);axis.width=Math.ceil(widest+16);}},ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
 }
 function renderDailyActivity(){
  const grid=$('dailyTransactionCalendarGrid');if(!grid)return;
