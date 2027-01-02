@@ -322,7 +322,7 @@
 }
 
 
-/* Mobile-only: tighten the seven drawer entries and shift the hamburger/brand/date 5px left. */
+/* Mobile-only: tighten the seven drawer entries and shift the hamburger/brand/date 7px left. */
 @media (max-width:760px) {
   .mobile-sidebar-links {
     gap:4px;
@@ -333,6 +333,6 @@
   }
   .mobile-header-icon-button,
   .mobile-header-brand {
-    transform:translateX(-5px);
+    transform:translateX(-7px);
   }
 }
