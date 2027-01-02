@@ -320,3 +320,19 @@
     margin-right:-4px;
   }
 }
+
+
+/* Mobile-only: tighten the seven drawer entries and shift the hamburger/brand/date 5px left. */
+@media (max-width:760px) {
+  .mobile-sidebar-links {
+    gap:4px;
+  }
+  .mobile-sidebar-links > a,
+  .mobile-sidebar-links > button {
+    min-height:49px;
+  }
+  .mobile-header-icon-button,
+  .mobile-header-brand {
+    transform:translateX(-5px);
+  }
+}
