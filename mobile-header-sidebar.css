@@ -291,10 +291,10 @@
 }
 
 
-/* Mobile-only: shift the seven drawer menu entries slightly to the right. */
+/* Mobile-only: keep drawer entries at the original 13px left padding. */
 @media (max-width:760px) {
   .mobile-sidebar-links > a,
   .mobile-sidebar-links > button {
-    padding-left:18px;
+    padding-left:13px;
   }
 }
