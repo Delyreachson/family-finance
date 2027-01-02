@@ -1778,6 +1778,10 @@ function syncTransactionModalViewport(){
  transactionModal.style.margin='0';
  // Lock a fresh center position for each opening. Later keyboard/viewport
  // events may shrink the dialog but must never move its top position.
+ // Apply the visual viewport height limit before measuring. Measuring first
+ // can use the larger layout-viewport height and leave the dialog off-center
+ // after the max-height is reduced (for example, after a mobile keyboard opens).
+ transactionModal.style.maxHeight=Math.max(180,viewportHeight-16)+'px';
  const modalHeight=transactionModal.getBoundingClientRect().height;
  let top=Number.parseFloat(transactionModal.dataset.fixedTop);
  if(!Number.isFinite(top)){
@@ -1785,7 +1789,6 @@ function syncTransactionModalViewport(){
   transactionModal.dataset.fixedTop=String(top);
  }
  transactionModal.style.top=top+'px';
- transactionModal.style.maxHeight=Math.max(180,viewportTop+viewportHeight-top-8)+'px';
 }
 if(window.visualViewport){
  window.visualViewport.addEventListener('resize',syncTransactionModalViewport,{passive:true});
@@ -1847,7 +1850,8 @@ function showDeleteConfirmation(item){
   modal.querySelector('[data-modal-cancel]').addEventListener('click',()=>{modal.close()},{once:true});
   modal.querySelector('[data-modal-delete]').addEventListener('click',()=>{modal.removeEventListener('close',onClose);modal.close();resolve(true)},{once:true});
   if(!modal.open)modal.showModal();
- syncTransactionModalViewport();
+ // Match Edit/Copy: measure only after the dialog has completed layout.
+ requestAnimationFrame(()=>requestAnimationFrame(syncTransactionModalViewport));
  });
 }
 function startDuplicateTransaction(id){const item=allTransactions.find(x=>x.id===id);if(!item)return;editingTransactionId=null;$('type').value=item.transaction_type;renderCategoryOptions();$('category').value=item.category;$('amount').value=item.amount;$('date').value=localDate(new Date());$('description').value=item.description||'';$('transactionForm').querySelector('button[type="submit"]').textContent='＋ រក្សាទុកប្រតិបត្តិការថ្មី';$('cancelEditBtn').classList.remove('hidden');setMessage('formMessage','បានចម្លងព័ត៌មានរួចរាល់។ សូមពិនិត្យព័ត៌មាន មុនចុចរក្សាទុក។');openTransactionModal('ចម្លងប្រតិបត្តិការ')}
