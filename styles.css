@@ -19078,3 +19078,9 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
     transform:none!important;
   }
 }
+
+
+/* Final Transactions-only overrides: the form-specific 12px rule above has
+   higher specificity, so explicitly override it here. Keep other menus intact. */
+dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .transaction-modal-body{padding-bottom:4px!important}
+.transaction-modal[data-menu-scope="transactions"] .transaction-modal-body{padding-bottom:4px!important}
