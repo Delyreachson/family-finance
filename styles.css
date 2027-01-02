@@ -18978,3 +18978,14 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
     font-size: 13px;
   }
 }
+
+
+/* Savings Transactions: tighten only the Edit and Copy contribution dialogs. */
+#savingsContributionForm,
+#savingsContributionEditForm{gap:10px}
+#savingsContributionForm .delete-confirm-actions,
+#savingsContributionEditForm .delete-confirm-actions{margin-top:0}
+#savingsContributionForm .message,
+#savingsContributionEditForm .message{min-height:0;line-height:1.35;margin:0}
+.transaction-modal-body:has(#savingsContributionForm),
+.transaction-modal-body:has(#savingsContributionEditForm){padding-bottom:12px}
