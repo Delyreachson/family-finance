@@ -131,10 +131,18 @@
   const getCaptureGeometry = () => {
     const sourceWidth = video.videoWidth || 1280;
     const sourceHeight = video.videoHeight || 720;
-    // Use the device viewport orientation, not the camera stage dimensions.
-    // The stage is a flex child whose dimensions can lag behind rotation on
-    // mobile browsers, causing both the preview and timestamp to stay upright.
-    const landscape = window.matchMedia("(orientation: landscape)").matches;
+    // In iOS Home Screen PWAs, the orientation media query can remain stale
+    // after rotating the handset. The camera stage is laid out by the actual
+    // visible viewport, so use its dimensions as the primary orientation
+    // signal. Fall back to viewport/screen measurements before layout settles.
+    const stage = video.parentElement;
+    const stageWidth = stage?.clientWidth || 0;
+    const stageHeight = stage?.clientHeight || 0;
+    const landscape = stageWidth && stageHeight
+      ? stageWidth > stageHeight
+      : (window.innerWidth > window.innerHeight ||
+        (window.screen?.orientation?.type || "").startsWith("landscape") ||
+        Math.abs(window.orientation || 0) === 90);
     const sourceLandscape = sourceWidth > sourceHeight;
     const rotate = landscape !== sourceLandscape;
     return {
