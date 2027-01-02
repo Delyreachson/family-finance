@@ -19167,12 +19167,13 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
 }
 
 
-/* Mobile-only polish for the Dashboard and Summary financial overview charts. */
+/* Mobile-only chart alignment: reclaim the 8px left inset so the 12 month
+   category slots sit centered beneath the chart panel. Desktop is unchanged. */
 @media (max-width: 760px) {
   #dashboardView .dashboard-financial-overview .chart-wrap,
   #summaryView #summaryFinanceChartPanel .chart-wrap {
-    width: 100%;
-    margin-left: 0;
+    width: calc(100% + 8px);
+    margin-left: -8px;
     margin-right: 0;
   }
 
