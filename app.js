@@ -1642,37 +1642,50 @@ function renderChart(canvasId='financeChart'){
   {label:'ទឹកប្រាក់នៅសល់',data:balance,backgroundColor:'#4387d8',borderRadius:6},
   {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
  ]};
+ const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
+ const applyChartResponsiveLayout=(chart,width)=>{
+  const mobile=width<=760;
+  const x=chart.options.scales.x;
+  const y=chart.options.scales.y;
+  const legend=chart.options.plugins.legend;
+  x.offset=true;
+  if(mobile){
+   x.grid.offset=true;
+   x.ticks.crossAlign='center';
+  }else{
+   delete x.grid.offset;
+   delete x.ticks.crossAlign;
+  }
+  x.ticks.align='center';
+  x.ticks.autoSkip=!mobile;
+  x.ticks.minRotation=0;
+  x.ticks.maxRotation=mobile?0:50;
+  x.ticks.padding=mobile?2:3;
+  x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
+  y.ticks.padding=mobile?6:3;
+  y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
+  legend.align='center';
+  legend.padding=mobile?16:10;
+  legend.labels.font=mobile?{...chartFont,size:12}:{...chartFont,size:10};
+  legend.labels.padding=mobile?8:5;
+  legend.labels.boxWidth=mobile?8:10;
+  legend.labels.boxHeight=mobile?8:10;
+ };
  if(charts[canvasId]){
-  charts[canvasId].data=data;
-  charts[canvasId].update('none');
+  const chart=charts[canvasId];
+  chart.data=data;
+  applyChartResponsiveLayout(chart,$(canvasId).getBoundingClientRect().width);
+  chart.update('none');
   return;
  }
- const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
  charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{
   responsive:true,
   maintainAspectRatio:false,
-  onResize:(chart,size)=>{
-   const mobile=size.width<=760;
-   chart.options.scales.x.offset=mobile?true:chart.options.scales.x.offset;
-   chart.options.scales.x.ticks.align=mobile?'center': 'center';
-   chart.options.scales.x.ticks.padding=mobile?0:3;
-   chart.options.scales.x.ticks.autoSkip=mobile?false:true;
-   chart.options.scales.x.ticks.minRotation=0;
-   chart.options.scales.x.ticks.maxRotation=mobile?0:50;
-   chart.options.scales.x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
-   chart.options.scales.y.ticks.padding=mobile?6:3;
-   chart.options.plugins.legend.align='center';
-   chart.options.plugins.legend.labels.font=mobile?{...chartFont,size:12}:{...chartFont,size:10};
-   chart.options.plugins.legend.labels.padding=mobile?3:5;
-   chart.options.plugins.legend.labels.boxWidth=mobile?8:10;
-   chart.options.plugins.legend.labels.boxHeight=mobile?8:10;
-   chart.options.scales.y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
-   chart.options.plugins.legend.labels.padding=mobile?2:5;
-  },
+  onResize:(chart,size)=>applyChartResponsiveLayout(chart,size.width),
   layout:{padding:{top:0,left:0,right:0,bottom:0}},
   font:chartFont,
-  plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{x:{offset:true,ticks:{align:'center',font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(scale.chart.width<=760)scale.width+=8},ticks:{font:chartFont,callback:v=>window.matchMedia('(max-width: 760px)').matches?new Intl.NumberFormat('en',{notation:'compact',compactDisplay:'short',maximumFractionDigits:1}).format(v):new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
+  plugins:{legend:{position:'bottom',padding:10,labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
+  scales:{x:{offset:true,grid:{},ticks:{align:'center',crossAlign:'center',autoSkip:false,minRotation:0,maxRotation:0,font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>window.matchMedia('(max-width: 760px)').matches?new Intl.NumberFormat('en',{notation:'compact',compactDisplay:'short',maximumFractionDigits:1}).format(v):new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
  } });
 }
 function renderDailyActivity(){
