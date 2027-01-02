@@ -220,13 +220,6 @@
     const frameLeft = videoRect.left - stageRect.left + (videoRect.width - frameWidth) / 2;
     const frameTop = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2;
     const frameBottom = frameTop + frameHeight;
-    const viewport = window.visualViewport;
-    const viewportWidth = viewport?.width || window.innerWidth;
-    const viewportHeight = viewport?.height || window.innerHeight;
-    const screenLandscape = viewportWidth > viewportHeight ||
-      window.innerWidth > window.innerHeight ||
-      (window.screen?.orientation?.type || "").startsWith("landscape") ||
-      Math.abs(window.orientation || 0) === 90;
     // Determine layout from the visible camera frame, not the page/screen
     // orientation. iOS Home Screen PWAs can keep a portrait viewport while
     // the camera preview itself has already rotated into landscape.
