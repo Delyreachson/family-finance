@@ -166,19 +166,21 @@
     if (!stage || !overlay) return;
     const stageRect = stage.getBoundingClientRect();
     const videoRect = video.getBoundingClientRect();
-    let frameLeft = videoRect.left - stageRect.left;
-    let frameBottom = videoRect.bottom - stageRect.top;
-    let frameWidth = videoRect.width;
-    if (video.videoWidth > 0 && video.videoHeight > 0 && videoRect.width > 0 && videoRect.height > 0) {
-      // object-fit: contain letterboxes the live video inside the video element.
-      // Anchor the timestamp to the actual visible image, not the whole stage.
-      const scale = Math.min(videoRect.width / video.videoWidth, videoRect.height / video.videoHeight);
-      frameWidth = video.videoWidth * scale;
-      const frameHeight = video.videoHeight * scale;
-      frameLeft += (videoRect.width - frameWidth) / 2;
-      frameBottom = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2 + frameHeight;
-    }
     const inset = 10;
+    if (videoRect.width <= 0 || videoRect.height <= 0) return;
+
+    // Use the same orientation-adjusted dimensions as the saved photo/video.
+    // A mobile browser can keep videoWidth/videoHeight in portrait after the
+    // handset turns to landscape; using the raw dimensions here would anchor
+    // the live DATE/TIME/LOCATION/GPS box to the old portrait frame.
+    const geometry = getCaptureGeometry();
+    const scale = Math.min(videoRect.width / geometry.width, videoRect.height / geometry.height);
+    const frameWidth = geometry.width * scale;
+    const frameHeight = geometry.height * scale;
+    const frameLeft = videoRect.left - stageRect.left + (videoRect.width - frameWidth) / 2;
+    const frameTop = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2;
+    const frameBottom = frameTop + frameHeight;
+
     overlay.style.left = Math.max(0, frameLeft + inset) + "px";
     overlay.style.right = "auto";
     overlay.style.top = "auto";
