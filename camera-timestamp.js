@@ -161,18 +161,50 @@
       target.drawImage(video, 0, 0, geometry.width, geometry.height);
     }
   };
+  // Rotate the live preview itself when the browser keeps a portrait
+  // camera track while the handset is held landscape (or vice versa).
+  // The video element and timestamp overlay then share the same visible frame.
+  const syncVideoPreviewOrientation = () => {
+    const stage = video.parentElement;
+    if (!stage || !video.videoWidth || !video.videoHeight) return;
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+    if (!stageWidth || !stageHeight) return;
+
+    const geometry = getCaptureGeometry();
+    if (!geometry.rotate) {
+      video.style.position = "relative";
+      video.style.left = "auto";
+      video.style.top = "auto";
+      video.style.width = "100%";
+      video.style.height = "100%";
+      video.style.transform = "none";
+      return;
+    }
+
+    // Before rotation, size the video to the inverse stage dimensions.
+    // Rotating that rectangle around its center makes the camera image fill
+    // the landscape/portrait stage without stretching or cropping.
+    video.style.position = "absolute";
+    video.style.left = "50%";
+    video.style.top = "50%";
+    const scale = Math.min(stageWidth / geometry.width, stageHeight / geometry.height);
+    video.style.width = geometry.height * scale + "px";
+    video.style.height = geometry.width * scale + "px";
+    video.style.transform = "translate(-50%, -50%) rotate(" +
+      (geometry.rotation * 180 / Math.PI) + "deg)";
+  };
   const updateOverlayPosition = () => {
     const stage = video.parentElement;
     if (!stage || !overlay) return;
+    syncVideoPreviewOrientation();
     const stageRect = stage.getBoundingClientRect();
     const videoRect = video.getBoundingClientRect();
     const inset = 10;
     if (videoRect.width <= 0 || videoRect.height <= 0) return;
 
-    // Use the same orientation-adjusted dimensions as the saved photo/video.
-    // A mobile browser can keep videoWidth/videoHeight in portrait after the
-    // handset turns to landscape; using the raw dimensions here would anchor
-    // the live DATE/TIME/LOCATION/GPS box to the old portrait frame.
+    // getBoundingClientRect() includes the preview's CSS rotation, so the
+    // overlay is positioned against the exact frame visible to the user.
     const geometry = getCaptureGeometry();
     const scale = Math.min(videoRect.width / geometry.width, videoRect.height / geometry.height);
     const frameWidth = geometry.width * scale;
