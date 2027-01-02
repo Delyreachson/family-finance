@@ -1660,8 +1660,9 @@ function renderChart(canvasId='financeChart'){
   x.ticks.autoSkip=!mobile;
   x.ticks.minRotation=0;
   x.ticks.maxRotation=mobile?0:50;
-  x.ticks.padding=mobile?2:3;
-  x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
+  x.ticks.padding=mobile?0:3;
+  // Keep all 12 Khmer month labels centered within their narrow mobile category slots.
+  x.ticks.font=mobile?{...chartFont,size:7}:chartFont;
   y.ticks.padding=mobile?6:3;
   y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
   legend.align='center';
