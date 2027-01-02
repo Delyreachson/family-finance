@@ -19098,3 +19098,16 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
     margin-right: 0;
   }
 }
+
+
+/* Mobile charts: reduce unused space above the plot and bring Y-axis labels closer to the panel edge. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-reports .chart-panel .panel-head,
+  #summaryView .summary-reports .chart-panel .panel-head {
+    padding-bottom: 4px !important;
+  }
+  #dashboardView .dashboard-reports .chart-wrap,
+  #summaryView .summary-reports .chart-wrap {
+    margin-top: 4px !important;
+  }
+}
