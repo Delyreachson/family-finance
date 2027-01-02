@@ -1658,7 +1658,7 @@ function renderChart(canvasId='financeChart'){
    chart.options.scales.x.ticks.minRotation=0;
    chart.options.scales.x.ticks.maxRotation=mobile?0:50;
    chart.options.scales.x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
-   chart.options.scales.y.ticks.padding=mobile?4:3;
+   chart.options.scales.y.ticks.padding=mobile?10:3;
    chart.options.scales.y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
    chart.options.plugins.legend.labels.padding=mobile?3:5;
   },
