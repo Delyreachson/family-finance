@@ -18989,3 +18989,9 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
 #savingsContributionEditForm .message{min-height:0;line-height:1.35;margin:0}
 .transaction-modal-body:has(#savingsContributionForm),
 .transaction-modal-body:has(#savingsContributionEditForm){padding-bottom:12px}
+
+/* Transaction History Edit and Copy popups: match Savings Transactions spacing. */
+.transaction-modal-body:has(#transactionForm){padding-bottom:12px}
+.transaction-modal #transactionForm{gap:10px}
+.transaction-modal #transactionForm .transaction-form-actions{margin-top:0}
+.transaction-modal #transactionForm #formMessage{min-height:0;line-height:1.35;margin:0}
