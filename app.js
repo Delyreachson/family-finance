@@ -1597,64 +1597,59 @@ function renderChart(canvasId='financeChart'){
  const mode=$(canvasId==='dashboardFinanceChart'?'dashboardChartMode':'chartMode').value;
  const selectedYear=$('yearFilter').value||String(new Date().getFullYear());
  const grouped={};
- const ensurePeriod=key=>{if(!grouped[key])grouped[key]={income:0,expense:0,savings:0};return grouped[key]};
+ const ensurePeriod=key=>{
+  if(!grouped[key])grouped[key]={income:0,expense:0,savings:0};
+  return grouped[key];
+ };
  if(mode==='monthly'){
   for(let m=1;m<=12;m++)ensurePeriod(selectedYear+'-'+String(m).padStart(2,'0'));
-  allTransactions.forEach(item=>{const date=item.transaction_date||'';if(!date.startsWith(selectedYear))return;const period=grouped[date.slice(0,7)];if(!period)return;period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0)});
-  savingsGoalContributionsData.forEach(item=>{const date=item.contribution_date||'';if(!date.startsWith(selectedYear)||(item.currency||'KHR').toUpperCase()!=='KHR')return;const period=grouped[date.slice(0,7)];if(period)period.savings+=(Number(item.amount)||0)});
+  allTransactions.forEach(item=>{
+   const date=item.transaction_date||'';
+   if(!date.startsWith(selectedYear))return;
+   const period=grouped[date.slice(0,7)];
+   if(!period)return;
+   period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0);
+  });
+  savingsGoalContributionsData.forEach(item=>{
+   const date=item.contribution_date||'';
+   if(!date.startsWith(selectedYear)||(item.currency||'KHR').toUpperCase()!=='KHR')return;
+   const period=grouped[date.slice(0,7)];
+   if(period)period.savings+=(Number(item.amount)||0);
+  });
  }else{
-  allTransactions.forEach(item=>{const year=(item.transaction_date||'').slice(0,4);if(!/^\d{4}$/.test(year))return;const period=ensurePeriod(year);period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0)});
-  savingsGoalContributionsData.forEach(item=>{const year=(item.contribution_date||'').slice(0,4);if(!/^\d{4}$/.test(year)||(item.currency||'KHR').toUpperCase()!=='KHR')return;ensurePeriod(year).savings+=(Number(item.amount)||0)});
+  allTransactions.forEach(item=>{
+   const year=(item.transaction_date||'').slice(0,4);
+   if(!/^\d{4}$/.test(year))return;
+   const period=ensurePeriod(year);
+   period[item.transaction_type==='income'?'income':'expense']+=(Number(item.amount)||0);
+  });
+  savingsGoalContributionsData.forEach(item=>{
+   const year=(item.contribution_date||'').slice(0,4);
+   if(!/^\d{4}$/.test(year)||(item.currency||'KHR').toUpperCase()!=='KHR')return;
+   ensurePeriod(year).savings+=(Number(item.amount)||0);
+  });
  }
- const keys=Object.keys(grouped).sort(),months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
- const labels=keys.map(key=>mode==='monthly'?months[Number(key.slice(5,7))-1]:key),income=keys.map(key=>grouped[key].income),expense=keys.map(key=>grouped[key].expense),balance=keys.map(key=>grouped[key].income-grouped[key].expense),savings=keys.map(key=>grouped[key].savings);
+ const keys=Object.keys(grouped).sort();
+ const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+ const labels=keys.map(key=>mode==='monthly'?months[Number(key.slice(5,7))-1]:key);
+ const income=keys.map(key=>grouped[key].income);
+ const expense=keys.map(key=>grouped[key].expense);
+ const balance=keys.map(key=>grouped[key].income-grouped[key].expense);
+ const savings=keys.map(key=>grouped[key].savings);
  const data={labels,datasets:[
   {label:'ចំណូល',data:income,backgroundColor:'#159574',borderRadius:6},
   {label:'ចំណាយ',data:expense,backgroundColor:'#e47768',borderRadius:6},
   {label:'ទឹកប្រាក់នៅសល់',data:balance,backgroundColor:'#4387d8',borderRadius:6},
   {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
  ]};
- if(charts[canvasId]){charts[canvasId].data=data;charts[canvasId].update('none');return}
+ if(charts[canvasId]){
+  charts[canvasId].data=data;
+  charts[canvasId].update('none');
+  return;
+ }
  const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
- charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{
-  responsive:true,maintainAspectRatio:false,font:chartFont,
-  plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{
-   x:{ticks:{font:chartFont}},
-   y:{
-    beginAtZero:true,
-    ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)},
-    afterFit(scale){
-     if(!window.matchMedia('(max-width: 760px)').matches)return;
-     const formatter=new Intl.NumberFormat('km-KH',{notation:'compact'});
-     const ctx=scale.ctx;
-     ctx.save();
-     ctx.font=`500 12px 'Kantumruy Pro','Battambang',sans-serif`;
-     const widest=scale.ticks.reduce((width,tick)=>Math.max(width,ctx.measureText(formatter.format(tick.value)).width),0);
-     ctx.restore();
-     scale.width=Math.ceil(widest)+10;
-     // The Y-axis labels occupy space on the left of the plot area.
-     // Reserve the same amount on the right on mobile so the plot itself
-     // is centered inside the full-width chart canvas.
-     const chart=scale.chart;
-     const balancedRightPadding=Math.ceil(scale.width);
-     const currentRightPadding=chart.options.layout?.padding?.right||0;
-     if(currentRightPadding!==balancedRightPadding&&!chart.$mobileAxisBalanceScheduled){
-      chart.$mobileAxisBalanceScheduled=true;
-      requestAnimationFrame(()=>{
-       chart.$mobileAxisBalanceScheduled=false;
-       if(!chart.canvas?.isConnected)return;
-       chart.options.layout.padding={...chart.options.layout.padding,left:0,right:balancedRightPadding};
-       chart.update('none');
-      });
-     }
-    }
-   }
-  },
-  layout:{padding:{left:0,right:0}}
- }});
+ charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,font:chartFont,plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}}});
 }
-
 function renderDailyActivity(){
  const grid=$('dailyTransactionCalendarGrid');if(!grid)return;
  const [year,month]=calendarMonth.split('-').map(Number),first=new Date(year,month-1,1),daysInMonth=new Date(year,month,0).getDate(),offset=(first.getDay()+6)%7;
