@@ -19085,3 +19085,16 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
    on desktop and mobile, without changing other menus. */
 dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .transaction-modal-body{padding-bottom:12px!important}
 .transaction-modal[data-menu-scope="transactions"] .transaction-modal-body{padding-bottom:12px!important}
+
+
+/* Mobile Dashboard + Summary charts: balance the plot's side space and
+   bring the month labels slightly closer to the legend. Desktop is unchanged. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-financial-overview .chart-wrap,
+  #dashboardView .dashboard-reports .chart-wrap,
+  #summaryView .summary-reports .chart-wrap {
+    width: calc(100% + 8px);
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+}
