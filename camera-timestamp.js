@@ -220,10 +220,18 @@
     const frameLeft = videoRect.left - stageRect.left + (videoRect.width - frameWidth) / 2;
     const frameTop = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2;
     const frameBottom = frameTop + frameHeight;
-    const landscape = geometry.width > geometry.height;
+    const viewport = window.visualViewport;
+    const viewportWidth = viewport?.width || window.innerWidth;
+    const viewportHeight = viewport?.height || window.innerHeight;
+    const screenLandscape = viewportWidth > viewportHeight ||
+      window.innerWidth > window.innerHeight ||
+      (window.screen?.orientation?.type || "").startsWith("landscape") ||
+      Math.abs(window.orientation || 0) === 90;
+    const landscape = screenLandscape || geometry.width > geometry.height;
 
-    // In landscape, spread the four timestamp fields across the wide camera
-    // frame instead of keeping the narrow portrait-style vertical stack.
+    // Use the actual phone viewport as well as the camera frame. In iOS
+    // Home Screen PWAs, the camera stage can retain portrait layout metrics
+    // even while the visible camera preview has rotated to landscape.
     overlay.classList.toggle("is-landscape", landscape);
     overlay.style.left = Math.max(0, frameLeft + inset) + "px";
     overlay.style.right = "auto";
