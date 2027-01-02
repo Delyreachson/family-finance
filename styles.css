@@ -19034,15 +19034,16 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
 dialog.transaction-modal:has(#transactionForm)[open]{
   display:block!important;
   width:min(560px,calc(100vw - 28px));
-  height:auto!important;
+  height:fit-content!important;
   min-height:0!important;
   max-height:min(88vh,760px);
   overflow-x:hidden!important;
   overflow-y:auto!important;
 }
 dialog.transaction-modal:has(#transactionForm) .transaction-modal-body{
-  height:auto!important;
+  height:fit-content!important;
   min-height:0!important;
+  flex:none!important;
   padding-bottom:12px!important;
 }
 dialog.transaction-modal:has(#transactionForm) #transactionForm{
