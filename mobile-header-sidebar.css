@@ -309,3 +309,14 @@
     letter-spacing:.3px;
   }
 }
+
+
+/* Mobile-only: move drawer heading text left and the close control right to prevent overlap. */
+@media (max-width:760px) {
+  .mobile-sidebar-heading div {
+    margin-left:-4px;
+  }
+  .mobile-sidebar-heading>button {
+    margin-right:-4px;
+  }
+}
