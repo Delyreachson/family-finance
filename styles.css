@@ -19074,7 +19074,6 @@ dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-for
 @media(max-width:760px){
   dialog.transaction-modal[data-menu-scope="transactions"][open]{
     position:fixed!important;
-    inset:auto!important;
     margin:0!important;
     transform:none!important;
   }
