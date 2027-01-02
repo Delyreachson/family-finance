@@ -19053,3 +19053,39 @@ body:has(#loginPanel:not(.hidden)) .page-scroll-controls {
   align-self:start;
 }
 
+/* Transaction History Edit/Copy popup: make the dialog shrink-wrap its
+   header and form instead of stretching the body below the action buttons. */
+dialog.transaction-modal:has(#transactionForm)[open]{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  height:fit-content!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+dialog.transaction-modal:has(#transactionForm) .transaction-modal-head{
+  flex:0 0 auto!important;
+}
+dialog.transaction-modal:has(#transactionForm) .transaction-modal-body{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  padding-bottom:8px!important;
+}
+dialog.transaction-modal:has(#transactionForm) #transactionForm{
+  display:grid!important;
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  align-content:start!important;
+  grid-auto-rows:max-content!important;
+}
+dialog.transaction-modal:has(#transactionForm) #transactionForm .transaction-form-actions{
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  align-self:stretch!important;
+}
