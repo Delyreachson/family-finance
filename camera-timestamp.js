@@ -212,11 +212,16 @@
     const frameLeft = videoRect.left - stageRect.left + (videoRect.width - frameWidth) / 2;
     const frameTop = videoRect.top - stageRect.top + (videoRect.height - frameHeight) / 2;
     const frameBottom = frameTop + frameHeight;
+    const landscape = geometry.width > geometry.height;
 
+    // In landscape, spread the four timestamp fields across the wide camera
+    // frame instead of keeping the narrow portrait-style vertical stack.
+    overlay.classList.toggle("is-landscape", landscape);
     overlay.style.left = Math.max(0, frameLeft + inset) + "px";
     overlay.style.right = "auto";
     overlay.style.top = "auto";
     overlay.style.bottom = Math.max(0, stageRect.height - frameBottom + inset) + "px";
+    overlay.style.width = landscape ? Math.max(100, frameWidth - inset * 2) + "px" : "auto";
     overlay.style.maxWidth = Math.max(100, frameWidth - inset * 2) + "px";
   };
   let recordingGeometry = null;
