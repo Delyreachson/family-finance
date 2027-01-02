@@ -1643,6 +1643,29 @@ function renderChart(canvasId='financeChart'){
   {label:'ប្រាក់សន្សំ',data:savings,backgroundColor:'#9b70c9',borderRadius:6}
  ]};
  const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
+ // Draw mobile month labels directly at each category's pixel center. Chart.js
+ // keeps its native tick-label area for spacing, but its mobile text is hidden.
+ const mobileMonthLabelPlugin={
+  id:'mobileMonthLabelCategoryCentering',
+  afterDraw(chart){
+   if(chart.width>760||chart.data.labels?.length!==12||chart.data.labels[0]!=='មករា')return;
+   const x=chart.scales.x;
+   if(!x||!chart.chartArea)return;
+   const ctx=chart.ctx;
+   const styles=getComputedStyle(chart.canvas);
+   ctx.save();
+   ctx.fillStyle=styles.getPropertyValue('--text-muted').trim()||'#718096';
+   ctx.font="500 7px 'Kantumruy Pro','Battambang',sans-serif";
+   ctx.textAlign='center';
+   ctx.textBaseline='top';
+   const labelY=chart.chartArea.bottom+2;
+   chart.data.labels.forEach((label,index)=>{
+    const center=x.getPixelForTick(index);
+    if(Number.isFinite(center))ctx.fillText(String(label),center,labelY);
+   });
+   ctx.restore();
+  }
+ };
  const applyChartResponsiveLayout=(chart,width)=>{
   const mobile=width<=760;
   const x=chart.options.scales.x;
@@ -1661,7 +1684,7 @@ function renderChart(canvasId='financeChart'){
   x.ticks.minRotation=0;
   x.ticks.maxRotation=mobile?0:50;
   x.ticks.padding=mobile?0:3;
-  // Keep all 12 Khmer month labels centered within their narrow mobile category slots.
+  x.ticks.color=mobile?'rgba(0,0,0,0)':(getComputedStyle(chart.canvas).getPropertyValue('--text-muted').trim()||Chart.defaults.color);
   x.ticks.font=mobile?{...chartFont,size:7}:chartFont;
   y.ticks.padding=mobile?6:3;
   y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
@@ -1679,7 +1702,7 @@ function renderChart(canvasId='financeChart'){
   chart.update('none');
   return;
  }
- charts[canvasId]=new Chart($(canvasId),{type:'bar',data,options:{
+ charts[canvasId]=new Chart($(canvasId),{type:'bar',data,plugins:[mobileMonthLabelPlugin],options:{
   responsive:true,
   maintainAspectRatio:false,
   onResize:(chart,size)=>applyChartResponsiveLayout(chart,size.width),
