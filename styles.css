@@ -19093,8 +19093,8 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
   #dashboardView .dashboard-financial-overview .chart-wrap,
   #dashboardView .dashboard-reports .chart-wrap,
   #summaryView .summary-reports .chart-wrap {
-    width: calc(100% + 24px);
-    margin-left: -24px;
+    width: calc(100% + 32px);
+    margin-left: -32px;
     margin-right: 0;
   }
 }
