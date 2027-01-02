@@ -1759,7 +1759,7 @@ function ensureTransactionModal(){
  transactionModal.querySelector('.transaction-modal-close').addEventListener('click',()=>transactionModal.close());
  transactionModal.addEventListener('click',e=>{if(e.target===transactionModal&&transactionModal.dataset.lockDismiss!=='true')transactionModal.close()});
  transactionModal.addEventListener('cancel',e=>{if(transactionModal.dataset.lockDismiss==='true')e.preventDefault()});
- transactionModal.addEventListener('close',()=>{if($('transactionForm').parentNode===transactionModal.querySelector('#transactionModalBody')){transactionFormHome.insertBefore($('transactionForm'),transactionFormNext);resetTransactionForm()}});
+ transactionModal.addEventListener('close',()=>{delete transactionModal.dataset.menuScope;if($('transactionForm').parentNode===transactionModal.querySelector('#transactionModalBody')){transactionFormHome.insertBefore($('transactionForm'),transactionFormNext);resetTransactionForm()}});
  return transactionModal;
 }
 function syncTransactionModalViewport(){
@@ -1794,6 +1794,8 @@ if(window.visualViewport){
 window.addEventListener('resize',syncTransactionModalViewport,{passive:true});
 function openTransactionModal(title){
  const modal=ensureTransactionModal();
+ modal.dataset.menuScope='transactions';
+ modal.dataset.receiptImageDialog='false';
  modal.dataset.lockDismiss='';
  // Discard every inline measurement from the previous opening so repeated
  // Edit/Copy actions always start from a clean, centered layout.
@@ -1833,6 +1835,8 @@ function showSimpleConfirmation(title,message,detail=''){
 }
 function showDeleteConfirmation(item){
  const modal=ensureTransactionModal();
+ modal.dataset.menuScope='transactions';
+ modal.dataset.receiptImageDialog='false';
  modal.dataset.fixedTop='';
  modal.dataset.mobileCenter='true';
  modal.querySelector('#transactionModalBody').innerHTML='<div class="delete-confirm-content"><p>តើអ្នកប្រាកដថាចង់លុបប្រតិបត្តិការនេះមែនទេ?</p><p class="muted">'+escapeHtml(item.category||'')+' · '+escapeHtml(item.transaction_date||'')+' · '+money(item.amount)+'</p><div class="delete-confirm-actions"><button type="button" class="btn btn-light" data-modal-cancel>បោះបង់</button><button type="button" class="btn btn-danger" data-modal-delete>បញ្ជាក់លុប</button></div></div>';
