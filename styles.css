@@ -19134,3 +19134,25 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
     margin-top: 0 !important;
   }
 }
+
+
+/* Mobile-only refinement: reclaim left chart space and remove the divider below
+   the Dashboard Financial Overview header without changing the chart's top spacing. */
+@media (max-width: 760px) {
+  #dashboardView .dashboard-financial-overview .chart-wrap,
+  #dashboardView .dashboard-reports .chart-wrap,
+  #summaryView .summary-reports .chart-wrap {
+    width: calc(100% + 8px);
+    margin-left: -8px;
+    margin-right: 0;
+  }
+
+  #dashboardView .dashboard-financial-overview .panel-head {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #dashboardView .dashboard-financial-overview .financial-overview-stats {
+    margin-top: 10px !important;
+  }
+}
