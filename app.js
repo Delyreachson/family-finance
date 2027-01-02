@@ -1658,9 +1658,14 @@ function renderChart(canvasId='financeChart'){
    chart.options.scales.x.ticks.minRotation=0;
    chart.options.scales.x.ticks.maxRotation=mobile?0:50;
    chart.options.scales.x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
-   chart.options.scales.y.ticks.padding=mobile?10:3;
+   chart.options.scales.y.ticks.padding=mobile?16:3;
+   chart.options.plugins.legend.align='center';
+   chart.options.plugins.legend.labels.font=mobile?{...chartFont,size:9}:{...chartFont,size:10};
+   chart.options.plugins.legend.labels.padding=mobile?2:5;
+   chart.options.plugins.legend.labels.boxWidth=mobile?8:10;
+   chart.options.plugins.legend.labels.boxHeight=mobile?8:10;
    chart.options.scales.y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
-   chart.options.plugins.legend.labels.padding=mobile?3:5;
+   chart.options.plugins.legend.labels.padding=mobile?2:5;
   },
   font:chartFont,
   plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
