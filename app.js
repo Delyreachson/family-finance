@@ -1654,6 +1654,8 @@ function renderChart(canvasId='financeChart'){
   onResize:(chart,size)=>{
    const mobile=size.width<=760;
    chart.options.scales.x.ticks.padding=mobile?0:3;
+   chart.options.scales.x.ticks.minRotation=mobile?0:0;
+   chart.options.scales.x.ticks.maxRotation=mobile?0:50;
    chart.options.scales.y.ticks.padding=mobile?2:3;
    chart.options.scales.y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
    chart.options.plugins.legend.labels.padding=mobile?3:5;
