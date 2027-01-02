@@ -1633,6 +1633,21 @@ function renderChart(canvasId='financeChart'){
      const widest=scale.ticks.reduce((width,tick)=>Math.max(width,ctx.measureText(formatter.format(tick.value)).width),0);
      ctx.restore();
      scale.width=Math.ceil(widest)+10;
+     // The Y-axis labels occupy space on the left of the plot area.
+     // Reserve the same amount on the right on mobile so the plot itself
+     // is centered inside the full-width chart canvas.
+     const chart=scale.chart;
+     const balancedRightPadding=Math.ceil(scale.width);
+     const currentRightPadding=chart.options.layout?.padding?.right||0;
+     if(currentRightPadding!==balancedRightPadding&&!chart.$mobileAxisBalanceScheduled){
+      chart.$mobileAxisBalanceScheduled=true;
+      requestAnimationFrame(()=>{
+       chart.$mobileAxisBalanceScheduled=false;
+       if(!chart.canvas?.isConnected)return;
+       chart.options.layout.padding={...chart.options.layout.padding,left:0,right:balancedRightPadding};
+       chart.update('none');
+      });
+     }
     }
    }
   },
