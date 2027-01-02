@@ -322,12 +322,10 @@
       setStatus("Browser នេះមិនគាំទ្រការថតវីដេអូជាមួយ Timestamp ទេ។", true);
       return;
     }
-    const supportedType = ["video/mp4;codecs=h264,aac", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"]
-      .find(type => MediaRecorder.isTypeSupported(type));
-    if (typeof MediaRecorder.isTypeSupported === "function" && !supportedType) {
-      setStatus("Browser នេះមិនមានទម្រង់ Video ដែលអាចថតបានទេ។", true);
-      return;
-    }
+    const supportedType = typeof MediaRecorder.isTypeSupported === "function"
+      ? (["video/mp4;codecs=h264,aac", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"]
+        .find(type => MediaRecorder.isTypeSupported(type)) || "")
+      : "";
 
     try {
       microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
@@ -389,6 +387,7 @@
       setStatus("Browser នេះមិនគាំទ្រកាមេរ៉ាទេ។ សូមប្រើ HTTPS និង Browser ថ្មី។", true);
       return false;
     }
+    const previousStream = cameraStream;
     let nextStream = null;
     try {
       setStatus("កំពុងបើកកាមេរ៉ា...");
@@ -417,7 +416,10 @@
       return true;
     } catch (error) {
       nextStream?.getTracks().forEach(track => track.stop());
-      if (!cameraStream) {
+      if (previousStream) {
+        video.srcObject = previousStream;
+        try { await video.play(); } catch (playError) { /* Preserve the previous camera for recovery. */ }
+      } else {
         video.srcObject = null;
         photoButton.disabled = true;
         recordButton.disabled = true;
