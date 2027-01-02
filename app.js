@@ -1684,6 +1684,13 @@ function renderChart(canvasId='financeChart'){
   const x=chart.options.scales.x;
   const y=chart.options.scales.y;
   const legend=chart.options.plugins.legend;
+  // Center the plot area within the full mobile chart canvas. The left y-axis
+  // occupies space outside the plot; mirror that width on the right so the
+  // twelve month categories as a group are centered across the chart.
+  const layout=chart.options.layout;
+  const currentPadding=layout.padding;
+  const basePadding=currentPadding&&typeof currentPadding==='object'?currentPadding:{top:0,left:0,bottom:0};
+  layout.padding={...basePadding,right:mobile?(Number.isFinite(y.width)?y.width:0):0};
   x.offset=true;
   if(mobile){
    x.grid.offset=true;
@@ -1724,6 +1731,8 @@ function renderChart(canvasId='financeChart'){
   plugins:{legend:{position:'bottom',padding:10,labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
   scales:{x:{offset:true,grid:{},ticks:{align:'center',crossAlign:'center',autoSkip:false,minRotation:0,maxRotation:0,font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>window.matchMedia('(max-width: 760px)').matches?new Intl.NumberFormat('en',{notation:'compact',compactDisplay:'short',maximumFractionDigits:1}).format(v):new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
  } });
+ applyChartResponsiveLayout(charts[canvasId],$(canvasId).getBoundingClientRect().width);
+ charts[canvasId].update('none');
 }
 function renderDailyActivity(){
  const grid=$('dailyTransactionCalendarGrid');if(!grid)return;
