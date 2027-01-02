@@ -1609,14 +1609,14 @@ function renderChart(canvasId='financeChart'){
  const keys=Object.keys(grouped).sort(),months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
  const labels=keys.map(key=>mode==='monthly'?months[Number(key.slice(5,7))-1]:key),income=keys.map(key=>grouped[key].income),expense=keys.map(key=>grouped[key].expense),balance=keys.map(key=>grouped[key].income-grouped[key].expense),savings=keys.map(key=>grouped[key].savings);
  const mobileChart=window.matchMedia('(max-width: 760px)').matches;
- const makeChartDataset=(label,values,color,barColor)=>mobileChart
-  ?{label,data:values,borderColor:color,backgroundColor:color.replace(')',', 0.14)').replace('rgb','rgba'),fill:true,tension:0.38,borderWidth:3,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:color,pointBorderColor:'#ffffff',pointBorderWidth:2}
+ const makeChartDataset=(label,values,color,fillColor,barColor)=>mobileChart
+  ?{label,data:values,borderColor:color,backgroundColor:fillColor,fill:true,tension:0.38,borderWidth:3,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:color,pointBorderColor:'#ffffff',pointBorderWidth:2}
   :{label,data:values,backgroundColor:barColor,borderRadius:6};
  const data={labels,datasets:[
-  makeChartDataset('ចំណូល',income,'#16a34a','#159574'),
-  makeChartDataset('ចំណាយ',expense,'#1769d2','#e47768'),
-  makeChartDataset('ទឹកប្រាក់នៅសល់',balance,'#8294aa','#4387d8'),
-  makeChartDataset('ប្រាក់សន្សំ',savings,'#9670c8','#9b70c9')
+  makeChartDataset('ចំណូល',income,'#16a34a','rgba(22,163,74,0.14)','#159574'),
+  makeChartDataset('ចំណាយ',expense,'#1769d2','rgba(23,105,210,0.14)','#e47768'),
+  makeChartDataset('ទឹកប្រាក់នៅសល់',balance,'#8294aa','rgba(130,148,170,0.10)','#4387d8'),
+  makeChartDataset('ប្រាក់សន្សំ',savings,'#9670c8','rgba(150,112,200,0.10)','#9b70c9')
  ]};
  if(charts[canvasId]){charts[canvasId].config.type=mobileChart?'line':'bar';charts[canvasId].data=data;charts[canvasId].update('none');return}
  const chartFont={family:"'Kantumruy Pro','Battambang',sans-serif",size:12,weight:'500'};
