@@ -1709,9 +1709,9 @@ function renderChart(canvasId='financeChart'){
   y.ticks.padding=mobile?6:3;
   y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
   legend.align='center';
-  legend.padding=mobile?16:10;
+  legend.padding=mobile?10:10;
   legend.labels.font=mobile?{...chartFont,size:12}:{...chartFont,size:10};
-  legend.labels.padding=mobile?8:5;
+  legend.labels.padding=mobile?6:5;
   legend.labels.boxWidth=mobile?8:10;
   legend.labels.boxHeight=mobile?8:10;
  };
