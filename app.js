@@ -60,7 +60,11 @@ function applyTheme(theme){
   const dark = selected === 'dark';
   const tickColor = dark ? '#c2cede' : '#718096';
   const gridColor = dark ? 'rgba(190,205,225,.14)' : 'rgba(120,140,165,.16)';
-  if(chart.options.scales?.x){chart.options.scales.x.ticks={...chart.options.scales.x.ticks,color:tickColor};chart.options.scales.x.grid={...chart.options.scales.x.grid,color:gridColor};}
+  if(chart.options.scales?.x){
+   const mobileMonthChart=chart.width<=760&&chart.data.labels?.length===12&&chart.data.labels[0]==='មករា';
+   chart.options.scales.x.ticks={...chart.options.scales.x.ticks,color:mobileMonthChart?'rgba(0,0,0,0)':tickColor};
+   chart.options.scales.x.grid={...chart.options.scales.x.grid,color:gridColor};
+  }
   if(chart.options.scales?.y){chart.options.scales.y.ticks={...chart.options.scales.y.ticks,color:tickColor};chart.options.scales.y.grid={...chart.options.scales.y.grid,color:gridColor};}
   if(chart.options.plugins?.legend)chart.options.plugins.legend.labels={...chart.options.plugins.legend.labels,color:tickColor};
   chart.update('none');
@@ -1660,7 +1664,15 @@ function renderChart(canvasId='financeChart'){
    ctx.textBaseline='top';
    const labelY=chart.chartArea.bottom+2;
    chart.data.labels.forEach((label,index)=>{
-    const center=x.getPixelForTick(index);
+    // Use the actual rendered bar centers, not the axis tick coordinates.
+    // The midpoint of the grouped bars is the true center of each month slot.
+    const barCenters=chart.data.datasets.map((dataset,datasetIndex)=>{
+     const bar=chart.getDatasetMeta(datasetIndex)?.data?.[index];
+     return bar&&Number.isFinite(bar.x)?bar.x:null;
+    }).filter(center=>center!==null);
+    const center=barCenters.length
+     ?barCenters.reduce((sum,value)=>sum+value,0)/barCenters.length
+     :x.getPixelForTick(index);
     if(Number.isFinite(center))ctx.fillText(String(label),center,labelY);
    });
    ctx.restore();
