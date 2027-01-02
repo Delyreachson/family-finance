@@ -19184,6 +19184,6 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
 
   #dashboardView .dashboard-financial-overview,
   #summaryView #summaryFinanceChartPanel {
-    padding-bottom: 12px !important;
+    padding-bottom: 8px !important;
   }
 }
