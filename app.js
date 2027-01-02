@@ -1654,15 +1654,17 @@ function renderChart(canvasId='financeChart'){
   onResize:(chart,size)=>{
    const mobile=size.width<=760;
    chart.options.scales.x.ticks.padding=mobile?0:3;
-   chart.options.scales.x.ticks.minRotation=mobile?0:0;
+   chart.options.scales.x.ticks.autoSkip=mobile?false:true;
+   chart.options.scales.x.ticks.minRotation=0;
    chart.options.scales.x.ticks.maxRotation=mobile?0:50;
-   chart.options.scales.y.ticks.padding=mobile?2:3;
+   chart.options.scales.x.ticks.font=mobile?{...chartFont,size:8}:chartFont;
+   chart.options.scales.y.ticks.padding=mobile?4:3;
    chart.options.scales.y.ticks.font=mobile?{...chartFont,size:10}:chartFont;
    chart.options.plugins.legend.labels.padding=mobile?3:5;
   },
   font:chartFont,
   plugins:{legend:{position:'bottom',labels:{font:{...chartFont,size:10},boxWidth:10,boxHeight:10,padding:5,usePointStyle:true,pointStyle:'circle'}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.raw)}}},
-  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
+  scales:{x:{ticks:{font:chartFont}},y:{beginAtZero:true,afterFit:scale=>{if(window.matchMedia('(max-width: 760px)').matches)scale.width=Math.max(scale.width,64)},ticks:{font:chartFont,callback:v=>new Intl.NumberFormat('km-KH',{notation:'compact'}).format(v)}}}
  } });
 }
 function renderDailyActivity(){
