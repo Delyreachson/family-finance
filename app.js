@@ -1632,11 +1632,11 @@ function renderChart(canvasId='financeChart'){
      ctx.font=`500 12px 'Kantumruy Pro','Battambang',sans-serif`;
      const widest=scale.ticks.reduce((width,tick)=>Math.max(width,ctx.measureText(formatter.format(tick.value)).width),0);
      ctx.restore();
-     scale.width=Math.ceil(widest)+18;
+     scale.width=Math.ceil(widest)+10;
     }
    }
   },
-  layout:{padding:{left:0,right:8}}
+  layout:{padding:{left:0,right:0}}
  }});
 }
 
