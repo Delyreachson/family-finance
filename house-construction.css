@@ -2330,9 +2330,6 @@
    remove the empty status row below the action buttons and keep a compact
    bottom inset. A real validation/save message remains visible when populated.
    Scoped only to the House Construction transaction action form. */
-.transaction-modal-body:has(#houseTransactionActionForm) {
-  padding-bottom: 12px !important;
-}
 #houseTransactionActionForm #houseTransactionActionMessage {
   min-height: 0;
   margin: 0;
