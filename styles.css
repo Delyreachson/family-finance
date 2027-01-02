@@ -19156,3 +19156,12 @@ dialog.transaction-modal[data-menu-scope="transactions"]:has(#transactionForm) .
     margin-top: 10px !important;
   }
 }
+
+
+/* Mobile-only panel inset consistency: match left and bottom inner spacing. */
+@media (max-width: 760px) {
+  .app-view .panel {
+    padding-left: 18px !important;
+    padding-bottom: 18px !important;
+  }
+}
